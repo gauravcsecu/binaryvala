@@ -1,13 +1,14 @@
 {
  "topic": "pds-c",
- "v": 2,
+ "v": 3,
  "title": "C programming",
- "body": "## Pointers and dereferencing\nDEF: A pointer is a variable that stores the memory address of another object. The unary & gives an address; the unary * dereferences it.\n- `int x = 5; int *p = &x;` → `p` me x ka address hai, `*p` = 5. `*p = 9` likhoge toh x hi 9 ho jaayega.\n- `int **pp = &p;` → `**pp` = x. Har * ek level andar le jaata hai.\n- Pointer ka size type pe nahi, machine pe depend karta hai (32-bit: 4 byte, 64-bit: 8 byte).\n- **const ka rule (right se padho):** `const int *p` → value const, pointer badal sakta hai. `int *const p` → pointer const, value badal sakti hai.\nTIP: Har output question me pehle box-arrow diagram banao: har variable ek box, pointer ek arrow.\n\n## Pointer arithmetic\nDEF: Adding an integer n to a pointer moves it by n × sizeof(pointed-to type) bytes.\n- `int *p` pe `p + 1` → address 4 byte aage (int = 4 byte maan ke). `char *` pe sirf 1 byte.\n- Do pointers ka difference (same array me) = beech ke elements ki ginti, bytes nahi.\n- Allowed: pointer ± int, pointer − pointer, comparison. Not allowed: pointer + pointer, pointer × int.\n- Precedence: `*p++` = `*(p++)` (value pehle, pointer baad me aage). `(*p)++` value badhata hai. `++*p` bhi value badhata hai.\n\n## Arrays vs pointers\nDEF: In most expressions an array name decays to a pointer to its first element; a[i] is defined as *(a + i).\n- Isliye `a[i]` ≡ `*(a+i)` ≡ `*(i+a)` ≡ `i[a]`. GATE ne `2[p]` jaisa trick pucha hai.\n- Array ka naam modifiable nahi: `a++` error, lekin `int *p = a; p++` theek hai.\n- `sizeof(a)` = poore array ka size, par function me pass hote hi wo pointer ban jaata hai, tab `sizeof` sirf pointer ka size deta hai.\n- 2D array `int a[m][n]`: `a[i][j]` ≡ `*(*(a+i)+j)`. `a+1` poori ek row (n ints) aage jaata hai.\n- `int (*p)[3]` = 3 ints ke array ka pointer. `int *p[3]` = 3 pointers ka array.\n- `char *s = \"GATE\"` read-only string literal hai; `char s[] = \"GATE\"` modifiable array (size 5, '\\0' ke saath).\n\n## Recursion tracing\nDEF: A recursive function calls itself; every active call has its own activation record (stack frame) holding its parameters and local variables.\n- Har call ke locals alag hote hain, lekin `static` variable sab calls me ek hi copy hai.\n- Print recursive call se **pehle** ho toh order upar se neeche, **baad me** ho toh ulta (stack unwinding).\n- Do recursive calls wala function (jaise `f(n-1); f(n-1);`) → calls ki ginti 2^n type, recurrence banake nikalo.\n- Return value wale sawaal me neeche se upar values bharo (n = base case se shuru).\n\n## Storage classes\n- **auto**: default local, block scope, garbage initial value, stack pe, function khatam toh khatam.\n- **register**: auto jaisa, sirf hint; iska address (&) nahi le sakte.\n- **static (local)**: scope block tak, lifetime poore program tak. Sirf ek baar initialise, default 0.\n- **static (global)**: sirf usi file me visible (internal linkage).\n- **extern**: sirf declaration; memory kahin aur define hoti hai. Global variables default 0 se initialise hote hain.\nTIP: Same naam ka local variable global ko chhupa deta hai (shadowing). Har printf ke time dekho kaunsa a/b scope me hai.\n\n## Parameter passing\nDEF: C passes every argument by value; call by reference is simulated by passing addresses.\n- `swap(a, b)` se caller ki values nahi badlengi, `swap(&a, &b)` se badlengi.\n- Function ke andar pointer ko hi badal diya (`p = q`), toh caller ka pointer nahi badalta, sirf local copy.\n- **Call by reference**: formal parameter actual ka alias hai, change seedha actual pe.\n- **Call by value-result**: copy in, kaam local copy pe, return pe copy back.\n- **Call by name**: har use pe argument expression dobara evaluate hota hai (textual substitution jaisa).\n```\nvoid f(int a, int b) { a = a + 1; b = b + 10; }\nx = 1; f(x, x);\nby value        → x = 1\nby reference    → a, b dono x hain: x = 2, phir x = 12\nby value-result → a = 2, b = 11; copy back left se right → x = 11\n```",
+ "body": "## GATE me baar-baar aane wale patterns\n- **Pointer + array output** (sabse zyada): `*(p+i)`, `p[i]`, `i[p]`, double pointer se value badalna.\n- **static / global / local scope**: same naam ke variables, static ka ek baar initialise hona.\n- **Recursion**: output order, return value nikalna, aur function kitni baar call hua.\n- **Parameter passing**: value vs reference vs value-result, aur function ke andar pointer badalna.\n- **String pointer arithmetic**: `p + p[3] - p[1]` jaisa, aur `strlen`.\n- **2D array address**: `x+i`, `*(x+i)`, `*(x+i)+j` ka address.\n- **Operators**: short-circuit `&&` / `||`, switch fall-through, pre/post increment.\nTIP: Neeche ke saare PYQs inhi patterns ke hain. Har pattern ka kam se kam ek sawaal MCQ tab me hai.\n\n## Pointers and dereferencing\nDEF: A pointer is a variable that stores the memory address of another object. The unary & gives an address; the unary * dereferences it.\n- `int x = 5; int *p = &x;` → `p` me x ka address hai, `*p` = 5. `*p = 9` likhoge toh x hi 9 ho jaayega.\n- `int **pp = &p;` → `**pp` = x. Har * ek level andar le jaata hai.\n- Pointer ka size type pe nahi, machine pe depend karta hai (32-bit: 4 byte, 64-bit: 8 byte).\n- **const ka rule (right se padho):** `const int *p` → value const, pointer badal sakta hai. `int *const p` → pointer const, value badal sakti hai.\nTIP: Har output question me pehle box-arrow diagram banao: har variable ek box, pointer ek arrow.\n\n## Pointer arithmetic\nDEF: Adding an integer n to a pointer moves it by n × sizeof(pointed-to type) bytes.\n- `int *p` pe `p + 1` → address 4 byte aage (int = 4 byte maan ke). `char *` pe sirf 1 byte.\n- Do pointers ka difference (same array me) = beech ke elements ki ginti, bytes nahi.\n- Allowed: pointer ± int, pointer − pointer, comparison. Not allowed: pointer + pointer, pointer × int.\n- Precedence: `*p++` = `*(p++)` (value pehle, pointer baad me aage). `(*p)++` value badhata hai. `++*p` bhi value badhata hai.\n\n## Arrays vs pointers\nDEF: In most expressions an array name decays to a pointer to its first element; a[i] is defined as *(a + i).\n- Isliye `a[i]` ≡ `*(a+i)` ≡ `*(i+a)` ≡ `i[a]`. GATE ne `2[p]` jaisa trick pucha hai.\n- Array ka naam modifiable nahi: `a++` error, lekin `int *p = a; p++` theek hai.\n- `sizeof(a)` = poore array ka size, par function me pass hote hi wo pointer ban jaata hai, tab `sizeof` sirf pointer ka size deta hai.\n- 2D array `int a[m][n]`: `a[i][j]` ≡ `*(*(a+i)+j)`. `a+1` poori ek row (n ints) aage jaata hai.\n- `int (*p)[3]` = 3 ints ke array ka pointer. `int *p[3]` = 3 pointers ka array.\n- `char *s = \"GATE\"` read-only string literal hai; `char s[] = \"GATE\"` modifiable array (size 5, '\\0' ke saath).\n\n## Recursion tracing\nDEF: A recursive function calls itself; every active call has its own activation record (stack frame) holding its parameters and local variables.\n- Har call ke locals alag hote hain, lekin `static` variable sab calls me ek hi copy hai.\n- Print recursive call se **pehle** ho toh order upar se neeche, **baad me** ho toh ulta (stack unwinding).\n- Do recursive calls wala function (jaise `f(n-1); f(n-1);`) → calls ki ginti 2^n type, recurrence banake nikalo.\n- Return value wale sawaal me neeche se upar values bharo (n = base case se shuru).\n\n## Storage classes\n- **auto**: default local, block scope, garbage initial value, stack pe, function khatam toh khatam.\n- **register**: auto jaisa, sirf hint; iska address (&) nahi le sakte.\n- **static (local)**: scope block tak, lifetime poore program tak. Sirf ek baar initialise, default 0.\n- **static (global)**: sirf usi file me visible (internal linkage).\n- **extern**: sirf declaration; memory kahin aur define hoti hai. Global variables default 0 se initialise hote hain.\nTIP: Same naam ka local variable global ko chhupa deta hai (shadowing). Har printf ke time dekho kaunsa a/b scope me hai.\n\n## Parameter passing\nDEF: C passes every argument by value; call by reference is simulated by passing addresses.\n- `swap(a, b)` se caller ki values nahi badlengi, `swap(&a, &b)` se badlengi.\n- Function ke andar pointer ko hi badal diya (`p = q`), toh caller ka pointer nahi badalta, sirf local copy.\n- **Call by reference**: formal parameter actual ka alias hai, change seedha actual pe.\n- **Call by value-result**: copy in, kaam local copy pe, return pe copy back.\n- **Call by name**: har use pe argument expression dobara evaluate hota hai (textual substitution jaisa).\n```\nvoid f(int a, int b) { a = a + 1; b = b + 10; }\nx = 1; f(x, x);\nby value        → x = 1\nby reference    → a, b dono x hain: x = 2, phir x = 12\nby value-result → a = 2, b = 11; copy back left se right → x = 11\n```\n## Operators, loops, switch\n- **Short-circuit**: `a && b` me a false hua toh b evaluate hi nahi hota. `a || b` me a true hua toh b skip. Isliye `i++ && j++` me j badh bhi sakta hai aur nahi bhi.\n- **Switch fall-through**: matching case se shuru hoke `break` milne tak neeche ke saare case chalte hain. `default` kahin bhi likha ho, match na hone pe hi chalta hai.\n- `i++` purani value deta hai, `++i` nayi value. Ek hi expression me ek variable ko do baar badalna (`i++ + ++i`) undefined behaviour hai.\n- C99 me integer division zero ki taraf truncate hota hai: `-7/2 = -3`, aur `-7%2 = -1` (remainder ka sign dividend jaisa).\n- `for` loop iterations gino: `for(i=0; i<n; i+=2)` → ceil(n/2) baar.\n\n## Strings, malloc, macros\nDEF: A C string is a char array terminated by '\\0'; strlen counts characters before '\\0', while sizeof of a string literal includes it.\n- `sizeof(\"GATE\")` = 5, `strlen(\"GATE\")` = 4.\n- `malloc` heap pe memory deta hai, `free` tak rehti hai. Free na kiya aur pointer kho diya → **memory leak**.\n- Free ki hui memory ya khatam ho chuke function ke local ka address use karna → **dangling pointer**. `int *f(){ int x; return &x; }` classic example hai.\n- **Macro textual replacement hai**: `#define SQ(x) x*x` me `SQ(2+3)` = `2+3*2+3` = 11. Sahi tareeka `#define SQ(x) ((x)*(x))`.",
  "formulas": [
   "&a[i] = base + i × size",
   "&a[i][j] (row-major, n columns) = base + (i×n + j) × size",
   "&a[i][j] (column-major, m rows) = base + (j×m + i) × size",
-  "p − q (same array) = (address difference) / sizeof(type)"
+  "p − q (same array) = (address difference) / sizeof(type)",
+  "Calls of f(n){f(n-1); f(n-1);} with f(1) = 1 call → 2^n − 1"
  ],
  "traps": [
   "static local sirf pehli call pe initialise hota hai",
@@ -15,7 +16,11 @@
   "*p++ ka matlab *(p++), na ki (*p)++",
   "Function me p = q karne se caller ka pointer nahi badalta",
   "String literal modify karna (s[0] = 'x') undefined behaviour hai",
-  "Local variable global ko shadow karta hai: printf ke time scope dekho"
+  "Local variable global ko shadow karta hai: printf ke time scope dekho",
+  "&& / || me doosra operand shayad evaluate hi na ho",
+  "switch me break bhool gaye toh neeche ke case bhi chalenge",
+  "Macro me brackets nahi toh SQ(2+3) = 11, 25 nahi",
+  "Function ke local ka address return karna = dangling pointer"
  ],
  "files": [
   {
@@ -108,29 +113,17 @@
   },
   {
    "src": "GATE 2017",
-   "q": "Output kya hoga?",
+   "q": "Output kya hoga? (NAT)",
    "code": "char *c = \"GATECSIT2017\";\nchar *p = c;\nprintf(\"%d\", (int)strlen(c + 2[p] - 6[p] - 1));",
-   "o": [
-    "2",
-    "9",
-    "10",
-    "12"
-   ],
-   "a": 0,
-   "e": "2[p] = p[2] = 'T', 6[p] = p[6] = 'I'. 'T' − 'I' = 11, minus 1 = 10. c + 10 \"17\" pe point karta hai, strlen = 2."
+   "e": "2[p] = p[2] = 'T', 6[p] = p[6] = 'I'. 'T' − 'I' = 11, minus 1 = 10. c + 10 \"17\" pe point karta hai, strlen = 2.",
+   "n": 2
   },
   {
    "src": "GATE 2019",
-   "q": "Output kya hoga?",
+   "q": "Output kya hoga? (NAT)",
    "code": "int jumble(int x, int y) { x = 2 * x + y; return x; }\nint main() {\n  int x = 2, y = 5;\n  y = jumble(y, x);\n  x = jumble(y, x);\n  printf(\"%d\", x);\n}",
-   "o": [
-    "2",
-    "5",
-    "12",
-    "26"
-   ],
-   "a": 3,
-   "e": "y = jumble(5, 2) = 12. x = jumble(12, 2) = 26. Call by value hai, isliye sirf return value assign hoti hai."
+   "e": "y = jumble(5, 2) = 12. x = jumble(12, 2) = 26. Call by value hai, isliye sirf return value assign hoti hai.",
+   "n": 26
   },
   {
    "src": "GATE 2012",
@@ -146,6 +139,31 @@
    "e": "prtFun ka static a = 2: pehli call me ++b = 2, a = 4 → \"4 2\". main ka static a = 2. Doosri call: a = 4 + 2 = 6 → \"6 2\". main me apna a = 2 aur global b = 0 → \"2 0\"."
   },
   {
+   "src": "GATE 2011",
+   "q": "Output kya hoga?",
+   "code": "char c[] = \"GATE2011\";\nchar *p = c;\nprintf(\"%s\", p + p[3] - p[1]);",
+   "o": [
+    "GATE2011",
+    "E2011",
+    "2011",
+    "011"
+   ],
+   "a": 2,
+   "e": "p[3] = 'E' (69), p[1] = 'A' (65). Difference 4, toh p + 4 \"2011\" pe point karta hai."
+  },
+  {
+   "src": "GATE 2015",
+   "q": "int x[4][3]; base address 2000, int = 4 bytes. printf(\"%u, %u, %u\", x + 3, *(x + 3), *(x + 2) + 3) ka output?",
+   "o": [
+    "2036, 2036, 2036",
+    "2012, 4, 2204",
+    "2036, 10, 10",
+    "2012, 4, 6"
+   ],
+   "a": 0,
+   "e": "Ek row = 3 × 4 = 12 bytes. x + 3 = 2000 + 36 = 2036. *(x + 3) bhi wahi address (row ka pehla element). *(x + 2) + 3 = 2000 + 24 + 3 × 4 = 2036."
+  },
+  {
    "q": "void f(int a, int b) { a = a + 1; b = b + 10; } aur x = 1. Call by value-result me f(x, x) ke baad x? (copy back left se right)",
    "o": [
     "1",
@@ -155,6 +173,85 @@
    ],
    "a": 2,
    "e": "a = 2, b = 11 local copies. Copy back: pehle x = 2, phir x = 11. Reference me 12 aata, value me 1."
+  },
+  {
+   "q": "Output kya hoga?",
+   "code": "int i = 0, j = 0;\nif (i++ && j++) ;\nprintf(\"%d %d\", i, j);",
+   "o": [
+    "0 0",
+    "1 0",
+    "1 1",
+    "0 1"
+   ],
+   "a": 1,
+   "e": "i++ ki value 0 (false) hai, isliye && ka doosra hissa j++ chalta hi nahi. i = 1, j = 0."
+  },
+  {
+   "q": "Output kya hoga?",
+   "code": "int x = 2;\nswitch (x) {\n  case 1: printf(\"A\");\n  case 2: printf(\"B\");\n  case 3: printf(\"C\"); break;\n  default: printf(\"D\");\n}",
+   "o": [
+    "B",
+    "BC",
+    "BCD",
+    "ABC"
+   ],
+   "a": 1,
+   "e": "case 2 se shuru, break na hone se case 3 bhi chalta hai, phir break. Output BC."
+  },
+  {
+   "q": "f(4) call karne pe count kitna hoga? (NAT)",
+   "code": "int count = 0;\nvoid f(int n) {\n  count++;\n  if (n <= 1) return;\n  f(n - 1); f(n - 1);\n}",
+   "n": 15,
+   "e": "C(n) = 1 + 2·C(n−1), C(1) = 1. C(2) = 3, C(3) = 7, C(4) = 15. General: 2^n − 1."
+  },
+  {
+   "q": "f(1234) kya return karega? (NAT)",
+   "code": "int f(int n) {\n  if (n == 0) return 0;\n  return n % 10 + f(n / 10);\n}",
+   "n": 10,
+   "e": "Ye digits ka sum hai: 4 + 3 + 2 + 1 = 10."
+  },
+  {
+   "q": "Output kya hoga? (NAT)",
+   "code": "#define SQ(x) x*x\nprintf(\"%d\", SQ(2 + 3));",
+   "n": 11,
+   "e": "Macro textual replace hota hai: 2 + 3*2 + 3 = 11."
+  },
+  {
+   "q": "int *f() { int x = 10; return &x; } Isme kya problem hai?",
+   "o": [
+    "Memory leak",
+    "Dangling pointer",
+    "Hamesha compile error",
+    "Koi problem nahi, 10 milega"
+   ],
+   "a": 1,
+   "e": "x function khatam hote hi khatam ho jaata hai. Uska address use karna dangling pointer hai (undefined behaviour)."
+  },
+  {
+   "q": "C99 me printf(\"%d %d\", -7 / 2, -7 % 2) ka output?",
+   "o": [
+    "-4 1",
+    "-3 -1",
+    "-3 1",
+    "-4 -1"
+   ],
+   "a": 1,
+   "e": "Division zero ki taraf truncate: −3. Remainder ka sign dividend jaisa: −1. Check: (−3)(2) + (−1) = −7."
+  },
+  {
+   "q": "Inme se kaun se statements sahi hain? (MSQ)",
+   "o": [
+    "sizeof(\"GATE\") = 5",
+    "a[i] aur i[a] same element dete hain",
+    "Function ko pass kiye array pe sizeof poore array ka size deta hai",
+    "static local variable default 0 se initialise hota hai"
+   ],
+   "a": [
+    0,
+    1,
+    3
+   ],
+   "e": "C galat hai: function me array pointer ban jaata hai, toh sizeof pointer ka size deta hai. Baaki teeno sahi."
   }
  ]
 }

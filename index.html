@@ -150,6 +150,7 @@ main{margin-left:288px;min-height:100vh}
 .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:none;border-radius:12px;padding:12px 14px;margin-bottom:8px;transition:all .25s var(--e)}
 .opt:hover:not(:disabled){border-color:#c9cdd6;transform:translateX(2px)}
 .opt b{width:26px;height:26px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-size:13px;flex:none;transition:all .25s}
+.opt.s{border-color:var(--ink);background:var(--soft)}.opt.s b{background:var(--ink);color:#fff}
 .opt.c{border-color:var(--good);background:var(--goods)}.opt.c b{background:var(--good);color:#fff}
 .opt.x{border-color:var(--weak);background:var(--weaks);animation:shake .4s}.opt.x b{background:var(--weak);color:#fff}
 @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
@@ -189,7 +190,7 @@ main{margin-left:288px;min-height:100vh}
 {
 const START='2026-12-12',EXAM='2027-02-06';
 const SY=[
-['pds','Programming & DS',[['pds-c','C programming','Pointers and dereferencing|Pointer arithmetic|Arrays vs pointers|Recursion tracing|Storage classes|Parameter passing'],['pds-lin','Arrays, lists, stacks, queues','Array address calculation|Linked lists (singly, doubly, circular)|Stack, infix to postfix|Queue, circular queue, deque'],['pds-tree','Trees, BST, heaps','Binary tree traversals|Tree properties (nodes, height)|BST insert, delete, search|Binary heap, build-heap'],['pds-graph','Graphs and hashing','Adjacency matrix vs list|Hashing with chaining|Open addressing (linear, quadratic, double)|Load factor, expected probes']]],
+['pds','Programming & DS',[['pds-c','C programming','Pointers and dereferencing|Pointer arithmetic|Arrays vs pointers|Recursion tracing|Storage classes|Parameter passing|Operators, loops, switch|Strings, malloc, macros'],['pds-lin','Arrays, lists, stacks, queues','Array address calculation|Linked lists (singly, doubly, circular)|Stack, infix to postfix|Queue, circular queue, deque'],['pds-tree','Trees, BST, heaps','Binary tree traversals|Tree properties (nodes, height)|BST insert, delete, search|Binary heap, build-heap'],['pds-graph','Graphs and hashing','Adjacency matrix vs list|Hashing with chaining|Open addressing (linear, quadratic, double)|Load factor, expected probes']]],
 ['alg','Algorithms',[['alg-basics','Asymptotics and divide & conquer','Asymptotic notation|Recurrences, master theorem|Divide and conquer|Space complexity'],['alg-sort','Searching and sorting','Binary search|Merge, quick, heap sort|Insertion, selection, bubble|Counting and radix sort|Lower bound, stability'],['alg-greedy','Greedy and traversal','Activity selection, Huffman|Fractional knapsack|BFS|DFS, topological sort'],['alg-mst','MST and shortest paths','Kruskal|Prim|Dijkstra|Bellman-Ford|Floyd-Warshall'],['alg-dp','Dynamic programming','LCS|0/1 knapsack|Matrix chain multiplication|Coin change, subset sum']]],
 ['coa','COA',[['coa-isa','Instruction sets and ALU','Instruction formats|Addressing modes|ALU and data path'],['coa-cu','Control unit','Hardwired control|Microprogrammed control|Horizontal vs vertical microcode'],['coa-mem','Memory hierarchy and cache','Hierarchy, AMAT|Direct mapping|Set and fully associative|Write and replacement policies'],['coa-intf','Memory interfacing','Memory chip interfacing|Address decoding|Organisation numericals'],['coa-pipe','Pipelining','Speedup and throughput|Structural, data, control hazards|Forwarding and stalls|Branch penalty'],['coa-io','I/O, interrupts, DMA','Programmed I/O|Interrupts|DMA modes']]],
 ['dl','Digital Logic',[['dl-bool','Boolean minimisation','Boolean algebra laws|K-map with don\'t cares|Quine-McCluskey|Prime and essential implicants'],['dl-num','Number representation','Base conversion|1\'s and 2\'s complement, overflow|Fixed point|IEEE 754'],['dl-comb','Combinational circuits','Adders, subtractors|MUX, DEMUX|Decoder, encoder|Comparators'],['dl-seq','Sequential circuits','Latches and flip-flops|Excitation tables|Counters|Shift registers']]],
@@ -310,14 +311,22 @@ async function pane(id){const el=$('pane');if(!el)return;const c=C.t[id];el.styl
   el.innerHTML=`<div class="row" style="margin-bottom:16px"><label class="btn">PDF add karo<input type="file" data-up="pdf" accept="application/pdf" hidden></label><label class="btn g">Infographic add karo<input type="file" data-up="img" accept="image/*" multiple hidden></label></div>`+(()=>{const r=(c&&c.files)||[],m=(fs||[]).filter(f=>f.topic===id);return (r.length?`<h3 style="margin:0 0 10px">Binary Vala notes</h3><div class="files" style="margin-bottom:22px">${r.map(rTile).join('')}</div>`:'')+(m.length?`<h3 style="margin:0 0 10px">Meri files</h3><div class="files">${m.map(fileTile).join('')}</div>`:(r.length?'':'<div class="empty">Is topic ki koi PDF ya infographic nahi.</div>'))})()}
  const b=document.querySelector('#tabs button.on'),ink=$('ink');if(b&&ink){ink.style.left=b.offsetLeft+'px';ink.style.width=b.offsetWidth+'px'}}
 
+const qType=q=>q.n!==undefined?'nat':Array.isArray(q.a)?'msq':'mcq';
+function qOk(q,a){if(a===undefined)return false;const t=qType(q);if(t==='nat')return Math.abs(parseFloat(a)-q.n)<=(q.tol||0);if(t==='msq')return [...a].sort().join()===[...q.a].sort().join();return a===q.a}
+const qAns=q=>{const t=qType(q);return t==='nat'?String(q.n):t==='msq'?q.a.map(k=>'ABCD'[k]+') '+q.o[k]).join(', '):q.o[q.a]};
 function mcq(id){const qs=C.t[id]?.mcqs||[];if(!qs.length)return '<div class="empty">Is topic ke MCQ abhi nahi aaye.</div>';
- if(!mq||mq.id!==id)mq={id,i:0,a:[]};const best=S.mcq[id];
- if(mq.i>=qs.length){const sc=mq.a.filter((x,k)=>x===qs[k].a).length;return `<div class="qcard"><h2>${sc} / ${qs.length}</h2><p class="mute">${sc===qs.length?'Perfect. Ye topic pakka hai.':'Galat sawaal Galtiyan tab me chale gaye hain.'}${best?' Best: '+best.best+'/'+qs.length:''}</p><button class="btn" data-mq="again">Dobara karo</button></div>`}
- const q=qs[mq.i],ans=mq.a[mq.i],done=ans!==undefined;
- return `<div class="qcard"><div class="qdots">${qs.map((_,k)=>`<i class="${k<mq.i||(k===mq.i&&done)?(mq.a[k]===qs[k].a?'c':'x'):k===mq.i?'n':''}"></i>`).join('')}</div>
- <div class="row sm mute" style="margin-bottom:6px">Question ${mq.i+1} of ${qs.length}${q.src?` <span class="tag" style="background:var(--accs);color:#8a5d00">${esc(q.src)}</span>`:''}</div><div class="qq">${q.code?`<pre class="fx" style="white-space:pre;overflow-x:auto;margin:0 0 12px">${esc(q.code)}</pre>`:''}${esc(q.q)}</div>
- ${q.o.map((o,k)=>`<button class="opt ${done?(k===q.a?'c':k===ans?'x':''):''}" data-opt="${k}" ${done?'disabled':''}><b>${'ABCD'[k]}</b>${esc(o)}</button>`).join('')}
- ${done?`<div class="exp"><b>${ans===q.a?'Sahi.':'Galat.'}</b> ${esc(q.e)}</div><div class="row" style="margin-top:14px"><button class="btn" data-mq="next">${mq.i+1<qs.length?'Next':'Result'}</button></div>`:''}</div>`}
+ if(!mq||mq.id!==id)mq={id,i:0,a:[],sel:[]};const best=S.mcq[id];
+ if(mq.i>=qs.length){const sc=qs.filter((q,k)=>qOk(q,mq.a[k])).length;return `<div class="qcard"><h2>${sc} / ${qs.length}</h2><p class="mute">${sc===qs.length?'Perfect. Ye topic pakka hai.':'Galat sawaal Galtiyan tab me chale gaye hain.'}${best?' Best: '+best.best+'/'+qs.length:''}</p><button class="btn" data-mq="again">Dobara karo</button></div>`}
+ const q=qs[mq.i],ans=mq.a[mq.i],done=ans!==undefined,t=qType(q),ok=qOk(q,ans);
+ const tl={mcq:'MCQ',msq:'MSQ · ek se zyada sahi ho sakte hain',nat:'NAT · number likho'}[t];
+ let body='';
+ if(t==='nat')body=`<form class="form" id="natForm" style="max-width:320px;margin-top:0"><input id="natIn" inputmode="decimal" placeholder="Answer" value="${done?esc(ans):''}" ${done?'disabled':''} required>${done?'':'<button class="btn">Check</button>'}</form>`;
+ else body=q.o.map((o,k)=>{let c='';if(done){const right=t==='msq'?q.a.includes(k):k===q.a,picked=t==='msq'?ans.includes(k):k===ans;c=right?'c':picked?'x':''}else if(t==='msq'&&mq.sel.includes(k))c='s';return `<button class="opt ${c}" data-${t==='msq'?'msq':'opt'}="${k}" ${done?'disabled':''}><b>${'ABCD'[k]}</b>${esc(o)}</button>`}).join('')+(t==='msq'&&!done?`<button class="btn" data-mq="msq" style="margin-top:6px">Submit</button>`:'');
+ return `<div class="qcard"><div class="qdots">${qs.map((x,k)=>`<i class="${k<mq.i||(k===mq.i&&done)?(qOk(x,mq.a[k])?'c':'x'):k===mq.i?'n':''}"></i>`).join('')}</div>
+ <div class="row sm mute" style="margin-bottom:6px">Q ${mq.i+1}/${qs.length} · ${tl}${q.src?` <span class="tag" style="background:var(--accs);color:#8a5d00">${esc(q.src)}</span>`:''}</div><div class="qq">${q.code?`<pre class="fx" style="white-space:pre;overflow-x:auto;margin:0 0 12px">${esc(q.code)}</pre>`:''}${esc(q.q)}</div>
+ ${body}
+ ${done?`<div class="exp"><b>${ok?'Sahi.':'Galat.'}</b> ${t!=='mcq'||!ok?'Sahi answer: <b>'+esc(qAns(q))+'</b>. ':''}${esc(q.e)}</div><div class="row" style="margin-top:14px"><button class="btn" data-mq="next">${mq.i+1<qs.length?'Next':'Result'}</button></div>`:''}</div>`}
+function qAnswer(id,val){const q=C.t[id].mcqs[mq.i];mq.a[mq.i]=val;if(!qOk(q,val)&&!mis(id).some(m=>m.q===q.q)){mis(id).unshift({q:q.q,text:(q.code?q.code.split('\n')[0]+' … ':'')+q.q+' → Sahi: '+qAns(q),why:'concept',src:q.src||'MCQ',d:ymd(today)});save()}pane(id)}
 
 function pToday(){let i=dayIdx(),pre=i<0;i=Math.max(0,Math.min(PLAN.length-1,i));const d=new Date(pd(START).getTime()+i*DAY),[m,mt,ex]=PLAN[i],key=ymd(d),bs=S.days[key]||{};
  const rows=(ids,tag)=>ids.map(id=>`<a class="card sc" href="#t-${id}" style="margin-top:10px"><header><div><span class="mute sm">${tag} · ${esc(TOP[id].sn)}</span><h3 style="margin-top:2px">${esc(TOP[id].tn)}</h3></div><em>${tPct(id)}%</em></header>${bar(tPct(id))}</a>`).join('');
@@ -372,8 +381,10 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
   $('tp').textContent=tDone(id)+'/'+TOP[id].subs.length+' subtopics covered';document.querySelector('.page .bar i').style.width=tPct(id)+'%';side(cur,TOP[id].sid);if(tPct(id)===100)toast('Topic complete');return}
  if(d.str){S.str[id]=S.str[id]===d.str?'':d.str;save();b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b&&S.str[id]===d.str));side(cur,TOP[id].sid);return}
  if(d.tab){tab=d.tab;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));pane(id);return}
- if(d.opt!==undefined){const qs=C.t[id].mcqs,q=qs[mq.i];mq.a[mq.i]=+d.opt;if(+d.opt!==q.a&&!mis(id).some(m=>m.q===q.q)){mis(id).unshift({q:q.q,text:q.q+' → Sahi: '+q.o[q.a],why:'concept',src:'MCQ',d:ymd(today)});save()}pane(id);return}
- if(d.mq==='next'){mq.i++;if(mq.i>=C.t[id].mcqs.length){const sc=mq.a.filter((x,k)=>x===C.t[id].mcqs[k].a).length;S.mcq[id]={last:sc,best:Math.max(sc,S.mcq[id]?.best||0)};save()}pane(id);return}
+ if(d.opt!==undefined){qAnswer(id,+d.opt);return}
+ if(d.msq!==undefined){const k=+d.msq;mq.sel=mq.sel.includes(k)?mq.sel.filter(x=>x!==k):[...mq.sel,k];pane(id);return}
+ if(d.mq==='msq'){if(!mq.sel.length)return toast('Kam se kam ek option chuno');qAnswer(id,[...mq.sel]);mq.sel=[];return}
+ if(d.mq==='next'){mq.i++;if(mq.i>=C.t[id].mcqs.length){const sc=C.t[id].mcqs.filter((q,k)=>qOk(q,mq.a[k])).length;S.mcq[id]={last:sc,best:Math.max(sc,S.mcq[id]?.best||0)};save()}pane(id);return}
  if(d.mq==='again'){mq=null;pane(id);return}
  if(d.delmis!==undefined){mis(id).splice(+d.delmis,1);save();pane(id);return}
  if(d.rimg){$('lbImg').src='content/'+d.rimg;$('lb').classList.add('on');return}
@@ -383,6 +394,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  if('x' in d){close();return}
 });
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,id=tid();
+ if(f.id==='natForm'){const v=$('natIn').value.trim();if(v)qAnswer(id,v);return}
  if(f.id==='misForm'){mis(id).unshift({text:$('misText').value.trim(),why:$('misWhy').value,src:'Manual',d:ymd(today)});save();pane(id);side(cur,TOP[id].sid);toast('Galti log ho gayi')}
  if(f.id==='testForm'){const t=TESTS.find(x=>x[0]===f.dataset.id);S.tests[t[0]]={score:+$('tS').value,max:+$('tM').value};const tp=$('tT').value,x=$('tX').value.trim();if(tp&&x)mis(tp).unshift({text:x,why:'concept',src:t[1],d:ymd(today)});save();close();refresh();toast('Score save ho gaya')}
  if(f.id==='restore'){}

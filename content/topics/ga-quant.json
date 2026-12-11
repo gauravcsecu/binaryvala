@@ -1,0 +1,42 @@
+{
+ "topic": "ga-quant",
+ "v": 1,
+ "title": "Quantitative aptitude",
+ "body": "## Percentages, ratios\n- Pehle x% badhao phir x% ghatao → net change = −x²/100 %.\n- Successive change a% aur b% → net = a + b + ab/100 %.\n- Ratio jodna: A:B = 2:3 aur B:C = 4:5 → B ko common karo (12) → A:B:C = 8:12:15.\n## Series\n- Differences dekho: agar differences khud ek series banate hain (2, 4, 6...) toh n(n+1) jaisa pattern hai.",
+ "formulas": [
+  "Net % change = a + b + ab/100",
+  "Up x% then down x% = −x²/100 %"
+ ],
+ "traps": [
+  "20% up phir 20% down = 0 nahi, −4%"
+ ],
+ "mcqs": [
+  {
+   "q": "Kisi cheez ka daam 20% badha, phir 20% ghata. Net change kitne % hai?",
+   "o": [
+    "0%",
+    "−4%",
+    "+4%",
+    "−2%"
+   ],
+   "a": 1,
+   "e": "20 − 20 + (20 × −20)/100 = −4%."
+  },
+  {
+   "q": "A:B = 2:3 aur B:C = 4:5 hai. A:B:C?",
+   "o": [
+    "2:3:5",
+    "8:12:15",
+    "4:6:5",
+    "8:12:10"
+   ],
+   "a": 1,
+   "e": "B ko 12 banao: A:B = 8:12, B:C = 12:15."
+  },
+  {
+   "q": "2, 6, 12, 20, 30, ? (NAT)",
+   "n": 42,
+   "e": "Pattern n(n + 1): 1·2, 2·3, ..., 6·7 = 42."
+  }
+ ]
+}

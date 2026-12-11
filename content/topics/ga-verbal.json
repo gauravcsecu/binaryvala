@@ -1,0 +1,46 @@
+{
+ "topic": "ga-verbal",
+ "v": 1,
+ "title": "Verbal ability",
+ "body": "## Grammar, vocabulary\n- **Subject-verb agreement**: \"either ... or\" / \"neither ... nor\" me verb paas wale subject se match karta hai: \"Neither the teacher nor the students *were* present.\"\n- \"Senior / junior / superior / prior\" ke saath **to** aata hai, \"than\" nahi.\n- \"One of the + plural noun\" ke saath verb singular: \"One of the boys *is* absent.\"\n## Reading comprehension\n- Pehle question padho, phir passage. Answer passage se support hona chahiye, apni knowledge se nahi.\n- \"Can be inferred\" wale me sirf wahi option jo passage se zaroor follow ho.",
+ "formulas": [],
+ "traps": [
+  "Neither/nor me verb paas wale subject se",
+  "senior to, not senior than"
+ ],
+ "mcqs": [
+  {
+   "q": "Neither the teacher nor the students ______ present.",
+   "o": [
+    "was",
+    "were",
+    "is",
+    "has been"
+   ],
+   "a": 1,
+   "e": "Paas wala subject \"students\" plural hai, isliye were."
+  },
+  {
+   "q": "\"Ephemeral\" ka sabse nazdeek arth?",
+   "o": [
+    "Lasting",
+    "Short-lived",
+    "Ancient",
+    "Eternal"
+   ],
+   "a": 1,
+   "e": "Ephemeral = bahut kam samay tak rehne wala."
+  },
+  {
+   "q": "He is senior ______ me by two years.",
+   "o": [
+    "than",
+    "to",
+    "from",
+    "over"
+   ],
+   "a": 1,
+   "e": "Senior, junior, superior, prior ke saath \"to\" aata hai."
+  }
+ ]
+}
