@@ -1,14 +1,17 @@
 {
  "topic": "ga-quant",
- "v": 1,
+ "v": 2,
  "title": "Quantitative aptitude",
- "body": "## Percentages, ratios\n- Pehle x% badhao phir x% ghatao → net change = −x²/100 %.\n- Successive change a% aur b% → net = a + b + ab/100 %.\n- Ratio jodna: A:B = 2:3 aur B:C = 4:5 → B ko common karo (12) → A:B:C = 8:12:15.\n## Series\n- Differences dekho: agar differences khud ek series banate hain (2, 4, 6...) toh n(n+1) jaisa pattern hai.",
+ "body": "## Percentages, ratios\n- Pehle x% badhao phir x% ghatao → net change = −x²/100 %.\n- Successive change a% aur b% → net = a + b + ab/100 %.\n- Ratio jodna: A:B = 2:3 aur B:C = 4:5 → B ko common karo (12) → A:B:C = 8:12:15.\n## Data interpretation\nDEF: Data interpretation questions give a table, bar chart or pie chart and ask for ratios, percentage changes or averages computed from it.\n- Pehle units aur base dekho (lakh, %, kis saal ka base). Sawaal ke liye sirf zaroori rows nikalo.\n- % change = (new − old)/old × 100. \"Kitne % zyada\" me base hamesha jisse compare kar rahe ho.\n- Pie chart: angle = share% × 3.6°. Share = angle/360.\n- Average growth ke liye sab saal jodo, n se bhaag do; CAGR GATE me rarely.\nTIP: Calculation se pehle options dekho; aksar approximate se hi answer mil jaata hai.\n## Series\n- Differences dekho: agar differences khud ek series banate hain (2, 4, 6...) toh n(n+1) jaisa pattern hai.",
  "formulas": [
   "Net % change = a + b + ab/100",
-  "Up x% then down x% = −x²/100 %"
+  "Up x% then down x% = −x²/100 %",
+  "% change = (new − old)/old × 100",
+  "Pie angle = share% × 3.6°"
  ],
  "traps": [
-  "20% up phir 20% down = 0 nahi, −4%"
+  "20% up phir 20% down = 0 nahi, −4%",
+  "A, B se 25% zyada hai toh B, A se 20% kam hai (25% nahi)"
  ],
  "mcqs": [
   {
@@ -37,6 +40,27 @@
    "q": "2, 6, 12, 20, 30, ? (NAT)",
    "n": 42,
    "e": "Pattern n(n + 1): 1·2, 2·3, ..., 6·7 = 42."
+  },
+  {
+   "q": "Ek company ki sales (crore): 2022 = 40, 2023 = 50, 2024 = 45. 2023 se 2024 me sales kitne % ghati?",
+   "o": [
+    "5%",
+    "10%",
+    "11.1%",
+    "12.5%"
+   ],
+   "a": 1,
+   "e": "(50 − 45)/50 × 100 = 10%. Base 2023 (50) hai."
+  },
+  {
+   "q": "Pie chart me kisi kharche ka angle 72° hai aur total kharcha ₹50,000 hai. Us kharche ki raqam (₹)? (NAT)",
+   "n": 10000,
+   "e": "72/360 = 20%. 20% of 50,000 = 10,000."
+  },
+  {
+   "q": "A ki salary B se 25% zyada hai. B ki salary A se kitne % kam hai? (NAT)",
+   "n": 20,
+   "e": "B = 100, A = 125. (125 − 100)/125 × 100 = 20%."
   }
  ]
 }

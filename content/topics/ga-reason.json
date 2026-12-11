@@ -1,0 +1,73 @@
+{
+ "topic": "ga-reason",
+ "v": 1,
+ "title": "Logical reasoning",
+ "body": "## GATE me baar-baar aane wale patterns\n- **Statement → conclusion / assumption**: kaunsa conclusion pakka follow hota hai (sirf jo zaroor sach ho).\n- **Syllogism**: \"All / Some / No\" wale do statements se conclusion.\n- **Seating / ordering puzzle**: 4-6 log, line ya circle, kuch clues.\n- **Truth-teller / liar** aur \"kaun jhooth bol raha\" type.\n- **Direction aur blood relation** (kabhi-kabhi).\n\n## Logical reasoning\nDEF: A conclusion follows from statements only if it must be true in every situation where all the statements are true.\n- Apni knowledge mat lagao; sirf diye gaye statements maano, chahe wo ajeeb hon.\n- **Syllogism rules**: All A are B + All B are C → All A are C. Some A are B + All B are C → Some A are C. All A are B + Some B are C → kuch pakka nahi (Venn me alag kar sakte ho).\n- \"Some A are not B\" aur \"Some A are B\" — ek doosre ko imply nahi karte.\n- Either-or case: do conclusions me se exactly ek sahi aur wo ek doosre ke complement hon (jaise \"Some A are B\" / \"No A is B\") → \"either I or II follows\".\n- Direction: N-E-S-W clockwise. Right turn = clockwise 90°. Pythagoras se distance.\nTIP: Syllogism me hamesha Venn diagram ka sabse 'kam overlap' wala case banao. Usme bhi conclusion sach hai tabhi follow karta hai.\n\n## Puzzles\n- Ek grid banao (log × positions). Pehle pakke clues (fixed position) bharo, phir \"neighbour\" wale, last me negative clues.\n- Circle me n log: arrangements (n − 1)!. Line me n!.\n- Truth/lie puzzle: ek-ek aadmi ko liar maan ke contradiction dhoondho.\n- Kisi clue se do case bante hain toh dono case alag likho, aage ke clue se ek kat jaayega.\nTIP: GA puzzle 2 marks ka hota hai par 3 minute se zyada mat do; grid banao aur options se ulta check karo.",
+ "formulas": [
+  "Circle arrangements = (n − 1)!",
+  "Line arrangements = n!",
+  "All A→B + All B→C ⇒ All A→C",
+  "Some A→B + All B→C ⇒ Some A→C"
+ ],
+ "traps": [
+  "All A are B + Some B are C se 'Some A are C' follow NAHI karta",
+  "Apni duniya ki knowledge lagana galat — sirf statements maano"
+ ],
+ "files": [
+  {
+   "name": "Day 2 notes + PYQs (PDF)",
+   "path": "files/day02-lists-stacks-mock1.pdf",
+   "kind": "pdf"
+  }
+ ],
+ "mcqs": [
+  {
+   "q": "Statements: All pens are books. Some books are tables. Conclusions: I. Some pens are tables. II. Some tables are books. Kaunsa follow karta hai?",
+   "o": [
+    "Sirf I",
+    "Sirf II",
+    "Dono",
+    "Koi nahi"
+   ],
+   "a": 1,
+   "e": "Some books are tables → Some tables are books (II, conversion). Pens aur tables alag circles me ho sakte hain, isliye I pakka nahi."
+  },
+  {
+   "q": "A, B, C, D, E ek line me (left se right) baithe hain. C bilkul beech me hai. A left end pe hai. B, C ke turant right me hai. E, D ke right me hai. D ki position kya hai (left se)? (NAT)",
+   "n": 2,
+   "e": "A1, C3, B4. Bache 2 aur 5 positions D, E ke liye. E, D ke right me → D2, E5. Answer 2."
+  },
+  {
+   "q": "Teen dost: Amit kehta hai 'Bina jhooth bolta hai.' Bina kehti hai 'Chetan jhooth bolta hai.' Chetan kehta hai 'Amit aur Bina dono jhooth bolte hain.' Har koi ya toh hamesha sach bolta hai ya hamesha jhooth. Kaun sach bolta hai?",
+   "o": [
+    "Sirf Amit",
+    "Sirf Bina",
+    "Amit aur Chetan",
+    "Sirf Chetan"
+   ],
+   "a": 1,
+   "e": "Bina sach → Chetan jhootha → 'A aur B dono jhoothe' galat (B sach hai, theek). Amit 'Bina jhoothi' → galat → Amit jhootha. Consistent: sirf Bina sach. (Chetan sach maano → A, B jhoothe → B jhoothi → Chetan sach ✓, A jhootha → Bina sach ✗ contradiction.)"
+  },
+  {
+   "q": "Ek aadmi 6 km North jaata hai, right mudke 8 km jaata hai, phir right mudke 6 km jaata hai. Start se kitni door hai (km)? (NAT)",
+   "n": 8,
+   "e": "North 6, East 8, South 6 → net 8 km East."
+  },
+  {
+   "q": "Statements: No cat is a dog. All dogs are animals. Conclusions: I. Some animals are not cats. II. No animal is a cat. Kaunsa follow karta hai?",
+   "o": [
+    "Sirf I",
+    "Sirf II",
+    "Dono",
+    "Koi nahi"
+   ],
+   "a": 0,
+   "e": "Dogs animals hain aur koi dog cat nahi → kuch animals (dogs) cats nahi hain (I). II pakka nahi — cats bhi animal ho sakti hain."
+  },
+  {
+   "q": "6 log ek gol mez ke chaaron or kitne tarike se baith sakte hain (sirf relative order mayne rakhta hai)? (NAT)",
+   "n": 120,
+   "e": "Circle me (n − 1)! = 5! = 120."
+  }
+ ]
+}

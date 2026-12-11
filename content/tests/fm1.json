@@ -1,0 +1,884 @@
+{
+ "id": "fm1",
+ "title": "Full Mock 1 (baseline)",
+ "minutes": 180,
+ "questions": [
+  {
+   "q": "Choose the word most similar in meaning to 'Ephemeral'.",
+   "o": [
+    "Permanent",
+    "Transient",
+    "Ethereal",
+    "Eternal"
+   ],
+   "a": 1,
+   "e": "Ephemeral = bahut kam der tikne wala = transient. Ethereal (halka, divya) sound me milta hai par meaning alag — trap.",
+   "marks": 1,
+   "sub": "ga",
+   "topic": "ga-verbal"
+  },
+  {
+   "q": "He is one of those people who ______ always late for meetings.",
+   "o": [
+    "is",
+    "are",
+    "was",
+    "has been"
+   ],
+   "a": 1,
+   "e": "'who' ka antecedent 'people' (plural) hai, 'one' nahi. Isliye 'are'.",
+   "marks": 1,
+   "sub": "ga",
+   "topic": "ga-verbal"
+  },
+  {
+   "q": "If 3x + 2 = 17, then the value of 2x − 1 is",
+   "o": [
+    "7",
+    "9",
+    "11",
+    "13"
+   ],
+   "a": 1,
+   "e": "3x = 15 → x = 5. 2x − 1 = 9.",
+   "marks": 1,
+   "sub": "ga",
+   "topic": "ga-quant"
+  },
+  {
+   "q": "Pen : Write :: Knife : ______",
+   "o": [
+    "Sharp",
+    "Kitchen",
+    "Cut",
+    "Steel"
+   ],
+   "a": 2,
+   "e": "Object : uska kaam. Pen se likhte hain, knife se kaat-te hain.",
+   "marks": 1,
+   "sub": "ga",
+   "topic": "ga-verbal"
+  },
+  {
+   "q": "Find the next term: 3, 7, 15, 31, 63, ______ (NAT)",
+   "n": 127,
+   "e": "Har term = pichla × 2 + 1 (ya 2^n − 1). 63 × 2 + 1 = 127.",
+   "marks": 1,
+   "sub": "ga",
+   "topic": "ga-quant"
+  },
+  {
+   "q": "A shopkeeper marks an article 40% above its cost price and then gives a discount of 20% on the marked price. His profit percentage is",
+   "o": [
+    "20%",
+    "12%",
+    "16%",
+    "8%"
+   ],
+   "a": 1,
+   "e": "CP 100 → MP 140 → SP 140 × 0.8 = 112. Profit 12%.",
+   "marks": 2,
+   "sub": "ga",
+   "topic": "ga-quant"
+  },
+  {
+   "q": "A can finish a job in 12 days and B in 18 days. Working together, they finish it in how many days?",
+   "o": [
+    "7.2",
+    "7.5",
+    "6",
+    "15"
+   ],
+   "a": 0,
+   "e": "1/12 + 1/18 = 3/36 + 2/36 = 5/36 per day → 36/5 = 7.2 din.",
+   "marks": 2,
+   "sub": "ga",
+   "topic": "ga-quant"
+  },
+  {
+   "q": "Two fair dice are thrown. The probability that the sum of the numbers is 8 is",
+   "o": [
+    "1/6",
+    "5/36",
+    "1/9",
+    "7/36"
+   ],
+   "a": 1,
+   "e": "(2,6),(3,5),(4,4),(5,3),(6,2) = 5 outcomes / 36.",
+   "marks": 2,
+   "sub": "ga",
+   "topic": "ga-quant"
+  },
+  {
+   "q": "Statements: Some apples are bananas. No banana is a cherry. Which conclusion definitely follows?",
+   "o": [
+    "Some apples are cherries",
+    "No apple is a cherry",
+    "Some apples are not cherries",
+    "All cherries are apples"
+   ],
+   "a": 2,
+   "e": "Jo apples bananas hain, wo cherry nahi ho sakte (No banana is cherry). Isliye kuch apples cherry nahi hain. Baaki pakka nahi.",
+   "marks": 2,
+   "sub": "ga",
+   "topic": "ga-reason"
+  },
+  {
+   "q": "A train 150 m long passes a pole in 10 seconds. How long (in seconds) will it take to cross a platform 300 m long?",
+   "o": [
+    "20",
+    "25",
+    "30",
+    "45"
+   ],
+   "a": 2,
+   "e": "Speed = 150/10 = 15 m/s. Platform cross: (150 + 300)/15 = 30 s.",
+   "marks": 2,
+   "sub": "ga",
+   "topic": "ga-quant"
+  },
+  {
+   "src": "GATE 2015",
+   "q": "Consider the binary relation R = {(x, y), (x, z), (z, x), (z, y)} on the set {x, y, z}. Which one of the following is TRUE?",
+   "o": [
+    "R is symmetric but NOT antisymmetric",
+    "R is NOT symmetric but antisymmetric",
+    "R is both symmetric and antisymmetric",
+    "R is neither symmetric nor antisymmetric"
+   ],
+   "a": 3,
+   "e": "(x,y) hai par (y,x) nahi → symmetric nahi. (x,z) aur (z,x) dono hain, x ≠ z → antisymmetric nahi.",
+   "marks": 1,
+   "sub": "dm",
+   "topic": "dm-sets"
+  },
+  {
+   "src": "GATE 2014",
+   "q": "The maximum number of edges in a bipartite graph on 12 vertices is ______ (NAT)",
+   "n": 36,
+   "e": "Parts a + b = 12, edges ≤ a·b, max at 6 × 6 = 36.",
+   "marks": 1,
+   "sub": "dm",
+   "topic": "dm-graph"
+  },
+  {
+   "src": "GATE 2015",
+   "q": "The larger of the two eigenvalues of the matrix [[4, 5], [2, 1]] is ______ (NAT)",
+   "n": 6,
+   "e": "λ² − 5λ + (4 − 10) = 0 → λ² − 5λ − 6 = 0 → λ = 6, −1. Bada = 6.",
+   "marks": 1,
+   "sub": "em",
+   "topic": "em-eig"
+  },
+  {
+   "src": "GATE 2015",
+   "q": "lim (x → ∞) x^(1/x) is",
+   "o": [
+    "∞",
+    "0",
+    "1",
+    "Not defined"
+   ],
+   "a": 2,
+   "e": "y = x^(1/x) → ln y = (ln x)/x → 0 (x → ∞). Isliye y → e⁰ = 1.",
+   "marks": 1,
+   "sub": "em",
+   "topic": "em-calc"
+  },
+  {
+   "src": "GATE 2014",
+   "q": "Suppose you break a stick of unit length at a point chosen uniformly at random. Then the expected length of the shorter stick is ______ (NAT)",
+   "n": 0.25,
+   "tol": 0.01,
+   "e": "X ~ U(0,1), shorter = min(X, 1−X). E = 2∫₀^½ x dx = 1/4 = 0.25.",
+   "marks": 1,
+   "sub": "em",
+   "topic": "em-rv"
+  },
+  {
+   "src": "GATE 2016",
+   "q": "Consider the following C program. The output is ______ (NAT)",
+   "code": "void f(int *, int);\nvoid f(int *p, int m) {\n  m = m + 5;\n  *p = *p + m;\n  return;\n}\nint main() {\n  int i = 5, j = 10;\n  f(&i, j);\n  printf(\"%d\", i + j);\n}",
+   "n": 30,
+   "e": "m = 10 + 5 = 15 (sirf copy). *p = i = 5 + 15 = 20. j wahi 10. 20 + 10 = 30 (gcc pe run karke confirm).",
+   "marks": 1,
+   "sub": "pds",
+   "topic": "pds-c"
+  },
+  {
+   "src": "GATE 2015",
+   "q": "Consider a binary tree T that has 200 leaf nodes. Then the number of nodes in T that have exactly two children are ______ (NAT)",
+   "n": 199,
+   "e": "Binary tree me n₂ = n₀ − 1 → 200 − 1 = 199.",
+   "marks": 1,
+   "sub": "pds",
+   "topic": "pds-tree"
+  },
+  {
+   "src": "GATE 2014",
+   "q": "Consider a hash table with 9 slots. The hash function is h(k) = k mod 9. The collisions are resolved by chaining. The following 9 keys are inserted in the order: 5, 28, 19, 15, 20, 33, 12, 17, 10. The maximum, minimum, and average chain lengths in the hash table, respectively, are",
+   "o": [
+    "3, 0, and 1",
+    "3, 3, and 3",
+    "4, 0, and 1",
+    "3, 0, and 2"
+   ],
+   "a": 0,
+   "e": "mod 9: 5,1,1,6,2,6,3,8,1 → slot 1 me 3 (28,19,10). Slots 0,4,7 khaali → min 0. Avg 9/9 = 1.",
+   "marks": 1,
+   "sub": "pds",
+   "topic": "pds-graph"
+  },
+  {
+   "src": "GATE 2015",
+   "q": "Consider a max heap, represented by the array: 40, 30, 20, 10, 15, 16, 17, 8, 4. Now consider that a value 35 is inserted into this heap. After insertion, the new heap is",
+   "o": [
+    "40, 30, 20, 10, 15, 16, 17, 8, 4, 35",
+    "40, 35, 20, 10, 30, 16, 17, 8, 4, 15",
+    "40, 30, 20, 10, 35, 16, 17, 8, 4, 15",
+    "40, 35, 20, 10, 15, 16, 17, 8, 4, 30"
+   ],
+   "a": 1,
+   "e": "35 index 9 pe; parent index 4 (15) → swap; parent index 1 (30) → swap; parent 40 bada → ruk. Result 40,35,20,10,30,16,17,8,4,15.",
+   "marks": 1,
+   "sub": "pds",
+   "topic": "pds-tree"
+  },
+  {
+   "src": "GATE 2014",
+   "q": "Let G be a graph with n vertices and m edges. What is the tightest upper bound on the running time of Depth First Search on G, when G is represented as an adjacency matrix?",
+   "o": [
+    "Θ(n)",
+    "Θ(n + m)",
+    "Θ(n²)",
+    "Θ(m²)"
+   ],
+   "a": 2,
+   "e": "Har vertex ke neighbours dhoondhne ke liye poori row (n entries) scan → n × n = Θ(n²).",
+   "marks": 1,
+   "sub": "alg",
+   "topic": "alg-greedy"
+  },
+  {
+   "src": "GATE 2016",
+   "q": "The worst case running times of Insertion sort, Merge sort and Quick sort, respectively, are:",
+   "o": [
+    "Θ(n log n), Θ(n log n), and Θ(n²)",
+    "Θ(n²), Θ(n²), and Θ(n log n)",
+    "Θ(n²), Θ(n log n), and Θ(n log n)",
+    "Θ(n²), Θ(n log n), and Θ(n²)"
+   ],
+   "a": 3,
+   "e": "Insertion worst Θ(n²), merge hamesha Θ(n log n), quick worst (bad pivot) Θ(n²).",
+   "marks": 1,
+   "sub": "alg",
+   "topic": "alg-sort"
+  },
+  {
+   "src": "GATE 2017",
+   "q": "Consider the recurrence function T(n) = 2T(√n) + 1 for n > 2, and T(n) = 2 for 0 < n ≤ 2. Then T(n) in terms of Θ notation is",
+   "o": [
+    "Θ(log log n)",
+    "Θ(log n)",
+    "Θ(√n)",
+    "Θ(n)"
+   ],
+   "a": 1,
+   "e": "n = 2^m, S(m) = T(2^m) → S(m) = 2S(m/2) + 1 → Θ(m) = Θ(log n).",
+   "marks": 1,
+   "sub": "alg",
+   "topic": "alg-basics"
+  },
+  {
+   "src": "GATE PYQ",
+   "q": "Consider a non-pipelined processor with a clock rate of 2.5 gigahertz and average cycles per instruction of four. The same processor is upgraded to a pipelined processor with five stages; but due to the internal pipeline delay, the clock speed is reduced to 2 gigahertz. Assume that there are no stalls in the pipeline. The speed up achieved in this pipelined processor is ______ (NAT)",
+   "n": 3.2,
+   "tol": 0.01,
+   "e": "Pehle: 4 cycles × 0.4 ns = 1.6 ns/instruction. Pipeline (CPI 1): 0.5 ns. Speedup 1.6/0.5 = 3.2.",
+   "marks": 1,
+   "sub": "coa",
+   "topic": "coa-pipe"
+  },
+  {
+   "src": "GATE PYQ",
+   "q": "A 4-way set-associative cache memory unit with a capacity of 16 KB is built using a block size of 8 words. The word length is 32 bits. The size of the physical address space is 4 GB. The number of bits for the TAG field is ______ (NAT)",
+   "n": 20,
+   "e": "Block = 8 × 4 = 32 B → offset 5 bits. Blocks = 16 KB/32 = 512, sets = 512/4 = 128 → 7 bits. Address 32 bits → tag = 32 − 7 − 5 = 20.",
+   "marks": 1,
+   "sub": "coa",
+   "topic": "coa-mem"
+  },
+  {
+   "src": "GATE 2016",
+   "q": "Let X be the number of distinct 16-bit integers in 2's complement representation. Let Y be the number of distinct 16-bit integers in sign magnitude representation. Then X − Y is ______ (NAT)",
+   "n": 1,
+   "e": "2's complement: 2¹⁶ distinct values. Sign-magnitude me +0 aur −0 do patterns ek hi number → 2¹⁶ − 1. Difference 1.",
+   "marks": 1,
+   "sub": "dl",
+   "topic": "dl-num"
+  },
+  {
+   "src": "GATE 2015",
+   "q": "The binary operator ≠ is defined by the truth table: 0≠0 = 0, 0≠1 = 1, 1≠0 = 1, 1≠1 = 0. Which one of the following is true about the binary operator ≠?",
+   "o": [
+    "Both commutative and associative",
+    "Commutative but not associative",
+    "Not commutative but associative",
+    "Neither commutative nor associative"
+   ],
+   "a": 0,
+   "e": "Ye XOR hai. XOR commutative (a⊕b = b⊕a) aur associative ((a⊕b)⊕c = a⊕(b⊕c)) dono hai.",
+   "marks": 1,
+   "sub": "dl",
+   "topic": "dl-bool"
+  },
+  {
+   "src": "GATE 2008",
+   "q": "A process executes the code given below. The total number of child processes created is",
+   "code": "fork();\nfork();\nfork();",
+   "o": [
+    "3",
+    "4",
+    "7",
+    "8"
+   ],
+   "a": 2,
+   "e": "3 fork → 2³ = 8 processes, inme 1 original. Child = 8 − 1 = 7.",
+   "marks": 1,
+   "sub": "os",
+   "topic": "os-proc"
+  },
+  {
+   "src": "GATE 2015",
+   "q": "Consider a system with byte-addressable memory, 32-bit logical addresses, 4 kilobyte page size and page table entries of 4 bytes each. The size of the page table in the system in megabytes is ______ (NAT)",
+   "n": 4,
+   "e": "Pages = 2³²/2¹² = 2²⁰. Size = 2²⁰ × 4 B = 4 MB.",
+   "marks": 1,
+   "sub": "os",
+   "topic": "os-mem"
+  },
+  {
+   "src": "GATE 2014",
+   "q": "Let L be a language and L̄ be its complement. Which one of the following is NOT a viable possibility?",
+   "o": [
+    "Neither L nor L̄ is recursively enumerable (r.e.)",
+    "One of L and L̄ is r.e. but not recursive; the other is not r.e.",
+    "Both L and L̄ are r.e. but not recursive",
+    "Both L and L̄ are recursive"
+   ],
+   "a": 2,
+   "e": "Agar L aur L̄ dono r.e. hain toh L recursive ho jaata hai (dono TM parallel chalao). Isliye 'dono r.e. par recursive nahi' impossible.",
+   "marks": 1,
+   "sub": "toc",
+   "topic": "toc-tm"
+  },
+  {
+   "src": "GATE 2016",
+   "q": "Match the following: (P) Lexical analysis (Q) Top down parsing (R) Semantic analysis (S) Runtime environments with (i) Leftmost derivation (ii) Type checking (iii) Regular expressions (iv) Activation records",
+   "o": [
+    "P↔ii, Q↔iii, R↔iv, S↔i",
+    "P↔iii, Q↔i, R↔ii, S↔iv",
+    "P↔ii, Q↔i, R↔iv, S↔iii",
+    "P↔iv, Q↔i, R↔ii, S↔iii"
+   ],
+   "a": 1,
+   "e": "Lexer tokens regular expressions se, top-down leftmost derivation, semantic = type checking, runtime = activation records.",
+   "marks": 1,
+   "sub": "cd",
+   "topic": "cd-lex"
+  },
+  {
+   "src": "GATE 2015",
+   "q": "Which one of the following is TRUE at any valid state in shift-reduce parsing?",
+   "o": [
+    "Viable prefixes appear only at the bottom of the stack and not inside",
+    "Viable prefixes appear only at the top of the stack and not inside",
+    "The stack contains only a set of viable prefixes",
+    "The stack never contains viable prefixes"
+   ],
+   "a": 2,
+   "e": "Shift-reduce parser ka stack content hamesha ek viable prefix hota hai (right sentential form ka wo prefix jo handle ke aage nahi jaata).",
+   "marks": 1,
+   "sub": "cd",
+   "topic": "cd-lr"
+  },
+  {
+   "src": "GATE 2015",
+   "q": "Consider an ER model in which entity sets E1 and E2 are connected by an m:n relationship R12. E1 and E3 are connected by a 1:n (1 on the side of E1 and n on the side of E3) relationship R13. E1 has two single-valued attributes a11 and a12 of which a11 is the key attribute. E2 has two single-valued attributes a21 and a22 of which a21 is the key attribute. E3 has two single-valued attributes a31 and a32 of which a31 is the key attribute. The relationships do not have any attributes. If a relational model is derived from the above ER model, then the minimum number of relations that would be generated if all the relations are in 3NF is ______ (NAT)",
+   "n": 4,
+   "e": "E1, E2, E3 teen relations. R13 (1:n) E3 me foreign key a11 daal ke merge. R12 (m:n) ke liye alag relation (a11, a21). Total 4.",
+   "marks": 1,
+   "sub": "db",
+   "topic": "db-er"
+  },
+  {
+   "src": "GATE 2015",
+   "q": "SELECT operation in SQL is equivalent to",
+   "o": [
+    "the selection operation in relational algebra",
+    "the selection operation in relational algebra, except that SELECT in SQL retains duplicates",
+    "the projection operation in relational algebra",
+    "the projection operation in relational algebra, except that SELECT in SQL retains duplicates"
+   ],
+   "a": 3,
+   "e": "SELECT clause columns chunta hai = projection (π). RA set-based hai (duplicate hata deta), SQL bag-based (DISTINCT na ho toh duplicates rehte hain).",
+   "marks": 1,
+   "sub": "db",
+   "topic": "db-sql"
+  },
+  {
+   "src": "GATE 2014",
+   "q": "Which one of the following is TRUE about the interior gateway routing protocols — Routing Information Protocol (RIP) and Open Shortest Path First (OSPF)?",
+   "o": [
+    "RIP uses distance vector routing and OSPF uses link state routing",
+    "OSPF uses distance vector routing and RIP uses link state routing",
+    "Both RIP and OSPF use link state routing",
+    "Both RIP and OSPF use distance vector routing"
+   ],
+   "a": 0,
+   "e": "RIP = distance vector (hop count, Bellman-Ford). OSPF = link state (Dijkstra).",
+   "marks": 1,
+   "sub": "cn",
+   "topic": "cn-route"
+  },
+  {
+   "src": "GATE 2016",
+   "q": "In an Ethernet local area network, which one of the following statements is TRUE?",
+   "o": [
+    "A station stops to sense the channel once it starts transmitting a frame",
+    "The purpose of the jamming signal is to pad the frames that are smaller than the minimum frame size",
+    "A station continues to transmit the packet even after the collision is detected",
+    "The exponential backoff mechanism reduces the probability of collision on retransmissions"
+   ],
+   "a": 3,
+   "e": "CSMA/CD me transmit karte hue bhi sense karte hain, collision pe ruk ke jam signal bhejte hain (padding ke liye nahi). Binary exponential backoff dobara collision ka chance kam karta hai.",
+   "marks": 1,
+   "sub": "cn",
+   "topic": "cn-dll"
+  },
+  {
+   "src": "GATE 2014",
+   "q": "Which one of the following propositional logic formulas is TRUE when exactly two of p, q, and r are TRUE?",
+   "o": [
+    "((p ↔ q) ∧ r) ∨ (p ∧ q ∧ ¬r)",
+    "(¬(p ↔ q) ∧ r) ∨ (p ∧ q ∧ ¬r)",
+    "((p → q) ∧ r) ∨ (p ∧ q ∧ ¬r)",
+    "(¬(p ↔ q) ∧ r) ∧ (p ∧ q ∧ ¬r)"
+   ],
+   "a": 1,
+   "e": "Exactly two: ya r true aur p, q me se exactly ek (¬(p↔q) ∧ r), ya r false aur p, q dono (p ∧ q ∧ ¬r). 8 rows ka truth table se confirm.",
+   "marks": 2,
+   "sub": "dm",
+   "topic": "dm-logic"
+  },
+  {
+   "src": "GATE 2022",
+   "q": "Which of the following statements is/are TRUE for a group G? (MSQ)",
+   "o": [
+    "If for all x, y ∈ G, (xy)² = x²y², then G is commutative",
+    "If for all x ∈ G, x² = 1, then G is commutative. Here, 1 is the identity element of G",
+    "If the order of G is 2, then G is commutative",
+    "If G is commutative, then a subgroup of G need not be commutative"
+   ],
+   "a": [
+    0,
+    1,
+    2
+   ],
+   "e": "A: xyxy = xxyy → cancel → yx = xy. B: har element apna inverse → xy = (xy)⁻¹ = y⁻¹x⁻¹ = yx. C: order 2 (prime) → cyclic → abelian. D galat: abelian group ka har subgroup abelian.",
+   "marks": 2,
+   "sub": "dm",
+   "topic": "dm-grp"
+  },
+  {
+   "src": "GATE 2002",
+   "q": "The minimum number of colours required to colour the vertices of a cycle with n nodes in such a way that no two adjacent nodes have the same colour is",
+   "o": [
+    "2",
+    "3",
+    "4",
+    "n − 2⌊n/2⌋ + 2"
+   ],
+   "a": 3,
+   "e": "Even cycle → 2 colours, odd cycle → 3. Formula: n even → n − n + 2 = 2; n odd → n − (n−1) + 2 = 3.",
+   "marks": 2,
+   "sub": "dm",
+   "topic": "dm-graph"
+  },
+  {
+   "src": "GATE 2017",
+   "q": "Let A be an n × n real valued square symmetric matrix of rank 2 with Σᵢ Σⱼ Aᵢⱼ² = 50. Consider: (I) One eigenvalue must be in [−5, 5]. (II) The eigenvalue with the largest magnitude must be strictly greater than 5. Which of the above statements about eigenvalues of A is/are necessarily CORRECT?",
+   "o": [
+    "Both (I) and (II)",
+    "(I) only",
+    "(II) only",
+    "Neither (I) nor (II)"
+   ],
+   "a": 1,
+   "e": "Symmetric matrix: Σ Aᵢⱼ² = Σ λᵢ². Rank 2 → do non-zero λ, λ₁² + λ₂² = 50. Dono |λ| > 5 nahi ho sakte → (I) sahi. λ₁ = λ₂ = 5 possible → (II) 'strictly greater' galat.",
+   "marks": 2,
+   "sub": "em",
+   "topic": "em-eig"
+  },
+  {
+   "src": "GATE 2017",
+   "q": "For any discrete random variable X, with probability mass function P(X = j) = pⱼ, pⱼ ≥ 0, j ∈ {0, ..., N}, and Σ pⱼ = 1, define the polynomial function g_X(z) = Σ pⱼ zʲ. For a certain discrete random variable Y, there exists a scalar β ∈ [0, 1] such that g_Y(z) = (1 − β + βz)^N. The expectation of Y is",
+   "o": [
+    "Nβ(1 − β)",
+    "Nβ",
+    "N(1 − β)",
+    "Not expressible in terms of N and β alone"
+   ],
+   "a": 1,
+   "e": "E[Y] = g′(1) = Nβ(1 − β + β)^(N−1) = Nβ. (Ye Binomial(N, β) ka generating function hai.)",
+   "marks": 2,
+   "sub": "em",
+   "topic": "em-rv"
+  },
+  {
+   "src": "GATE 2013",
+   "q": "The preorder traversal sequence of a binary search tree is 30, 20, 10, 15, 25, 23, 39, 35, 42. Which one of the following is the postorder traversal sequence of the same tree?",
+   "o": [
+    "10, 20, 15, 23, 25, 35, 42, 39, 30",
+    "15, 10, 25, 23, 20, 42, 35, 39, 30",
+    "15, 20, 10, 23, 25, 42, 35, 39, 30",
+    "15, 10, 23, 25, 20, 35, 42, 39, 30"
+   ],
+   "a": 3,
+   "e": "Root 30; left {20,10,15,25,23}, right {39,35,42}. Left: 20 → (10 → right 15), (25 → left 23). Postorder: 15 10 23 25 20 | 35 42 39 | 30 (code se confirm).",
+   "marks": 2,
+   "sub": "pds",
+   "topic": "pds-tree"
+  },
+  {
+   "src": "GATE 2017",
+   "q": "Consider the following C code. The code suffers from which one of the following problems:",
+   "code": "#include <stdio.h>\nint *assignval(int *x, int val) {\n  *x = val;\n  return x;\n}\nvoid main() {\n  int *x = malloc(sizeof(int));\n  if (NULL == x) return;\n  x = assignval(x, 0);\n  if (x) {\n    x = (int *) malloc(sizeof(int));\n    if (NULL == x) return;\n    x = assignval(x, 10);\n  }\n  printf(\"%d\\n\", *x);\n  free(x);\n}",
+   "o": [
+    "compiler error as the return of malloc is not typecast appropriately",
+    "compiler error because the comparison should be made as x == NULL and not as shown",
+    "compiles successfully but execution may result in dangling pointer",
+    "compiles successfully but execution may result in memory leak"
+   ],
+   "a": 3,
+   "e": "Pehla malloc wala block ka address x me tha; doosre malloc ne x overwrite kar diya → pehla block kabhi free nahi hua = memory leak. gcc -fsanitize=address ne 4 byte leak report kiya.",
+   "marks": 2,
+   "sub": "pds",
+   "topic": "pds-c"
+  },
+  {
+   "src": "GATE 2018",
+   "q": "Consider the following C program. The output of this program is:",
+   "code": "#include <stdio.h>\nstruct Ournode { char x, y, z; };\nint main() {\n  struct Ournode p = {'1', '0', 'a' + 2};\n  struct Ournode *q = &p;\n  printf(\"%c, %c\", *((char *)q + 1), *((char *)q + 2));\n  return 0;\n}",
+   "o": [
+    "0, c",
+    "0, a+2",
+    "'0', 'a+2'",
+    "'0', 'c'"
+   ],
+   "a": 0,
+   "e": "char pointer se byte 1 = y = '0', byte 2 = z = 'a' + 2 = 'c'. %c quotes print nahi karta → 0, c (gcc se confirm).",
+   "marks": 2,
+   "sub": "pds",
+   "topic": "pds-c"
+  },
+  {
+   "src": "GATE 2014",
+   "q": "Suppose P, Q, R, S, T are sorted sequences having lengths 20, 24, 30, 35, 50 respectively. They are to be merged into a single sequence by merging together two sequences at a time. The number of comparisons that will be needed in the worst case by the optimal algorithm for doing this is ______ (NAT)",
+   "n": 358,
+   "e": "Optimal merge (Huffman jaisa, sabse chhote do pehle). m + n ko merge = m + n − 1 comparisons. 20+24 → 43; 30+35 → 64; 44+50 → 93; 65+94 → 158. Total 358.",
+   "marks": 2,
+   "sub": "alg",
+   "topic": "alg-greedy"
+  },
+  {
+   "src": "GATE 2016",
+   "q": "G = (V, E) is an undirected simple graph in which each edge has a distinct weight, and e is a particular edge of G. Which of the following statements about the minimum spanning trees (MSTs) of G is/are TRUE? I. If e is the lightest edge of some cycle in G, then every MST of G includes e. II. If e is the heaviest edge of some cycle in G, then every MST of G excludes e.",
+   "o": [
+    "I only",
+    "II only",
+    "Both I and II",
+    "Neither I nor II"
+   ],
+   "a": 1,
+   "e": "II = cycle property, sahi. I galat: e kisi cycle me lightest ho sakta hai par doosre cycle me heaviest — tab MST me nahi aayega.",
+   "marks": 2,
+   "sub": "alg",
+   "topic": "alg-mst"
+  },
+  {
+   "src": "GATE 2014",
+   "q": "Consider two strings A = \"qpqrr\" and B = \"pqprqrp\". Let x be the length of the longest common subsequence (not necessarily contiguous) between A and B and let y be the number of such longest common subsequences between A and B. Then x + 10y = ______ (NAT)",
+   "n": 34,
+   "e": "LCS length 4; distinct LCS: qpqr, qprr, pqrr → y = 3. x + 10y = 4 + 30 = 34 (program se enumerate karke confirm).",
+   "marks": 2,
+   "sub": "alg",
+   "topic": "alg-dp"
+  },
+  {
+   "src": "GATE 2016",
+   "q": "The stage delays in a 4-stage pipeline are 800, 500, 400 and 300 picoseconds. The first stage (with delay 800 picoseconds) is replaced with a functionally equivalent design involving two stages with respective delays 600 and 350 picoseconds. The throughput increase of the pipeline is ______ percent. (NAT)",
+   "n": 33.33,
+   "tol": 0.5,
+   "e": "Cycle time max stage delay: pehle 800, ab 600. Throughput 1/800 → 1/600. Increase = 800/600 − 1 = 33.33%.",
+   "marks": 2,
+   "sub": "coa",
+   "topic": "coa-pipe"
+  },
+  {
+   "src": "GATE 2014",
+   "q": "A machine has a 32-bit architecture, with 1-word long instructions. It has 64 registers, each of which is 32 bits long. It needs to support 45 instructions, which have an immediate operand in addition to two register operands. Assuming that the immediate operand is an unsigned integer, the maximum value of the immediate operand is ______ (NAT)",
+   "n": 16383,
+   "e": "45 instructions → opcode 6 bits. Do registers → 6 + 6. Immediate = 32 − 18 = 14 bits → max 2¹⁴ − 1 = 16383.",
+   "marks": 2,
+   "sub": "coa",
+   "topic": "coa-isa"
+  },
+  {
+   "src": "GATE 2018",
+   "q": "Consider the following processor design characteristics. I. Register-to-register arithmetic operations only II. Fixed-length instruction format III. Hardwired control unit. Which of the characteristics above are used in the design of a RISC processor?",
+   "o": [
+    "I and II only",
+    "II and III only",
+    "I and III only",
+    "I, II and III"
+   ],
+   "a": 3,
+   "e": "RISC: load-store (ALU sirf registers pe), fixed length instructions, hardwired control — teeno.",
+   "marks": 2,
+   "sub": "coa",
+   "topic": "coa-isa"
+  },
+  {
+   "src": "GATE 2021",
+   "q": "Consider the Boolean expression F = (X + Y + Z)(X̄ + Y)(Ȳ + Z). Which of the following Boolean expressions is/are equivalent to F̄ (complement of F)? (MSQ)",
+   "o": [
+    "(X̄ + Ȳ + Z̄)(X + Ȳ)(Y + Z̄)",
+    "XȲ + Z̄",
+    "(X + Z̄)(Ȳ + Z̄)",
+    "XȲ + YZ̄ + X̄ȲZ̄"
+   ],
+   "a": [
+    1,
+    2,
+    3
+   ],
+   "e": "F̄ = X̄ȲZ̄ + XȲ + YZ̄ (De Morgan). Simplify: XȲ + Z̄. B, C, D teeno isi ke equal; A sirf dual hai, complement nahi. 8 rows se verify.",
+   "marks": 2,
+   "sub": "dl",
+   "topic": "dl-bool"
+  },
+  {
+   "src": "GATE 2017",
+   "q": "Given the following binary number in 32-bit (single precision) IEEE-754 format: 00111110011011010000000000000000. The decimal value closest to this floating-point number is",
+   "o": [
+    "1.45 × 10¹",
+    "1.45 × 10⁻¹",
+    "2.27 × 10⁻¹",
+    "2.27 × 10¹"
+   ],
+   "a": 2,
+   "e": "Sign 0, exponent 01111100 = 124 → 2^(124−127) = 2⁻³. Mantissa 1.1101101 = 1.8516. Value = 1.8516/8 ≈ 0.2314 ≈ 2.27 × 10⁻¹ (closest). Python struct se 0.23145 mila.",
+   "marks": 2,
+   "sub": "dl",
+   "topic": "dl-num"
+  },
+  {
+   "src": "GATE 2016",
+   "q": "Consider the following processes, with the arrival time and the length of the CPU burst given in milliseconds. The scheduling algorithm used is preemptive shortest remaining-time first. P1: arrival 0, burst 10; P2: arrival 3, burst 6; P3: arrival 7, burst 1; P4: arrival 8, burst 3. The average turn around time of these processes is ______ milliseconds. (NAT)",
+   "n": 8.25,
+   "tol": 0.01,
+   "e": "0–3 P1, 3–7 P2 (6 < 7), 7–8 P3 (1 < 2), 8–10 P2 done, 10–13 P4, 13–20 P1. TAT: P1 20, P2 7, P3 1, P4 5 → 33/4 = 8.25.",
+   "marks": 2,
+   "sub": "os",
+   "topic": "os-sched"
+  },
+  {
+   "src": "GATE 2022",
+   "q": "Threads T1, T2, T3 run on a single processor, synchronized with binary semaphores S1, S2, S3 (standard wait/signal). T1: while(true){ wait(S3); print(\"C\"); signal(S2); }  T2: while(true){ wait(S1); print(\"B\"); signal(S3); }  T3: while(true){ wait(S2); print(\"A\"); signal(S1); }. Which initialization of the semaphores would print the sequence BCABCABCA...?",
+   "o": [
+    "S1 = 1; S2 = 1; S3 = 1",
+    "S1 = 1; S2 = 1; S3 = 0",
+    "S1 = 1; S2 = 0; S3 = 0",
+    "S1 = 0; S2 = 1; S3 = 1"
+   ],
+   "a": 2,
+   "e": "Pehle B chahiye → sirf T2 chal sake: S1 = 1, baaki 0. B → signal(S3) → C → signal(S2) → A → signal(S1) → B ... chain.",
+   "marks": 2,
+   "sub": "os",
+   "topic": "os-sync"
+  },
+  {
+   "src": "GATE 2021",
+   "q": "Which of the following standard C library functions will always invoke a system call when executed from a single-threaded process in a UNIX/Linux operating system? (MSQ)",
+   "o": [
+    "exit",
+    "malloc",
+    "sleep",
+    "strlen"
+   ],
+   "a": [
+    0,
+    2
+   ],
+   "e": "exit → _exit system call, sleep → nanosleep. malloc pehle se mili heap memory se de sakta hai (har baar brk/mmap nahi). strlen pure user-space.",
+   "marks": 2,
+   "sub": "os",
+   "topic": "os-proc"
+  },
+  {
+   "src": "GATE 2016",
+   "q": "Consider a disk queue with requests for I/O to blocks on cylinders 47, 38, 121, 191, 87, 11, 92, 10. The C-LOOK scheduling algorithm is used. The head is initially at cylinder number 63, moving towards larger cylinder numbers on its servicing pass. The cylinders are numbered from 0 to 199. The total head movement (in number of cylinders) incurred while servicing these requests is ______ (NAT)",
+   "n": 346,
+   "e": "63 → 87 → 92 → 121 → 191 = 128. Jump 191 → 10 = 181 (C-LOOK me ye count hota hai). 10 → 11 → 38 → 47 = 37. Total 346.",
+   "marks": 2,
+   "sub": "os",
+   "topic": "os-disk"
+  },
+  {
+   "src": "GATE 2016",
+   "q": "Which of the following decision problems are undecidable? I. Given NFAs N1 and N2, is L(N1) ∩ L(N2) = Φ? II. Given a CFG G = (N, Σ, P, S) and a string x ∈ Σ*, does x ∈ L(G)? III. Given CFGs G1 and G2, is L(G1) = L(G2)? IV. Given a TM M, is L(M) = Φ?",
+   "o": [
+    "I and IV only",
+    "II and III only",
+    "III and IV only",
+    "II and IV only"
+   ],
+   "a": 2,
+   "e": "I: regular ka intersection regular, emptiness decidable. II: CFG membership decidable (CYK). III: CFG equivalence undecidable. IV: TM emptiness undecidable (Rice).",
+   "marks": 2,
+   "sub": "toc",
+   "topic": "toc-tm"
+  },
+  {
+   "src": "GATE 2022",
+   "q": "Consider the languages L1 = {ww | w ∈ {a, b}*}, L2 = {aⁿbⁿcᵐ | m, n ≥ 0}, L3 = {aᵐbⁿcⁿ | m, n ≥ 0}. Which of the following statements is/are FALSE? (MSQ)",
+   "o": [
+    "L1 is not context-free but L2 and L3 are deterministic context-free",
+    "Neither L1 nor L2 is context-free",
+    "L2, L3 and L2 ∩ L3 all are context-free",
+    "Neither L1 nor its complement is context-free"
+   ],
+   "a": [
+    1,
+    2,
+    3
+   ],
+   "e": "A sahi (L2, L3 DCFL). B galat (L2 CFL hai). C galat: L2 ∩ L3 = aⁿbⁿcⁿ CFL nahi. D galat: ww ka complement CFL hai. FALSE = B, C, D.",
+   "marks": 2,
+   "sub": "toc",
+   "topic": "toc-cfg"
+  },
+  {
+   "src": "GATE 2021",
+   "q": "Which of the following is/are undecidable? (MSQ)",
+   "o": [
+    "Given two Turing machines M1 and M2, decide if L(M1) = L(M2)",
+    "Given a Turing machine M, decide if L(M) is regular",
+    "Given a Turing machine M, decide if M accepts all strings",
+    "Given a Turing machine M, decide if M takes more than 1073 steps on every string"
+   ],
+   "a": [
+    0,
+    1,
+    2
+   ],
+   "e": "A, B, C non-trivial semantic properties → Rice theorem → undecidable. D: sirf 1073 steps tak simulate karna hai, aur length ≤ 1073 ki strings hi mayne rakhti hain → decidable.",
+   "marks": 2,
+   "sub": "toc",
+   "topic": "toc-tm"
+  },
+  {
+   "src": "GATE 2015",
+   "q": "Among simple LR (SLR), canonical LR, and look-ahead LR (LALR), which of the following pairs identify the method that is very easy to implement and the method that is the most powerful, in that order?",
+   "o": [
+    "SLR, LALR",
+    "Canonical LR, LALR",
+    "SLR, canonical LR",
+    "LALR, canonical LR"
+   ],
+   "a": 2,
+   "e": "Power: SLR ⊂ LALR ⊂ CLR. Sabse aasaan SLR (LR(0) items + FOLLOW), sabse powerful canonical LR(1).",
+   "marks": 2,
+   "sub": "cd",
+   "topic": "cd-lr"
+  },
+  {
+   "src": "GATE 2021",
+   "q": "Suppose the following functional dependencies hold on a relation U with attributes P, Q, R, S, and T: P → QR, RS → T. Which of the following functional dependencies can be inferred from the above functional dependencies? (MSQ)",
+   "o": [
+    "PS → T",
+    "R → T",
+    "P → R",
+    "PS → Q"
+   ],
+   "a": [
+    0,
+    2,
+    3
+   ],
+   "e": "P → QR se P → R, P → Q. PS⁺ = {P, S, Q, R, T} → PS → T aur PS → Q. R⁺ = {R} → R → T nahi.",
+   "marks": 2,
+   "sub": "db",
+   "topic": "db-nf"
+  },
+  {
+   "src": "GATE 2016",
+   "q": "Consider the following two phase locking protocol. Suppose a transaction T accesses (for read or write operations), a certain set of objects {O1, ..., Ok}. This is done in the following manner: Step 1. T acquires exclusive locks to O1, ..., Ok in increasing order of their addresses. Step 2. The required operations are performed. Step 3. All locks are released. This protocol will",
+   "o": [
+    "guarantee serializability and deadlock-freedom",
+    "guarantee neither serializability nor deadlock-freedom",
+    "guarantee serializability but not deadlock-freedom",
+    "guarantee deadlock-freedom but not serializability"
+   ],
+   "a": 0,
+   "e": "Saare locks pehle, unlock baad me → 2PL (conservative/strict jaisa) → serializable. Locks fixed order me → circular wait impossible → deadlock-free.",
+   "marks": 2,
+   "sub": "db",
+   "topic": "db-tx"
+  },
+  {
+   "src": "GATE 2015",
+   "q": "Consider a B+ tree in which the search key is 12 bytes long, block size is 1024 bytes, record pointer is 10 bytes long and block pointer is 8 bytes long. The maximum number of keys that can be accommodated in each non-leaf node of the tree is ______ (NAT)",
+   "n": 50,
+   "e": "Non-leaf: n block pointers + (n − 1) keys: 8n + 12(n − 1) ≤ 1024 → 20n ≤ 1036 → n = 51 → keys = 50.",
+   "marks": 2,
+   "sub": "db",
+   "topic": "db-idx"
+  },
+  {
+   "src": "GATE 2015",
+   "q": "Consider a CSMA/CD network that transmits data at a rate of 100 Mbps (10⁸ bits per second) over a 1 km (kilometer) cable with no repeaters. If the minimum frame size required for this network is 1250 bytes, what is the signal speed (km/sec) in the cable?",
+   "o": [
+    "8000",
+    "10000",
+    "16000",
+    "20000"
+   ],
+   "a": 3,
+   "e": "Tt = 10000 bits / 10⁸ = 10⁻⁴ s = 2·Tp → Tp = 5 × 10⁻⁵ s. Speed = 1 km / 5 × 10⁻⁵ s = 20000 km/s.",
+   "marks": 2,
+   "sub": "cn",
+   "topic": "cn-dll"
+  },
+  {
+   "src": "GATE 2021",
+   "q": "Sliding window flow control over a full-duplex error-free link. Data frame = 2000 bits, ACK frame = 10 bits, link rate 1 Mbps each direction, one-way propagation delay 100 ms, processing negligible, sender has infinite frames. The minimum value of the sender's window size in terms of the number of frames (rounded to the nearest integer) needed to achieve a link utilization of 50% is ______ (NAT)",
+   "n": 50.5,
+   "tol": 0.6,
+   "e": "Tt = 2 ms, Tack = 0.01 ms. Cycle = 2 + 100 + 0.01 + 100 = 202.01 ms. W × 2 / 202.01 = 0.5 → W ≈ 50.5. Key me 50 se 51 accept hota hai, isliye dono sahi maane gaye.",
+   "marks": 2,
+   "sub": "cn",
+   "topic": "cn-dll"
+  },
+  {
+   "src": "GATE 2015",
+   "q": "In the network 200.20.11.144/27, the fourth octet (in decimal) of the last IP address of the network which can be assigned to a host is ______ (NAT)",
+   "n": 158,
+   "e": "/27 → block 32. 144 wale block ka range 128–159. Broadcast 159, last host 158.",
+   "marks": 2,
+   "sub": "cn",
+   "topic": "cn-ip"
+  }
+ ]
+}

@@ -1,0 +1,330 @@
+{
+ "topic": "pds-lin",
+ "v": 1,
+ "title": "Arrays, lists, stacks, queues",
+ "body": "## GATE me baar-baar aane wale patterns\n- **Linked list code ka output / blank bharo** (sabse zyada): `rearrange`, `move_to_front`, `join`, recursive `f(p)` jaise functions trace karna.\n- **Linked list operations ki complexity**: delete with pointer, sorted insert, reverse, queue via list (head/tail pointer).\n- **Stack + queue simulation (NAT)**: push/pop ya enqueue/dequeue ka sequence de ke final value / iterations poochna.\n- **Infix → postfix aur postfix evaluation**: precedence + associativity (khaas kar ^ right-associative), \"stack ke top do elements kya hain\".\n- **Circular queue full/empty condition** aur array se O(1) queue.\n- **Ek data structure se doosra banana**: queue via stacks, stack with REVERSE, do queues se reverse.\n- **Array address calculation**: row-major vs column-major, lower bound ≠ 0, 3D array.\nTIP: Linked list code ke sawaal me hamesha 3-4 node ki chhoti list kaagaz pe banao aur har line ke baad arrows update karo. Dimaag me trace mat karo.\n\n## Array address calculation\nDEF: An array stores elements of the same type in contiguous memory; the address of an element is computed from the base address, the index offset and the element size.\n- 1D `A[lb..ub]`: `&A[i] = base + (i − lb) × w`. Number of elements = ub − lb + 1.\n- 2D `A[lr..ur][lc..uc]` me rows R = ur − lr + 1, columns C = uc − lc + 1.\n- **Row-major** (C language): ek poori row ke baad agli row. `&A[i][j] = base + ((i − lr) × C + (j − lc)) × w`.\n- **Column-major** (Fortran): ek poori column ke baad agli. `&A[i][j] = base + ((j − lc) × R + (i − lr)) × w`.\n- 3D `A[p][q][r]` row-major: `&A[i][j][k] = base + ((i × q + j) × r + k) × w` (0-based).\n- Lower triangular matrix (n × n, sirf j ≤ i store), row-major, 0-based: index = i(i + 1)/2 + j. Total elements = n(n + 1)/2.\n- Example: `A[1..10][1..15]`, base 100, w = 2, row-major. `&A[5][7]` = 100 + ((5−1)×15 + (7−1))×2 = 100 + 66×2 = **232**. Column-major me = 100 + ((7−1)×10 + (5−1))×2 = **228**.\nTIP: Formula yaad karne ki jagah socho \"mujhse pehle kitne elements aaye\" — wahi count × w + base.\n\n## Linked lists (singly, doubly, circular)\nDEF: A linked list is a linear collection of nodes where each node stores data and a pointer to the next node (and, in a doubly linked list, also to the previous node).\n```\nstruct node { int data; struct node *next; };\n```\n- **Singly**: sirf `next`. Head pe insert/delete O(1). Tail pe insert O(1) sirf agar tail pointer ho; tail delete hamesha O(n) (pichla node dhoondhna padta hai).\n- **Doubly**: `prev` + `next`. Node ka pointer diya ho toh delete O(1). Insert after/before O(1).\n- **Circular**: last node ka `next` = head. Sirf **rear pointer** rakho toh front = `rear->next`, isliye enqueue aur dequeue dono O(1) (GATE 2004).\n- Search (sorted ho tab bhi) O(n) — binary search linked list pe faayda nahi deta, random access nahi hai.\n- Sorted list me ek insert O(n) → n inserts Θ(n²). Reverse in O(1) space: Θ(n) (teen pointers: prev, curr, next).\n- Singly list me node ka pointer diya ho (head nahi): agle node ka data copy karo aur agla node hatao — O(1), par last node pe kaam nahi karta.\n- Middle node: slow-fast pointer (slow 1 step, fast 2 step). Cycle detect: Floyd — dono kabhi mile toh cycle.\n- Reverse code:\n```\nNode *rev(Node *h) {\n  Node *prev = NULL, *nx;\n  while (h) { nx = h->next; h->next = prev; prev = h; h = nx; }\n  return prev;\n}\n```\nTIP: Har linked list code me do edge case check karo: list empty (NULL) aur list me sirf ek node. GATE ke options aksar isi pe khelte hain (jaise `join` me n == NULL).\n\n## Stack, infix to postfix\nDEF: A stack is a LIFO (last-in, first-out) list where insertion (push) and deletion (pop) happen only at one end, the top.\n- Array se: `top` index. Overflow: top == size − 1. Underflow: top == −1. Push/pop O(1).\n- Uses: function calls / recursion, balanced parentheses, infix → postfix, postfix evaluation, undo, DFS.\n- **Infix → postfix algorithm**: operand seedha output me. `(` push. `)` aaye toh `(` tak pop. Operator aaye toh stack se tab tak pop karo jab tak top ka precedence zyada ho, ya barabar ho aur operator **left-associative** ho. `^` right-associative hai, isliye barabar precedence pe pop nahi karte.\n- Example: `a + b × c − d ^ e ^ f` → `a b c × + d e f ^ ^ −`.\n- **Postfix evaluation**: operand push. Operator aaye toh do pop: pehla pop = right operand (b), doosra = left (a), push(a op b).\n- Example: `10 5 + 60 6 / * 8 −` → 15, 10 → 150 → **142**.\n- Prefix evaluation: right se left scan karo, pop karne pe pehla = left operand.\n- n distinct elements ko 1..n order me push karke (beech me pop allowed) kitne output possible: Catalan C(n) = (2n)! / ((n+1)! n!). n = 3 → 5, n = 4 → 14.\nTIP: Stack permutation check: agar output me x aaya, toh x se chhote jo abhi stack me hain wo ulte (decreasing) order me hi nikal sakte hain. \"3 1 ...\" impossible hai kyunki 2 upar baitha hai.\n\n## Queue, circular queue, deque\nDEF: A queue is a FIFO (first-in, first-out) list: insertion (enqueue) at the rear and deletion (dequeue) at the front.\n- Simple array queue me front aage badhta jaata hai, peeche jagah waste hoti hai → circular queue.\n- **Circular queue** (array size n, front = rear = 0 shuru): enqueue `rear = (rear + 1) mod n`, dequeue `front = (front + 1) mod n`.\n- Empty: `front == rear`. Full: `(rear + 1) mod n == front`. Isliye capacity **n − 1** (ek slot khaali rakhte hain). Count = (rear − front + n) mod n.\n- Array se efficient queue: enqueue aur dequeue dono O(1) (GATE 2016).\n- Linked list se queue: enqueue tail pe, dequeue head pe → dono O(1). Agar ulta kiya (enqueue head, dequeue tail, singly) → dequeue Θ(n) (GATE 2018).\n- **Queue using 2 stacks**: enqueue → S1 push. Dequeue → S2 khaali ho toh S1 ka sab S2 me daalo, phir S2 pop. Amortized O(1).\n- **Stack using 2 queues**: push O(1), pop O(n) (ya ulta).\n- **Deque** (double-ended queue): dono ends pe insert/delete. Input-restricted: insert ek end pe, delete dono pe. Output-restricted: delete ek end pe, insert dono pe.\n- Priority queue: sabse badi/chhoti priority pehle nikle; heap se banate hain (insert, delete O(log n)).\nTIP: Stack + queue NAT me ek table banao (operation | stack/queue ki state | output). 2 marks ka sawaal 1 minute me ho jaata hai.",
+ "formulas": [
+  "Row-major: &A[i][j] = base + ((i − lr)·C + (j − lc))·w",
+  "Column-major: &A[i][j] = base + ((j − lc)·R + (i − lr))·w",
+  "3D row-major (0-based): &A[i][j][k] = base + ((i·q + j)·r + k)·w",
+  "Lower triangular (row-major, 0-based): index = i(i+1)/2 + j",
+  "Circular queue: full (rear+1) mod n == front, empty front == rear, capacity n − 1",
+  "Circular queue count = (rear − front + n) mod n",
+  "Stack permutations of n items = Catalan = (2n)! / ((n+1)!·n!)",
+  "Sorted linked list me n inserts = Θ(n²); reverse = Θ(n), O(1) space"
+ ],
+ "traps": [
+  "^ right-associative hai: a^b^c = a^(b^c), postfix a b c ^ ^",
+  "Postfix eval me pehla pop RIGHT operand hai (a − b me b pehle niklega)",
+  "Circular queue n size ka array sirf n − 1 elements rakhta hai (standard full condition ke saath)",
+  "Singly list me tail pointer ho tab bhi last node delete O(n) hai",
+  "Doubly list me pointer diya ho toh delete O(1); singly me head se traverse → O(n)",
+  "Lower bound 1 ho toh (i − 1) lagao, seedha i nahi",
+  "Sorted linked list pe binary search O(log n) NAHI hota — random access nahi hai",
+  "join(m, n) jaise code me n == NULL ho toh p->next null dereference hai"
+ ],
+ "files": [
+  {
+   "name": "Day 2 notes + PYQs (PDF)",
+   "path": "files/day02-lists-stacks-mock1.pdf",
+   "kind": "pdf"
+  },
+  {
+   "name": "Lists, stacks, queues cheat sheet",
+   "path": "files/pds-lin-cheatsheet.png",
+   "kind": "img"
+  }
+ ],
+ "mcqs": [
+  {
+   "src": "GATE 2008",
+   "q": "Linked list me initially 1, 2, 3, 4, 5, 6, 7 (is order me) hain. rearrange(list) call ke baad list kya hogi?",
+   "code": "struct node { int value; struct node *next; };\nvoid rearrange(struct node *list) {\n  struct node *p, *q;\n  int temp;\n  if (!list || !list->next) return;\n  p = list; q = list->next;\n  while (q) {\n    temp = p->value; p->value = q->value; q->value = temp;\n    p = q->next;\n    q = p ? p->next : 0;\n  }\n}",
+   "o": [
+    "1, 2, 3, 4, 5, 6, 7",
+    "2, 1, 4, 3, 6, 5, 7",
+    "1, 3, 2, 5, 4, 7, 6",
+    "2, 3, 4, 5, 6, 7, 1"
+   ],
+   "a": 1,
+   "e": "Har iteration me (p, q) pair ki values swap hoti hain, phir p do node aage jaata hai: (1,2), (3,4), (5,6) swap. 7 ka koi partner nahi (q = NULL). Result 2 1 4 3 6 5 7 (gcc pe run karke confirm)."
+  },
+  {
+   "src": "GATE 2010",
+   "q": "move_to_front() list ka last node utha ke front pe lagata hai. Blank me kya aayega?",
+   "code": "typedef struct node { int value; struct node *next; } Node;\nNode *move_to_front(Node *head) {\n  Node *p, *q;\n  if ((head == NULL) || (head->next == NULL)) return head;\n  q = NULL; p = head;\n  while (p->next != NULL) { q = p; p = p->next; }\n  _______________________________\n  return head;\n}",
+   "o": [
+    "q = NULL; p->next = head; head = p;",
+    "q->next = NULL; head = p; p->next = head;",
+    "head = p; p->next = q; q->next = NULL;",
+    "q->next = NULL; p->next = head; head = p;"
+   ],
+   "a": 3,
+   "e": "Loop ke baad p = last node, q = second last. Second last ko naya end banao (q->next = NULL), last ko purane head se jodo (p->next = head), phir head = p. Option B me head = p pehle ho gaya toh p->next = p (self loop). 1..5 pe run karke 5 1 2 3 4 mila."
+  },
+  {
+   "src": "GATE 2003",
+   "q": "Non-empty ya empty list ke liye f(p) kab 1 return karta hai?",
+   "code": "struct item { int data; struct item *next; };\nint f(struct item *p) {\n  return ((p == NULL) || (p->next == NULL) ||\n          ((p->data <= p->next->data) && f(p->next)));\n}",
+   "o": [
+    "Jab list empty ho ya usme exactly ek element ho",
+    "Jab elements non-decreasing order me sorted hon",
+    "Jab elements non-increasing order me sorted hon",
+    "Jab saare elements distinct na hon"
+   ],
+   "a": 1,
+   "e": "Har adjacent pair ke liye data ≤ next->data check hota hai, aur recursion poori list pe chalta hai. Empty/ek node bhi sorted maane jaate hain. Isliye: non-decreasing order."
+  },
+  {
+   "src": "GATE 2017",
+   "q": "m aur n do NULL-terminated singly linked lists ke heads hain. join(m, n) kya karega?",
+   "code": "struct Node { int value; struct Node *next; };\nvoid join(struct Node *m, struct Node *n) {\n  struct Node *p = n;\n  while (p->next != NULL) { p = p->next; }\n  p->next = m;\n}",
+   "o": [
+    "Har input ke liye list m ko list n ke end me jod dega",
+    "Ya toh null pointer dereference karega, ya list m ko list n ke end me jod dega",
+    "Har input ke liye null pointer dereference karega",
+    "Har input ke liye list n ko list m ke end me jod dega"
+   ],
+   "a": 1,
+   "e": "Agar n == NULL ho toh p->next pe crash (null dereference). Warna p last node tak jaata hai aur m ko n ke end me jodta hai. Isliye 'ya toh ... ya ...' sahi hai."
+  },
+  {
+   "src": "GATE 2004",
+   "q": "Queue ko circular linked list se represent kiya hai aur sirf ek pointer p rakha hai. p kis node ko point kare taaki enqueue aur dequeue dono constant time me hon?",
+   "o": [
+    "Rear node",
+    "Front node",
+    "Ek pointer se possible nahi",
+    "Front ke baad wala node"
+   ],
+   "a": 0,
+   "e": "p = rear ho toh front = p->next. Enqueue: naya node p ke baad, phir p = naya. Dequeue: p->next hatao. Dono O(1). p = front hota toh rear tak pahunchna O(n)."
+  },
+  {
+   "src": "GATE 2004",
+   "q": "Do sets ko unsorted linked lists se represent kiya hai (sizes same order ke). Union, intersection, membership, cardinality me se kaun se sabse slow honge?",
+   "o": [
+    "Sirf union",
+    "Intersection, membership",
+    "Membership, cardinality",
+    "Union, intersection"
+   ],
+   "a": 3,
+   "e": "Membership O(n), cardinality O(n) (ya counter rakh ke O(1)). Union aur intersection me har element ko doosri list me dhoondhna padta hai → O(n²). Isliye union aur intersection."
+  },
+  {
+   "src": "GATE 2016",
+   "q": "N items sorted doubly linked list me hain. Delete aur decrease-key ke liye record ka pointer diya jaata hai. Algorithm is order me karta hai: Θ(N) delete, O(log N) insert, O(log N) find, Θ(N) decrease-key. Sab milake time complexity?",
+   "o": [
+    "O(log² N)",
+    "O(N)",
+    "O(N²)",
+    "Θ(N² log N)"
+   ],
+   "a": 2,
+   "e": "Delete with pointer: O(1) each → Θ(N). Insert: sorted list me position dhoondhna O(N) each → O(N log N). Find: O(N) each → O(N log N). Decrease-key: value ghatne ke baad sahi jagah le jaana O(N) each → Θ(N) × O(N) = O(N²). Total O(N²)."
+  },
+  {
+   "src": "GATE 2018",
+   "q": "Queue ko non-circular singly linked list se banaya hai, head aur tail pointer hain. Enqueue head pe insert karta hai aur dequeue tail se delete karta hai. Sabse efficient implementation me enqueue aur dequeue ki complexity?",
+   "o": [
+    "Θ(1), Θ(1)",
+    "Θ(1), Θ(n)",
+    "Θ(n), Θ(1)",
+    "Θ(n), Θ(n)"
+   ],
+   "a": 1,
+   "e": "Head pe insert O(1). Tail delete ke liye tail ka pichla node chahiye, singly list me wo head se traverse karke milega → Θ(n)."
+  },
+  {
+   "src": "GATE 2020",
+   "q": "Empty linked list me n elements insert karne hain aur list hamesha sorted rehni chahiye. Worst-case time complexity?",
+   "o": [
+    "Θ(n log n)",
+    "Θ(n²)",
+    "Θ(1)",
+    "Θ(n)"
+   ],
+   "a": 1,
+   "e": "Har insert me sahi jagah dhoondhne ke liye worst case poori list traverse: 1 + 2 + ... + n = Θ(n²). Linked list pe binary search possible nahi."
+  },
+  {
+   "src": "GATE 2022",
+   "q": "Singly linked list ko reverse karne ki problem lo (jaise 1→2→3→4→5 ko 5→4→3→2→1 banana). O(1) extra space wale algorithms ki time complexity ke baare me kya sahi hai?",
+   "o": [
+    "Best algorithm worst case me Θ(n) time leta hai",
+    "Best algorithm worst case me Θ(n log n) time leta hai",
+    "Best algorithm worst case me Θ(n²) time leta hai",
+    "Singly linked list ko O(1) space me reverse karna possible hi nahi"
+   ],
+   "a": 0,
+   "e": "prev, curr, next teen pointers se ek pass me har link ulta → Θ(n) time, O(1) space. Har node ko ek baar dekhna hi padega, isliye Θ(n) se kam nahi."
+  },
+  {
+   "src": "GATE 2023",
+   "q": "SLLdel singly list se node delete karta hai (node ka pointer aur head pointer diya hai). DLLdel yahi doubly list pe karta hai. n nodes. Worst-case complexity ke baare me kya sahi hai?",
+   "o": [
+    "SLLdel O(1), DLLdel O(n)",
+    "Dono O(log n)",
+    "SLLdel O(n), DLLdel O(1)",
+    "Dono O(1)"
+   ],
+   "a": 2,
+   "e": "Singly me pichla node dhoondhne ke liye head se chalna padta hai → O(n). Doubly me node->prev se seedha milta hai → O(1)."
+  },
+  {
+   "src": "GATE 2015",
+   "q": "Postfix expression 10 5 + 60 6 / * 8 − ko evaluate karne ka result?",
+   "o": [
+    "284",
+    "213",
+    "142",
+    "71"
+   ],
+   "a": 2,
+   "e": "10 5 + → 15. 60 6 / → 10. * → 150. 8 − → 142."
+  },
+  {
+   "src": "GATE 2004",
+   "q": "+, −, × left-associative aur ^ right-associative hain. Precedence (highest se lowest): ^, ×, +, −. Infix a + b × c − d ^ e ^ f ka postfix?",
+   "o": [
+    "abc×+def^^−",
+    "abc×+de^f^−",
+    "ab+c×d−e^f^",
+    "−+a×bc^^def"
+   ],
+   "a": 0,
+   "e": "Yahan + ki precedence − se zyada hai: (a + (b×c)) − (d^(e^f)). ^ right-associative → d e f ^ ^. Poora: a b c × + d e f ^ ^ −."
+  },
+  {
+   "src": "GATE 2007",
+   "q": "Single digit operands wala postfix 8 2 3 ^ / 2 3 * + 5 1 * − stack se evaluate kiya. Pehla * evaluate hone ke baad stack ke top do elements?",
+   "o": [
+    "6, 1",
+    "5, 7",
+    "3, 2",
+    "1, 5"
+   ],
+   "a": 0,
+   "e": "8 2 3 ^ → 8, 8. / → 1. Phir 2 3 push → 1 2 3. * → 1 6. Top = 6, uske neeche 1."
+  },
+  {
+   "src": "GATE 2014",
+   "q": "Ek stack PUSH, POP ke alawa REVERSE instruction bhi support karta hai (poora stack ulta). Is modified stack ke baare me kya sahi hai?",
+   "o": [
+    "Is stack se queue nahi ban sakti",
+    "Queue ban sakti hai jisme ENQUEUE ek instruction aur DEQUEUE do instructions le",
+    "Queue ban sakti hai jisme ENQUEUE teen instructions aur DEQUEUE ek instruction le",
+    "Queue ban sakti hai jisme ENQUEUE aur DEQUEUE dono ek-ek instruction lein"
+   ],
+   "a": 2,
+   "e": "Front ko top pe rakho. ENQUEUE(x) = REVERSE, PUSH x, REVERSE (3 instructions) → x bottom pe chala gaya. DEQUEUE = POP (1 instruction)."
+  },
+  {
+   "src": "GATE 2016",
+   "q": "Queue ko array se aise implement kiya hai ki ENQUEUE aur DEQUEUE efficient hon. Kaunsa statement sahi hai (n = queue me items)?",
+   "o": [
+    "Dono operations O(1) time me ho sakte hain",
+    "Zyada se zyada ek operation O(1) me, doosre ka worst case Ω(n)",
+    "Dono ka worst case Ω(n)",
+    "Dono ka worst case Ω(log n)"
+   ],
+   "a": 0,
+   "e": "Circular array: rear = (rear+1) mod n aur front = (front+1) mod n — dono O(1)."
+  },
+  {
+   "src": "GATE 2016",
+   "q": "Q me 16 numbers hain, S empty stack. Head(Q) aur Top(S) element ko hataate nahi. Neeche wale while loop ke maximum possible iterations kitne? (NAT)",
+   "code": "while Q is not Empty do\n  if S is Empty OR Top(S) <= Head(Q) then\n    x := Dequeue(Q); Push(S, x);\n  else\n    x := Pop(S); Enqueue(Q, x);\n  end\nend",
+   "n": 256,
+   "e": "Ye algorithm queue ko stack me sorted bharta hai. Worst case (descending input) me har element ko baar-baar ghoomna padta hai → n² iterations. n = 16 → 256. Brute force se n = 1..6 pe max = n² confirm kiya."
+  },
+  {
+   "src": "GATE 2012",
+   "q": "Capacity (n − 1) ki circular queue n elements ke array se bani hai. Insertion REAR aur deletion FRONT index se. Shuru me REAR = FRONT = 0. Full aur empty ki conditions?",
+   "o": [
+    "Full: (REAR+1) mod n == FRONT; Empty: REAR == FRONT",
+    "Full: (REAR+1) mod n == FRONT; Empty: (FRONT+1) mod n == REAR",
+    "Full: REAR == FRONT; Empty: (REAR+1) mod n == FRONT",
+    "Full: (FRONT+1) mod n == REAR; Empty: REAR == FRONT"
+   ],
+   "a": 0,
+   "e": "Empty tab jab dono barabar. Full tab jab REAR ka agla slot FRONT ho — isiliye ek slot khaali rehta hai aur capacity n − 1."
+  },
+  {
+   "src": "GATE 2021",
+   "q": "Empty stack pe: push(54); push(52); pop(); push(55); push(62); s = pop(). Empty queue pe: enqueue(21); enqueue(24); dequeue(); enqueue(28); enqueue(32); q = dequeue(). s + q = ? (NAT)",
+   "n": 86,
+   "e": "Stack: 54 | 54 52 | 54 | 54 55 | 54 55 62 → s = 62. Queue: 21 | 21 24 | 24 | 24 28 | 24 28 32 → q = 24. s + q = 86."
+  },
+  {
+   "src": "GATE 2022",
+   "q": "Q1 me front se rear 1, 2, 3, 4 hain aur Q2 khaali hai. Sirf Enqueue aur Dequeue allowed hain, koi extra storage nahi. Q2 me elements ulte order (front se 4, 3, 2, 1) me laane ke liye Q1 pe minimum kitne Enqueue chahiye? (NAT)",
+   "n": 0,
+   "e": "Q1 se ek-ek nikalo, Q2 me daalo, phir Q2 ko rotate karo (Q2 ka front nikaal ke Q2 me hi daalo) taaki naya element front pe aa jaaye: 1 → [1]; 2 → [1,2] → rotate → [2,1]; 3 → [2,1,3] → 2 rotate → [3,2,1]; 4 → ... → [4,3,2,1]. Q1 pe ek bhi enqueue nahi. Answer 0 (BFS se bhi confirm)."
+  },
+  {
+   "q": "A[1..10][1..15] row-major me stored hai, base address 100, har element 2 byte. A[5][7] ka address? (NAT)",
+   "n": 232,
+   "e": "Pehle (5−1) = 4 poori rows = 60 elements, phir row me (7−1) = 6. Offset 66 × 2 = 132. Address 232."
+  },
+  {
+   "q": "Wahi array A[1..10][1..15] (base 100, 2 byte) agar column-major me ho toh A[5][7] ka address? (NAT)",
+   "n": 228,
+   "e": "Pehle (7−1) = 6 poori columns × 10 rows = 60, phir column me (5−1) = 4. Offset 64 × 2 = 128. Address 228."
+  },
+  {
+   "q": "int A[4][5][6] (row-major, 0-based), base 1000, int = 4 byte. A[2][3][4] ka address? (NAT)",
+   "n": 1328,
+   "e": "Index = (2×5 + 3)×6 + 4 = 82. Address = 1000 + 82×4 = 1328."
+  },
+  {
+   "q": "1, 2, 3, 4 isi order me stack me push hote hain, beech me kabhi bhi pop kar sakte ho. Kaunsa output sequence possible NAHI hai?",
+   "o": [
+    "4 3 2 1",
+    "1 2 3 4",
+    "3 1 4 2",
+    "2 4 3 1"
+   ],
+   "a": 2,
+   "e": "3 nikalne ke time stack me 1, 2 hain (2 upar). Agla pop 2 hi ho sakta hai, 1 nahi. Isliye 3 1 4 2 impossible. Total possible sequences = Catalan(4) = 14."
+  },
+  {
+   "q": "Infix (a + b) × c − d / e ^ f ^ g ka postfix? (^ right-associative, highest)",
+   "o": [
+    "ab+c×def^g^/−",
+    "ab+c×defg^^/−",
+    "abc+×defg^^/−",
+    "ab+c×de/fg^^−"
+   ],
+   "a": 1,
+   "e": "e ^ (f ^ g) → e f g ^ ^. d / (...) → d e f g ^ ^ /. (a+b)×c → a b + c ×. Phir − : ab+c×defg^^/−."
+  },
+  {
+   "q": "Ye function list ka kaunsa node return karta hai (list me 6 nodes 1..6 hain)? (NAT, value likho)",
+   "code": "int mystery(Node *h) {\n  Node *s = h, *f = h;\n  while (f && f->next) { s = s->next; f = f->next->next; }\n  return s->value;\n}",
+   "n": 4,
+   "e": "Slow-fast pointer: fast do step, slow ek. 6 nodes pe slow 4th node pe rukta hai (second middle). gcc pe run karke 4 mila (7 nodes pe bhi 4, exact middle)."
+  },
+  {
+   "q": "Size 5 ki circular queue (front = rear = 0, full condition (rear+1) mod n == front). 4 enqueue, 2 dequeue, phir 2 enqueue. Ab queue me kitne elements hain? (NAT)",
+   "n": 4,
+   "e": "4 enqueue → rear = 4. 2 dequeue → front = 2. 2 enqueue → rear = (4+1) mod 5 = 0, phir 1. Count = (1 − 2 + 5) mod 5 = 4."
+  },
+  {
+   "q": "Inme se kaun se statements sahi hain? (MSQ)",
+   "o": [
+    "Do stacks se queue ban sakti hai jisme har operation amortized O(1) ho",
+    "Do queues se stack ban sakta hai jisme push O(1) aur pop O(n) ho",
+    "n size ke array wali circular queue (standard full condition) n elements rakh sakti hai",
+    "Doubly linked list se deque ke saare insert/delete O(1) me ho sakte hain"
+   ],
+   "a": [
+    0,
+    1,
+    3
+   ],
+   "e": "A: har element ek baar S1 → S2 jaata hai, isliye amortized O(1). B: pop ke liye n−1 elements doosri queue me shift. C galat: capacity n − 1. D: head aur tail dono pe O(1)."
+  }
+ ]
+}

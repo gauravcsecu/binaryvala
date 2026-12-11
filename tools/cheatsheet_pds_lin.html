@@ -1,0 +1,38 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}body{font-family:Inter,sans-serif;color:#15171c;background:#fff;width:1080px;padding:52px}
+.h{display:flex;align-items:center;gap:18px;margin-bottom:28px}.h img{width:56px;height:56px;border-radius:14px}
+.h h1{font-size:38px;letter-spacing:-1px}.h p{color:#6b7080;font-size:17px;margin-top:2px}
+.c{border:1px solid #e6e7eb;border-radius:20px;padding:22px 24px;margin-bottom:18px}
+.c h2{font-size:21px;display:flex;align-items:center;gap:10px;margin-bottom:12px}.c h2:before{content:"";width:10px;height:10px;border-radius:3px;background:#f2b705}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:18px}.g .c{margin:0}.row{margin-bottom:18px}
+.m{font-family:"DejaVu Sans Mono",monospace;font-size:15px;line-height:1.75}.m b{color:#b58500;font-weight:400}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid #eceef1}th{color:#6b7080;font-weight:600;font-size:13px}
+.nodes{display:flex;align-items:center;gap:10px;margin:6px 0 10px}.nd{border:2px solid #15171c;border-radius:10px;display:flex;font-family:"DejaVu Sans Mono",monospace;font-size:15px}
+.nd span{padding:8px 12px}.nd span+span{border-left:2px solid #15171c;color:#6b7080}.ar{color:#f2b705;font-size:22px;font-weight:700}
+.f{color:#8a8f9c;font-size:14px;margin-top:8px}.k{font-size:15px;line-height:1.7}
+</style></head><body>
+<div class="h"><img src="../icon-192.png"><div><h1>Lists, stacks, queues</h1><p>Arrays, linked lists, stack, queue · cheat sheet</p></div></div>
+<div class="c"><h2>Array address (pehle kitne elements aaye × w + base)</h2>
+<div class="m">Row-major &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;base + ((i−lr)·C + (j−lc))·w<br>Column-major base + ((j−lc)·R + (i−lr))·w<br>3D row-major base + ((i·q + j)·r + k)·w<br>Lower triang. index = i(i+1)/2 + j <b>(0-based)</b></div>
+<div class="f">Example A[1..10][1..15], base 100, w 2 → A[5][7]: row-major 232, column-major 228</div></div>
+<div class="c"><h2>Linked list · operations ki cost</h2>
+<div class="nodes"><div class="nd"><span>1</span><span>•</span></div><span class="ar">→</span><div class="nd"><span>2</span><span>•</span></div><span class="ar">→</span><div class="nd"><span>3</span><span>•</span></div><span class="ar">→</span><span class="m">NULL</span></div>
+<table><tr><th>Operation</th><th>Singly</th><th>Doubly</th><th>Note</th></tr>
+<tr><td>Insert / delete at head</td><td>O(1)</td><td>O(1)</td><td></td></tr>
+<tr><td>Insert at tail (tail ptr)</td><td>O(1)</td><td>O(1)</td><td></td></tr>
+<tr><td>Delete tail</td><td><b>O(n)</b></td><td>O(1)</td><td>pichla node chahiye</td></tr>
+<tr><td>Delete node (pointer given)</td><td><b>O(n)</b></td><td>O(1)</td><td>GATE 2023</td></tr>
+<tr><td>Search (sorted bhi)</td><td>O(n)</td><td>O(n)</td><td>binary search nahi</td></tr>
+<tr><td>n sorted inserts / reverse</td><td colspan="2">Θ(n²) / Θ(n), O(1) space</td><td>GATE 2020 / 2022</td></tr></table>
+<div class="f">Circular list + sirf rear pointer → front = rear->next → enqueue, dequeue dono O(1)</div></div>
+<div class="g row"><div class="c"><h2>Infix → postfix</h2><div class="m">operand → output<br>( → push, ) → ( tak pop<br>op → pop jab top ka prec &gt;<br>&nbsp;&nbsp;&nbsp;ya = aur left-assoc<br><b>^ right-assoc: = pe pop nahi</b><br>a+b×c−d^e^f<br>→ abc×+def^^−</div></div>
+<div class="c"><h2>Postfix evaluation</h2><div class="m">operand → push<br>op → b = pop, a = pop<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;push(a op b)<br><b>pehla pop = RIGHT operand</b><br>10 5 + 60 6 / * 8 −<br>15 → 10 → 150 → 142</div></div></div>
+<div class="c"><h2>Circular queue (array size n, front = rear = 0)</h2>
+<table><tr><th>Kaam</th><th>Rule</th></tr>
+<tr><td>Enqueue / Dequeue</td><td class="m">rear = (rear+1) mod n · front = (front+1) mod n</td></tr>
+<tr><td>Empty / Full</td><td class="m">front == rear · (rear+1) mod n == front</td></tr>
+<tr><td>Capacity / Count</td><td class="m">n − 1 · (rear − front + n) mod n</td></tr></table></div>
+<div class="g row"><div class="c"><h2>Ek se doosra banao</h2><div class="k">Queue = 2 stacks → amortized O(1)<br>Stack = 2 queues → push O(1), pop O(n)<br>Stack + REVERSE → enqueue 3 instr, dequeue 1<br>Deque (DLL) → dono ends O(1)</div></div>
+<div class="c"><h2>Yaad rakho</h2><div class="k">Stack permutations = Catalan: 1, 2, 5, 14, 42<br>Q→S sort loop max = n² (16 → 256)<br>Slow-fast pointer → middle, cycle<br>Edge case: NULL list, ek node</div></div></div>
+<div class="f" style="margin-top:6px">Binary Vala · GATE CSE 2027</div>
+</body></html>

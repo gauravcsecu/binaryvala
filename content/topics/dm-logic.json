@@ -1,20 +1,25 @@
 {
  "topic": "dm-logic",
- "v": 3,
+ "v": 4,
  "title": "Logic",
- "body": "## GATE me baar-baar aane wale patterns\n- **Tautology / equivalence check**: kaunsa formula tautology hai, kaunsa equivalent nahi hai.\n- **English → first-order logic**: \"not all\", \"only if\", \"unless\", \"none\".\n- **Quantifier rules**: negation, ∀ / ∃ kis operator pe distribute hote hain, ∀∃ vs ∃∀.\n- **Valid argument / inference**: premises se conclusion follow karta hai ya nahi.\n- **Counting**: truth table rows, satisfying assignments.\n\n## Propositional logic, tautology\nDEF: A tautology is true under every truth assignment, a contradiction is false under every assignment, and a contingency is neither.\nDEF: A formula is satisfiable if at least one assignment makes it true; it is valid if it is a tautology.\n- n variables → truth table me 2^n rows.\n- p → q sirf ek case me false: p = T, q = F. Isliye \"false premise se kuch bhi true\".\n- p ↔ q true jab dono same hon. ⊕ (XOR) iska ulta.\n- Tautology check karne ka shortcut: maan lo formula false hai, aur contradiction dhoondo.\n\n## Logical equivalences\n- p → q ≡ ¬p ∨ q ≡ ¬q → ¬p (contrapositive).\n- Converse q → p aur inverse ¬p → ¬q original ke equivalent nahi, par aapas me equivalent hain.\n- De Morgan: ¬(p ∧ q) ≡ ¬p ∨ ¬q, ¬(p ∨ q) ≡ ¬p ∧ ¬q.\n- p ↔ q ≡ (p → q) ∧ (q → p) ≡ (p ∧ q) ∨ (¬p ∧ ¬q).\n- Absorption: p ∨ (p ∧ q) ≡ p, p ∧ (p ∨ q) ≡ p.\n- (p → q) ∧ (p → r) ≡ p → (q ∧ r); (p → r) ∧ (q → r) ≡ (p ∨ q) → r.\n\n## First-order logic, quantifiers\nDEF: A predicate becomes a proposition when its variables are bound by quantifiers (∀, ∃) or replaced by values.\n- Negation: ¬∀x P(x) ≡ ∃x ¬P(x), ¬∃x P(x) ≡ ∀x ¬P(x).\n- ∀ ∧ pe distribute hota hai: ∀x(P ∧ Q) ≡ ∀xP ∧ ∀xQ. ∃ ∨ pe: ∃x(P ∨ Q) ≡ ∃xP ∨ ∃xQ.\n- Ulta sirf ek taraf: ∀xP ∨ ∀xQ → ∀x(P ∨ Q), aur ∃x(P ∧ Q) → ∃xP ∧ ∃xQ.\n- ∃y∀x R(x, y) → ∀x∃y R(x, y) valid hai, ulta nahi.\n- English → logic: \"All A are B\" = ∀x(A(x) → B(x)). \"Some A are B\" = ∃x(A(x) ∧ B(x)).\nTIP: ∀ ke saath → aur ∃ ke saath ∧. Ulta likhna GATE ka sabse common trap hai.\n\n## Inference\n- Modus ponens: p, p → q ⊢ q. Modus tollens: ¬q, p → q ⊢ ¬p.\n- Hypothetical syllogism: p → q, q → r ⊢ p → r.\n- Disjunctive syllogism: p ∨ q, ¬p ⊢ q. Resolution: p ∨ q, ¬p ∨ r ⊢ q ∨ r.\n- Argument valid hai agar (premises ka AND) → conclusion tautology ho.\n\n## English ke tricky words\n- \"p only if q\" → p → q. \"p if q\" → q → p. \"p if and only if q\" → p ↔ q.\n- \"p unless q\" → ¬q → p ≡ p ∨ q.\n- \"q is necessary for p\" → p → q. \"q is sufficient for p\" → q → p.\n- \"None of the A are B\" → ∀x(A(x) → ¬B(x)) ≡ ¬∃x(A(x) ∧ B(x)).",
+ "body": "## GATE me baar-baar aane wale patterns\n- **Tautology / equivalence check**: kaunsa formula tautology hai, kaunsa equivalent nahi hai.\n- **English → first-order logic**: \"not all\", \"only if\", \"unless\", \"none\".\n- **Quantifier rules**: negation, ∀ / ∃ kis operator pe distribute hote hain, ∀∃ vs ∃∀.\n- **Valid argument / inference**: premises se conclusion follow karta hai ya nahi.\n- **Counting**: truth table rows, satisfying assignments.\n\n## Propositional logic, tautology\nDEF: A tautology is true under every truth assignment, a contradiction is false under every assignment, and a contingency is neither.\nDEF: A formula is satisfiable if at least one assignment makes it true; it is valid if it is a tautology.\n- n variables → truth table me 2^n rows.\n- p → q sirf ek case me false: p = T, q = F. Isliye \"false premise se kuch bhi true\".\n- p ↔ q true jab dono same hon. ⊕ (XOR) iska ulta.\n- Tautology check karne ka shortcut: maan lo formula false hai, aur contradiction dhoondo.\n\n## Logical equivalences\n- p → q ≡ ¬p ∨ q ≡ ¬q → ¬p (contrapositive).\n- Converse q → p aur inverse ¬p → ¬q original ke equivalent nahi, par aapas me equivalent hain.\n- De Morgan: ¬(p ∧ q) ≡ ¬p ∨ ¬q, ¬(p ∨ q) ≡ ¬p ∧ ¬q.\n- p ↔ q ≡ (p → q) ∧ (q → p) ≡ (p ∧ q) ∨ (¬p ∧ ¬q).\n- Absorption: p ∨ (p ∧ q) ≡ p, p ∧ (p ∨ q) ≡ p.\n- (p → q) ∧ (p → r) ≡ p → (q ∧ r); (p → r) ∧ (q → r) ≡ (p ∨ q) → r.\n\n## First-order logic, quantifiers\nDEF: A predicate becomes a proposition when its variables are bound by quantifiers (∀, ∃) or replaced by values.\n- Negation: ¬∀x P(x) ≡ ∃x ¬P(x), ¬∃x P(x) ≡ ∀x ¬P(x).\n- ∀ ∧ pe distribute hota hai: ∀x(P ∧ Q) ≡ ∀xP ∧ ∀xQ. ∃ ∨ pe: ∃x(P ∨ Q) ≡ ∃xP ∨ ∃xQ.\n- Ulta sirf ek taraf: ∀xP ∨ ∀xQ → ∀x(P ∨ Q), aur ∃x(P ∧ Q) → ∃xP ∧ ∃xQ.\n- ∃y∀x R(x, y) → ∀x∃y R(x, y) valid hai, ulta nahi.\n- English → logic: \"All A are B\" = ∀x(A(x) → B(x)). \"Some A are B\" = ∃x(A(x) ∧ B(x)).\nTIP: ∀ ke saath → aur ∃ ke saath ∧. Ulta likhna GATE ka sabse common trap hai.\n\n## Inference\n- Modus ponens: p, p → q ⊢ q. Modus tollens: ¬q, p → q ⊢ ¬p.\n- Hypothetical syllogism: p → q, q → r ⊢ p → r.\n- Disjunctive syllogism: p ∨ q, ¬p ⊢ q. Resolution: p ∨ q, ¬p ∨ r ⊢ q ∨ r.\n- Argument valid hai agar (premises ka AND) → conclusion tautology ho.\n\n## English ke tricky words\n- \"p only if q\" → p → q. \"p if q\" → q → p. \"p if and only if q\" → p ↔ q.\n- \"p unless q\" → ¬q → p ≡ p ∨ q.\n- \"q is necessary for p\" → p → q. \"q is sufficient for p\" → q → p.\n- \"None of the A are B\" → ∀x(A(x) → ¬B(x)) ≡ ¬∃x(A(x) ∧ B(x)).\n\n## Day 2 revision: PYQ solve karne ka tareeka\n- **Equivalence check (2 variables)**: 4 rows ka truth table 30 second me. Har option ka column likho, target se milao.\n- **\"Exactly k true\" type**: har option me ek galat row dhoondho (counter-example). Ek row fail = option out.\n- **Tautology check**: consequent ko false maano, antecedent true banane ki koshish karo. Ban gaya → tautology nahi.\n- **Implied by (P ⊨ X)**: jahan P true hai sirf wahi rows dekho; un sab me X true hona chahiye.\n- **Knights & knaves (truth-teller / liar)**: dono cases (Type 1, Type 2) alag lo; jo conclusion dono me same aaye wahi pakka hai.\n- **Quantifier ke saath free variable W**: ∀x(p(x) → W) ≡ ∃x p(x) → W (∀ ulta ho ke ∃ banta hai kyunki p(x) antecedent me hai). ∃x(p(x) → W) ≡ ∀x p(x) → W.\nTIP: Antecedent me quantifier bahar nikalo toh ∀ ↔ ∃ flip hota hai. Consequent me ya ∧/∨ me same rehta hai.\n",
  "formulas": [
   "p → q ≡ ¬p ∨ q ≡ ¬q → ¬p",
   "p ↔ q ≡ (p ∧ q) ∨ (¬p ∧ ¬q)",
   "¬∀x P(x) ≡ ∃x ¬P(x)",
-  "n variables → 2^n rows, 2^(2^n) distinct Boolean functions"
+  "n variables → 2^n rows, 2^(2^n) distinct Boolean functions",
+  "∀x(p(x) → W) ≡ ∃x p(x) → W (W me x free nahi)",
+  "∃x(p(x) → W) ≡ ∀x p(x) → W",
+  "P ⊨ X ⇔ P → X tautology"
  ],
  "traps": [
   "\"Every student is not smart\" ka matlab ¬∀, na ki ∀¬",
   "Converse ko contrapositive samajhna sabse common galti hai",
   "∃x(A(x) → B(x)) almost hamesha true hota hai: \"some\" ke saath ∧ likho",
   "∀x∃y aur ∃y∀x same nahi hain",
-  "\"p unless q\" ka matlab p ∨ q hai"
+  "\"p unless q\" ka matlab p ∨ q hai",
+  "\"Not all A are B\" = ∃x(A(x) ∧ ¬B(x)), ∀x(A → ¬B) nahi",
+  "\"p only if q\" = p → q (only if ke baad wala consequent)"
  ],
  "files": [
   {
@@ -26,6 +31,11 @@
    "name": "Logic laws cheat sheet",
    "path": "files/dm-logic-cheatsheet.png",
    "kind": "img"
+  },
+  {
+   "name": "Day 2 notes + PYQs (PDF)",
+   "path": "files/day02-lists-stacks-mock1.pdf",
+   "kind": "pdf"
   }
  ],
  "mcqs": [
@@ -52,7 +62,7 @@
    "e": "Negation ∀ ko ∃ bana deta hai aur andar chala jaata hai."
   },
   {
-   "src": "GATE PYQ",
+   "src": "GATE 2015",
    "q": "Inme se kaunsa p ↔ q ke equivalent NAHI hai?",
    "o": [
     "(¬p ∨ q) ∧ (p ∨ ¬q)",
@@ -76,7 +86,7 @@
    "e": "¬∀d(Rainy(d) → Cold(d)) ≡ ∃d ¬(¬Rainy(d) ∨ Cold(d)) ≡ ∃d(Rainy(d) ∧ ¬Cold(d))."
   },
   {
-   "src": "GATE PYQ",
+   "src": "GATE 2014",
    "q": "F: ∀x(∃y R(x, y)), domain non-empty. Inme se kaun F ko logically imply karte hain? I: ∃y(∃x R(x, y)) II: ∃y(∀x R(x, y)) III: ∀y(∃x R(x, y)) IV: ¬∃x(∀y ¬R(x, y))",
    "o": [
     "Sirf IV",
@@ -161,6 +171,99 @@
     2
    ],
    "e": "(p ∨ q) → p false hai jab p = F, q = T. Baaki teeno hamesha true: (p → q) ∨ (q → p) me koi ek hamesha true hoga."
+  },
+  {
+   "src": "GATE 2014",
+   "q": "\"Not all that glitters is gold\" — glitters(x) aur gold(x) predicates hain, domain = saari cheezein. Sahi formula?",
+   "o": [
+    "∀x: glitters(x) ⇒ ¬gold(x)",
+    "∀x: gold(x) ⇒ glitters(x)",
+    "∃x: gold(x) ∧ ¬glitters(x)",
+    "∃x: glitters(x) ∧ ¬gold(x)"
+   ],
+   "a": 3,
+   "e": "¬∀x(glitters(x) → gold(x)) ≡ ∃x(glitters(x) ∧ ¬gold(x)). Option A 'koi bhi chamakne wali cheez sona nahi' — bahut strong hai."
+  },
+  {
+   "src": "GATE 2017",
+   "q": "p = 'It is raining', q = 'It is cold', r = 'It is pleasant'. Statement: 'It is not raining and it is pleasant, and it is not pleasant only if it is raining and it is cold'. Sahi roop?",
+   "o": [
+    "(¬p ∧ r) ∧ (¬r → (p ∧ q))",
+    "(¬p ∧ r) ∧ ((p ∧ q) → ¬r)",
+    "(¬p ∧ r) ∨ ((p ∧ q) → ¬r)",
+    "(¬p ∧ r) ∨ (r → (p ∧ q))"
+   ],
+   "a": 0,
+   "e": "'X only if Y' = X → Y. Yahan X = ¬r, Y = p ∧ q → ¬r → (p ∧ q). Beech ka 'and' → ∧."
+  },
+  {
+   "src": "GATE 2016",
+   "q": "Expressions: (i) false (ii) Q (iii) true (iv) P ∨ Q (v) ¬Q ∨ P. Inme se kitne P ∧ (P ⇒ Q) se logically implied hain? (NAT)",
+   "n": 4,
+   "e": "P ∧ (P → Q) sirf P = Q = true pe true. Us row me Q, true, P ∨ Q, ¬Q ∨ P sab true; false nahi. Answer 4 (truth table se check)."
+  },
+  {
+   "src": "GATE 2008",
+   "q": "P, Q propositions. Kaun se equivalent hain? I. P ∨ ¬Q  II. ¬(¬P ∧ Q)  III. (P ∧ Q) ∨ (P ∧ ¬Q) ∨ (¬P ∧ ¬Q)  IV. (P ∧ Q) ∨ (P ∧ ¬Q) ∨ (¬P ∧ Q)",
+   "o": [
+    "Sirf I aur II",
+    "Sirf I, II aur III",
+    "Sirf I, II aur IV",
+    "I, II, III, IV sab"
+   ],
+   "a": 1,
+   "e": "I = P ∨ ¬Q. II = P ∨ ¬Q (De Morgan). III = minterms (1,1),(1,0),(0,0) → sirf (P=0,Q=1) pe false → P ∨ ¬Q. IV me (0,1) true aur (0,0) false → P ∨ Q, alag."
+  },
+  {
+   "src": "GATE 2021",
+   "q": "S: ((P ∧ Q) → R) → ((P ∧ Q) → (Q → R)). Kya sahi hai? (MSQ)",
+   "o": [
+    "S na tautology hai na contradiction",
+    "S tautology hai",
+    "S contradiction hai",
+    "S ka antecedent uske consequent ke logically equivalent hai"
+   ],
+   "a": [
+    1,
+    3
+   ],
+   "e": "(P ∧ Q) → (Q → R) ≡ (P ∧ Q ∧ Q) → R ≡ (P ∧ Q) → R. Antecedent = consequent, isliye X → X tautology. B aur D sahi (8 rows se verify)."
+  },
+  {
+   "src": "GATE 2021",
+   "q": "S1: (¬p ∧ (p ∨ q)) → q   S2: q → (¬p ∧ (p ∨ q)). Kya sahi hai?",
+   "o": [
+    "S1 aur S2 dono tautology",
+    "S1 tautology hai, S2 nahi",
+    "S1 tautology nahi, S2 hai",
+    "Dono me se koi tautology nahi"
+   ],
+   "a": 1,
+   "e": "S1 = disjunctive syllogism (¬p, p ∨ q ⊢ q) → tautology. S2: p = q = true lo → q true, ¬p false → S2 false."
+  },
+  {
+   "src": "GATE 2020",
+   "q": "Kaunsa predicate formula logically valid NAHI hai? (W me x free nahi hai)",
+   "o": [
+    "∀x(p(x) ∨ W) ≡ ∀x p(x) ∨ W",
+    "∃x(p(x) ∧ W) ≡ ∃x p(x) ∧ W",
+    "∀x(p(x) → W) ≡ ∀x p(x) → W",
+    "∃x(p(x) → W) ≡ ∀x p(x) → W"
+   ],
+   "a": 2,
+   "e": "∀x(p(x) → W) ≡ ∀x(¬p(x) ∨ W) ≡ (∀x ¬p(x)) ∨ W ≡ ¬∃x p(x) ∨ W ≡ ∃x p(x) → W. Right side ∀ wala galat hai. Baaki teen sahi."
+  },
+  {
+   "src": "GATE 2015",
+   "q": "Kamre me Type 1 (hamesha sach) aur Type 2 (hamesha jhooth) log hain. Ek aadmi coin uchhaal ke result chhupata hai aur kehta hai: 'Result head hai if and only if main sach bol raha hoon.' Kya sahi hai?",
+   "o": [
+    "Result head hai",
+    "Result tail hai",
+    "Agar wo Type 2 hai toh result tail hai",
+    "Agar wo Type 1 hai toh result tail hai"
+   ],
+   "a": 0,
+   "e": "Type 1: statement sach, 'sach bol raha' true → head true. Type 2: statement jhooth; 'sach bol raha' false hai, toh H ↔ F jhooth hona chahiye → H ↔ F false → H true. Dono case me head."
   }
  ]
 }
