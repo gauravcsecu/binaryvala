@@ -1,0 +1,123 @@
+{
+ "topic": "dm-logic",
+ "v": 2,
+ "title": "Logic",
+ "body": "## Propositional logic, tautology\nDEF: A tautology is true under every truth assignment, a contradiction is false under every assignment, and a contingency is neither.\nDEF: A formula is satisfiable if at least one assignment makes it true; it is valid if it is a tautology.\n- n variables → truth table me 2^n rows.\n- p → q sirf ek case me false: p = T, q = F. Isliye \"false premise se kuch bhi true\".\n- p ↔ q true jab dono same hon. ⊕ (XOR) iska ulta.\n- Tautology check karne ka shortcut: maan lo formula false hai, aur contradiction dhoondo.\n\n## Logical equivalences\n- p → q ≡ ¬p ∨ q ≡ ¬q → ¬p (contrapositive).\n- Converse q → p aur inverse ¬p → ¬q original ke equivalent nahi, par aapas me equivalent hain.\n- De Morgan: ¬(p ∧ q) ≡ ¬p ∨ ¬q, ¬(p ∨ q) ≡ ¬p ∧ ¬q.\n- p ↔ q ≡ (p → q) ∧ (q → p) ≡ (p ∧ q) ∨ (¬p ∧ ¬q).\n- Absorption: p ∨ (p ∧ q) ≡ p, p ∧ (p ∨ q) ≡ p.\n- (p → q) ∧ (p → r) ≡ p → (q ∧ r); (p → r) ∧ (q → r) ≡ (p ∨ q) → r.\n\n## First-order logic, quantifiers\nDEF: A predicate becomes a proposition when its variables are bound by quantifiers (∀, ∃) or replaced by values.\n- Negation: ¬∀x P(x) ≡ ∃x ¬P(x), ¬∃x P(x) ≡ ∀x ¬P(x).\n- ∀ ∧ pe distribute hota hai: ∀x(P ∧ Q) ≡ ∀xP ∧ ∀xQ. ∃ ∨ pe: ∃x(P ∨ Q) ≡ ∃xP ∨ ∃xQ.\n- Ulta sirf ek taraf: ∀xP ∨ ∀xQ → ∀x(P ∨ Q), aur ∃x(P ∧ Q) → ∃xP ∧ ∃xQ.\n- ∃y∀x R(x, y) → ∀x∃y R(x, y) valid hai, ulta nahi.\n- English → logic: \"All A are B\" = ∀x(A(x) → B(x)). \"Some A are B\" = ∃x(A(x) ∧ B(x)).\nTIP: ∀ ke saath → aur ∃ ke saath ∧. Ulta likhna GATE ka sabse common trap hai.\n\n## Inference\n- Modus ponens: p, p → q ⊢ q. Modus tollens: ¬q, p → q ⊢ ¬p.\n- Hypothetical syllogism: p → q, q → r ⊢ p → r.\n- Disjunctive syllogism: p ∨ q, ¬p ⊢ q. Resolution: p ∨ q, ¬p ∨ r ⊢ q ∨ r.\n- Argument valid hai agar (premises ka AND) → conclusion tautology ho.",
+ "formulas": [
+  "p → q ≡ ¬p ∨ q ≡ ¬q → ¬p",
+  "p ↔ q ≡ (p ∧ q) ∨ (¬p ∧ ¬q)",
+  "¬∀x P(x) ≡ ∃x ¬P(x)",
+  "n variables → 2^n rows, 2^(2^n) distinct Boolean functions"
+ ],
+ "traps": [
+  "\"Every student is not smart\" ka matlab ¬∀, na ki ∀¬",
+  "Converse ko contrapositive samajhna sabse common galti hai",
+  "∃x(A(x) → B(x)) almost hamesha true hota hai: \"some\" ke saath ∧ likho",
+  "∀x∃y aur ∃y∀x same nahi hain"
+ ],
+ "files": [
+  {
+   "name": "Day 1 notes + PYQs (PDF)",
+   "path": "files/day01-c-logic.pdf",
+   "kind": "pdf"
+  },
+  {
+   "name": "Logic laws cheat sheet",
+   "path": "files/dm-logic-cheatsheet.png",
+   "kind": "img"
+  }
+ ],
+ "mcqs": [
+  {
+   "q": "p → q kiske equivalent hai?",
+   "o": [
+    "q → p",
+    "¬p → ¬q",
+    "¬q → ¬p",
+    "p ∧ ¬q"
+   ],
+   "a": 2,
+   "e": "Contrapositive ¬q → ¬p hamesha p → q ke equivalent hota hai."
+  },
+  {
+   "q": "¬∀x P(x) kiske equivalent hai?",
+   "o": [
+    "∀x ¬P(x)",
+    "∃x ¬P(x)",
+    "¬∃x P(x)",
+    "∃x P(x)"
+   ],
+   "a": 1,
+   "e": "Negation ∀ ko ∃ bana deta hai aur andar chala jaata hai."
+  },
+  {
+   "src": "GATE PYQ",
+   "q": "Inme se kaunsa p ↔ q ke equivalent NAHI hai?",
+   "o": [
+    "(¬p ∨ q) ∧ (p ∨ ¬q)",
+    "(¬p ∨ q) ∧ (q → p)",
+    "(¬p ∧ q) ∨ (p ∧ ¬q)",
+    "(¬p ∧ ¬q) ∨ (p ∧ q)"
+   ],
+   "a": 2,
+   "e": "(¬p ∧ q) ∨ (p ∧ ¬q) tab true hai jab p aur q alag hon, yaani ye XOR hai, p ↔ q ka ulta. Baaki teeno (p → q) ∧ (q → p) ke roop hain."
+  },
+  {
+   "src": "GATE PYQ",
+   "q": "\"Not all rainy days are cold\" ka sahi first-order roop?",
+   "o": [
+    "∀d (Rainy(d) ∧ ¬Cold(d))",
+    "∀d (¬Rainy(d) → Cold(d))",
+    "∃d (¬Rainy(d) → Cold(d))",
+    "∃d (Rainy(d) ∧ ¬Cold(d))"
+   ],
+   "a": 3,
+   "e": "¬∀d(Rainy(d) → Cold(d)) ≡ ∃d ¬(¬Rainy(d) ∨ Cold(d)) ≡ ∃d(Rainy(d) ∧ ¬Cold(d))."
+  },
+  {
+   "src": "GATE PYQ",
+   "q": "F: ∀x(∃y R(x, y)), domain non-empty. Inme se kaun F ko logically imply karte hain? I: ∃y(∃x R(x, y)) II: ∃y(∀x R(x, y)) III: ∀y(∃x R(x, y)) IV: ¬∃x(∀y ¬R(x, y))",
+   "o": [
+    "Sirf IV",
+    "I aur IV",
+    "Sirf II",
+    "II aur IV"
+   ],
+   "a": 3,
+   "e": "IV = ∀x ¬∀y ¬R = ∀x∃y R, yaani F hi hai. II: ek hi y sab x ke liye kaam karta hai, toh har x ke liye koi y hai, isliye F follow karta hai. I aur III F ko imply nahi karte."
+  },
+  {
+   "q": "Variables p, q, r, s ke truth table me (p ∧ q) → r kitni rows me false hai?",
+   "o": [
+    "1",
+    "2",
+    "4",
+    "8"
+   ],
+   "a": 1,
+   "e": "False tabhi jab p = T, q = T, r = F. s kuch bhi ho sakta hai, isliye 2 rows."
+  },
+  {
+   "q": "Inme se kaunsa tautology hai?",
+   "o": [
+    "(p → q) → (q → p)",
+    "(p ∧ (p → q)) → q",
+    "(p ∨ q) → (p ∧ q)",
+    "(p → q) → p"
+   ],
+   "a": 1,
+   "e": "(p ∧ (p → q)) → q modus ponens hai, hamesha true. Baaki sab me koi na koi false case hai."
+  },
+  {
+   "q": "Premises: p → q, ¬q. Valid conclusion kya hai?",
+   "o": [
+    "p",
+    "¬p",
+    "q",
+    "Kuch nahi"
+   ],
+   "a": 1,
+   "e": "Ye modus tollens hai: p → q aur ¬q se ¬p."
+  }
+ ]
+}

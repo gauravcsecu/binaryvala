@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Binary Vala</title>
+<meta name="claude:search" content="A minimal study app for GATE CSE revision with a sidebar tree of subjects and topics. Each topic has notes, a subtopic checklist, MCQ practice, attached PDFs and infographics, and a mistake log, with overview progress, a daily plan and a test tracker. Light, clean layout like a notes app or course dashboard.">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#fff;--side:#fafafb;--soft:#f4f5f7;--line:#ebecf0;--ink:#0b0f19;--mute:#646b7a;--acc:#0b0f19;--accs:#fff6d9;--y:#f2b705;--weak:#e0115f;--weaks:#fdeef3;--good:#11905c;--goods:#e9f7f0;--ok:#b87400;--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.15;font-weight:700;letter-spacing:-.02em}
+h1{font-size:28px}h2{font-size:20px}h3{font-size:15px;font-weight:600;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+a{color:inherit;text-decoration:none}
+code{font:500 13px ui-monospace,SFMono-Regular,monospace;background:var(--soft);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.mute{color:var(--mute)}.sm{font-size:13px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+aside{position:fixed;inset:0 auto 0 0;width:288px;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:30;transition:transform .35s var(--e)}
+.logo{display:flex;align-items:center;gap:10px;padding:18px 18px 12px}
+.logo b{font-size:16px;letter-spacing:-.02em}.logo span{display:block;font-size:12px;color:var(--mute);font-weight:500}
+.find{margin:4px 14px 8px;display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 10px;transition:border-color .2s}
+.find:focus-within{border-color:var(--y)}
+.find input{border:0;outline:0;background:none;min-height:38px;flex:1;font-size:16px}
+.scrollside{overflow-y:auto;flex:1;padding:4px 10px 16px}
+.nav{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;font-weight:500;color:#2c3240;transition:background .2s}
+.nav:hover{background:var(--soft)}.nav.on{background:var(--accs);color:var(--acc)}
+.nav svg{width:18px;height:18px;flex:none}
+.grp{margin:16px 10px 6px;font-size:12px;font-weight:600;color:var(--mute);display:flex;justify-content:space-between}
+.sub{border-radius:9px}
+.srow{display:flex;align-items:center;gap:6px;padding:7px 6px 7px 4px;border-radius:9px;transition:background .2s}
+.srow:hover{background:var(--soft)}.srow.on{background:var(--accs)}
+.chev{border:0;background:none;width:24px;height:24px;border-radius:6px;display:grid;place-items:center;flex:none;padding:0;color:var(--mute)}
+.chev svg{transition:transform .3s var(--e)}.sub.open>.srow .chev svg{transform:rotate(90deg)}
+.srow a{flex:1;font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow em{font-style:normal;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.kids{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s var(--e)}
+.sub.open>.kids{grid-template-rows:1fr}.kids>div{overflow:hidden}
+.trow{display:flex;align-items:center;gap:9px;padding:6px 8px 6px 34px;border-radius:8px;font-size:13.5px;color:#2c3240;transition:background .2s}
+.trow:hover{background:var(--soft)}.trow.on{background:var(--accs);color:var(--acc);font-weight:500}
+.trow span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st{width:8px;height:8px;border-radius:50%;flex:none;background:var(--line);transition:background .3s}
+.st.p{background:linear-gradient(90deg,var(--y) 50%,var(--line) 50%)}.st.d{background:var(--good)}.st.w{background:var(--weak)}
+.foot{border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.scrim{position:fixed;inset:0;background:#0b0f1933;opacity:0;pointer-events:none;transition:opacity .3s;z-index:25}
+.mbar{display:none}
+main{margin-left:288px;min-height:100vh}
+.page{max-width:920px;margin:0 auto;padding:36px 32px 80px;animation:in .45s var(--e)}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+@media(max-width:900px){
+ aside{transform:translateX(-100%)}body.dr aside{transform:none;box-shadow:0 0 40px #0b0f1922}body.dr .scrim{opacity:1;pointer-events:auto}
+ main{margin-left:0}.page{padding:20px 16px 80px}
+ .mbar{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20;background:#ffffffe8;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 12px 8px}
+ .mbar b{flex:1;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+.ib{border:0;background:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center}.ib:hover{background:var(--soft)}
+</style>
+<aside id="side">
+ <div class="logo">
+  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAIAAABt+uBvAAAXM0lEQVR4XrVcC5AU1bk+p0/3vGdnd5Yli6gsS6QUxZsQvSKVB7W5JavoRQPx6t5ASmMpd7EsBHkkERQT4CImUYNlNLcwKbwaKFhBxUIuNxgoH1xCUZaAQJTXrsCy7MzuPLunH+fW6TPbOzvdffrM7PrV+tienu5zvvP93/+fvxtgNBoFHIAQup1V3UcjCIwx42pun7K/ZUHkGagbBZUe/5pgDcNxzhDCio6XwZsgRxYcDwLgetwRbhexg3O16QXtJzOOe17ZgyB+dnhmy3MOD5XsWVVEh9vJXCHGyY7ntD1PqBTsmKJwnLknHXa4Ksg+K06+LDieP7LwZMrRgOwHGcQ5EMRJhONppavHD8alPD2CoRe2lBytyn7Q26QdrXc4Js2gw46yk6tzHzqFsu9yiqucIJ7I4pRYGSrixQ2eMeXmPo7HeTgaQpAnO1UIx+0rw4QnU5y5zJOjQYKqY2f4TsS4AkXVYeUYWfaDbpUkRZGgkWWHPWf2p2wbciOLkYY8NcJ2KELQCLIzfEGxwY4sRljZlVhGnJuLC183O3AAwzQdu+VTOCqOM42UneZIhcDONY7fGc7BEQeDJna0UnhyxKqDPMXleA/GwVI4LjIDVVg1j/t4evYQBbEHza9bthO5rTkbPKFa9YoyBjxIkKfYqlCsBZ7pcYJ9qao5clN3kSBPdjxvXKllDh/8d3Q8kz1l61OuzSoPOzz6qu6cKtzHrUT0jGL7vYiC7PN305ujAXN6U9k1+Z2IJzx5xuC5zGWg51eT5tn0MRjnmSoDnu7jSUGlJ0AIhxSKbCnxVA38vjAcMNRXKQWek6qgDmK7Gls4bnR4Lgljs0q/y9P38txVMFBlmvdcKMut3NxhpDyIx308ZcJYe5aCPL3GgicLpavNzkpsD6KfVtcbZLc13ODc7mAw6rka9ASEEABANaFpGjkIoIAESZJ8Pp8gCIYJFh/u4Oy6sxlhx531Ka+C2GIp/RQhpKpqKpWCEMbj8XHjxjU0NAQCAYxxf3//V1991d3drShKMBgMhUIYY8Mw3JyIoTVHA3JvWYCBbf+QSgdjoHutEYzFYsPRS+l3EUKapqVSqcbGxttuu+3222+fMmXKmDFjAoGAxWBPT8+RI0c++OCD999//+jRIwiJkUiESowBBlP2j0qPCALABpZVqGqEDhKeZoRC838AAGG/UdoyKbsaObMighhUIoT6+/vr6uoefPDBhx56qKmpyZqwddfSryuK8u677/7ud7/9+98P1dXVQQh5Is6RKfus6K2RALIykcw1V2hXNuh+ifAiioShggZFROTz4VFRLgyOy5sgBgVuH9HjfX19d9555+rVq6+77joAgK7r1IzKshWNKTJ606Ty+fzq1as3bNggiqLf76ff8gRbNdTGIQT9OXjTNYWF9+S+d4MaixDNCBCIiGhH1UAgCNa87l+3JSyiIdcrzwC1tbWlA6qUIEEQNE3L5/OrVq1asmQJAEDTNMGEZ9QYhkFpeu+999rb2/v6+njCjcIjsiBI58HPZmRXzc3V1YC8AgyDBhf5MTCIhcCGHb5Fr0ZrQjTmBgdbAUGlZDkSR9kBALz88sv33nsvlQZ1Sgp6WyoiR8owxrqui6J47Nixtra2M2fORCKRUh1V4T5IAH1Z+OBt2ZcezWZloOkAIUBEbhqPpoNIEHzyOfrXp2owhsSkCGtD3jAq/XWIgiqSD3UNTdM2b948Y8YMKhyMMRWFHTS4BMGhC65pmiiKp06dam1tTSQSfr/f7kc87mOSgOUCHN+o7l6bDPmJWCwPpsYsQJCVwcwnY0fPiuEAplmMQVDFab7UWXK53GuvvTZjxoxCoYAQohpRVfXEiRMnT548d+6coijhcPjqq6+ePHny+PHjKXeUplIGRVHUNK25uXnjxo133303TfzVVoNAM/CSH2dGxUA6R7IYlQ6FYYBwCKz4U/Dwl1J91FAHHM9+OwuuCmLHlyiKPT0969evf/zxxxVF8fv9AIDjx49v2rRpz549p06dymazlk8jhOrq6m6++ea2trbZs2cLgqDrul1oVEcbN2589NFH6+vr3XI/w32QAPqzcMZ38m8uTykaYcdSDTaDKxoCH3yKfvRMrSSWR5abiAYJ4o8vSZJ6e3vvv//+P//5z5Sd8+fPr1+//s0330wmk8Fg0O/3I4Ss/IUx1jQtl8vpun7rrVPXrXv2pptuYnA0f/78TZs2UY44I4sULJAIRET47acT35qg55QiQRAWvZmydffTNR997osGSXCVXnzECEIIybI8bty4ffv20Rpq69atS5cu7erqqq2tlSTJ2kOUaZCmtv7+VCDgf/7559va2uwcUWvPZDItLS2nT58OBoPUjBiqsZIaQiCZhot+lF79YK4/A8SSIDZMC46Gwcs7fAv/UFMbcbAeN4KckzE7vhRFWbt2La0PVq5cOXfu3GQy2dDQQJOaY71HHVrTtJqaqCAIDz/88CuvvEIr77IiA2NcU1Pz3HPPleYyz66IIEBZgddcoc2fmZcVgGz9FQmBsxfgS++EA6ZzW+l10GtcXuP1qFbKIIpiX1/frFmzZs6cmclk2tra1qxZE4vF/H5/WTi4BSxVTW1t7InFi19//XVRFMuKQ4SQruvTp0//6U9/mkgkRFL5FjNDGZWlvwoQKCpYcFfmqm/ggjqYuejewsDAL4EXtge/OC8GfYzKwQHOHuSoIGr1EMJPPvmkoaHhxz+e89e/7h09erSqquwtvp0supuXZXnr1q0tLS1lsUY1mEgkpk+f3t3dXZr1HQNBMLcU325WdjydpIVykVPzP7oBQgFw4HN011N1yNSDm/U4X9xxfRyBEEokEo899tiECRPmzBnCTmk1iBASRRERkKJHGNxJDwqBZnqE0COPPNLZ2YkQKg1MWk+NGjVq7dq1siwz4n3AgUj589jdmViE0AHNTnvxviZJhgGe3RKWC5ASVBGKCvJMYRDCQqHQ2Nh49OjRBQsW/PGPfxwzZoyqqrREhhBqmkZbP4ZBqjOzfhYEQUQikkRBEglTdJNkrTAN2B/+8Idbt24lzw+G1pBUVnPnzt2+fXttba1beS1AnM7BWbfm/uvxlKIWM5e5YEX5REPgtfd97b+PxcLeZaFdXB4EWcSJotjd3b158+ZkMjl//vzGxka6kyoUCplMBkLSFRgzZsyoUfV1tTU1Eb8o6IV8orf3cqIv05vM9/QZOQVKIgz6sIiIKWBS4xbrqRUrVvz85z+3BxqE8NSpUy0tLYqiIDS4pxzcxABSFob8xttP9V43zsgrRDikNWduuwwMfBJJbbf9ou7cJRSQMLVnRt1sJ4jrwaEgCKlU6rvf/a4gCIsXL25oaKAVczKZbGxsnDlzZmtr65QpU6666qpQKARAHyicBuplkL9g9B7I9hxK9Jw7fV49dFzb/5nw9y/8fRkU9GO/aZaapsXj8d/85jctLS233HJLKUe0npwwYcLy5cufeOIJx9JREEAmKyy8O3XjBCOVNetmk3pTj0DXQcAPXvlL4GSXGI8aGlenoBwOCrLHPIRQluX29vadO3d2dXYGQ8Hey4nxzeMfeOCB++67r7T1AwDW5UtGvtOQu3D2OMiegPJJkD8tGhcQArIMjp1D2z8Kbtkf+qrXFwkaItl7CLlcbuLEibt37w6Hw6XtEVocYIzvuOOOgwcPWvtYus4CBPkCnHhF4Z1neiPBovtYoJvST78U7nwqrmq0WhywLPetqV1B3q5F3WfcuHEHDhzo7OwUJSmdTi98fOH+/fuXL1/e1NRkGIau63QmZNxiUEAiAhqCGhQEDJCm41we9KeBZoDJ4/Vn5mXee6Znyey+kM/IyRACPRqNfvbZZ2vXrqXZzZokXSpRFJ9++unS0CguoVk6L7wn3RAj/Z0h2QCaCjLAms3hvqxQmto8nySXwZsgjLEkSZcvXz527JhhGMFg8M03//Lss8+OHj2a1j40Hw1YLAQAQegDEGIgYiBg6IeCCCHpOQAM5AJI5cDYBrzyJ5ltT/ZMuy7fl0XYIIH26quvfvzxx7QOskZJf502bdq8efNKyyIkgHQOTr8xP+vWQjpvWs9AF5VQbm67tu6Tdh0M1oSK3lwdvAmiMAwjk8k0NTXt2rXrrrvuotSIokiLI13XNU3TdZ3sFCDCEBoYGtBv6Lqhq4ZegKZxkoU117agkq325PH6a4sSs6el+7IkAWOMf/nLXyqK4vi84cknn2xqarKyvm6AcMBYdm/aJxE6aFuHlECQeLMkgu4EfG5rhIQw6w+TeYOLIIRQNpu94YYbdu3adf3119NtN9U8bU1YtQ/J7SiAQo2+6OhA0AjVCOEw9ouKYQwW+IQjk6+sDEJBsGFB/79PTyUzuDYWPXDgwAsvvFAWaPTXhoaGFStWZLNZolcBp3Jw/h3pqdfqWZmwM2jApkkH/eCV9wLHOn3BQDFzVQ1vkxYEoVAoxGKxv/3tb01NTRY7FpLJ5MGDBw8fPnzixImenh5qIn5Rq4+q3xwLr72ib+Lo8+PruwM+rBSIduCAQZBWHq3oAJj/+9qdB6M1YUNR9N2737/xxhvL2ka6rguCMGfOnP/ds1sK1F07NrvtyQTdWJG6wTAva8on4AMnu+CdK+vTeQGRkrM8tVdk0lwEpdPpt956q7W1VVVVSZIAAOl0OpfL9fT0vPHGGx0dHV1dXaqqUjMqPrEC0MACxlCSpHiN9K1m+V++nb/jZrl5LM7LxFORUJyVjoFfBL0p+JP19Z93hfVC6ttTbnrnnXdEUSwtHSlfJ0+e+MH0FlXVX1+S+N5kNSsDn0gURD2I9g99Inj4+WjHR6FIwLAee7ltLzx3Hh4EiaLY29vb3t7+4osv0iIln8+fPXtWUZQzZ878+te//vTTTyORSCAQGDAO0wYG/yHQdJxXoG6Apm/o9/0g+7MZuYZaLBfIeXRnACAIB8CHR9BPnmsAgv9yz6Vf/epXixcvLisd6a+/3/CHxP/9x6NzUF7RJZFs3EUEBLPrbBggGgQdH0oPPV8X8AFS0jul9uEqyEqENMGPHTv2ww8/jMfjuq73mAgGg6dOnWpvb+/u7o5Go/ZnNWUbF7ITMZt7BQ1mZOGfxsu/fbhvcpOu6cWHMCaJIBYGz24JrdkSrw0bmo737NkzadKkoYFGu9qoc8/tcteuYESCWEWIXIR0fyAMSKA/i+9cGf/HeSnow/pIEMQyaerNixYtisfj+Xz+3LlziUSirq4OG8aiRYsuXrwYjUZpOmN3EEjDwSBiEREeVWMcOxd45MW6z04Likp4MWtFQl86B37WmrtlYk5WRVnOLV26tJgWB+s68joTxnj01I0yGpNNq6ohqZqgaoKGka7hgIRf3BH97IxkdeMpGMNjhB5FkSD7JQSBFLiTJk1qa2srFAo9PT0Qwmg0GovFVj711MmTJ2tqavjbxgMDBaqGa8PG6Yv+nQeDEIJEBmTzhD6aiUJ+sGROShTUaDS2d+/elzZsKCuLAHnzHfsjY5pb39X9Tbl+tVAwNNXIpXSfP7D7dOur7wUGNqXDS+8DcFWQIAjZbHbu3LnhcDiRSPh8vkAgMHr06J07d3Z0dMTjcdoG4oGNfbLbv9SH/BIRTkYmpWNeIVfKyGDqddpd/5xNpvW6uprVa9YcPny4rKkGoYCxEW6YMvFHB2pu/AUI36D5xvmuvKd/3OuLXuxX1YIgQOYfpOfC4H7YerLq2Hb56KOPmpub0+m0JEmCQF5eaW1tPXToEN0WsTuzlj9anm3WTWQDJUD86mOJGd8p9GWKAUiztU8CAQkcPYva1o3SsZTPZb95zTW7du2qra2lJfvg5LBhqgkYhm5oiugL/dv9D7z91n/H6xuorivqitkj0fq683MxQRAymczUqVObm5tlWTb36CAQCGzbtm3v3r2BQODy5ct0ECyOBASBYO45TAsVRFEUwwHwrWbl8XvSt9+sZvJkt61pQCMZqFjsGQb45hX6pKvVT46jWE3kyJEjCxYseOONN+izgEGOzFjTNRUKkugLLVq0cPu2TaMavsFmpwo4E0Tz17Rp0yRJUhSFbilo+TNv3rxwOKwoJCSsh4XW5oBSRnoyAhCwjPWsgBUR5n1IrvWnmuq7m0clrr1KjQZBViGlEK0SoQGgDqD5uoWmk0qvJmQYmDTh4vH49u3bly1btm7dOvrgn273aWYQRR8AYNmypS+99HL9KLI3rIgCT4cm2i99ecGSA0IolUpt2bJl1qxZhUJBkiTP5wpOuAS0S0C5CPJfgvxpkDoE+g4ZclJWi+UPeZKFiwlON8iWilZ6eQXc95+jvrwg+SUyBYRQMpmcM2fOqlWrhrZWwJkzZ5YtW7Zjxw5ahTAixTGdMQhihRjtn8Ziseuvvx4A8pjQYsfqaXgC61msJHEhjQs5nMsYuayRFXChHmoyxHlSRpv7DNI/FsiPiIEuAEUDtWGw84D/H19JIX9xG6Xrel1d3bZt2/bv3z979uzvf//7jY2NFy9e3LdvX0dHx4ULF0rZGRGUEuegIKs+PHjwYDQaLTMabmCs9OBCD1Z7jexJnPsC574w8mex3Gko3bQlaiq4+OBc04mIasPg48/RQ8/HL6dESRyS/eiWMJPJIIR8Pl+hUNB1PRwO+3w+t3Y1o2JmuHjZR0M8qOggpgFdeeWVoVCIxjw3KUOAgR9jCZMWCDJAAMMo+RFqDJyAwCwRBtqjkghiAbKPffsT3y/+FLvUL1r9Y2u49C2ZeDxOey/BYJC+puXGzkjBuSdtGEYkEnF7kYUXKAb8GOgyUK4EigTyAqlzchkgRUAhWVQOBJoKLvWBXcelzftC/3M4CAEISIObzFLQxhM9Yvdjfr3w19akn2mPIIyxz+f7qquro6OjdIkcMzodFv237UUpDLAm6FlspKHWB7VerChYEYESAzrUNbk/bXT1Cp93Sic6pTOXkGHASJBcx/PNU3vdz2aHDfvVSuH8EieEUFXVXC7HeF7m2NwtI5FmfPMZlfneFETmnw5B5hFoPvwhbWu/CMgblrAaajhfbShTotuvdqJd33K1XppjP9hkMzhA4sALuIOv4hYfLdKB0sdk1a1zFWriye4UpNSyF8Q06EoDnm9LUYTd1N1tvhiYDGrY+vdkxw4GO2WgZ1b8Cl6ZZzlaWBkjlkM5EsGmoCLuPPmqlG7XdscwM4Jjh4g9uIrAeX32HTnnyPVUwxOOQ3Fcz2HS5EaNp3Y8/5IUNwwSxMmo5V6OEct5sOxFak8wzudfm9K78E+2Ag+qwn1KS6SRNSCGIjzVVJGKh4QYm1f2iyNuyrKOVzQsNhhd8CrYYc964MHaANhnc3LkxoVne98TbGo82bGDvWykjcnQKqfdcLpA6RpU5EGDZ7tXk5xjqGj5XeugKvobjl9hlz9u7FcKhlp5MgbDuSmcH/vwMO15ztfhPmXzGQ477PFbn7qmeR767ff4+tyHnxoeJ2JbTylcC0We2/DspO0T4x+cfZHYNu84Zp6JMNTk0FEsdVP7rsq+83TcjrHfdHPkqPTKlZLIadI8K1p2qXIFMbhk2Krb+CqaJ0+2ssNNU5yUec63vA7irHQqGmhFNPGDQc1IsePcD3LrENkzomO4OQZX6Yjd20NcqLQaciv0PLUzpA7ybOu4VTqOs2VXQJWSxWDEvmaO0vY8yDBy1mbVc3dq1xqPynhmVREq1RQn4xSDBDkuOydHjJzFVtNwwJ4noyLzXKHS73q3O+wcMVzGzV8qDSsGPNefkxpObyoniNNr3PZrPHqplCxPRjwVwVP+UNjv5aAgfo7cIouHJrcBVYdKw42zDnD4W/AY4+a/qHUR9rhHBJ6bD0aG4pGeqwfxdzA4k/owy58yeFLP70TsjphHmnfzY/4S0ULZiCvly5MRtxuxj3tetuIsVhqDVdDEHu4wUZFq2MKx4Nru4IlPxoA8V2ZkUVEbn+Gzdvw/Y0b/vzl6r7QAAAAASUVORK5CYII=" width="36" height="36" alt="Binary Vala logo" style="border-radius:10px">
+  <div><b>Binary<span style="display:inline;color:#d99a00;font-size:16px">Vala</span></b><span>GATE CSE 2027</span></div>
+ </div>
+ <label class="find"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#646b7a" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search notes, galtiyan…" autocomplete="off"></label>
+ <div class="scrollside" id="sideScroll"></div>
+ <div class="foot"><button class="nav" id="bk" style="border:0;background:none;width:100%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Backup<span class="mute sm" id="sync" style="margin-left:auto"></span></button></div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<div class="mbar"><button class="ib" id="menu" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><b id="mtitle">Binary Vala</b><svg class="ring" width="30" height="30" viewBox="0 0 30 30" id="mring"></svg></div>
+
+<style>
+.crumb{font-size:13px;color:var(--mute);display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.crumb a:hover{color:var(--acc)}
+.card{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--bg)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.top2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px}
+@media(max-width:760px){.top2{grid-template-columns:minmax(0,1fr)}}
+.hero{display:flex;gap:20px;align-items:center;padding:20px;border-radius:18px;background:var(--soft)}
+.ring circle{fill:none;stroke-width:8}.ring .bgc{stroke:#e3e5ea}.ring .fg{stroke:var(--y);stroke-linecap:round;transition:stroke-dashoffset 1.1s var(--e)}
+.ring text{font:700 20px Inter;fill:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;flex:1}
+.stats b{display:block;font-size:20px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.2}.stats span{font-size:12.5px;color:var(--mute)}
+.pc{padding:18px 20px;border-radius:18px;border:1px solid var(--line);display:flex;flex-direction:column}
+.pc header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.delta{font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.delta.up{background:var(--goods);color:var(--good)}.delta.dn{background:var(--weaks);color:var(--weak)}.delta.eq{background:var(--soft);color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:5px;align-items:end;height:96px;margin-top:14px}
+.cols div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.cols i{display:block;width:100%;max-width:18px;height:0;min-height:3px;border-radius:5px 5px 2px 2px;background:#e6e8ee;transition:height .9s var(--e)}
+.cols .t i{background:var(--y)}.cols .k i{background:#cfd3dc}
+.cols span{font-size:10.5px;color:var(--mute);font-variant-numeric:tabular-nums}.cols .t span{color:var(--ink);font-weight:700}
+.pcf{display:flex;gap:16px;margin-top:12px;font-size:12.5px;color:var(--mute);flex-wrap:wrap}.pcf b{color:var(--ink)}
+.bar{height:6px;border-radius:99px;background:#eceef2;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--y);border-radius:99px;transition:width 1s var(--e)}
+.sc{display:block;transition:transform .25s var(--e),border-color .25s,box-shadow .25s}
+.sc:hover{transform:translateY(-2px);border-color:#d9dce4;box-shadow:0 10px 30px -18px #0b0f1940}
+.sc header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.sc header em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:4px 10px;border-radius:99px;background:var(--soft);color:#2c3240;transition:background .2s,color .2s}
+.chip:hover{background:var(--accs);color:var(--acc)}
+.chip.d{background:var(--goods);color:var(--good)}.chip.w{background:var(--weaks);color:var(--weak)}
+.sec{margin-top:32px}.sec>h2{margin-bottom:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:9px 16px;min-height:40px;font-weight:600;background:var(--ink);color:#fff;transition:transform .15s,background .2s}
+.btn:active{transform:scale(.97)}.btn.g{background:var(--soft);color:var(--ink)}.btn.a{background:var(--acc)}
+</style>
+<main><div id="view"></div></main>
+
+<style>
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:24px;position:relative;overflow-x:auto}
+.tabs button{border:0;background:none;padding:10px 12px;font-weight:500;color:var(--mute);white-space:nowrap;transition:color .2s}
+.tabs button.on{color:var(--ink)}
+.tabs i{position:absolute;bottom:-1px;height:2px;background:var(--ink);border-radius:2px;transition:left .35s var(--e),width .35s var(--e)}
+.pane{animation:in .35s var(--e);padding-top:20px}
+.subs{display:grid;gap:6px;margin-top:18px}
+.ck{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:none;text-align:left;width:100%;transition:border-color .2s,background .2s}
+.ck:hover{border-color:#d9dce4}.ck.on{background:var(--goods);border-color:transparent}
+.box{width:20px;height:20px;border-radius:6px;border:1.5px solid #c9cdd6;flex:none;display:grid;place-items:center;transition:all .25s var(--e)}
+.ck.on .box{background:var(--good);border-color:var(--good);animation:pop .35s var(--e)}
+.ck.on .box::after{content:"";width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+@keyframes pop{50%{transform:scale(1.25)}}
+.seg{display:inline-flex;background:var(--soft);border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:none;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:500;color:var(--mute);transition:all .25s}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px #0b0f1922}
+.seg button.on.w{color:var(--weak)}.seg button.on.s{color:var(--good)}
+.note{max-width:68ch}.note h2{font-size:17px;margin:28px 0 8px}.note h2:first-child{margin-top:0}
+.note ul{padding-left:20px;margin:8px 0}.note li{margin:5px 0}.note p{margin:10px 0}
+.def{border-left:2px solid var(--y);background:var(--accs);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0}
+.tip{background:var(--soft);padding:10px 14px;border-radius:10px;margin:14px 0}
+.fx{font:500 13.5px ui-monospace,monospace;background:var(--soft);border-radius:10px;padding:10px 14px;margin:6px 0}
+.trap{display:flex;gap:10px;margin:8px 0}.trap::before{content:"!";flex:none;width:20px;height:20px;border-radius:50%;background:var(--weaks);color:var(--weak);font:700 12px/20px Inter;text-align:center}
+.empty{padding:28px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
+</style>
+
+<style>
+.qcard{max-width:640px}
+.qdots{display:flex;gap:5px;margin-bottom:16px}.qdots i{height:4px;flex:1;border-radius:4px;background:#eceef2;transition:background .3s}
+.qdots i.c{background:var(--good)}.qdots i.x{background:var(--weak)}.qdots i.n{background:var(--ink)}
+.qq{font-size:16px;font-weight:500;margin-bottom:16px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:none;border-radius:12px;padding:12px 14px;margin-bottom:8px;transition:all .25s var(--e)}
+.opt:hover:not(:disabled){border-color:#c9cdd6;transform:translateX(2px)}
+.opt b{width:26px;height:26px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-size:13px;flex:none;transition:all .25s}
+.opt.c{border-color:var(--good);background:var(--goods)}.opt.c b{background:var(--good);color:#fff}
+.opt.x{border-color:var(--weak);background:var(--weaks);animation:shake .4s}.opt.x b{background:var(--weak);color:#fff}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.exp{background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:8px;animation:in .35s var(--e)}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.fi{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:none;padding:0;text-align:left;transition:transform .25s var(--e),box-shadow .25s}
+.fi:hover{transform:translateY(-2px);box-shadow:0 10px 30px -18px #0b0f1940}
+.fi .th{aspect-ratio:4/3;background:var(--soft);display:grid;place-items:center;overflow:hidden}.fi img{width:100%;height:100%;object-fit:cover}
+.fi .th svg{width:34px;height:34px;color:var(--weak)}
+.fi div:last-child{padding:8px 10px;font-size:12.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mis{padding:12px 0;border-top:1px solid var(--line)}.mis:first-child{border-top:0}
+.mis small{color:var(--mute)}
+.tag{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--soft);color:var(--mute)}
+.form{display:grid;gap:8px;margin-top:12px}
+.form textarea,.form input,.form select{width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-size:16px;min-height:42px;outline:0;transition:border-color .2s}
+.form :focus{border-color:var(--acc)}
+.blocks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:16px}
+.blk{border:1px solid var(--line);background:none;border-radius:12px;padding:10px 4px;text-align:center;transition:all .25s var(--e)}
+.blk b{display:block;font-size:16px}.blk span{font-size:11.5px;color:var(--mute)}
+.blk.on{background:var(--ink);border-color:var(--ink);color:#fff}.blk.on span{color:#ffffffb0}
+.tl{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.tl:first-child{border-top:0}
+.tl .dt{width:44px;text-align:center;font-size:11.5px;color:var(--mute);line-height:1.2;flex:none}.tl .dt b{display:block;font-size:18px;color:var(--ink)}
+.hb{display:grid;grid-template-columns:5em minmax(0,1fr) 2.5em;gap:12px;align-items:center;margin:8px 0;font-size:13px}
+.hb .bar{height:10px}.hb .bar i{background:var(--weak)}
+.lb,.sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:#0b0f19cc;opacity:0;pointer-events:none;transition:opacity .3s}
+.lb.on,.sheet.on{opacity:1;pointer-events:auto}
+.lb img{max-width:94vw;max-height:88vh;border-radius:12px;transform:scale(.96);transition:transform .35s var(--e)}.lb.on img{transform:none}
+.sheet{background:#0b0f1955}.panel{background:#fff;border-radius:18px;padding:22px;width:min(460px,92vw);transform:translateY(12px);transition:transform .35s var(--e)}.sheet.on .panel{transform:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:60;opacity:0;transition:all .35s var(--e);pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<div class="lb" id="lb"><img id="lbImg" alt="Infographic preview"></div>
+<div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const START='2026-12-12',EXAM='2027-02-06';
+const SY=[
+['pds','Programming & DS',[['pds-c','C programming','Pointers and dereferencing|Pointer arithmetic|Arrays vs pointers|Recursion tracing|Storage classes|Parameter passing'],['pds-lin','Arrays, lists, stacks, queues','Array address calculation|Linked lists (singly, doubly, circular)|Stack, infix to postfix|Queue, circular queue, deque'],['pds-tree','Trees, BST, heaps','Binary tree traversals|Tree properties (nodes, height)|BST insert, delete, search|Binary heap, build-heap'],['pds-graph','Graphs and hashing','Adjacency matrix vs list|Hashing with chaining|Open addressing (linear, quadratic, double)|Load factor, expected probes']]],
+['alg','Algorithms',[['alg-basics','Asymptotics and divide & conquer','Asymptotic notation|Recurrences, master theorem|Divide and conquer|Space complexity'],['alg-sort','Searching and sorting','Binary search|Merge, quick, heap sort|Insertion, selection, bubble|Counting and radix sort|Lower bound, stability'],['alg-greedy','Greedy and traversal','Activity selection, Huffman|Fractional knapsack|BFS|DFS, topological sort'],['alg-mst','MST and shortest paths','Kruskal|Prim|Dijkstra|Bellman-Ford|Floyd-Warshall'],['alg-dp','Dynamic programming','LCS|0/1 knapsack|Matrix chain multiplication|Coin change, subset sum']]],
+['coa','COA',[['coa-isa','Instruction sets and ALU','Instruction formats|Addressing modes|ALU and data path'],['coa-cu','Control unit','Hardwired control|Microprogrammed control|Horizontal vs vertical microcode'],['coa-mem','Memory hierarchy and cache','Hierarchy, AMAT|Direct mapping|Set and fully associative|Write and replacement policies'],['coa-intf','Memory interfacing','Memory chip interfacing|Address decoding|Organisation numericals'],['coa-pipe','Pipelining','Speedup and throughput|Structural, data, control hazards|Forwarding and stalls|Branch penalty'],['coa-io','I/O, interrupts, DMA','Programmed I/O|Interrupts|DMA modes']]],
+['dl','Digital Logic',[['dl-bool','Boolean minimisation','Boolean algebra laws|K-map with don\'t cares|Quine-McCluskey|Prime and essential implicants'],['dl-num','Number representation','Base conversion|1\'s and 2\'s complement, overflow|Fixed point|IEEE 754'],['dl-comb','Combinational circuits','Adders, subtractors|MUX, DEMUX|Decoder, encoder|Comparators'],['dl-seq','Sequential circuits','Latches and flip-flops|Excitation tables|Counters|Shift registers']]],
+['os','Operating Systems',[['os-proc','Processes and threads','System calls, modes|Process states, PCB|fork() counting|User vs kernel threads|IPC'],['os-sched','CPU scheduling','FCFS, SJF, SRTF|Round robin|Priority|Waiting and turnaround numericals'],['os-disk','Disk scheduling','FCFS, SSTF|SCAN, C-SCAN|LOOK, C-LOOK'],['os-sync','Synchronisation','Critical section requirements|Peterson, TSL|Semaphores|Classic problems'],['os-dead','Deadlock','Necessary conditions|Resource allocation graph|Banker\'s algorithm|Prevention, avoidance, recovery'],['os-mem','Memory management','Contiguous allocation, fragmentation|Paging, page table size|Multilevel paging|TLB, effective access time|Segmentation'],['os-vm','Virtual memory','Demand paging|FIFO, LRU, Optimal|Belady\'s anomaly|Thrashing, working set'],['os-fs','File systems','Allocation methods|Inode, max file size|Directory structure|Free space management']]],
+['toc','Theory of Computation',[['toc-reg','Regular expressions and FA','Regular expressions|DFA, NFA, ε-NFA|NFA to DFA|DFA minimisation'],['toc-cl','Regular language properties','Closure properties|Pumping lemma|Regular or not'],['toc-cfg','CFG and PDA','CFG, ambiguity|DPDA vs NPDA|CFL closure|CFL pumping lemma'],['toc-tm','Turing machines','Turing machines|Recursive vs RE|Decidability|Rice\'s theorem']]],
+['cd','Compiler Design',[['cd-lex','Lexical analysis','Tokens and lexemes|Counting tokens|Lexical errors'],['cd-ll','Top-down parsing','FIRST and FOLLOW|Left recursion, left factoring|LL(1) table, conflicts'],['cd-lr','Bottom-up parsing','LR(0) items|SLR|CLR and LALR|SR and RR conflicts'],['cd-sdt','SDT and runtime','S and L attributed|SDT evaluation|Activation records'],['cd-icg','Intermediate code','Three-address code|DAG|Basic blocks, flow graph|Local optimisation'],['cd-df','Data flow analysis','Liveness|Constant propagation|Common subexpression elimination']]],
+['db','Databases',[['db-er','ER and relational model','ER model, cardinality|ER to relations|Keys|Integrity constraints'],['db-ra','Relational algebra and calculus','RA operators|Joins and division|Tuple calculus'],['db-sql','SQL','SELECT and joins|GROUP BY, HAVING|Nested and correlated|NULL handling'],['db-nf','Normalisation','FD closure|Candidate keys|1NF to BCNF|Lossless, dependency preserving|Minimal cover'],['db-idx','Indexing','File organisation|Primary, clustering, secondary|B tree|B+ tree numericals'],['db-tx','Transactions','ACID|Conflict and view serializability|Recoverable, cascadeless, strict|2PL|Timestamp protocols']]],
+['cn','Computer Networks',[['cn-basic','Layering and performance','OSI and TCP/IP|Circuit, packet, virtual circuit|Delay, throughput, BDP'],['cn-dll','Data link layer','Framing|CRC, checksum|Stop-and-wait, GBN, SR|ALOHA, CSMA/CD|Ethernet'],['cn-route','Routing','Distance vector|Link state|Routing numericals'],['cn-ip','IPv4','IPv4 header|Fragmentation|Subnetting, CIDR|NAT'],['cn-tcp','TCP','Header, handshake|Flow control|Congestion control|Socket API'],['cn-app','DNS and HTTP','DNS|HTTP persistent vs non-persistent']]],
+['dm','Discrete Maths',[['dm-logic','Logic','Propositional logic, tautology|Logical equivalences|First-order logic, quantifiers|Inference'],['dm-sets','Sets, relations, functions','Sets|Relations and properties|Equivalence relations|Functions'],['dm-po','Posets and lattices','Posets, Hasse diagram|Lattices|Boolean lattice'],['dm-grp','Groups','Semigroups, monoids|Groups, subgroups|Order, Lagrange'],['dm-count','Combinatorics','Permutations, combinations|Pigeonhole|Inclusion-exclusion|Derangements'],['dm-rec','Recurrences','Recurrence relations|Generating functions|Catalan numbers'],['dm-graph','Graph theory','Degree, handshaking|Connectivity|Spanning trees|Matching|Colouring|Planarity']]],
+['em','Engineering Maths',[['em-la','Linear algebra','Matrices, rank|Determinants|Linear systems'],['em-eig','Eigen and LU','Eigenvalues, eigenvectors|Eigenvalue properties|LU decomposition'],['em-calc','Limits and continuity','Limits|Continuity|Differentiability'],['em-max','Maxima, MVT, integration','Maxima and minima|Mean value theorem|Definite integrals'],['em-prob','Probability','Basics|Conditional probability|Bayes\' theorem'],['em-rv','Random variables','Expectation, variance|Uniform, binomial, Poisson|Exponential, normal'],['em-stat','Statistics','Mean, median, mode|Standard deviation']]],
+['ga','General Aptitude',[['ga-verbal','Verbal','Grammar, vocabulary|Reading comprehension'],['ga-quant','Quantitative','Percentages, ratios|Data interpretation|Series'],['ga-reason','Reasoning','Logical reasoning|Puzzles'],['ga-spatial','Spatial','Folding, rotation|Patterns']]]];
+const SUB={},TOP={};
+SY.forEach(([sid,sn,ts])=>{SUB[sid]={sid,sn,ids:ts.map(t=>t[0])};ts.forEach(([id,tn,ss])=>TOP[id]={id,tn,sid,sn,subs:ss.split('|')})});
+const ALLT=Object.keys(TOP);
+const PLAN=[[['pds-c'],['dm-logic'],'Short notes format + error log set karo, phir C/PDS ke extra PYQs'],[['pds-lin'],['dm-logic'],'Full Mock 1 (baseline) + 2 hrs analysis'],[['pds-tree'],['dm-sets']],[['pds-graph'],['dm-sets'],'Subject Test 01: PDS (Block B ki jagah)'],[['alg-basics','alg-sort'],['dm-po']],[['alg-greedy','alg-mst'],['dm-grp']],[['alg-dp'],['dm-logic','dm-sets']],[['alg-basics','alg-dp'],['dm-count'],'Algorithms PYQ marathon + Subject Test 02'],[['coa-isa','coa-cu'],['dm-count'],'Test 01-02 ke galat topics fix'],[['coa-mem'],['dm-rec']],[['coa-mem','coa-intf'],['dm-rec']],[['coa-pipe'],['dm-count']],[['coa-io'],['dm-graph']],[['dl-bool','dl-num'],['dm-graph']],[['dl-comb','dl-seq'],['dm-graph'],'Subject Tests 03 COA + 04 Digital Logic'],[['os-proc'],['em-la'],'Full Mock 2 + analysis'],[['os-sched','os-disk'],['em-la']],[['os-sync'],['em-eig']],[['os-dead'],['em-eig']],[['os-mem'],['em-la']],[['os-vm','os-fs'],['em-calc']],[['toc-reg'],['em-max'],'Subject Test 05: OS'],[['toc-cl'],['em-max'],'Buffer day: backlog + weakest subject PYQs'],[['toc-cfg'],['em-calc']],[['toc-tm'],['em-prob']],[['cd-lex','cd-ll'],['em-rv']],[['cd-lr'],['em-rv']],[['cd-sdt','cd-icg','cd-df'],['em-stat'],'Subject Test 07: Compiler'],[['db-er','db-ra'],['em-prob'],'Subject Test 06: TOC'],[['db-sql'],[],'Full Mock 3 + analysis'],[['db-nf'],[]],[['db-idx','db-tx'],[]],[['cn-basic','cn-dll'],[]],[['cn-route','cn-ip'],[]],[['cn-tcp','cn-app'],[],'Subject Test 08: Maths + Discrete'],
+[[],[],'Subject Tests 09 DBMS + 10 CN; rapid revision PDS + Algorithms'],[[],[],'Full Mock 4; rapid revision COA + Digital Logic'],[[],[],'Rapid revision: OS + DBMS'],[[],[],'Rapid revision: TOC + Compiler'],[[],[],'Full Mock 5 + analysis'],[[],[],'Rapid revision: CN + Maths'],[[],[],'Full Mock 6 + analysis'],[[],[],'Full Mock 7; 2 weakest topics'],[[],[],'Full Mock 8; mixed PYQ marathon'],[[],[],'Weak topics ka deep fix'],[[],[],'PYQ second pass: COA, PDS, OS'],[[],[],'Full Mock 9 + analysis'],[[],[],'PYQ second pass: TOC, CN, Algo, DBMS'],[[],[],'Poora error log + GA/Maths set'],[[],[],'Full Mock 10; formula sheets'],[[],[],'Full Mock 11; short notes OS, DBMS, CN'],[[],[],'Short notes TOC, Compiler, Algo, PDS'],[[],[],'Mock 10-11 weak topics + GA'],[[],[],'Full Mock 12 (last)'],[[],[],'Error log + GA + calculator. Naya topic nahi'],[[],[],'Light formula skim. Admit card ready. Jaldi sona']];
+const TESTS=[['fm1','Full Mock 1','2026-12-13','m'],['st01','Subject Test: PDS','2026-12-15'],['st02','Subject Test: Algorithms','2026-12-19'],['st03','Subject Test: COA','2026-12-26'],['st04','Subject Test: Digital Logic','2026-12-26'],['fm2','Full Mock 2','2026-12-27','m'],['st05','Subject Test: OS','2027-01-02'],['st07','Subject Test: Compiler','2027-01-08'],['st06','Subject Test: TOC','2027-01-09'],['fm3','Full Mock 3','2027-01-10','m'],['st08','Subject Test: Maths','2027-01-15'],['st09','Subject Test: DBMS','2027-01-16'],['st10','Subject Test: CN','2027-01-16'],['fm4','Full Mock 4','2027-01-17','m'],['fm5','Full Mock 5','2027-01-20','m'],['fm6','Full Mock 6','2027-01-22','m'],['fm7','Full Mock 7','2027-01-23','m'],['fm8','Full Mock 8','2027-01-24','m'],['fm9','Full Mock 9','2027-01-27','m'],['fm10','Full Mock 10','2027-01-30','m'],['fm11','Full Mock 11','2027-01-31','m'],['fm12','Full Mock 12','2027-02-03','m']];
+
+/* ---------- state ---------- */
+const KEY='binaryvala.v2',CKEY='binaryvala.content';
+const ld=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+let S=Object.assign({cov:{},str:{},mis:{},tests:{},days:{},mcq:{},open:{}},ld(KEY)||{});
+let C=ld(CKEY)||{v:{},t:{}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const saveC=()=>{try{localStorage.setItem(CKEY,JSON.stringify(C))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const DAY=864e5,today=new Date();today.setHours(0,0,0,0);
+const fmt=(d,o={day:'numeric',month:'short'})=>d.toLocaleDateString('en-IN',o);
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2400)}
+
+/* ---------- progress ---------- */
+const sk=(id,i)=>id+'#'+i;
+const tDone=id=>TOP[id].subs.filter((_,i)=>S.cov[sk(id,i)]).length;
+const tPct=id=>Math.round(tDone(id)/TOP[id].subs.length*100);
+const agg=ids=>{let d=0,n=0;ids.forEach(id=>{d+=tDone(id);n+=TOP[id].subs.length});return{d,n,p:n?Math.round(d/n*100):0}};
+const mis=id=>S.mis[id]||(S.mis[id]=[]);
+const stCls=id=>S.str[id]==='weak'?'w':tPct(id)===100?'d':tDone(id)?'p':'';
+function ring(p,sz=120,sw=8,label=true){const r=(36-sw/2)*sz/72,c=2*Math.PI*r,h=sz/2;
+ return `<svg class="ring" width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}"><circle class="bgc" cx="${h}" cy="${h}" r="${r}" style="stroke-width:${sw}"/><circle class="fg" cx="${h}" cy="${h}" r="${r}" style="stroke-width:${sw}" stroke-dasharray="${c}" stroke-dashoffset="${c}" data-off="${c*(1-p/100)}" transform="rotate(-90 ${h} ${h})"/>${label?`<text x="${h}" y="${h+8}" text-anchor="middle">${p}%</text>`:''}</svg>`}
+const bar=p=>`<div class="bar"><i data-w="${p}"></i></div>`;
+function animate(){requestAnimationFrame(()=>requestAnimationFrame(()=>{document.querySelectorAll('[data-w]').forEach(e=>e.style.width=e.dataset.w+'%');document.querySelectorAll('[data-h]').forEach(e=>e.style.height=e.dataset.h+'%');document.querySelectorAll('[data-off]').forEach(e=>e.style.strokeDashoffset=e.dataset.off)}))}
+
+/* ---------- markdown ---------- */
+function md(src){let out=[],ul=false,cb=null;const inl=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');const cl=()=>{if(ul){out.push('</ul>');ul=false}};
+ String(src||'').split('\n').forEach(l=>{const x=l.trim();let m;if(x.startsWith('```')){if(cb===null){cl();cb=[]}else{out.push('<pre class="fx" style="white-space:pre;overflow-x:auto">'+esc(cb.join('\n'))+'</pre>');cb=null}return}if(cb!==null){cb.push(l);return}if(!x){cl();return}
+  if(m=x.match(/^#{1,3}\s+(.*)/)){cl();out.push('<h2>'+inl(m[1])+'</h2>');return}
+  if(m=x.match(/^[-*]\s+(.*)/)){if(!ul){out.push('<ul>');ul=true}out.push('<li>'+inl(m[1])+'</li>');return}
+  cl();if(m=x.match(/^DEF:\s*(.*)/i))return out.push('<div class="def">'+inl(m[1])+'</div>');
+  if(m=x.match(/^TIP:\s*(.*)/i))return out.push('<div class="tip"><b>Tip · </b>'+inl(m[1])+'</div>');
+  out.push('<p>'+inl(x)+'</p>')});cl();return out.join('')}
+
+/* ---------- content sync (notes live in content/ files, app never changes) ---------- */
+async function sync(){try{const r=await fetch('content/index.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const idx=await r.json();let n=0;
+  for(const[id,v]of Object.entries(idx.topics||{})){if(!TOP[id]||C.v[id]>=v)continue;try{const t=await(await fetch('content/topics/'+id+'.json?v='+v,{cache:'no-store'})).json();C.t[id]=t;C.v[id]=v;n++}catch(e){}}
+  saveC();$('sync').textContent='synced';if(n){toast(n+' topic ke notes update hue');route()}}
+ catch(e){$('sync').textContent=Object.keys(C.t).length?'offline':''}}
+
+/* ---------- IndexedDB files ---------- */
+let dbp;const idb=()=>dbp||(dbp=new Promise((res,rej)=>{try{const r=indexedDB.open('binaryvala',1);r.onupgradeneeded=()=>r.result.createObjectStore('files',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));
+async function fx(mode,fn){const db=await idb();return new Promise((res,rej)=>{const t=db.transaction('files',mode),q=fn(t.objectStore('files'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)})}
+const URLS=new Map();const ou=f=>URLS.get(f.id)||(URLS.set(f.id,URL.createObjectURL(f.blob)),URLS.get(f.id));
+async function getFiles(){try{return(await fx('readonly',s=>s.getAll()))||[]}catch(e){return null}}
+const rTile=f=>f.kind==='img'?`<button class="fi" data-rimg="${esc(f.path)}"><div class="th"><img src="content/${esc(f.path)}" alt="" loading="lazy"></div><div>${esc(f.name)}</div></button>`:`<a class="fi" href="content/${esc(f.path)}" target="_blank" rel="noopener"><div class="th"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/></svg></div><div>${esc(f.name)}</div></a>`;
+function fileTile(f){const img=f.kind==='img';return `<button class="fi" data-file="${f.id}">${img?`<div class="th"><img src="${ou(f)}" alt=""></div>`:`<div class="th"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/></svg></div>`}<div>${esc(f.name)}</div></button>`}
+
+/* ---------- sidebar ---------- */
+const NAV=[['overview','Overview','<path d="M4 13h6V4H4zM14 20h6v-9h-6zM14 4h6v4h-6zM4 20h6v-3H4z"/>'],['today','Today','<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>'],['revision','Revision','<path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/>'],['tests','Tests','<path d="M5 20V10M12 20V4M19 20v-7"/>'],['library','Library','<path d="M4 5h5v14H4zM10 5h4v14h-4zM15 6l4-1 2 13-4 1z"/>']];
+function side(cur,curSub){const a=agg(ALLT);
+ $('sideScroll').innerHTML=NAV.map(([h,n,p])=>`<a class="nav ${cur===h?'on':''}" href="#${h}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">${p}</svg>${n}</a>`).join('')+
+ `<div class="grp"><span>GATE CSE 2027</span><span>${a.p}%</span></div>`+
+ SY.map(([sid,sn])=>{const g=agg(SUB[sid].ids),open=S.open[sid]||curSub===sid;
+  return `<div class="sub ${open?'open':''}" data-s="${sid}"><div class="srow ${cur==='s-'+sid?'on':''}"><button class="chev" data-tog="${sid}" aria-label="Expand ${esc(sn)}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg></button><a href="#s-${sid}">${esc(sn)}</a><em>${g.p}%</em></div><div class="kids"><div>${SUB[sid].ids.map(id=>`<a class="trow ${cur==='t-'+id?'on':''}" href="#t-${id}"><i class="st ${stCls(id)}"></i><span>${esc(TOP[id].tn)}</span></a>`).join('')}</div></div></div>`}).join('');
+ $('mring').innerHTML=ring(a.p,30,4,false).replace(/^<svg[^>]*>|<\/svg>$/g,'');}
+
+/* ---------- pages ---------- */
+function dayIdx(){return Math.round((today-pd(START))/DAY)}
+function daily(){const m={};Object.values(S.cov).forEach(v=>{if(typeof v==='string')m[v]=(m[v]||0)+1});return m}
+function pChart(){const m=daily(),days=Array.from({length:14},(_,k)=>new Date(today.getTime()-(13-k)*DAY)),v=days.map(d=>m[ymd(d)]||0),mx=Math.max(4,...v),t=v[13],y=v[12],df=t-y;
+ let st=0;for(let k=13;k>=0;k--){if(v[k])st++;else if(k<13)break}
+ const wk=v.slice(7).reduce((a,b)=>a+b,0),pw=v.slice(0,7).reduce((a,b)=>a+b,0);
+ return `<div class="pc"><header><div><h3>Daily progress</h3><span class="mute sm">Subtopics cover kiye, pichhle 14 din</span></div><span class="delta ${df>0?'up':df<0?'dn':'eq'}">${df>0?'▲ Kal se +'+df:df<0?'▼ Kal se '+df:'Kal jitna'}</span></header>
+ <div class="cols">${days.map((d,k)=>`<div class="${k===13?'t':k===12?'k':''}" title="${fmt(d)}: ${v[k]}"><i data-h="${Math.round(v[k]/mx*100)}"></i><span>${k===13?'Aaj':d.getDate()}</span></div>`).join('')}</div>
+ <div class="pcf"><span>Aaj <b>${t}</b></span><span>Kal <b>${y}</b></span><span>Is hafte <b>${wk}</b>${pw?` (pichhla ${pw})`:''}</span><span>Streak <b>${st} din</b></span></div></div>`}
+function pOverview(){const a=agg(ALLT),left=Math.round((pd(EXAM)-today)/DAY),done=ALLT.filter(id=>tPct(id)===100).length;
+ const ms=TESTS.filter(t=>t[3]&&S.tests[t[0]]).map(t=>S.tests[t[0]].score),avg=ms.length?(ms.reduce((x,y)=>x+y,0)/ms.length).toFixed(1):'–';
+ const i=Math.max(0,Math.min(PLAN.length-1,dayIdx())),tp=[...PLAN[i][0],...PLAN[i][1]];
+ return `<h1>GATE CSE 2027</h1><p class="mute" style="margin:4px 0 18px">Main target: 6 Feb tak poora syllabus revise, mocks me 65+.</p>
+ <div class="top2"><div class="hero">${ring(a.p,104,9)}<div class="stats"><div><b>${left>0?left:0}</b><span>din baaki</span></div><div><b>${done}/${ALLT.length}</b><span>topics complete</span></div><div><b>${a.d}/${a.n}</b><span>subtopics</span></div><div><b>${avg}</b><span>avg mock</span></div></div></div>${pChart()}</div>
+ <div class="sec"><div class="row" style="justify-content:space-between;margin-bottom:12px"><h2>${dayIdx()<0?'Kal se shuru':'Aaj'} · Day ${i+1}</h2><a class="btn g" href="#today">Plan kholo</a></div><div class="chips" style="margin-top:0">${tp.length?tp.map(id=>`<a class="chip ${stCls(id)}" href="#t-${id}">${esc(TOP[id].tn)}</a>`).join(''):`<span class="chip">${esc(PLAN[i][2]||'')}</span>`}</div></div>
+ <div class="sec"><h2>Subjects</h2><div class="grid g2">${SY.map(([sid,sn])=>{const g=agg(SUB[sid].ids);return `<div class="card sc"><header><a href="#s-${sid}"><h3>${esc(sn)}</h3></a><em>${g.p}%</em></header>${bar(g.p)}<div class="chips">${SUB[sid].ids.map(id=>`<a class="chip ${stCls(id)}" href="#t-${id}">${esc(TOP[id].tn)}</a>`).join('')}</div></div>`}).join('')}</div></div>`}
+
+function tCard(id){const p=tPct(id),n=mis(id).length;return `<a class="card sc" href="#t-${id}"><header><h3>${esc(TOP[id].tn)}</h3><em>${p}%</em></header>${bar(p)}<div class="row sm mute" style="margin-top:10px">${tDone(id)}/${TOP[id].subs.length} subtopics${C.t[id]?' · <span class="tag">notes</span>':''}${C.t[id]?.mcqs?' <span class="tag">MCQ</span>':''}${n?` <span class="tag" style="color:var(--weak)">${n} galti</span>`:''}${S.str[id]==='weak'?' <span class="tag" style="color:var(--weak)">weak</span>':''}</div></a>`}
+function pSubject(sid){const s=SUB[sid],g=agg(s.ids),dn=s.ids.filter(id=>tPct(id)===100),rest=s.ids.filter(id=>tPct(id)<100);
+ return `<div class="crumb"><a href="#overview">GATE CSE 2027</a><span>/</span><span>${esc(s.sn)}</span></div>
+ <div class="row" style="gap:20px;align-items:center">${ring(g.p,96,8)}<div><h1>${esc(s.sn)}</h1><p class="mute" style="margin:6px 0 0">${dn.length} of ${s.ids.length} topics complete · ${g.d}/${g.n} subtopics</p></div></div>
+ <div class="sec"><h2>Baaki hai <span class="mute">(${rest.length})</span></h2>${rest.length?`<div class="grid g2">${rest.map(tCard).join('')}</div>`:'<div class="empty">Sab cover ho gaya.</div>'}</div>
+ <div class="sec"><h2>Covered <span class="mute">(${dn.length})</span></h2>${dn.length?`<div class="grid g2">${dn.map(tCard).join('')}</div>`:'<div class="empty">Abhi koi topic poora nahi hua.</div>'}</div>`}
+
+let tab='notes',mq=null;
+const TABS=[['notes','Notes'],['mcq','MCQ'],['files','PDF & infographics'],['mis','Galtiyan']];
+function pTopic(id){const t=TOP[id],c=C.t[id],p=tPct(id);
+ return `<div class="crumb"><a href="#overview">GATE CSE 2027</a><span>/</span><a href="#s-${t.sid}">${esc(t.sn)}</a><span>/</span><span>${esc(t.tn)}</span></div>
+ <div class="row" style="justify-content:space-between;align-items:flex-start"><div><h1>${esc(t.tn)}</h1><p class="mute" style="margin:6px 0 0" id="tp">${tDone(id)}/${t.subs.length} subtopics covered</p></div>
+ <div class="seg">${[['weak','Weak','w'],['ok','OK',''],['strong','Strong','s']].map(([k,n,c])=>`<button class="${c} ${S.str[id]===k?'on':''}" data-str="${k}">${n}</button>`).join('')}</div></div>
+ <div style="margin-top:16px">${bar(p)}</div>
+ <div class="subs">${t.subs.map((s,i)=>`<button class="ck ${S.cov[sk(id,i)]?'on':''}" data-cov="${i}"><span class="box"></span>${esc(s)}</button>`).join('')}</div>
+ <div class="tabs" id="tabs">${TABS.map(([k,n])=>`<button class="${tab===k?'on':''}" data-tab="${k}">${n}${k==='mis'&&mis(id).length?' · '+mis(id).length:''}</button>`).join('')}<i id="ink"></i></div>
+ <div class="pane" id="pane"></div>`}
+async function pane(id){const el=$('pane');if(!el)return;const c=C.t[id];el.style.animation='none';el.offsetHeight;el.style.animation='';
+ if(tab==='notes'){el.innerHTML=c?`<div class="note">${md(c.body)}${c.formulas?.length?'<h2>Formulas</h2>'+c.formulas.map(f=>`<div class="fx">${esc(f)}</div>`).join(''):''}${c.traps?.length?'<h2>GATE traps</h2>'+c.traps.map(f=>`<div class="trap">${esc(f)}</div>`).join(''):''}</div>`:'<div class="empty">Is topic ke notes abhi nahi aaye. Jaise hi Claude notes banayega, app khud sync kar lega.</div>'}
+ if(tab==='mcq')el.innerHTML=mcq(id);
+ if(tab==='mis')el.innerHTML=`${mis(id).length?mis(id).map((m,k)=>`<div class="mis">${esc(m.text)}<div class="row sm" style="margin-top:4px"><span class="tag">${esc(m.why)}</span><small>${esc(m.src)} · ${esc(m.d)}</small><button class="btn g" style="min-height:28px;padding:2px 10px;font-size:12px;margin-left:auto" data-delmis="${k}">Hatao</button></div></div>`).join(''):'<div class="empty">Koi galti logged nahi.</div>'}
+  <form class="form" id="misForm" style="max-width:560px;margin-top:20px"><textarea id="misText" rows="2" placeholder="Kya galti hui aur fix kya hai" required></textarea><div class="row"><select id="misWhy" style="flex:1"><option value="concept">Concept</option><option value="silly">Silly</option><option value="time">Time</option></select><button class="btn">Add</button></div></form>`;
+ if(tab==='files'){el.innerHTML='<div class="mute sm">Load ho raha hai…</div>';const fs=await getFiles();if(tab!=='files'||cur!=='t-'+id)return;
+  el.innerHTML=`<div class="row" style="margin-bottom:16px"><label class="btn">PDF add karo<input type="file" data-up="pdf" accept="application/pdf" hidden></label><label class="btn g">Infographic add karo<input type="file" data-up="img" accept="image/*" multiple hidden></label></div>`+(()=>{const r=(c&&c.files)||[],m=(fs||[]).filter(f=>f.topic===id);return (r.length?`<h3 style="margin:0 0 10px">Binary Vala notes</h3><div class="files" style="margin-bottom:22px">${r.map(rTile).join('')}</div>`:'')+(m.length?`<h3 style="margin:0 0 10px">Meri files</h3><div class="files">${m.map(fileTile).join('')}</div>`:(r.length?'':'<div class="empty">Is topic ki koi PDF ya infographic nahi.</div>'))})()}
+ const b=document.querySelector('#tabs button.on'),ink=$('ink');if(b&&ink){ink.style.left=b.offsetLeft+'px';ink.style.width=b.offsetWidth+'px'}}
+
+function mcq(id){const qs=C.t[id]?.mcqs||[];if(!qs.length)return '<div class="empty">Is topic ke MCQ abhi nahi aaye.</div>';
+ if(!mq||mq.id!==id)mq={id,i:0,a:[]};const best=S.mcq[id];
+ if(mq.i>=qs.length){const sc=mq.a.filter((x,k)=>x===qs[k].a).length;return `<div class="qcard"><h2>${sc} / ${qs.length}</h2><p class="mute">${sc===qs.length?'Perfect. Ye topic pakka hai.':'Galat sawaal Galtiyan tab me chale gaye hain.'}${best?' Best: '+best.best+'/'+qs.length:''}</p><button class="btn" data-mq="again">Dobara karo</button></div>`}
+ const q=qs[mq.i],ans=mq.a[mq.i],done=ans!==undefined;
+ return `<div class="qcard"><div class="qdots">${qs.map((_,k)=>`<i class="${k<mq.i||(k===mq.i&&done)?(mq.a[k]===qs[k].a?'c':'x'):k===mq.i?'n':''}"></i>`).join('')}</div>
+ <div class="row sm mute" style="margin-bottom:6px">Question ${mq.i+1} of ${qs.length}${q.src?` <span class="tag" style="background:var(--accs);color:#8a5d00">${esc(q.src)}</span>`:''}</div><div class="qq">${q.code?`<pre class="fx" style="white-space:pre;overflow-x:auto;margin:0 0 12px">${esc(q.code)}</pre>`:''}${esc(q.q)}</div>
+ ${q.o.map((o,k)=>`<button class="opt ${done?(k===q.a?'c':k===ans?'x':''):''}" data-opt="${k}" ${done?'disabled':''}><b>${'ABCD'[k]}</b>${esc(o)}</button>`).join('')}
+ ${done?`<div class="exp"><b>${ans===q.a?'Sahi.':'Galat.'}</b> ${esc(q.e)}</div><div class="row" style="margin-top:14px"><button class="btn" data-mq="next">${mq.i+1<qs.length?'Next':'Result'}</button></div>`:''}</div>`}
+
+function pToday(){let i=dayIdx(),pre=i<0;i=Math.max(0,Math.min(PLAN.length-1,i));const d=new Date(pd(START).getTime()+i*DAY),[m,mt,ex]=PLAN[i],key=ymd(d),bs=S.days[key]||{};
+ const rows=(ids,tag)=>ids.map(id=>`<a class="card sc" href="#t-${id}" style="margin-top:10px"><header><div><span class="mute sm">${tag} · ${esc(TOP[id].sn)}</span><h3 style="margin-top:2px">${esc(TOP[id].tn)}</h3></div><em>${tPct(id)}%</em></header>${bar(tPct(id))}</a>`).join('');
+ return `<h1>${pre?'Kal se shuru':'Aaj ka plan'}</h1><p class="mute" style="margin:6px 0 20px">Day ${i+1} of 56 · ${fmt(d,{weekday:'long',day:'numeric',month:'long'})}</p>
+ ${rows(m,'Main topic')}${rows(mt,'Maths track')}${ex?`<div class="card" style="margin-top:10px;background:var(--soft);border-color:transparent">${esc(ex)}</div>`:''}
+ <div class="sec"><h2>Daily blocks</h2><div class="blocks">${[['A','Concept'],['B','PYQs'],['C','Maths'],['D','GA'],['E','Error log']].map(([b,n])=>`<button class="blk ${bs[b]?'on':''}" data-blk="${b}" data-day="${key}"><b>${b}</b><span>${n}</span></button>`).join('')}</div></div>
+ <div class="sec"><h2>Is hafte</h2>${Array.from({length:7},(_,k)=>{const j=i-((i)%7)+k;if(j>=PLAN.length)return '';const dd=new Date(pd(START).getTime()+j*DAY),[a,b,c]=PLAN[j];return `<div class="tl"><div class="dt"><b>${dd.getDate()}</b>${fmt(dd,{weekday:'short'})}</div><div style="flex:1;${j===i?'font-weight:600':''}">${[...a,...b].map(x=>esc(TOP[x].tn)).join(' · ')||esc(c)}</div></div>`}).join('')}</div>`}
+
+function pTests(){const lg=TESTS.filter(t=>t[3]&&S.tests[t[0]]);
+ return `<h1>Tests</h1><p class="mute" style="margin:6px 0 20px">Checkpoints: Mock 3 pe 50+, Mock 6 pe 58+, Mock 9 tak 65+</p>
+ <div class="card"><h3 style="margin-bottom:10px">Mock scores</h3>${lg.length?lg.map(t=>{const r=S.tests[t[0]];return `<div class="hb"><span>${esc(t[1].replace('Full ',''))}</span>${bar(Math.round(r.score/r.max*100))}<b>${r.score}</b></div>`}).join(''):'<div class="mute sm">Score log karte hi graph banega.</div>'}</div>
+ <div class="sec"><h2>Calendar</h2><div class="card">${TESTS.map(([id,n,d])=>{const r=S.tests[id],dt=pd(d);return `<div class="tl"><div class="dt"><b>${dt.getDate()}</b>${fmt(dt,{month:'short'})}</div><div style="flex:1"><b style="font-weight:600">${esc(n)}</b><div class="sm mute">${r?r.score+' / '+r.max:dt<=today?'Score log karna baaki':'Upcoming'}</div></div><button class="btn ${r?'g':''}" data-test="${id}">${r?'Edit':'Log'}</button></div>`}).join('')}</div></div>`}
+
+async function pLibrary(){const fs=await getFiles();if(cur!=='library')return;const v=$('view').querySelector('#lib');if(!v)return;
+ if(fs===null){v.innerHTML='<div class="empty">Is browser me files save nahi ho sakti.</div>';return}
+ const by={};fs.forEach(f=>(by[f.topic]=by[f.topic]||[]).push(f));
+ Object.entries(C.t).forEach(([id,c])=>(c.files||[]).forEach(f=>(by[id]=by[id]||[]).push({remote:1,...f})));
+ v.innerHTML=Object.keys(by).length?Object.entries(by).map(([id,l])=>`<div class="sec"><div class="row" style="justify-content:space-between;margin-bottom:12px"><h2>${esc(TOP[id]?.tn||id)}</h2><a class="mute sm" href="#t-${id}">${esc(TOP[id]?.sn||'')}</a></div><div class="files">${l.map(f=>f.remote?rTile(f):fileTile(f)).join('')}</div></div>`).join(''):'<div class="empty">Abhi koi file nahi. Kisi topic ke "PDF & infographics" tab se add karo.</div>'}
+function pRevision(){const weak=ALLT.filter(id=>S.str[id]==='weak'),wm=ALLT.filter(id=>mis(id).length).sort((a,b)=>mis(b).length-mis(a).length);
+ return `<h1>Revision</h1><p class="mute" style="margin:6px 0 20px">Weak topics aur galtiyan, ek jagah</p>
+ <div class="sec" style="margin-top:0"><h2>Weak topics</h2>${weak.length?`<div class="grid g2">${weak.map(tCard).join('')}</div>`:'<div class="empty">Kisi topic ko Weak mark karoge toh yahan aayega.</div>'}</div>
+ <div class="sec"><h2>Galtiyan</h2>${wm.length?wm.map(id=>`<div class="card" style="margin-bottom:10px"><div class="row" style="justify-content:space-between"><a href="#t-${id}"><h3>${esc(TOP[id].tn)}</h3></a><span class="tag">${mis(id).length}</span></div>${mis(id).slice(0,4).map(m=>`<div class="mis sm">${esc(m.text)} <small>· ${esc(m.why)}</small></div>`).join('')}</div>`).join(''):'<div class="empty">Koi galti logged nahi.</div>'}</div>`}
+function pSearch(q){q=q.toLowerCase();const hits=[];
+ ALLT.forEach(id=>{const t=TOP[id],c=C.t[id]||{};const hay=[t.tn,t.sn,...t.subs,c.body,...(c.formulas||[]),...(c.traps||[]),...mis(id).map(m=>m.text)].filter(Boolean);const f=hay.find(h=>h.toLowerCase().includes(q));if(f!==undefined){const s=f.replace(/[#`*]/g,''),k=s.toLowerCase().indexOf(q);hits.push([id,(k>50?'…':'')+s.slice(Math.max(0,k-50),k+90)])}});
+ const hl=s=>{const e=esc(s),k=e.toLowerCase().indexOf(esc(q));return k<0?e:e.slice(0,k)+'<b style="background:var(--accs);color:var(--acc)">'+e.slice(k,k+esc(q).length)+'</b>'+e.slice(k+esc(q).length)};
+ return `<h1>“${esc(q)}”</h1><p class="mute" style="margin:6px 0 20px">${hits.length} result</p>${hits.map(([id,s])=>`<a class="card sc" href="#t-${id}" style="margin-bottom:10px"><span class="mute sm">${esc(TOP[id].sn)}</span><h3 style="margin:2px 0 4px">${esc(TOP[id].tn)}</h3><div class="sm mute">${hl(s)}</div></a>`).join('')||'<div class="empty">Kuch nahi mila.</div>'}`}
+
+/* ---------- router ---------- */
+let cur='overview';
+function route(){const h=location.hash.slice(1)||'overview';cur=h;let html,title,curSub='';
+ const q=$('q').value.trim();
+ if(h==='search'&&q){html=pSearch(q);title='Search'}
+ else if(h.startsWith('s-')&&SUB[h.slice(2)]){curSub=h.slice(2);html=pSubject(curSub);title=SUB[curSub].sn}
+ else if(h.startsWith('t-')&&TOP[h.slice(2)]){const id=h.slice(2);curSub=TOP[id].sid;html=pTopic(id);title=TOP[id].tn}
+ else if(h==='today'){html=pToday();title='Today'}else if(h==='tests'){html=pTests();title='Tests'}
+ else if(h==='revision'){html=pRevision();title='Revision'}else if(h==='library'){html='<h1>Library</h1><p class="mute" style="margin:6px 0 0">Saari PDFs aur infographics, topic-wise</p><div id="lib"></div>';title='Library'}
+ else{cur='overview';html=pOverview();title='Overview'}
+ $('view').innerHTML=`<div class="page">${html}</div>`;$('mtitle').textContent=title;side(cur,curSub);
+ if(cur.startsWith('t-'))pane(cur.slice(2));if(cur==='library')pLibrary();
+ document.body.classList.remove('dr');scrollTo({top:0});animate();
+ const on=document.querySelector('.trow.on,.srow.on');if(on)on.scrollIntoView({block:'nearest'})}
+function refresh(){const y=scrollY;const t=tab;route();tab=t;scrollTo({top:y})}
+addEventListener('hashchange',()=>{tab='notes';route()});
+
+/* ---------- events ---------- */
+const tid=()=>cur.startsWith('t-')?cur.slice(2):null;
+function sheet(h){$('panel').innerHTML=h;$('sheet').classList.add('on')}
+const close=()=>$('sheet').classList.remove('on');
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,id=tid();
+ if(d.tog){S.open[d.tog]=!b.closest('.sub').classList.toggle('open')?0:1;save();return}
+ if(d.cov!==undefined){const k=sk(id,+d.cov);if(S.cov[k])delete S.cov[k];else S.cov[k]=ymd(today);save();b.classList.toggle('on');
+  $('tp').textContent=tDone(id)+'/'+TOP[id].subs.length+' subtopics covered';document.querySelector('.page .bar i').style.width=tPct(id)+'%';side(cur,TOP[id].sid);if(tPct(id)===100)toast('Topic complete');return}
+ if(d.str){S.str[id]=S.str[id]===d.str?'':d.str;save();b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b&&S.str[id]===d.str));side(cur,TOP[id].sid);return}
+ if(d.tab){tab=d.tab;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));pane(id);return}
+ if(d.opt!==undefined){const qs=C.t[id].mcqs,q=qs[mq.i];mq.a[mq.i]=+d.opt;if(+d.opt!==q.a&&!mis(id).some(m=>m.q===q.q)){mis(id).unshift({q:q.q,text:q.q+' → Sahi: '+q.o[q.a],why:'concept',src:'MCQ',d:ymd(today)});save()}pane(id);return}
+ if(d.mq==='next'){mq.i++;if(mq.i>=C.t[id].mcqs.length){const sc=mq.a.filter((x,k)=>x===C.t[id].mcqs[k].a).length;S.mcq[id]={last:sc,best:Math.max(sc,S.mcq[id]?.best||0)};save()}pane(id);return}
+ if(d.mq==='again'){mq=null;pane(id);return}
+ if(d.delmis!==undefined){mis(id).splice(+d.delmis,1);save();pane(id);return}
+ if(d.rimg){$('lbImg').src='content/'+d.rimg;$('lb').classList.add('on');return}
+ if(d.file){const f=(await getFiles()||[]).find(x=>x.id===d.file);if(!f)return;if(f.kind==='img'){$('lbImg').src=ou(f);$('lb').classList.add('on')}else{const a=document.createElement('a');a.href=ou(f);a.target='_blank';a.rel='noopener';a.click()}return}
+ if(d.blk){S.days[d.day]=S.days[d.day]||{};S.days[d.day][d.blk]=!S.days[d.day][d.blk];save();b.classList.toggle('on');return}
+ if(d.test){const t=TESTS.find(x=>x[0]===d.test),r=S.tests[t[0]]||{};sheet(`<h2>${esc(t[1])}</h2><p class="mute sm">${fmt(pd(t[2]),{weekday:'long',day:'numeric',month:'long'})}</p><form class="form" id="testForm" data-id="${t[0]}"><div class="row"><input id="tS" type="number" step="0.01" inputmode="decimal" placeholder="Marks" value="${r.score??''}" required style="flex:1"><input id="tM" type="number" value="${r.max??100}" required style="flex:1"></div><select id="tT"><option value="">Galti wala topic (optional)</option>${SY.map(([s,sn])=>`<optgroup label="${esc(sn)}">${SUB[s].ids.map(i=>`<option value="${i}">${esc(TOP[i].tn)}</option>`).join('')}</optgroup>`).join('')}</select><textarea id="tX" rows="2" placeholder="Galti kya thi"></textarea><div class="row"><button type="button" class="btn g" data-x>Cancel</button><button class="btn a" style="flex:1">Save</button></div></form>`);return}
+ if('x' in d){close();return}
+});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,id=tid();
+ if(f.id==='misForm'){mis(id).unshift({text:$('misText').value.trim(),why:$('misWhy').value,src:'Manual',d:ymd(today)});save();pane(id);side(cur,TOP[id].sid);toast('Galti log ho gayi')}
+ if(f.id==='testForm'){const t=TESTS.find(x=>x[0]===f.dataset.id);S.tests[t[0]]={score:+$('tS').value,max:+$('tM').value};const tp=$('tT').value,x=$('tX').value.trim();if(tp&&x)mis(tp).unshift({text:x,why:'concept',src:t[1],d:ymd(today)});save();close();refresh();toast('Score save ho gaya')}
+ if(f.id==='restore'){}
+});
+document.addEventListener('change',async e=>{const el=e.target,id=tid();
+ if(el.dataset.up){const files=[...el.files];if(!files.length)return;try{for(const f of files)await fx('readwrite',s=>s.put({id:'f'+Date.now()+Math.random().toString(36).slice(2,6),topic:id,kind:el.dataset.up,name:f.name,blob:f,at:ymd(today)}));toast(files.length+' file save hui');pane(id)}catch(x){toast('File save nahi hui')}}
+ if(el.id==='rIn'&&el.files[0]){try{const p=JSON.parse(await el.files[0].text());if(p.app!=='BinaryVala')throw 0;S=Object.assign(S,p.data);save();close();route();toast('Backup restore ho gaya')}catch(x){toast('Ye Binary Vala backup nahi hai')}}
+});
+$('lb').addEventListener('click',()=>$('lb').classList.remove('on'));
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')close()});
+$('menu').addEventListener('click',()=>document.body.classList.add('dr'));
+$('scrim').addEventListener('click',()=>document.body.classList.remove('dr'));
+let qt;$('q').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(()=>{if($('q').value.trim()){if(location.hash!=='#search')location.hash='search';else route()}else if(location.hash==='#search')location.hash='overview'},180)});
+$('bk').addEventListener('click',()=>sheet(`<h2>Backup</h2><p class="mute sm" style="margin:8px 0 14px">Har Sunday backup lo: progress, galtiyan aur scores. PDFs aur infographics backup me nahi aati, unki copy Drive me rakho.</p><div class="row"><button class="btn" id="cp" style="flex:1">Backup copy karo</button><label class="btn g" style="flex:1;text-align:center">Restore<input type="file" id="rIn" accept=".json,application/json" hidden></label></div><button class="btn g" data-x style="width:100%;margin-top:10px">Close</button>`));
+document.addEventListener('click',async e=>{if(e.target.id!=='cp')return;try{await navigator.clipboard.writeText(JSON.stringify({app:'BinaryVala',kind:'backup',at:new Date().toISOString(),data:S}));toast('Copy ho gaya. Drive ya Notes me paste kar do.')}catch(x){toast('Copy nahi hua')}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){close();$('lb').classList.remove('on');document.body.classList.remove('dr')}});
+try{navigator.storage?.persist?.()}catch(e){}
+if('serviceWorker'in navigator&&location.hostname.endsWith('github.io')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+route();sync();
+}
+</script>
+</body>
+</html>
