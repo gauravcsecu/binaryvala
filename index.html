@@ -174,7 +174,7 @@ main{margin-left:288px;min-height:100vh}
 .tl{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.tl:first-child{border-top:0}
 .tl .dt{width:44px;text-align:center;font-size:11.5px;color:var(--mute);line-height:1.2;flex:none}.tl .dt b{display:block;font-size:18px;color:var(--ink)}
 .hb{display:grid;grid-template-columns:5em minmax(0,1fr) 2.5em;gap:12px;align-items:center;margin:8px 0;font-size:13px}
-.hb .bar{height:10px}.hb .bar i{background:var(--weak)}
+.hb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hb .bar{height:10px}@media(max-width:900px){.xh{top:57px!important}}.hb .bar i{background:var(--weak)}
 .lb,.sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:#0b0f19cc;opacity:0;pointer-events:none;transition:opacity .3s}
 .lb.on,.sheet.on{opacity:1;pointer-events:auto}
 .lb img{max-width:94vw;max-height:88vh;border-radius:12px;transform:scale(.96);transition:transform .35s var(--e)}.lb.on img{transform:none}
@@ -248,7 +248,8 @@ function md(src){let out=[],ul=false,cb=null;const inl=s=>esc(s).replace(/`([^`]
 /* ---------- content sync (notes live in content/ files, app never changes) ---------- */
 async function sync(){try{const r=await fetch('content/index.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const idx=await r.json();let n=0;
   for(const[id,v]of Object.entries(idx.topics||{})){if(!TOP[id]||C.v[id]>=v)continue;try{const t=await(await fetch('content/topics/'+id+'.json?v='+v,{cache:'no-store'})).json();C.t[id]=t;C.v[id]=v;n++}catch(e){}}
-  saveC();$('sync').textContent='synced';if(n){toast(n+' topic ke notes update hue');route()}}
+  try{const ti=await(await fetch('content/tests/index.json?'+Date.now(),{cache:'no-store'})).json();C.tv=C.tv||{};C.tests=C.tests||{};for(const[id,v]of Object.entries(ti.tests||{})){if(C.tv[id]>=v)continue;try{C.tests[id]=await(await fetch('content/tests/'+id+'.json?v='+v,{cache:'no-store'})).json();C.tv[id]=v;n++}catch(e){}}}catch(e){}
+  saveC();$('sync').textContent='synced';if(n){toast(n+' naye notes / tests aaye');route()}}
  catch(e){$('sync').textContent=Object.keys(C.t).length?'offline':''}}
 
 /* ---------- IndexedDB files ---------- */
@@ -293,7 +294,7 @@ function pSubject(sid){const s=SUB[sid],g=agg(s.ids),dn=s.ids.filter(id=>tPct(id
  <div class="sec"><h2>Covered <span class="mute">(${dn.length})</span></h2>${dn.length?`<div class="grid g2">${dn.map(tCard).join('')}</div>`:'<div class="empty">Abhi koi topic poora nahi hua.</div>'}</div>`}
 
 let tab='notes',mq=null;
-const TABS=[['notes','Notes'],['mcq','MCQ'],['files','PDF & infographics'],['mis','Galtiyan']];
+const TABS=[['notes','Notes'],['mcq','MCQ'],['files','PDF & infog'],['mis','Galtiyan']];
 function pTopic(id){const t=TOP[id],c=C.t[id],p=tPct(id);
  return `<div class="crumb"><a href="#overview">GATE CSE 2027</a><span>/</span><a href="#s-${t.sid}">${esc(t.sn)}</a><span>/</span><span>${esc(t.tn)}</span></div>
  <div class="row" style="justify-content:space-between;align-items:flex-start"><div><h1>${esc(t.tn)}</h1><p class="mute" style="margin:6px 0 0" id="tp">${tDone(id)}/${t.subs.length} subtopics covered</p></div>
@@ -338,7 +339,7 @@ function pToday(){let i=dayIdx(),pre=i<0;i=Math.max(0,Math.min(PLAN.length-1,i))
 function pTests(){const lg=TESTS.filter(t=>t[3]&&S.tests[t[0]]);
  return `<h1>Tests</h1><p class="mute" style="margin:6px 0 20px">Checkpoints: Mock 3 pe 50+, Mock 6 pe 58+, Mock 9 tak 65+</p>
  <div class="card"><h3 style="margin-bottom:10px">Mock scores</h3>${lg.length?lg.map(t=>{const r=S.tests[t[0]];return `<div class="hb"><span>${esc(t[1].replace('Full ',''))}</span>${bar(Math.round(r.score/r.max*100))}<b>${r.score}</b></div>`}).join(''):'<div class="mute sm">Score log karte hi graph banega.</div>'}</div>
- <div class="sec"><h2>Calendar</h2><div class="card">${TESTS.map(([id,n,d])=>{const r=S.tests[id],dt=pd(d);return `<div class="tl"><div class="dt"><b>${dt.getDate()}</b>${fmt(dt,{month:'short'})}</div><div style="flex:1"><b style="font-weight:600">${esc(n)}</b><div class="sm mute">${r?r.score+' / '+r.max:dt<=today?'Score log karna baaki':'Upcoming'}</div></div><button class="btn ${r?'g':''}" data-test="${id}">${r?'Edit':'Log'}</button></div>`}).join('')}</div></div>`}
+ <div class="sec"><h2>Calendar</h2><div class="card">${TESTS.map(([id,n,d])=>{const r=S.tests[id],dt=pd(d);return `<div class="tl"><div class="dt"><b>${dt.getDate()}</b>${fmt(dt,{month:'short'})}</div><div style="flex:1"><b style="font-weight:600">${esc(n)}</b><div class="sm mute">${r?r.score+' / '+r.max:dt<=today?'Score log karna baaki':'Upcoming'}</div></div>${C.tests?.[id]?`<a class="btn ${r?'g':'a'}" href="#x-${id}" style="margin-right:6px">${r?'Review':S.run?.[id]?'Resume':'Start'}</a>`:''}<button class="btn g" data-test="${id}">${r?'Edit':'Log'}</button></div>`}).join('')}</div></div>`}
 
 async function pLibrary(){const fs=await getFiles();if(cur!=='library')return;const v=$('view').querySelector('#lib');if(!v)return;
  if(fs===null){v.innerHTML='<div class="empty">Is browser me files save nahi ho sakti.</div>';return}
@@ -354,6 +355,37 @@ function pSearch(q){q=q.toLowerCase();const hits=[];
  const hl=s=>{const e=esc(s),k=e.toLowerCase().indexOf(esc(q));return k<0?e:e.slice(0,k)+'<b style="background:var(--accs);color:var(--acc)">'+e.slice(k,k+esc(q).length)+'</b>'+e.slice(k+esc(q).length)};
  return `<h1>“${esc(q)}”</h1><p class="mute" style="margin:6px 0 20px">${hits.length} result</p>${hits.map(([id,s])=>`<a class="card sc" href="#t-${id}" style="margin-bottom:10px"><span class="mute sm">${esc(TOP[id].sn)}</span><h3 style="margin:2px 0 4px">${esc(TOP[id].tn)}</h3><div class="sm mute">${hl(s)}</div></a>`).join('')||'<div class="empty">Kuch nahi mila.</div>'}`}
 
+
+/* ---------- test mode (GATE style: MCQ −1/3 or −2/3, MSQ/NAT no negative) ---------- */
+let xi=0,xt=null;
+function xScore(T,ans){let sc=0,c=0,w=0,u=0;const by={};T.questions.forEach((q,k)=>{const a=ans[k],m=q.marks||1,s=q.sub||'ga';by[s]=by[s]||{g:0,m:0};by[s].m+=m;
+  if(a===undefined||a===''||(Array.isArray(a)&&!a.length)){u++;return}
+  if(qOk(q,a)){sc+=m;c++;by[s].g+=m}else{w++;if(qType(q)==='mcq'){sc-=m/3;by[s].g-=m/3}}});
+ return{sc:Math.round(sc*100)/100,c,w,u,by,max:T.questions.reduce((x,q)=>x+(q.marks||1),0)}}
+function pRun(id){const T=C.tests?.[id];if(!T)return '<div class="empty">Ye test abhi sync nahi hua. Internet ke saath app kholo.</div>';
+ S.run=S.run||{};const R=S.run[id];const done=S.tests[id]&&S.tests[id].auto;
+ if(done&&!R){const r=S.tests[id];const res=xScore(T,r.ans||{});
+  return `<div class="crumb"><a href="#tests">Tests</a><span>/</span><span>${esc(T.title)}</span></div><h1>${res.sc} / ${res.max}</h1><p class="mute" style="margin:6px 0 18px">${res.c} sahi · ${res.w} galat · ${res.u} chhode</p>
+  <div class="card"><h3 style="margin-bottom:8px">Subject-wise</h3>${Object.entries(res.by).map(([s,v])=>`<div class="hb"><span>${esc(SUB[s]?.sn.split(' ')[0]||s)}</span>${bar(Math.max(0,Math.round(v.g/v.m*100)))}<b>${Math.round(v.g*100)/100}/${v.m}</b></div>`).join('')}</div>
+  <div class="sec"><h2>Review</h2>${T.questions.map((q,k)=>{const a=(r.ans||{})[k],ok=qOk(q,a),un=a===undefined||a===''||(Array.isArray(a)&&!a.length);return `<div class="card" style="margin-bottom:10px"><div class="row sm mute"><b style="color:${un?'var(--mute)':ok?'var(--good)':'var(--weak)'}">Q${k+1} · ${un?'Chhoda':ok?'Sahi':'Galat'}</b><span>${q.marks||1} mark · ${qType(q).toUpperCase()}</span>${q.src?`<span class="tag">${esc(q.src)}</span>`:''}</div>${q.code?`<pre class="fx" style="white-space:pre;overflow-x:auto">${esc(q.code)}</pre>`:''}<div style="margin:6px 0">${esc(q.q)}</div>${q.o?q.o.map((o,j)=>`<div class="sm">${'ABCD'[j]}) ${esc(o)}</div>`).join(''):''}<div class="exp">Tumhara: <b>${un?'—':esc(Array.isArray(a)?a.map(j=>'ABCD'[j]).join(', '):qType(q)==='mcq'?'ABCD'[a]:a)}</b> · Sahi: <b>${esc(qType(q)==='nat'?q.n:Array.isArray(q.a)?q.a.map(j=>'ABCD'[j]).join(', '):'ABCD'[q.a])}</b>. ${esc(q.e||'')}</div></div>`}).join('')}</div>
+  <button class="btn g" data-xredo="${id}">Dobara do</button>`}
+ if(!R)return `<div class="crumb"><a href="#tests">Tests</a><span>/</span><span>${esc(T.title)}</span></div><h1>${esc(T.title)}</h1><p class="mute" style="margin:6px 0 18px">${T.questions.length} sawaal · ${T.minutes} minute · ${T.questions.reduce((x,q)=>x+(q.marks||1),0)} marks</p>
+  <div class="card"><b>Niyam (GATE jaisa)</b><ul style="margin:8px 0 0;padding-left:18px"><li>MCQ galat hone pe 1 mark wale me −1/3, 2 mark wale me −2/3.</li><li>MSQ aur NAT me negative marking nahi.</li><li>Timer khatam hote hi test apne aap submit ho jaayega. Beech me band karoge toh wahin se resume hoga.</li><li>Virtual calculator ki aadat ke liye phone ka basic calculator hi use karo.</li></ul><button class="btn a" data-xstart="${id}" style="margin-top:14px">Test shuru karo</button></div>`;
+ const q=T.questions[xi],a=R.ans[xi],t=qType(q);
+ const pal=T.questions.map((_,k)=>{const v=R.ans[k],an=!(v===undefined||v===''||(Array.isArray(v)&&!v.length));return `<button data-xgo="${k}" style="width:34px;height:34px;border-radius:8px;border:1px solid ${k===xi?'var(--ink)':'var(--line)'};background:${R.mk[k]?'#fff3cc':an?'var(--goods)':'#fff'};font-size:12px;font-weight:600">${k+1}</button>`}).join('');
+ let body='';if(t==='nat')body=`<input class="form" id="xNat" inputmode="decimal" placeholder="Answer" value="${a??''}" style="width:220px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px">`;
+ else body=q.o.map((o,k)=>`<button class="opt ${t==='msq'?(a||[]).includes(k)?'s':'':a===k?'s':''}" data-xo="${k}"><b>${'ABCD'[k]}</b>${esc(o)}</button>`).join('');
+ return `<div class="row xh" style="justify-content:space-between;position:sticky;top:0;background:#fff;padding:8px 0;z-index:5"><b>${esc(T.title)}</b><span class="tag" id="xTimer" style="font-size:14px;background:var(--accs);color:#8a5d00">--:--</span><button class="btn" data-xsub="${id}">Submit</button></div>
+ <div class="row sm mute" style="margin:10px 0 6px">Q ${xi+1}/${T.questions.length} · ${q.marks||1} mark · ${t.toUpperCase()}${t==='mcq'?' · negative '+((q.marks||1)===2?'−2/3':'−1/3'):' · no negative'}</div>
+ <div class="qq">${q.code?`<pre class="fx" style="white-space:pre;overflow-x:auto;margin:0 0 12px">${esc(q.code)}</pre>`:''}${esc(q.q)}</div>${body}
+ <div class="row" style="margin-top:14px"><button class="btn g" data-xnav="-1">Prev</button><button class="btn g" data-xmk>${R.mk[xi]?'Unmark':'Review ke liye mark'}</button><button class="btn g" data-xclr>Clear</button><button class="btn" data-xnav="1">Save & Next</button></div>
+ <div class="sec" style="margin-top:22px"><div class="row sm mute" style="margin-bottom:8px"><span>🟩 attempted</span><span>🟨 marked</span></div><div style="display:flex;flex-wrap:wrap;gap:6px">${pal}</div></div>`}
+function xTick(id){clearInterval(xt);const T=C.tests?.[id],R=S.run?.[id];if(!T||!R)return;const f=()=>{const left=Math.max(0,R.start+T.minutes*60000-Date.now()),el=$('xTimer');if(el)el.textContent=String(Math.floor(left/3600000))+':'+String(Math.floor(left/60000)%60).padStart(2,'0')+':'+String(Math.floor(left/1000)%60).padStart(2,'0');if(!left){xSubmit(id)}};f();xt=setInterval(()=>{if(cur!=='x-'+id){clearInterval(xt);return}f()},1000)}
+function xSave(){const id=cur.slice(2),R=S.run?.[id];const n=$('xNat');if(R&&n)R.ans[xi]=n.value.trim();save()}
+function xSubmit(id){xSave();const T=C.tests[id],R=S.run[id];clearInterval(xt);const res=xScore(T,R.ans);
+ S.tests[id]={score:res.sc,max:res.max,auto:1,ans:R.ans,d:ymd(today)};
+ T.questions.forEach((q,k)=>{const a=R.ans[k];if(a===undefined||a===''||(Array.isArray(a)&&!a.length)||qOk(q,a)||!q.topic||!TOP[q.topic])return;if(!mis(q.topic).some(m=>m.q===q.q))mis(q.topic).unshift({q:q.q,text:q.q+' → Sahi: '+qAns(q),why:'concept',src:T.title,d:ymd(today)})});
+ delete S.run[id];save();xi=0;route();toast('Submit ho gaya: '+res.sc+'/'+res.max)}
 /* ---------- router ---------- */
 let cur='overview';
 function route(){const h=location.hash.slice(1)||'overview';cur=h;let html,title,curSub='';
@@ -361,13 +393,15 @@ function route(){const h=location.hash.slice(1)||'overview';cur=h;let html,title
  if(h==='search'&&q){html=pSearch(q);title='Search'}
  else if(h.startsWith('s-')&&SUB[h.slice(2)]){curSub=h.slice(2);html=pSubject(curSub);title=SUB[curSub].sn}
  else if(h.startsWith('t-')&&TOP[h.slice(2)]){const id=h.slice(2);curSub=TOP[id].sid;html=pTopic(id);title=TOP[id].tn}
+ else if(h.startsWith('x-')){html=pRun(h.slice(2));title='Test'}
  else if(h==='today'){html=pToday();title='Today'}else if(h==='tests'){html=pTests();title='Tests'}
  else if(h==='revision'){html=pRevision();title='Revision'}else if(h==='library'){html='<h1>Library</h1><p class="mute" style="margin:6px 0 0">Saari PDFs aur infographics, topic-wise</p><div id="lib"></div>';title='Library'}
  else{cur='overview';html=pOverview();title='Overview'}
  $('view').innerHTML=`<div class="page">${html}</div>`;$('mtitle').textContent=title;side(cur,curSub);
- if(cur.startsWith('t-'))pane(cur.slice(2));if(cur==='library')pLibrary();
+ if(cur.startsWith('t-'))pane(cur.slice(2));if(cur.startsWith('x-')&&S.run?.[cur.slice(2)])xTick(cur.slice(2));if(cur==='library')pLibrary();
  document.body.classList.remove('dr');scrollTo({top:0});animate();
  const on=document.querySelector('.trow.on,.srow.on');if(on)on.scrollIntoView({block:'nearest'})}
+function refreshRun(){const y=scrollY;$('view').innerHTML=`<div class="page" style="animation:none">${pRun(cur.slice(2))}</div>`;xTick(cur.slice(2));scrollTo({top:y})}
 function refresh(){const y=scrollY;const t=tab;route();tab=t;scrollTo({top:y})}
 addEventListener('hashchange',()=>{tab='notes';route()});
 
@@ -376,6 +410,14 @@ const tid=()=>cur.startsWith('t-')?cur.slice(2):null;
 function sheet(h){$('panel').innerHTML=h;$('sheet').classList.add('on')}
 const close=()=>$('sheet').classList.remove('on');
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,id=tid();
+ if(d.xstart){S.run=S.run||{};S.run[d.xstart]={start:Date.now(),ans:{},mk:{}};xi=0;save();route();return}
+ if(d.xo!==undefined){const id=cur.slice(2),T=C.tests[id],R=S.run[id],q=T.questions[xi],k=+d.xo;if(qType(q)==='msq'){const s=R.ans[xi]||[];R.ans[xi]=s.includes(k)?s.filter(x=>x!==k):[...s,k]}else R.ans[xi]=R.ans[xi]===k?undefined:k;save();refreshRun();return}
+ if(d.xnav){xSave();const T=C.tests[cur.slice(2)];xi=Math.max(0,Math.min(T.questions.length-1,xi+ +d.xnav));refreshRun();return}
+ if(d.xgo!==undefined){xSave();xi=+d.xgo;refreshRun();return}
+ if('xmk' in d){const R=S.run[cur.slice(2)];R.mk[xi]=!R.mk[xi];save();refreshRun();return}
+ if('xclr' in d){const R=S.run[cur.slice(2)];delete R.ans[xi];save();refreshRun();return}
+ if(d.xsub){if(b.dataset.sure){xSubmit(d.xsub)}else{b.dataset.sure=1;b.textContent='Pakka submit?';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Submit'}},3000)}return}
+ if(d.xredo){delete S.tests[d.xredo];save();route();return}
  if(d.tog){S.open[d.tog]=!b.closest('.sub').classList.toggle('open')?0:1;save();return}
  if(d.cov!==undefined){const k=sk(id,+d.cov);if(S.cov[k])delete S.cov[k];else S.cov[k]=ymd(today);save();b.classList.toggle('on');
   $('tp').textContent=tDone(id)+'/'+TOP[id].subs.length+' subtopics covered';document.querySelector('.page .bar i').style.width=tPct(id)+'%';side(cur,TOP[id].sid);if(tPct(id)===100)toast('Topic complete');return}
