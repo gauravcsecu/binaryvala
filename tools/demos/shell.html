@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Binary Vala · Day 1 Demos (preview)</title>
+<meta name="claude:search" content="A preview of the Demo tab for a GATE CSE revision app. Each topic lists numbered visual demos; opening one plays a step-by-step animation of memory boxes, addresses, pointers, stack frames or truth tables beside the code line being run, with play, pause, back, next and speed controls. Light, minimal study-app look like a notes app with an algorithm visualizer.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--side:#fafafb;--soft:#f4f5f7;--line:#ebecf0;--ink:#0b0f19;--mute:#646b7a;--accs:#fff6d9;--y:#f2b705;--weak:#e0115f;--weaks:#fdeef3;--good:#11905c;--goods:#e9f7f0;--e:cubic-bezier(.2,.8,.2,1);--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.15;font-weight:700;letter-spacing:-.02em}h1{font-size:28px}h2{font-size:20px}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+a{color:inherit;text-decoration:none}.mute{color:var(--mute)}.sm{font-size:13px}
+.top{position:sticky;top:0;z-index:20;background:#ffffffe8;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top>div{max-width:920px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 32px}
+.top b{font-size:15px;letter-spacing:-.02em}.pill{font-size:12px;font-weight:600;background:var(--accs);color:#7a5600;padding:3px 10px;border-radius:99px;margin-left:auto;white-space:nowrap}
+.logo{width:28px;height:28px;border-radius:8px;background:var(--ink);color:var(--y);display:grid;place-items:center;font:800 13px Inter}
+.page{max-width:920px;margin:0 auto;padding:28px 32px 80px}
+.crumb{font-size:13px;color:var(--mute);display:flex;gap:8px;margin-bottom:10px}.crumb span{opacity:.6}
+.seg{display:inline-flex;background:var(--soft);border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:none;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:500;color:var(--mute);transition:all .25s}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px #0b0f1922}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:22px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:10px 12px;font-weight:500;color:var(--mute);white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--ink);border-color:var(--ink)}
+.tabs button .nw{font-size:10.5px;font-weight:700;background:var(--y);color:var(--ink);border-radius:5px;padding:1px 5px;margin-left:6px;vertical-align:1px}
+.pane{padding-top:20px;animation:in .35s var(--e)}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
+.dt{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:none;border-radius:14px;padding:12px;transition:transform .25s var(--e),box-shadow .25s,border-color .25s}
+.dt:hover{transform:translateY(-2px);border-color:#d9dce4;box-shadow:0 10px 30px -18px #0b0f1940}
+.dt b{width:30px;height:30px;border-radius:9px;background:var(--soft);display:grid;place-items:center;font-size:13px;flex:none;font-variant-numeric:tabular-nums}
+.dt.seen b{background:var(--goods);color:var(--good)}
+.dt span{font-size:13.5px;font-weight:500;line-height:1.3;font-family:var(--mono);letter-spacing:-.02em}
+.grp{font-size:12px;font-weight:600;color:var(--mute);margin:22px 0 10px;text-transform:uppercase;letter-spacing:.04em}.grp:first-child{margin-top:0}
+.ph{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.ph .bk{border:0;background:var(--soft);border-radius:9px;padding:6px 12px;font-size:13px;font-weight:500}
+.ph em{font-style:normal;font-size:13px;color:var(--mute);margin-left:auto;font-variant-numeric:tabular-nums}
+.ph h2{font-size:17px;font-family:var(--mono);letter-spacing:-.02em}
+.code{font:500 13px/1.55 var(--mono);background:var(--soft);border-radius:12px;padding:8px 0;overflow-x:auto;margin-bottom:12px}
+.code div{padding:1px 14px;white-space:pre;color:#8a90a0;transition:background .3s,color .3s,box-shadow .3s}
+.code div.on{background:var(--accs);color:var(--ink);box-shadow:inset 3px 0 var(--y)}
+.stage{border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto}
+.op{display:flex;gap:10px;align-items:center;margin-top:10px;min-height:34px}
+.op small{font-size:11px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.op code{font:600 15px var(--mono);background:var(--ink);color:#fff;padding:4px 12px;border-radius:8px;transition:all .3s}
+.op code:empty{display:none}
+.qdots{display:flex;gap:4px;margin:14px 0 12px}.qdots i{height:4px;flex:1;border-radius:4px;background:#eceef2;transition:background .3s}.qdots i.d{background:var(--ink)}.qdots i.c{background:var(--y)}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:9px 16px;min-height:42px;font-weight:600;background:var(--ink);color:#fff;transition:transform .15s,background .2s;display:inline-flex;align-items:center;gap:8px}
+.btn:active{transform:scale(.97)}.btn.g{background:var(--soft);color:var(--ink)}.btn:disabled{opacity:.35;cursor:default}
+.btn svg{width:16px;height:16px}.ctl .seg{margin-left:auto}
+.nxt{margin-top:18px;display:flex;justify-content:space-between;gap:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:60;opacity:0;transition:all .35s var(--e);pointer-events:none}.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:700px){.top>div{padding:8px 16px}.page{padding:18px 16px 80px}.stage{margin:0 -16px;border-radius:0;border-left:0;border-right:0}h1{font-size:24px}.ctl .seg{margin-left:0}}
+/* stage */
+svg text{font-family:var(--mono)}
+.bx{transition:transform .6s var(--e),opacity .4s}
+.bx .in{transform-box:fill-box;transform-origin:center}
+.bx rect{fill:#fff;stroke:#cfd4de;stroke-width:1.5;transition:fill .35s,stroke .35s,stroke-width .2s}
+.bx .v{font-size:16px;font-weight:600;fill:var(--ink);text-anchor:middle;dominant-baseline:central;transition:fill .35s}
+.bx .n{font-size:12.5px;fill:var(--mute);font-weight:500}
+.bx .ad{font-size:11.5px;fill:#9aa0ae;text-anchor:middle}
+.bx.hi rect{fill:var(--accs);stroke:var(--y)}
+.bx.ok rect{fill:var(--goods);stroke:var(--good)}.bx.ok .v{fill:var(--good)}
+.bx.bad rect{fill:var(--weaks);stroke:var(--weak)}.bx.bad .v{fill:var(--weak)}
+.bx.gh rect{fill:none;stroke-dasharray:5 4;stroke:#aeb4c2}.bx.gh .v{font-size:14px;fill:#2c3240}
+.bx.fr rect{fill:var(--soft);stroke:var(--line)}.bx.fr .v{font-size:14px}
+.bx.fr.hi rect{fill:var(--accs);stroke:var(--y)}.bx.fr.ok rect{fill:var(--goods);stroke:var(--good)}
+.bx.ro rect{fill:var(--soft)}
+.bx.hd rect{fill:none;stroke:none}.bx.hd .v{font:600 14px Inter;fill:var(--mute)}
+.bx.hd.hi rect{fill:var(--accs);stroke:none}.bx.hd.hi .v{fill:var(--ink)}
+.bx.T rect{fill:#eaf7f0;stroke:#eaf7f0}.bx.T .v{fill:var(--good)}
+.bx.F rect{fill:#fdeef3;stroke:#fdeef3}.bx.F .v{fill:var(--weak)}
+.bx.chip rect{fill:#fff;stroke:var(--ink)}.bx.chip .v{font-size:15px}
+.bx.sel rect{stroke:var(--ink);stroke-width:2.5}
+.bx.dim{opacity:.22}
+.bx.new .in{animation:pop .5s var(--e)}@keyframes pop{from{opacity:0;transform:scale(.8)}}
+.in.pulse{animation:pls .55s var(--e)}@keyframes pls{40%{transform:scale(1.14)}}
+.in.shake{animation:shk .5s}@keyframes shk{15%,55%{transform:translateX(-6px)}35%,75%{transform:translateX(6px)}}
+.mk circle{stroke:#fff;stroke-width:2}.mk.ok circle{fill:var(--good)}.mk.x circle{fill:var(--weak)}.mk path{stroke:#fff;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.lk circle{fill:#fff;stroke:var(--y);stroke-width:2}.lk rect{fill:var(--ink)}.lk path{fill:none;stroke:var(--ink);stroke-width:1.7}
+.ar path{fill:none;stroke:var(--ink);stroke-width:1.8;transition:stroke .3s}
+.ar.y path{stroke:#d9a300}.ar.ok path{stroke:var(--good)}.ar.bad path{stroke:var(--weak)}.ar.mu path{stroke:#c3c8d3}
+.ar.flash path{animation:fl .7s}@keyframes fl{50%{stroke-width:4.5}}
+.ar,.bk2,.rg,.lb{transition:opacity .35s}
+.rg rect{fill:var(--side);stroke:var(--line);stroke-width:1.5}.rg text{font:600 11px Inter;fill:#9aa0ae;letter-spacing:.06em;text-transform:uppercase}
+.rg.bad rect{fill:var(--weaks);stroke:var(--weak)}
+.rg{transition:transform .6s var(--e),opacity .35s}
+.bk2 path{fill:none;stroke:#9aa0ae;stroke-width:1.5}.bk2 text{font-size:12.5px;font-weight:600;fill:#2c3240;text-anchor:middle}
+.bk2.y path{stroke:#d9a300}.bk2.y text{fill:#8a6400}
+.lb{font-size:13px;fill:var(--mute)}.lb.bad{fill:var(--weak);font-weight:600}.lb.ok{fill:var(--good);font-weight:600}.lb.b{fill:var(--ink);font-weight:600}
+.gone{opacity:0!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><div><div class="logo">BV</div><b>Binary Vala</b><span class="pill">Preview · live app nahi badla</span></div></div>
+<div class="page" id="view"></div>
+<div class="toast" id="toast"></div>
+<svg width="0" height="0" style="position:absolute"><defs>
+<marker id="m-ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0b0f19"/></marker>
+<marker id="m-y" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d9a300"/></marker>
+<marker id="m-ok" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#11905c"/></marker>
+<marker id="m-bad" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e0115f"/></marker>
+<marker id="m-mu" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c3c8d3"/></marker>
+</defs></svg>
+<script src="engine.js"></script>
+<script src="demos-c.js"></script>
+<script src="demos-logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

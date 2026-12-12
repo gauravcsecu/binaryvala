@@ -246,10 +246,10 @@ function md(src){let out=[],ul=false,cb=null;const inl=s=>esc(s).replace(/`([^`]
   out.push('<p>'+inl(x)+'</p>')});cl();return out.join('')}
 
 /* ---------- content sync (notes live in content/ files, app never changes) ---------- */
-async function sync(){try{const r=await fetch('content/index.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const idx=await r.json();let n=0;
+async function sync(){try{const r=await fetch('content/index.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const idx=await r.json();let n=0,dch=0;if(idx.demos&&JSON.stringify(idx.demos)!==JSON.stringify(C.dm)){C.dm=idx.demos;dch=1}
   for(const[id,v]of Object.entries(idx.topics||{})){if(!TOP[id]||C.v[id]>=v)continue;try{const t=await(await fetch('content/topics/'+id+'.json?v='+v,{cache:'no-store'})).json();C.t[id]=t;C.v[id]=v;n++}catch(e){}}
   try{const ti=await(await fetch('content/tests/index.json?'+Date.now(),{cache:'no-store'})).json();C.tv=C.tv||{};C.tests=C.tests||{};for(const[id,v]of Object.entries(ti.tests||{})){if(C.tv[id]>=v)continue;try{C.tests[id]=await(await fetch('content/tests/'+id+'.json?v='+v,{cache:'no-store'})).json();C.tv[id]=v;n++}catch(e){}}}catch(e){}
-  saveC();$('sync').textContent='synced';if(n){toast(n+' naye notes / tests aaye');route()}}
+  saveC();$('sync').textContent='synced';if(n){toast(n+' naye notes / tests aaye');route()}else if(dch&&cur.startsWith('t-'))refresh()}
  catch(e){$('sync').textContent=Object.keys(C.t).length?'offline':''}}
 
 /* ---------- IndexedDB files ---------- */
@@ -294,14 +294,18 @@ function pSubject(sid){const s=SUB[sid],g=agg(s.ids),dn=s.ids.filter(id=>tPct(id
  <div class="sec"><h2>Covered <span class="mute">(${dn.length})</span></h2>${dn.length?`<div class="grid g2">${dn.map(tCard).join('')}</div>`:'<div class="empty">Abhi koi topic poora nahi hua.</div>'}</div>`}
 
 let tab='notes',mq=null;
-const TABS=[['notes','Notes'],['mcq','MCQ'],['files','PDF & infog'],['mis','Galtiyan']];
+const TABS=[['notes','Notes'],['mcq','MCQ'],['files','PDF & infog'],['demo','Demo'],['mis','Galtiyan']];
+const dN=id=>C.dm?.topics?.[id]?.n||0;
+let dLd={};
+const dScript=src=>dLd[src]||(dLd[src]=new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=()=>{delete dLd[src];e.remove();no()};document.head.append(e)}));
+async function dLoad(id){const m=C.dm||{};if(!window.BVD)await dScript('content/demos/engine.js?v='+(m.engine||1));if(!BVD.T[id])await dScript('content/demos/'+id+'.js?v='+(m.topics?.[id]?.v||1))}
 function pTopic(id){const t=TOP[id],c=C.t[id],p=tPct(id);
  return `<div class="crumb"><a href="#overview">GATE CSE 2027</a><span>/</span><a href="#s-${t.sid}">${esc(t.sn)}</a><span>/</span><span>${esc(t.tn)}</span></div>
  <div class="row" style="justify-content:space-between;align-items:flex-start"><div><h1>${esc(t.tn)}</h1><p class="mute" style="margin:6px 0 0" id="tp">${tDone(id)}/${t.subs.length} subtopics covered</p></div>
  <div class="seg">${[['weak','Weak','w'],['ok','OK',''],['strong','Strong','s']].map(([k,n,c])=>`<button class="${c} ${S.str[id]===k?'on':''}" data-str="${k}">${n}</button>`).join('')}</div></div>
  <div style="margin-top:16px">${bar(p)}</div>
  <div class="subs">${t.subs.map((s,i)=>`<button class="ck ${S.cov[sk(id,i)]?'on':''}" data-cov="${i}"><span class="box"></span>${esc(s)}</button>`).join('')}</div>
- <div class="tabs" id="tabs">${TABS.map(([k,n])=>`<button class="${tab===k?'on':''}" data-tab="${k}">${n}${k==='mis'&&mis(id).length?' · '+mis(id).length:''}</button>`).join('')}<i id="ink"></i></div>
+ <div class="tabs" id="tabs">${TABS.filter(([k])=>k!=='demo'||dN(id)).map(([k,n])=>`<button class="${tab===k?'on':''}" data-tab="${k}">${n}${k==='mis'&&mis(id).length?' · '+mis(id).length:''}${k==='demo'?' · '+dN(id):''}</button>`).join('')}<i id="ink"></i></div>
  <div class="pane" id="pane"></div>`}
 async function pane(id){const el=$('pane');if(!el)return;const c=C.t[id];el.style.animation='none';el.offsetHeight;el.style.animation='';
  if(tab==='notes'){el.innerHTML=c?`<div class="note">${md(c.body)}${c.formulas?.length?'<h2>Formulas</h2>'+c.formulas.map(f=>`<div class="fx">${esc(f)}</div>`).join(''):''}${c.traps?.length?'<h2>GATE traps</h2>'+c.traps.map(f=>`<div class="trap">${esc(f)}</div>`).join(''):''}</div>`:'<div class="empty">Is topic ke notes abhi nahi aaye. Jaise hi Claude notes banayega, app khud sync kar lega.</div>'}
@@ -310,6 +314,7 @@ async function pane(id){const el=$('pane');if(!el)return;const c=C.t[id];el.styl
   <form class="form" id="misForm" style="max-width:560px;margin-top:20px"><textarea id="misText" rows="2" placeholder="Kya galti hui aur fix kya hai" required></textarea><div class="row"><select id="misWhy" style="flex:1"><option value="concept">Concept</option><option value="silly">Silly</option><option value="time">Time</option></select><button class="btn">Add</button></div></form>`;
  if(tab==='files'){el.innerHTML='<div class="mute sm">Load ho raha hai…</div>';const fs=await getFiles();if(tab!=='files'||cur!=='t-'+id)return;
   el.innerHTML=`<div class="row" style="margin-bottom:16px"><label class="btn">PDF add karo<input type="file" data-up="pdf" accept="application/pdf" hidden></label><label class="btn g">Infographic add karo<input type="file" data-up="img" accept="image/*" multiple hidden></label></div>`+(()=>{const r=(c&&c.files)||[],m=(fs||[]).filter(f=>f.topic===id);return (r.length?`<h3 style="margin:0 0 10px">Binary Vala notes</h3><div class="files" style="margin-bottom:22px">${r.map(rTile).join('')}</div>`:'')+(m.length?`<h3 style="margin:0 0 10px">Meri files</h3><div class="files">${m.map(fileTile).join('')}</div>`:(r.length?'':'<div class="empty">Is topic ki koi PDF ya infographic nahi.</div>'))})()}
+ if(tab==='demo'){el.innerHTML='<div class="mute sm">Demo load ho raha hai…</div>';try{await dLoad(id)}catch(e){if(tab==='demo'&&cur==='t-'+id)el.innerHTML='<div class="empty">Demo load nahi hua. Ek baar internet ke saath ye tab kholo, phir offline bhi chalega.</div>';return}if(tab!=='demo'||cur!=='t-'+id)return;BVD.open(el,id)}
  const b=document.querySelector('#tabs button.on'),ink=$('ink');if(b&&ink){ink.style.left=b.offsetLeft+'px';ink.style.width=b.offsetWidth+'px'}}
 
 const qType=q=>q.n!==undefined?'nat':Array.isArray(q.a)?'msq':'mcq';
