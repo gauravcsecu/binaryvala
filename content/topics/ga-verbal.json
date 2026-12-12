@@ -1,12 +1,18 @@
 {
  "topic": "ga-verbal",
- "v": 2,
+ "v": 3,
  "title": "Verbal ability",
- "body": "## Grammar, vocabulary\n- **Subject-verb agreement**: \"either ... or\" / \"neither ... nor\" me verb paas wale subject se match karta hai: \"Neither the teacher nor the students *were* present.\"\n- \"Senior / junior / superior / prior\" ke saath **to** aata hai, \"than\" nahi.\n- \"One of the + plural noun\" ke saath verb singular: \"One of the boys *is* absent.\"\n## Reading comprehension\n- Pehle question padho, phir passage. Answer passage se support hona chahiye, apni knowledge se nahi.\n- \"Can be inferred\" wale me sirf wahi option jo passage se zaroor follow ho.",
- "formulas": [],
+ "body": "## GATE me baar-baar aane wale patterns\n- **Synonym / antonym / word-fill**: ek word ka similar ya opposite (protagonist ↔ antagonist, myopic = shortsighted, \"Expedite, Hasten, Hurry, ___\"). Har saal 1-2 sawaal.\n- **Analogy**: A : B :: C : ? (Bird : Nest :: Bee : Hive), kabhi \"intensity order\" wala (dry → arid → parched :: diet → fast → starve).\n- **Grammar blanks**: articles (a / an / the), prepositions, tense, subject-verb agreement; aksar 2-3 blanks ek saath.\n- **Sentence completion**: context se word (Rehman's *resolve*).\n- **Passage inference**: \"Based only on the passage\" — P aur Q statements True/False, ya \"which can be inferred\".\n\n## Grammar, vocabulary\n- **Subject-verb agreement**: \"either ... or\" / \"neither ... nor\" me verb paas wale subject se match karta hai: \"Neither the teacher nor the students *were* present.\"\n- \"Senior / junior / superior / prior\" ke saath **to** aata hai, \"than\" nahi.\n- \"One of the + plural noun\" ke saath verb singular: \"One of the boys *is* absent.\"\nDEF: The indefinite article is chosen by the first sound of the next word: \"a\" before a consonant sound, \"an\" before a vowel sound.\n- **a / an sound se, spelling se nahi**: *a* university, *a* European, *a* one-way road (yoo / wun sound); *an* honorable man, *an* hour, *an* MBA (silent h / \"em\" sound).\n- **the**: pehle se pata / ek hi cheez (the sun, the best, the Ganga). Pehli baar kisi cheez ka zikr → a/an.\n- **Analogy kaise solve karo**: pehle A-B ka rishta ek sentence me bolo (\"bird *lives in* nest\"), phir wahi sentence C-D pe lagao (\"bee lives in hive\"). Water : Thirst :: Food : Hunger = \"X ki kami se Y hota hai / X se Y bujhti hai\".\n- **Intensity chain**: dry → arid → parched (halka → zyada). diet → fast → starve. Option me ulta direction (feast) ya alag meaning (reject) mat lo.\n- **Antonym trap**: \"antagonist\" (opponent) protagonist ka antonym hai; \"agnostic/anarchist\" sirf milte-julte lagte hain.\n- **Vocabulary roots**: bene- (good), mal- (bad), chron- (time), -phobia (fear), myopic (short-sighted) ↔ visionary.\nTIP: Word-fill me blank ke aas-paas ke words ka \"tone\" dekho: \"Despite his initial hesitation ... never wavered\" → positive, firm word chahiye (resolve).\n\n## Reading comprehension\n- Pehle question padho, phir passage. Answer passage se support hona chahiye, apni knowledge se nahi.\n- \"Can be inferred\" wale me sirf wahi option jo passage se zaroor follow ho.\nDEF: An inference is a statement that must be true if the passage is true; it need not be stated directly.\n- **Extreme words**: \"always\", \"never\", \"all\", \"only\" wale statements aksar passage se zyada claim karte hain → usually False (GATE 2026: \"Combinatorics is *always* invoked\" = False, kyunki passage me \"sometimes\" tha).\n- **P / Q format**: har statement ko passage ki ek line se match karo. Line mili aur meaning same → True; zyada claim → False.\n- Author ka tone (critical, neutral, appreciative) poochha jaaye toh adjectives dekho.\nTIP: \"sometimes / often / some\" passage me ho aur option me \"always / all\" ho → wo option galat.",
+ "formulas": [
+  "a/an: next word ki pehli SOUND se (an honest, a university)",
+  "Analogy: A-B ka rishta ek sentence me bolo, wahi C-D pe lagao",
+  "Intensity: mild → strong (dry → arid → parched)"
+ ],
  "traps": [
   "Neither/nor me verb paas wale subject se",
-  "senior to, not senior than"
+  "senior to, not senior than",
+  "\"a university\" (yoo sound), \"an honorable\" (silent h)",
+  "Passage me \"sometimes\" aur option me \"always\" → False"
  ],
  "mcqs": [
   {
@@ -41,12 +47,150 @@
    ],
    "a": 1,
    "e": "Senior, junior, superior, prior ke saath \"to\" aata hai."
+  },
+  {
+   "q": "The antonym of the word protagonist is ______.",
+   "o": [
+    "agnostic",
+    "antagonist",
+    "arsonist",
+    "anarchist"
+   ],
+   "a": 1,
+   "src": "GATE 2026",
+   "e": "Protagonist = kahani ka main character / kisi cause ka supporter. Uska opposite antagonist (virodhi). Baaki sirf milte-julte lagte hain: agnostic (God ke baare me pakka nahi), arsonist (aag lagane wala), anarchist (sarkar-virodhi)."
+  },
+  {
+   "q": "Expedite, Hasten, Hurry, ______ Fill the blank by choosing a word with a meaning similar to that of the words given above.",
+   "o": [
+    "Accelerate",
+    "Retard",
+    "Provide",
+    "Disable"
+   ],
+   "a": 0,
+   "src": "GATE 2026",
+   "e": "Teeno words ka matlab 'tez karna'. Accelerate = speed badhana. Retard ulta hai (dheema karna)."
+  },
+  {
+   "q": "Water : P : Food : Q Choose the P and Q combination from the options below to form a meaningful analogy.",
+   "o": [
+    "P = Thirst; Q = Hunger",
+    "P = Drink; Q = Hunger",
+    "P = Thirst; Q = Satiated",
+    "P = Wet; Q = Critic"
+   ],
+   "a": 0,
+   "src": "GATE 2026",
+   "e": "Water se thirst bujhti hai, food se hunger. Rishta dono taraf same: (cheez) : (jo zaroorat wo poori karti hai). Satiated = pet bhara hona (result, zaroorat nahi)."
+  },
+  {
+   "q": "Combinatorics deals with problems involving counting. For example, \"How many distinct arrangements of N distinct objects in M spaces on a circle are possible?\" is a typical problem in combinatorics. This kind of counting is sometimes used in the modeling of several physical phenomena. Often, in such models, the different combinatorial possibilities are assigned probability values. Assigning probabilities enables the computation of the average values of physical quantities. Consider the following statements: P: Combinatorics is always invoked in the modeling of physical phenomena. Q: Modeling some physical phenomena involves assigning probabilities to combinatorial possibilities in order to compute average values of physical quantities. Based on the passage above, what can be inferred about statements P and Q?",
+   "o": [
+    "P is False and Q is False",
+    "P is False and Q is True",
+    "P is True and Q is False",
+    "P is True and Q is True"
+   ],
+   "a": 1,
+   "src": "GATE 2026",
+   "e": "Passage kehta hai counting 'sometimes' use hoti hai → P ka 'always' galat (False). Q passage ki last do lines ka hi saar hai (probabilities assign karke average nikalna) → True."
+  },
+  {
+   "q": "Ravi had ______ younger brother who taught at ______ university. He was widely regarded as ______ honorable man. Select the option with the correct sequence of articles to fill in the blanks.",
+   "o": [
+    "a; a; an",
+    "the; an; a",
+    "a; an; a",
+    "an; an; a"
+   ],
+   "a": 0,
+   "src": "GATE 2025",
+   "e": "'a younger brother' (pehli baar zikr, y = consonant sound). 'a university' — 'yoo' sound consonant hai. 'an honorable' — h silent, 'o' vowel sound. Isliye a; a; an."
+  },
+  {
+   "q": "The CEO's decision to downsize the workforce was considered myopic because it sacrificed long-term stability to accommodate short-term gains. Select the most appropriate option that can replace the word \"myopic\" without changing the meaning of the sentence.",
+   "o": [
+    "visionary",
+    "shortsighted",
+    "progressive",
+    "innovative"
+   ],
+   "a": 1,
+   "src": "GATE 2025",
+   "e": "Myopic = sirf paas ka dekhna (short-term soch). Sentence bhi yahi kehta hai: long-term chhod ke short-term fayda. Visionary iska ulta hai."
+  },
+  {
+   "q": "Despite his initial hesitation, Rehman's ______ to contribute to the success of the project never wavered.",
+   "o": [
+    "ambivalence",
+    "satisfaction",
+    "resolve",
+    "revolve"
+   ],
+   "a": 2,
+   "src": "GATE 2025",
+   "e": "'Despite hesitation ... never wavered' → pakka irada chahiye = resolve. Ambivalence (dvidha) ulta hai; revolve (ghoomna) yahan fit nahi."
+  },
+  {
+   "q": "Bird : Nest :: Bee : ______ Select the correct option to complete the analogy.",
+   "o": [
+    "Kennel",
+    "Hammock",
+    "Hive",
+    "Lair"
+   ],
+   "a": 2,
+   "src": "GATE 2025",
+   "e": "Bird nest me rehti hai, bee hive me. Kennel (kutte ka ghar), lair (jungli jaanwar ki maand), hammock (jhoola)."
+  },
+  {
+   "q": "If '→' denotes increasing order of intensity, then the meaning of the words [dry → arid → parched] is analogous to [diet → fast → ______]. Which one of the given options is appropriate to fill the blank?",
+   "o": [
+    "starve",
+    "reject",
+    "feast",
+    "deny"
+   ],
+   "a": 0,
+   "src": "GATE 2024",
+   "e": "Dry → arid → parched: sukha, zyada sukha, bilkul sukha. Diet (kam khana) → fast (na khana, thodi der) → starve (bhookha marna). Feast ulta direction hai."
+  },
+  {
+   "q": "She is ______ European who spends ______ hour daily on ______ one-way road to reach ______ MBA class.",
+   "o": [
+    "a; an; a; an",
+    "an; an; a; an",
+    "a; a; a; a",
+    "an; an; an; an"
+   ],
+   "a": 0,
+   "e": "Sound dekho: European ('yoo' → a), hour (h silent → an), one-way ('wun' → a), MBA ('em' → an)."
+  },
+  {
+   "q": "Which of the following words are synonyms of 'candid'? (MSQ)",
+   "o": [
+    "Frank",
+    "Outspoken",
+    "Secretive",
+    "Guarded"
+   ],
+   "a": [
+    0,
+    1
+   ],
+   "e": "Candid = khul ke, seedha sach bolne wala → frank, outspoken. Secretive aur guarded ulte hain."
   }
  ],
  "files": [
   {
    "name": "Day 1 · Verbal notes + sawaal (PDF)",
    "path": "files/day01-ga-verbal.pdf",
+   "kind": "pdf"
+  },
+  {
+   "name": "Day 2 · Verbal GATE patterns + 9 PYQs (PDF)",
+   "path": "files/day02-ga-verbal.pdf",
    "kind": "pdf"
   }
  ]

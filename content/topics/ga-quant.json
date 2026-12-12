@@ -1,17 +1,25 @@
 {
  "topic": "ga-quant",
- "v": 3,
+ "v": 4,
  "title": "Quantitative aptitude",
- "body": "## Percentages, ratios\n- Pehle x% badhao phir x% ghatao → net change = −x²/100 %.\n- Successive change a% aur b% → net = a + b + ab/100 %.\n- Ratio jodna: A:B = 2:3 aur B:C = 4:5 → B ko common karo (12) → A:B:C = 8:12:15.\n## Data interpretation\nDEF: Data interpretation questions give a table, bar chart or pie chart and ask for ratios, percentage changes or averages computed from it.\n- Pehle units aur base dekho (lakh, %, kis saal ka base). Sawaal ke liye sirf zaroori rows nikalo.\n- % change = (new − old)/old × 100. \"Kitne % zyada\" me base hamesha jisse compare kar rahe ho.\n- Pie chart: angle = share% × 3.6°. Share = angle/360.\n- Average growth ke liye sab saal jodo, n se bhaag do; CAGR GATE me rarely.\nTIP: Calculation se pehle options dekho; aksar approximate se hi answer mil jaata hai.\n## Series\n- Differences dekho: agar differences khud ek series banate hain (2, 4, 6...) toh n(n+1) jaisa pattern hai.",
+ "body": "## GATE me baar-baar aane wale patterns\n- **Probability (dice / coin / din)**: do ya teen baar dice, \"exactly once\", \"multiple of\" (GATE 2025, 2026 dono me). Binomial idea.\n- **Counting**: knockout tournament ke matches, combinations with repetition (ice-cream scoops), arrangements.\n- **Averages**: galat entry sudhaar ke average badalna → students ki sankhya.\n- **Profit / % / ratio**: shares kharid-bech, successive %, coins ka ratio.\n- **Geometry**: similar triangles ka area ratio, cylinder / cube volume, folding ke baad perimeter.\n- **Graph / function padhna**: max(S − K, 0) jaise functions ko jod-ghata ke graph banana.\n- **Data interpretation**: table, bar, pie chart se %, ratio, average.\n\n## Percentages, ratios\n- Pehle x% badhao phir x% ghatao → net change = −x²/100 %.\n- Successive change a% aur b% → net = a + b + ab/100 %.\n- Ratio jodna: A:B = 2:3 aur B:C = 4:5 → B ko common karo (12) → A:B:C = 8:12:15.\n## Data interpretation\nDEF: Data interpretation questions give a table, bar chart or pie chart and ask for ratios, percentage changes or averages computed from it.\n- Pehle units aur base dekho (lakh, %, kis saal ka base). Sawaal ke liye sirf zaroori rows nikalo.\n- % change = (new − old)/old × 100. \"Kitne % zyada\" me base hamesha jisse compare kar rahe ho.\n- Pie chart: angle = share% × 3.6°. Share = angle/360.\n- Average growth ke liye sab saal jodo, n se bhaag do; CAGR GATE me rarely.\nTIP: Calculation se pehle options dekho; aksar approximate se hi answer mil jaata hai.\n## Series\n- Differences dekho: agar differences khud ek series banate hain (2, 4, 6...) toh n(n+1) jaisa pattern hai.\n## Averages, probability, counting, geometry (GA numerical)\nDEF: Average = (sum of all values) / (number of values).\n- **Galat entry sudhaar**: average ka badlaav = (sahi − galat)/n. Isse n = (sahi − galat)/(naya avg − purana avg). Example: 24 ki jagah 42, avg 30.8 → 31.4 → n = 18/0.6 = 30.\nDEF: For equally likely outcomes, probability = favourable outcomes / total outcomes. Independent events ki probability multiply hoti hai.\n- **Exactly k baar (binomial)**: P = nCk · p^k · (1 − p)^(n − k). Teen dice me '6' exactly once = 3 · (1/6) · (5/6)² = 75/216.\n- **Do dice, \"second first ka multiple\"**: first = 1 → 6 options, 2 → 3, 3 → 2, 4/5/6 → 1 each = 14/36 = 7/18. Aise sawaal me case-wise ginti sabse safe.\n- **Knockout tournament**: har match me ek aadmi bahar → n players ke liye n − 1 matches (64 → 63).\n- **Combinations with repetition** (order mayne nahi, ek flavour kitni baar bhi): C(n + r − 1, r). 4 flavours, 3 scoops → C(6, 3) = 20.\n- **Similar triangles**: sides ka ratio k → area ka ratio k². Parallel line apex se aadhi doori pe → chhota triangle = 1/4 area, trapezium = 3/4 → ratio 1 : 3.\n- Cylinder V = πr²h, curved area 2πrh; cube V = a³, surface 6a²; sheet ko roll karo toh length = 2πr.\n- **Hinge function** H_K(S) = max(S − K, 0): S ≤ K pe 0, uske baad slope 1. H_10 − H_20 = 10 se 20 tak 0 → 10 badhta, phir 10 pe flat.\nTIP: Profit wale sawaal me pehle units (shares) nikalo: Rs 100 / Rs 50 = 2 shares. Phir naye daam se value. Percent change mat jodo.",
  "formulas": [
   "Net % change = a + b + ab/100",
   "Up x% then down x% = −x²/100 %",
   "% change = (new − old)/old × 100",
-  "Pie angle = share% × 3.6°"
+  "Pie angle = share% × 3.6°",
+  "Avg sudhaar: n = (sahi − galat)/(Δ avg)",
+  "P(exactly k) = nCk p^k (1−p)^(n−k)",
+  "Knockout: n players → n − 1 matches",
+  "Repetition allowed, order nahi: C(n + r − 1, r)",
+  "Similar figures: area ratio = (side ratio)²"
  ],
  "traps": [
   "20% up phir 20% down = 0 nahi, −4%",
-  "A, B se 25% zyada hai toh B, A se 20% kam hai (25% nahi)"
+  "A, B se 25% zyada hai toh B, A se 20% kam hai (25% nahi)",
+  "Share price % change ko seedha jodna galat; units × naya daam lo",
+  "Scoops wale me 4³ = 64 nahi (wo order wala hai); C(6,3) = 20",
+  "Trapezium ratio poocha hai, poore triangle se nahi: 1/4 : 3/4 = 1 : 3"
  ],
  "mcqs": [
   {
@@ -61,6 +69,129 @@
    "q": "A ki salary B se 25% zyada hai. B ki salary A se kitne % kam hai? (NAT)",
    "n": 20,
    "e": "B = 100, A = 125. (125 − 100)/125 × 100 = 20%."
+  },
+  {
+   "q": "Consider a knock-out women's badminton singles tournament where there are no ties. The loser in each game is eliminated from the tournament. Every player plays until she is defeated or remains the last undefeated player. The last undefeated player is declared the winner of the tournament. If there are 64 players in the beginning of the tournament, how many games should be played in total to declare the winner of the tournament?",
+   "o": [
+    "127",
+    "64",
+    "63",
+    "32"
+   ],
+   "a": 2,
+   "src": "GATE 2026",
+   "e": "Har game me exactly ek player bahar. Winner ke alawa 63 bahar hone chahiye → 63 games. (32+16+8+4+2+1 = 63 se bhi check.)"
+  },
+  {
+   "q": "For positive real numbers S and K, H_K(S) = max(S − K, 0). The graph below shows the plot of a function N(S) versus S. N(S) can be expressed as ______ (Graph, text me: N(S) = 0 for S ≤ 10; S = 10 se S = 20 tak seedhi line 0 se 10 tak badhti hai; S ≥ 20 par N(S) = 10 constant.)",
+   "o": [
+    "H_10(S) − H_20(S)",
+    "H_10(S) − 2H_20(S)",
+    "−H_10(S) + H_20(S)",
+    "H_15(S) − H_20(S)"
+   ],
+   "a": 0,
+   "src": "GATE 2026",
+   "e": "S < 10: dono 0 → 0. 10 ≤ S ≤ 20: H_10 = S − 10, H_20 = 0 → S − 10 (0 se 10). S > 20: (S − 10) − (S − 20) = 10 flat. Bilkul graph. Option B S>20 pe neeche girta, C negative, D 15 se shuru hota."
+  },
+  {
+   "q": "An unbiased six-faced dice whose faces are marked with numbers 1, 2, 3, 4, 5, and 6 is rolled twice in succession and the number on the top face is recorded each time. The probability that the number appearing in the second roll is an integer multiple of the number appearing in the first roll is ______",
+   "o": [
+    "1/6",
+    "5/18",
+    "7/18",
+    "5/6"
+   ],
+   "a": 2,
+   "src": "GATE 2026",
+   "e": "First = 1: 6 multiples; 2: {2,4,6} 3; 3: {3,6} 2; 4, 5, 6: 1-1. Total 14 favourable / 36 = 7/18."
+  },
+  {
+   "q": "A day can only be cloudy or sunny. The probability of a day being cloudy is 0.5, independent of the condition on other days. What is the probability that in any given four days, there will be three cloudy days and one sunny day?",
+   "o": [
+    "1/4",
+    "3/4",
+    "2/3",
+    "3/8"
+   ],
+   "a": 0,
+   "src": "GATE 2026",
+   "e": "Binomial: 4C3 · (0.5)³ · (0.5) = 4/16 = 1/4. (Sunny din 4 me se koi bhi ho sakta hai → 4 cases.)"
+  },
+  {
+   "q": "The values of Stock A and Stock B on a particular day are Rs. 50 and Rs. 80, respectively. An investor invests Rs. 100 in Stock A and Rs. 80 in Stock B. He sells all the stocks the next day when the value of Stock A is Rs. 55 and Stock B is Rs. 70. The profit made by the investor is Rs. ______",
+   "o": [
+    "0",
+    "5",
+    "10",
+    "20"
+   ],
+   "a": 0,
+   "src": "GATE 2026",
+   "e": "A: 100/50 = 2 shares → 2 × 55 = 110 (+10). B: 80/80 = 1 share → 70 (−10). Kul 180 → 180, profit 0."
+  },
+  {
+   "q": "The average marks obtained by a class in an examination were calculated as 30.8. However, while checking the marks entered, the teacher found that the marks of one student were entered incorrectly as 24 instead of 42. After correcting the marks, the average becomes 31.4. How many students does the class have?",
+   "o": [
+    "25",
+    "28",
+    "30",
+    "32"
+   ],
+   "a": 2,
+   "src": "GATE 2025",
+   "e": "Sum 18 badha, average 0.6 badha. n = 18/0.6 = 30."
+  },
+  {
+   "q": "In the given figure, the lines QR and ST are parallel to each other. The shortest distance between these two lines is half the shortest distance between the point P and line QR. What is the ratio of the area of the triangle PST to the area of the trapezium SQRT? (Figure, text me: triangle PQR, S side PQ par aur T side PR par, ST ∥ QR. Figure representative hai.)",
+   "o": [
+    "1/3",
+    "1/4",
+    "2/5",
+    "1/2"
+   ],
+   "a": 0,
+   "src": "GATE 2025",
+   "e": "P se QR doori h. ST aur QR ke beech h/2 → P se ST bhi h/2. Triangle PST ~ PQR, ratio 1/2 → area 1/4 of PQR. Trapezium = 3/4. Ratio (1/4)/(3/4) = 1/3."
+  },
+  {
+   "q": "A fair six-faced dice, with the faces labelled '1', '2', '3', '4', '5', and '6', is rolled thrice. What is the probability of rolling '6' exactly once?",
+   "o": [
+    "75/216",
+    "1/6",
+    "1/18",
+    "25/216"
+   ],
+   "a": 0,
+   "src": "GATE 2025",
+   "e": "3C1 · (1/6) · (5/6)² = 3 · 25/216 = 75/216. 25/216 me 3 positions ka factor bhool gaye."
+  },
+  {
+   "q": "A shop has 4 distinct flavors of ice-cream. One can purchase any number of scoops of any flavor. The order in which the scoops are purchased is inconsequential. If one wants to purchase 3 scoops of ice-cream, in how many ways can one make that purchase?",
+   "o": [
+    "4",
+    "20",
+    "24",
+    "48"
+   ],
+   "a": 1,
+   "src": "GATE 2025",
+   "e": "Repetition allowed, order nahi → C(4 + 3 − 1, 3) = C(6, 3) = 20. Check: teeno same 4 + do same ek alag 4×3 = 12 + teeno alag C(4,3) = 4 → 20."
+  },
+  {
+   "q": "32 players ke knockout tournament (no ties) ke baare me kaunse statements sahi hain? (MSQ)",
+   "o": [
+    "Kul 31 matches honge",
+    "Kul 5 rounds honge",
+    "Final ke alawa har round me players aadhe hote hain",
+    "Winner ne 6 matches khele"
+   ],
+   "a": [
+    0,
+    1,
+    2
+   ],
+   "e": "n − 1 = 31 matches. 32 → 16 → 8 → 4 → 2 → 1: 5 rounds. Winner har round me ek match = 5 matches, 6 nahi."
   }
  ],
  "files": [
@@ -70,7 +201,7 @@
    "kind": "pdf"
   },
   {
-   "name": "Day 2 · Data interpretation (PDF)",
+   "name": "Day 2 · Data interpretation + 9 numerical PYQs (PDF)",
    "path": "files/day02-ga-quant.pdf",
    "kind": "pdf"
   }

@@ -1,21 +1,26 @@
 {
  "topic": "ga-reason",
- "v": 2,
+ "v": 3,
  "title": "Logical reasoning",
- "body": "## GATE me baar-baar aane wale patterns\n- **Statement → conclusion / assumption**: kaunsa conclusion pakka follow hota hai (sirf jo zaroor sach ho).\n- **Syllogism**: \"All / Some / No\" wale do statements se conclusion.\n- **Seating / ordering puzzle**: 4-6 log, line ya circle, kuch clues.\n- **Truth-teller / liar** aur \"kaun jhooth bol raha\" type.\n- **Direction aur blood relation** (kabhi-kabhi).\n\n## Logical reasoning\nDEF: A conclusion follows from statements only if it must be true in every situation where all the statements are true.\n- Apni knowledge mat lagao; sirf diye gaye statements maano, chahe wo ajeeb hon.\n- **Syllogism rules**: All A are B + All B are C → All A are C. Some A are B + All B are C → Some A are C. All A are B + Some B are C → kuch pakka nahi (Venn me alag kar sakte ho).\n- \"Some A are not B\" aur \"Some A are B\" — ek doosre ko imply nahi karte.\n- Either-or case: do conclusions me se exactly ek sahi aur wo ek doosre ke complement hon (jaise \"Some A are B\" / \"No A is B\") → \"either I or II follows\".\n- Direction: N-E-S-W clockwise. Right turn = clockwise 90°. Pythagoras se distance.\nTIP: Syllogism me hamesha Venn diagram ka sabse 'kam overlap' wala case banao. Usme bhi conclusion sach hai tabhi follow karta hai.\n\n## Puzzles\n- Ek grid banao (log × positions). Pehle pakke clues (fixed position) bharo, phir \"neighbour\" wale, last me negative clues.\n- Circle me n log: arrangements (n − 1)!. Line me n!.\n- Truth/lie puzzle: ek-ek aadmi ko liar maan ke contradiction dhoondho.\n- Kisi clue se do case bante hain toh dono case alag likho, aage ke clue se ek kat jaayega.\nTIP: GA puzzle 2 marks ka hota hai par 3 minute se zyada mat do; grid banao aur options se ulta check karo.",
+ "body": "## GATE me baar-baar aane wale patterns\n- **Statement → conclusion / assumption**: kaunsa conclusion pakka follow hota hai (sirf jo zaroor sach ho).\n- **Syllogism**: \"All / Some / No\" wale do statements se conclusion.\n- **Seating / ordering puzzle**: 4-6 log, line ya circle, kuch clues.\n- **Truth-teller / liar** aur \"kaun jhooth bol raha\" type.\n- **If-then statement**: \"When A, B\" diya hai — kya \"necessarily true\" hai (contrapositive). GATE 2026 dono sets me aaya.\n- **Counterfactual**: \"Even if I had known X, I would not have ...\" → X pata nahi tha (GATE 2025).\n- **Coding-decoding**: IMAGE → FHBNJ jaisa (reverse + shift).\n- **Blood relation** (tree banao), **\"for all primes\" wale statements**, **constraint max/min** (credits), **round-wise ranking** (javelin).\n- **Direction** (kabhi-kabhi).\n\n## Logical reasoning\nDEF: A conclusion follows from statements only if it must be true in every situation where all the statements are true.\n- Apni knowledge mat lagao; sirf diye gaye statements maano, chahe wo ajeeb hon.\n- **Syllogism rules**: All A are B + All B are C → All A are C. Some A are B + All B are C → Some A are C. All A are B + Some B are C → kuch pakka nahi (Venn me alag kar sakte ho).\n- \"Some A are not B\" aur \"Some A are B\" — ek doosre ko imply nahi karte.\n- Either-or case: do conclusions me se exactly ek sahi aur wo ek doosre ke complement hon (jaise \"Some A are B\" / \"No A is B\") → \"either I or II follows\".\n- Direction: N-E-S-W clockwise. Right turn = clockwise 90°. Pythagoras se distance.\nDEF: For \"If A then B\" (A → B), the contrapositive \"If not B then not A\" is always equivalent; the converse (B → A) and the inverse (not A → not B) are not.\n- \"When it is raining, peacocks dance\" = Rain → Dance. Pakka sach: \"Not dancing → not raining\". Converse \"Dance → rain\" aur \"only when raining\" pakke nahi.\n- \"All students stand silently (jab teacher ho)\" = Teacher → (stand ∧ silent). Isse \"Teacher → silent\" aur \"Teacher → standing\" dono nikalte hain; \"standing → teacher\" (converse) nahi.\n- **Counterfactual** \"Even if I had known ..., I would not have gone\": \"had known\" past imaginary hai → asal me pata nahi tha.\n- **Coding**: pehle length aur letters compare karo; reverse? +1/−1 shift? IMAGE → reverse EGAMI → har letter +1 → FHBNJ. FIELD → DLEIF → EMFJG ✓. BEACH → HCAEB → IDBFC.\n- **Blood relation**: tree banao (upar parents). Gender na pata ho toh \"son / daughter\" wala statement \"determine nahi\" hota hai.\n- **\"For all\" claims**: ek counterexample se statement khatam. Primes me 2 (akela even prime) se test karo: 2 + 3 = 5 prime, 2 + 3 + 1 = 6 nahi.\nTIP: Syllogism me hamesha Venn diagram ka sabse 'kam overlap' wala case banao. Usme bhi conclusion sach hai tabhi follow karta hai.\n\n## Puzzles\n- Ek grid banao (log × positions). Pehle pakke clues (fixed position) bharo, phir \"neighbour\" wale, last me negative clues.\n- Circle me n log: arrangements (n − 1)!. Line me n!.\n- Truth/lie puzzle: ek-ek aadmi ko liar maan ke contradiction dhoondho.\n- Kisi clue se do case bante hain toh dono case alag likho, aage ke clue se ek kat jaayega.\n- **Constraint max/min**: ek cheez maximize karni ho toh baaki sab ko unke minimum pe rakho aur total ko maximum pe. Credits: max 70 − core 15 − project 20 − specialization 10 = 25 elective.\n- **Round-wise ranking**: har round ke clues se \"kab best hua\" eliminate karo (javelin: rounds 1-2 me medal throw nahi, 6 foul, 4 me doosra best tha → best throw round 3).\nTIP: GA puzzle 2 marks ka hota hai par 3 minute se zyada mat do; grid banao aur options se ulta check karo.",
  "formulas": [
   "Circle arrangements = (n − 1)!",
   "Line arrangements = n!",
   "All A→B + All B→C ⇒ All A→C",
-  "Some A→B + All B→C ⇒ Some A→C"
+  "Some A→B + All B→C ⇒ Some A→C",
+  "A → B ≡ ¬B → ¬A (contrapositive)",
+  "Converse B → A, inverse ¬A → ¬B: necessarily true NAHI",
+  "Max X = (total max) − (baaki sabke minimum)"
  ],
  "traps": [
   "All A are B + Some B are C se 'Some A are C' follow NAHI karta",
-  "Apni duniya ki knowledge lagana galat — sirf statements maano"
+  "Apni duniya ki knowledge lagana galat — sirf statements maano",
+  "\"Only when\" = converse direction; \"When A, B\" se \"B only when A\" nahi nikalta",
+  "Gender na pata ho toh son/daughter count pakka nahi"
  ],
  "files": [
   {
-   "name": "Day 2 · Reasoning notes + sawaal (PDF)",
+   "name": "Day 2 · Reasoning notes + 8 PYQs (PDF)",
    "path": "files/day02-ga-reason.pdf",
    "kind": "pdf"
   }
@@ -68,6 +73,102 @@
    "q": "6 log ek gol mez ke chaaron or kitne tarike se baith sakte hain (sirf relative order mayne rakhta hai)? (NAT)",
    "n": 120,
    "e": "Circle me (n − 1)! = 5! = 120."
+  },
+  {
+   "q": "\"When the teacher is in the room, all students stand silently.\" If the above statement is true, which one of the following statements is not necessarily true?",
+   "o": [
+    "If any student is not standing silently, then the teacher is not in the room.",
+    "When the teacher is in the room, all students are silent.",
+    "If all students are standing, then the teacher is in the room.",
+    "When the teacher is in the room, all students are standing."
+   ],
+   "a": 2,
+   "src": "GATE 2026",
+   "e": "T → (standing ∧ silent). A contrapositive hai (sach). B aur D conclusion ka hissa (sach). C converse hai (standing → teacher) — teacher ke bina bhi khade ho sakte hain, isliye necessarily true nahi."
+  },
+  {
+   "q": "\"When it is raining, peacocks dance.\" Based only on this sentence, which one of the following options is necessarily true?",
+   "o": [
+    "Peacocks dance only when it is raining.",
+    "When peacocks dance, it is raining.",
+    "When peacocks are not dancing, it is not raining.",
+    "When it is not raining, peacocks do not dance."
+   ],
+   "a": 2,
+   "src": "GATE 2026",
+   "e": "Rain → Dance. Contrapositive: ¬Dance → ¬Rain = C. A aur B converse (Dance → Rain), D inverse (¬Rain → ¬Dance) — dono pakke nahi."
+  },
+  {
+   "q": "Based only on the conversation below, identify the logically correct inference: \"Even if I had known that you were in the hospital, I would not have gone there to see you\", Ramya told Josephine.",
+   "o": [
+    "Ramya knew that Josephine was in the hospital.",
+    "Ramya did not know that Josephine was in the hospital.",
+    "Ramya and Josephine were once close friends; but now, they are not.",
+    "Josephine was in the hospital due to an injury to her leg."
+   ],
+   "a": 1,
+   "src": "GATE 2025",
+   "e": "'Even if I had known' = imaginary past → asal me pata nahi tha (B). C aur D ke liye sentence me koi aadhar nahi."
+  },
+  {
+   "q": "If IMAGE and FIELD are coded as FHBNJ and EMFJG respectively then, which one among the given options is the most appropriate code for BEACH?",
+   "o": [
+    "CEADP",
+    "IDBFC",
+    "JGIBC",
+    "IBCEC"
+   ],
+   "a": 1,
+   "src": "GATE 2025",
+   "e": "Word ulta karo, har letter +1. IMAGE → EGAMI → FHBNJ ✓; FIELD → DLEIF → EMFJG ✓. BEACH → HCAEB → IDBFC."
+  },
+  {
+   "q": "Consider the relationships among P, Q, R, S, and T: • P is the brother of Q. • S is the daughter of Q. • T is the sister of S. • R is the mother of Q. The following statements are made based on the relationships given above. (1) R is the grandmother of S. (2) P is the uncle of S and T. (3) R has only one son. (4) Q has only one daughter. Which one of the following options is correct?",
+   "o": [
+    "Both (1) and (2) are true.",
+    "Both (1) and (3) are true.",
+    "Only (3) is true.",
+    "Only (4) is true."
+   ],
+   "a": 0,
+   "src": "GATE 2025",
+   "e": "R → Q (aur P bhi R ka beta). S, T dono Q ki betiyan. (1) R = S ki grandmother ✓. (2) P male (brother) aur Q ka bhai → S, T ka uncle ✓. (3) Q ka gender nahi pata → R ke ek ya do bete, pakka nahi. (4) Q ki do betiyan (S, T) → galat. Answer A."
+  },
+  {
+   "q": "In the 2020 summer Olympics' Javelin throw finals, Neeraj Chopra exhibited a spectacular performance to win the gold medal. The silver medal was won by Jakub Vadlejch and the bronze medal was won by Vitezlav Vesely. There were six rounds of throws with each athlete having one throw per round. The best of all the throws of each athlete is considered for the medal. Following were the observations about the throws: i. The first and second rounds were dominated by Neeraj Chopra with a gold medal performance in his second throw, while the other two athletes did not have any medal winning throws in these rounds. ii. The throws in the last round by both Jakub Vadlejch and Vitezlav Vesely were fouls and were not considered for scoring. iii. After four rounds, Vitezlav Vesely was in the second position and could not improve upon his best throw in the succeeding rounds. iv. In the fourth round, the throw by Jakub Vadlejch was the best in that round. In which round did Vitezlav Vesely have his best throw?",
+   "o": [
+    "Third",
+    "Fourth",
+    "Fifth",
+    "Sixth"
+   ],
+   "a": 0,
+   "src": "GATE 2026",
+   "e": "Rounds 1-2 me Vesely ka medal throw nahi (i). Round 5-6 me improve nahi kiya aur 6 foul (ii, iii). Agar best round 4 me hota toh Jakub ka round-4 throw usse bada hota (iv) aur Jakub 4 rounds baad Vesely se aage hota — par Vesely 2nd tha (iii). Isliye best throw round 3 me."
+  },
+  {
+   "q": "Let p1 and p2 denote two arbitrary prime numbers. Which one of the following statements is correct for all values of p1 and p2?",
+   "o": [
+    "p1 + p2 is not a prime number.",
+    "p1p2 is not a prime number.",
+    "p1 + p2 + 1 is a prime number.",
+    "p1p2 + 1 is a prime number."
+   ],
+   "a": 1,
+   "src": "GATE 2025",
+   "e": "Do primes ka product ke kam se kam 3 factors hote hain (1, p1, p1p2) → kabhi prime nahi (B). A: 2 + 3 = 5 prime → galat. C: 2 + 3 + 1 = 6 → galat. D: 2·7 + 1 = 15 → galat."
+  },
+  {
+   "q": "A student needs to enroll for a minimum of 60 credits. A student cannot enroll for more than 70 credits. The credits are divided amongst project and three distinct sets of courses namely, core courses, specialization courses, and elective courses. It is compulsory for a student to enroll for exactly 15 credits of core courses and exactly 20 credits of project. In addition, a student has to enroll for a minimum of 10 credits of specialization courses. The maximum credits of elective courses that a student can enroll for is ______",
+   "o": [
+    "10",
+    "15",
+    "20",
+    "25"
+   ],
+   "a": 3,
+   "src": "GATE 2026",
+   "e": "Elective maximize: total max 70, baaki minimum pe: core 15 + project 20 + specialization 10 = 45. Elective = 70 − 45 = 25."
   }
  ]
 }

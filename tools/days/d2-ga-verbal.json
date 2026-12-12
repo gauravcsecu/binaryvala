@@ -1,0 +1,38 @@
+{
+ "day": 2,
+ "date_label": "Sun 13 Dec 2026",
+ "subtitle": "GA Verbal (gap fill)",
+ "out": "content/files/day02-ga-verbal.pdf",
+ "meta": [
+  [
+   "Subject",
+   "General Aptitude"
+  ],
+  [
+   "PYQs",
+   "9"
+  ],
+  [
+   "Practice",
+   "2"
+  ]
+ ],
+ "order": "Block E (15 min): patterns padho, phir 9 PYQs.",
+ "topics": [
+  {
+   "id": "ga-verbal",
+   "label": "General Aptitude · Verbal (Day 2 gap fill)",
+   "heading": "Verbal: GATE patterns, articles, analogy, inference",
+   "q_from": 3,
+   "formulas": [
+    "a/an: next word ki pehli SOUND se (an honest, a university)",
+    "Analogy: A-B ka rishta ek sentence me bolo, wahi C-D pe lagao",
+    "Intensity: mild → strong (dry → arid → parched)"
+   ],
+   "traps": [
+    "\"a university\" (yoo sound), \"an honorable\" (silent h)",
+    "Passage me \"sometimes\" aur option me \"always\" → False"
+   ]
+  }
+ ]
+}

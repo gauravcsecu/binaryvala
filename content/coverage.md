@@ -8,9 +8,9 @@ PYQ count = questions jinke paas `src` hai ("GATE YYYY" ya "GATE PYQ").
 | pds-c | 2026-12-12 (Day 1) | 8/8: pointers, pointer arithmetic, arrays vs pointers, recursion, storage classes, parameter passing, operators/loops/switch, strings/malloc/macros | 9 | 11 | — |
 | dm-logic | 2026-12-12 (Day 1), extended 2026-12-13 (Day 2) | 4/4: propositional/tautology, equivalences, FOL/quantifiers, inference (+ English words, PYQ-solving tareeka) | 11 | 9 | 1 PYQ ("Not all rainy days are cold") ka exact year confirm nahi, "GATE PYQ" label |
 | pds-lin | 2026-12-13 (Day 2) | 4/4: array address, linked lists (singly/doubly/circular), stack + infix/postfix, queue/circular queue/deque | 20 | 8 | — |
-| ga-verbal | 2026-12-12 (Day 1) | 2/2 | 0 | 3 | GA PYQs abhi nahi; practice hi hai |
-| ga-quant | 2026-12-12 (Day 1), gap fill 2026-12-13 | 3/3: percentages/ratios, data interpretation (Day 2 me joda), series | 0 | 6 | — |
-| ga-reason | 2026-12-13 (Day 2) | 2/2: logical reasoning, puzzles | 0 | 6 | — |
+| ga-verbal | 2026-12-12 (Day 1), gap fill 2026-12-13 (Day 2) | 2/2 + patterns section: grammar/articles/analogy/vocab, RC inference | 9 (GATE 2024-26) | 5 | — |
+| ga-quant | 2026-12-12 (Day 1), gap fill 2026-12-13 | 3/3: percentages/ratios, data interpretation, series + patterns + averages/probability/counting/geometry | 9 (GATE 2025-26) | 7 | Graph/figure wale 2 PYQs ka figure text me likha hai |
+| ga-reason | 2026-12-13 (Day 2) | 2/2: logical reasoning (if-then, counterfactual, coding, blood relation), puzzles (constraint, ranking) | 8 (GATE 2025-26) | 6 | Figure-based GA (paper folding, cube net, tiles) PYQs ga-spatial ke din aayenge |
 
 ## Tests
 
@@ -21,9 +21,12 @@ PYQ count = questions jinke paas `src` hai ("GATE YYYY" ya "GATE PYQ").
 
 ## Files (rule: har topic ki har din ki alag PDF, subjects kabhi merge nahi)
 - Day 1: day01-pds-c.pdf, day01-dm-logic.pdf, day01-ga-verbal.pdf, day01-ga-quant.pdf, pds-c-cheatsheet.png, dm-logic-cheatsheet.png
-- Day 2: day02-pds-lin.pdf, day02-dm-logic.pdf (sirf Day 2 ka naya hissa), day02-ga-reason.pdf, day02-ga-quant.pdf (sirf DI), pds-lin-cheatsheet.png
+- Day 2: day02-pds-lin.pdf, day02-dm-logic.pdf (sirf Day 2 ka naya hissa), day02-ga-reason.pdf (8 PYQs), day02-ga-quant.pdf (patterns + DI + numerical PYQs), day02-ga-verbal.pdf (gap fill: patterns + 9 PYQs), pds-lin-cheatsheet.png
 - Tests: fm1-solutions.pdf (kisi topic me attach nahi; app me submit ke baad Review me bhi solutions hain)
 
 ## Build tools
 - tools/build_day_pdf.py <config.json> — ek topic ki ek din ki PDF (examples: tools/days/*.json; revisit din pe body_from/q_from se sirf naya hissa)
 - tools/shot.js <html> <png> — cheat sheet PNG (width 1080, scale 1.5)
+
+## Run log
+- 2026-12-12 6 PM run (target 13 Dec, Day 2): Day 2 content pehle se tha. GA gap fill kiya: ga-verbal +9 PYQs, ga-quant +9, ga-reason +8 (sab GATE 2024-26, text official QP / GATE Overflow / examside se cross-check, answers khud verify). Agle run me: Day 3 (14 Dec: pds-tree, dm-sets, GA) + st01 (15 Dec).
