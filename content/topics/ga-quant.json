@@ -1,6 +1,6 @@
 {
  "topic": "ga-quant",
- "v": 2,
+ "v": 3,
  "title": "Quantitative aptitude",
  "body": "## Percentages, ratios\n- Pehle x% badhao phir x% ghatao → net change = −x²/100 %.\n- Successive change a% aur b% → net = a + b + ab/100 %.\n- Ratio jodna: A:B = 2:3 aur B:C = 4:5 → B ko common karo (12) → A:B:C = 8:12:15.\n## Data interpretation\nDEF: Data interpretation questions give a table, bar chart or pie chart and ask for ratios, percentage changes or averages computed from it.\n- Pehle units aur base dekho (lakh, %, kis saal ka base). Sawaal ke liye sirf zaroori rows nikalo.\n- % change = (new − old)/old × 100. \"Kitne % zyada\" me base hamesha jisse compare kar rahe ho.\n- Pie chart: angle = share% × 3.6°. Share = angle/360.\n- Average growth ke liye sab saal jodo, n se bhaag do; CAGR GATE me rarely.\nTIP: Calculation se pehle options dekho; aksar approximate se hi answer mil jaata hai.\n## Series\n- Differences dekho: agar differences khud ek series banate hain (2, 4, 6...) toh n(n+1) jaisa pattern hai.",
  "formulas": [
@@ -61,6 +61,18 @@
    "q": "A ki salary B se 25% zyada hai. B ki salary A se kitne % kam hai? (NAT)",
    "n": 20,
    "e": "B = 100, A = 125. (125 − 100)/125 × 100 = 20%."
+  }
+ ],
+ "files": [
+  {
+   "name": "Day 1 · Quant notes + sawaal (PDF)",
+   "path": "files/day01-ga-quant.pdf",
+   "kind": "pdf"
+  },
+  {
+   "name": "Day 2 · Data interpretation (PDF)",
+   "path": "files/day02-ga-quant.pdf",
+   "kind": "pdf"
   }
  ]
 }

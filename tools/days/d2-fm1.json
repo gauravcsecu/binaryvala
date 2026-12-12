@@ -1,0 +1,23 @@
+{
+ "day": 2,
+ "date_label": "Sun 13 Dec 2026",
+ "subtitle": "Full Mock 1 solutions",
+ "out": "content/files/fm1-solutions.pdf",
+ "meta": [
+  [
+   "Test",
+   "Full Mock 1 (baseline)"
+  ],
+  [
+   "Sawaal",
+   "65"
+  ],
+  [
+   "Marks",
+   "100"
+  ]
+ ],
+ "order": "Pehle app ke Tests me mock timed do, submit ke baad ye solutions dekho.",
+ "topics": [],
+ "test": "fm1"
+}

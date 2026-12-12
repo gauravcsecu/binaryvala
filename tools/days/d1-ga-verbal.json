@@ -1,0 +1,23 @@
+{
+ "day": 1,
+ "date_label": "Sat 12 Dec 2026",
+ "subtitle": "GA Verbal",
+ "out": "content/files/day01-ga-verbal.pdf",
+ "meta": [
+  [
+   "Subject",
+   "General Aptitude"
+  ],
+  [
+   "Practice",
+   "3"
+  ]
+ ],
+ "order": "Block D (15 min).",
+ "topics": [
+  {
+   "id": "ga-verbal",
+   "label": "General Aptitude · Verbal"
+  }
+ ]
+}

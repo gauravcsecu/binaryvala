@@ -19,10 +19,11 @@ PYQ count = questions jinke paas `src` hai ("GATE YYYY" ya "GATE PYQ").
 | fm1 | 2026-12-13 | Done (v1) | 65 Q, 100 marks, 180 min. GA 10 (fresh), 55 technical sab genuine PYQs (2 ka year unconfirmed → "GATE PYQ"). NAT 20, MSQ 6 |
 | st01 | 2026-12-15 | Pending | 14 Dec ke run me banega |
 
-## Files
-- Day 1: files/day01-c-logic.pdf, pds-c-cheatsheet.png, dm-logic-cheatsheet.png
-- Day 2: files/day02-lists-stacks-mock1.pdf (notes + PYQs + Full Mock 1 solutions), pds-lin-cheatsheet.png
+## Files (rule: har topic ki har din ki alag PDF, subjects kabhi merge nahi)
+- Day 1: day01-pds-c.pdf, day01-dm-logic.pdf, day01-ga-verbal.pdf, day01-ga-quant.pdf, pds-c-cheatsheet.png, dm-logic-cheatsheet.png
+- Day 2: day02-pds-lin.pdf, day02-dm-logic.pdf (sirf Day 2 ka naya hissa), day02-ga-reason.pdf, day02-ga-quant.pdf (sirf DI), pds-lin-cheatsheet.png
+- Tests: fm1-solutions.pdf (kisi topic me attach nahi; app me submit ke baad Review me bhi solutions hain)
 
 ## Build tools
-- tools/build_day_pdf.py <config.json> — day PDF (tools/day02.json example)
+- tools/build_day_pdf.py <config.json> — ek topic ki ek din ki PDF (examples: tools/days/*.json; revisit din pe body_from/q_from se sirf naya hissa)
 - tools/shot.js <html> <png> — cheat sheet PNG (width 1080, scale 1.5)

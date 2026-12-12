@@ -1,0 +1,27 @@
+{
+ "day": 2,
+ "date_label": "Sun 13 Dec 2026",
+ "subtitle": "Lists, stacks, queues",
+ "out": "content/files/day02-pds-lin.pdf",
+ "meta": [
+  [
+   "Subject",
+   "Programming & DS"
+  ],
+  [
+   "PYQs",
+   "20"
+  ],
+  [
+   "Practice",
+   "8"
+  ]
+ ],
+ "order": "Block C (2 hrs): notes + 20 PYQs timed.",
+ "topics": [
+  {
+   "id": "pds-lin",
+   "label": "Programming & DS · Arrays, lists, stacks, queues"
+  }
+ ]
+}

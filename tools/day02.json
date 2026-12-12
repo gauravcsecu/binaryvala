@@ -1,5 +1,0 @@
-{"day": 2, "date_label": "Sun 13 Dec 2026", "out": "content/files/day02-lists-stacks-mock1.pdf",
- "meta": [["Main topic", "Arrays, lists, stacks, queues"], ["Maths track", "Logic (revisit + 8 naye PYQs)"], ["GA", "reasoning"], ["Test", "Full Mock 1 (baseline)"], ["PYQs", "20 + 8 + 55 mock"]],
- "order": "Block A (3 hrs, subah): Full Mock 1 app me timed do — bina notes ke, ye baseline hai. Block B (2 hrs): mock analysis — har galat/chhoda sawaal error log me, solutions isi PDF ke end me. Block C (2 hrs): Lists/stacks/queues notes + 20 PYQs. Block D (1 hr): Logic revisit, naye 8 PYQs. Block E (30 min): GA reasoning + din ki galtiyan log karo.",
- "topics": [{"id": "pds-lin", "label": "Programming & DS · Arrays, lists, stacks, queues"}, {"id": "dm-logic", "label": "Discrete Maths · Logic (Day 2 revisit)"}, {"id": "ga-reason", "label": "General Aptitude · Reasoning"}],
- "test": "fm1"}

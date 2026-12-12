@@ -1,6 +1,6 @@
 {
  "topic": "ga-verbal",
- "v": 1,
+ "v": 2,
  "title": "Verbal ability",
  "body": "## Grammar, vocabulary\n- **Subject-verb agreement**: \"either ... or\" / \"neither ... nor\" me verb paas wale subject se match karta hai: \"Neither the teacher nor the students *were* present.\"\n- \"Senior / junior / superior / prior\" ke saath **to** aata hai, \"than\" nahi.\n- \"One of the + plural noun\" ke saath verb singular: \"One of the boys *is* absent.\"\n## Reading comprehension\n- Pehle question padho, phir passage. Answer passage se support hona chahiye, apni knowledge se nahi.\n- \"Can be inferred\" wale me sirf wahi option jo passage se zaroor follow ho.",
  "formulas": [],
@@ -41,6 +41,13 @@
    ],
    "a": 1,
    "e": "Senior, junior, superior, prior ke saath \"to\" aata hai."
+  }
+ ],
+ "files": [
+  {
+   "name": "Day 1 · Verbal notes + sawaal (PDF)",
+   "path": "files/day01-ga-verbal.pdf",
+   "kind": "pdf"
   }
  ]
 }

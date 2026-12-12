@@ -1,0 +1,35 @@
+{
+ "day": 2,
+ "date_label": "Sun 13 Dec 2026",
+ "subtitle": "Logic (revisit)",
+ "out": "content/files/day02-dm-logic.pdf",
+ "meta": [
+  [
+   "Subject",
+   "Discrete Maths"
+  ],
+  [
+   "Naye PYQs",
+   "8"
+  ]
+ ],
+ "order": "Block D (1 hr): Day 1 PDF ek baar skim, phir ye 8 naye PYQs.",
+ "topics": [
+  {
+   "id": "dm-logic",
+   "label": "Discrete Maths · Logic (Day 2 revisit)",
+   "heading": "Logic: Day 2 revisit",
+   "body_from": "## Day 2 revision",
+   "q_from": 12,
+   "formulas": [
+    "∀x(p(x) → W) ≡ ∃x p(x) → W (W me x free nahi)",
+    "∃x(p(x) → W) ≡ ∀x p(x) → W",
+    "P ⊨ X ⇔ P → X tautology"
+   ],
+   "traps": [
+    "\"Not all A are B\" = ∃x(A(x) ∧ ¬B(x)), ∀x(A → ¬B) nahi",
+    "\"p only if q\" = p → q (only if ke baad wala consequent)"
+   ]
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 {
  "topic": "dm-logic",
- "v": 4,
+ "v": 5,
  "title": "Logic",
  "body": "## GATE me baar-baar aane wale patterns\n- **Tautology / equivalence check**: kaunsa formula tautology hai, kaunsa equivalent nahi hai.\n- **English → first-order logic**: \"not all\", \"only if\", \"unless\", \"none\".\n- **Quantifier rules**: negation, ∀ / ∃ kis operator pe distribute hote hain, ∀∃ vs ∃∀.\n- **Valid argument / inference**: premises se conclusion follow karta hai ya nahi.\n- **Counting**: truth table rows, satisfying assignments.\n\n## Propositional logic, tautology\nDEF: A tautology is true under every truth assignment, a contradiction is false under every assignment, and a contingency is neither.\nDEF: A formula is satisfiable if at least one assignment makes it true; it is valid if it is a tautology.\n- n variables → truth table me 2^n rows.\n- p → q sirf ek case me false: p = T, q = F. Isliye \"false premise se kuch bhi true\".\n- p ↔ q true jab dono same hon. ⊕ (XOR) iska ulta.\n- Tautology check karne ka shortcut: maan lo formula false hai, aur contradiction dhoondo.\n\n## Logical equivalences\n- p → q ≡ ¬p ∨ q ≡ ¬q → ¬p (contrapositive).\n- Converse q → p aur inverse ¬p → ¬q original ke equivalent nahi, par aapas me equivalent hain.\n- De Morgan: ¬(p ∧ q) ≡ ¬p ∨ ¬q, ¬(p ∨ q) ≡ ¬p ∧ ¬q.\n- p ↔ q ≡ (p → q) ∧ (q → p) ≡ (p ∧ q) ∨ (¬p ∧ ¬q).\n- Absorption: p ∨ (p ∧ q) ≡ p, p ∧ (p ∨ q) ≡ p.\n- (p → q) ∧ (p → r) ≡ p → (q ∧ r); (p → r) ∧ (q → r) ≡ (p ∨ q) → r.\n\n## First-order logic, quantifiers\nDEF: A predicate becomes a proposition when its variables are bound by quantifiers (∀, ∃) or replaced by values.\n- Negation: ¬∀x P(x) ≡ ∃x ¬P(x), ¬∃x P(x) ≡ ∀x ¬P(x).\n- ∀ ∧ pe distribute hota hai: ∀x(P ∧ Q) ≡ ∀xP ∧ ∀xQ. ∃ ∨ pe: ∃x(P ∨ Q) ≡ ∃xP ∨ ∃xQ.\n- Ulta sirf ek taraf: ∀xP ∨ ∀xQ → ∀x(P ∨ Q), aur ∃x(P ∧ Q) → ∃xP ∧ ∃xQ.\n- ∃y∀x R(x, y) → ∀x∃y R(x, y) valid hai, ulta nahi.\n- English → logic: \"All A are B\" = ∀x(A(x) → B(x)). \"Some A are B\" = ∃x(A(x) ∧ B(x)).\nTIP: ∀ ke saath → aur ∃ ke saath ∧. Ulta likhna GATE ka sabse common trap hai.\n\n## Inference\n- Modus ponens: p, p → q ⊢ q. Modus tollens: ¬q, p → q ⊢ ¬p.\n- Hypothetical syllogism: p → q, q → r ⊢ p → r.\n- Disjunctive syllogism: p ∨ q, ¬p ⊢ q. Resolution: p ∨ q, ¬p ∨ r ⊢ q ∨ r.\n- Argument valid hai agar (premises ka AND) → conclusion tautology ho.\n\n## English ke tricky words\n- \"p only if q\" → p → q. \"p if q\" → q → p. \"p if and only if q\" → p ↔ q.\n- \"p unless q\" → ¬q → p ≡ p ∨ q.\n- \"q is necessary for p\" → p → q. \"q is sufficient for p\" → q → p.\n- \"None of the A are B\" → ∀x(A(x) → ¬B(x)) ≡ ¬∃x(A(x) ∧ B(x)).\n\n## Day 2 revision: PYQ solve karne ka tareeka\n- **Equivalence check (2 variables)**: 4 rows ka truth table 30 second me. Har option ka column likho, target se milao.\n- **\"Exactly k true\" type**: har option me ek galat row dhoondho (counter-example). Ek row fail = option out.\n- **Tautology check**: consequent ko false maano, antecedent true banane ki koshish karo. Ban gaya → tautology nahi.\n- **Implied by (P ⊨ X)**: jahan P true hai sirf wahi rows dekho; un sab me X true hona chahiye.\n- **Knights & knaves (truth-teller / liar)**: dono cases (Type 1, Type 2) alag lo; jo conclusion dono me same aaye wahi pakka hai.\n- **Quantifier ke saath free variable W**: ∀x(p(x) → W) ≡ ∃x p(x) → W (∀ ulta ho ke ∃ banta hai kyunki p(x) antecedent me hai). ∃x(p(x) → W) ≡ ∀x p(x) → W.\nTIP: Antecedent me quantifier bahar nikalo toh ∀ ↔ ∃ flip hota hai. Consequent me ya ∧/∨ me same rehta hai.\n",
  "formulas": [
@@ -23,18 +23,18 @@
  ],
  "files": [
   {
-   "name": "Day 1 notes + PYQs (PDF)",
-   "path": "files/day01-c-logic.pdf",
+   "name": "Day 1 · Logic notes + PYQs (PDF)",
+   "path": "files/day01-dm-logic.pdf",
    "kind": "pdf"
   },
   {
-   "name": "Logic laws cheat sheet",
+   "name": "Day 1 · Logic laws cheat sheet",
    "path": "files/dm-logic-cheatsheet.png",
    "kind": "img"
   },
   {
-   "name": "Day 2 notes + PYQs (PDF)",
-   "path": "files/day02-lists-stacks-mock1.pdf",
+   "name": "Day 2 · Logic revisit + 8 naye PYQs (PDF)",
+   "path": "files/day02-dm-logic.pdf",
    "kind": "pdf"
   }
  ],

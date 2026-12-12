@@ -1,0 +1,27 @@
+{
+ "day": 1,
+ "date_label": "Sat 12 Dec 2026",
+ "subtitle": "C programming",
+ "out": "content/files/day01-pds-c.pdf",
+ "meta": [
+  [
+   "Subject",
+   "Programming & DS"
+  ],
+  [
+   "PYQs",
+   "9"
+  ],
+  [
+   "Practice",
+   "11"
+  ]
+ ],
+ "order": "Block A (2 hrs): notes padho. Block B (2.5 hrs): PYQs timed, pehle bina answer dekhe.",
+ "topics": [
+  {
+   "id": "pds-c",
+   "label": "Programming & DS · C programming"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "day": 2,
+ "date_label": "Sun 13 Dec 2026",
+ "subtitle": "GA Reasoning",
+ "out": "content/files/day02-ga-reason.pdf",
+ "meta": [
+  [
+   "Subject",
+   "General Aptitude"
+  ],
+  [
+   "Practice",
+   "6"
+  ]
+ ],
+ "order": "Block E (20 min).",
+ "topics": [
+  {
+   "id": "ga-reason",
+   "label": "General Aptitude · Reasoning"
+  }
+ ]
+}

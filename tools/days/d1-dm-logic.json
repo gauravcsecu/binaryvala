@@ -1,0 +1,42 @@
+{
+ "day": 1,
+ "date_label": "Sat 12 Dec 2026",
+ "subtitle": "Logic",
+ "out": "content/files/day01-dm-logic.pdf",
+ "meta": [
+  [
+   "Subject",
+   "Discrete Maths"
+  ],
+  [
+   "PYQs",
+   "3"
+  ],
+  [
+   "Practice",
+   "9"
+  ]
+ ],
+ "order": "Block C (1 hr): notes + sawaal.",
+ "topics": [
+  {
+   "id": "dm-logic",
+   "label": "Discrete Maths · Logic",
+   "body_until": "\n\n## Day 2 revision",
+   "q_to": 12,
+   "formulas": [
+    "p → q ≡ ¬p ∨ q ≡ ¬q → ¬p",
+    "p ↔ q ≡ (p ∧ q) ∨ (¬p ∧ ¬q)",
+    "¬∀x P(x) ≡ ∃x ¬P(x)",
+    "n variables → 2^n rows, 2^(2^n) distinct Boolean functions"
+   ],
+   "traps": [
+    "\"Every student is not smart\" ka matlab ¬∀, na ki ∀¬",
+    "Converse ko contrapositive samajhna sabse common galti hai",
+    "∃x(A(x) → B(x)) almost hamesha true hota hai: \"some\" ke saath ∧ likho",
+    "∀x∃y aur ∃y∀x same nahi hain",
+    "\"p unless q\" ka matlab p ∨ q hai"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "day": 2,
+ "date_label": "Sun 13 Dec 2026",
+ "subtitle": "GA Quant (DI)",
+ "out": "content/files/day02-ga-quant.pdf",
+ "meta": [
+  [
+   "Subject",
+   "General Aptitude"
+  ],
+  [
+   "Practice",
+   "3"
+  ]
+ ],
+ "order": "Block E (10 min).",
+ "topics": [
+  {
+   "id": "ga-quant",
+   "label": "General Aptitude · Quantitative",
+   "heading": "Data interpretation",
+   "body_from": "## Data interpretation",
+   "body_until": "\n## Series",
+   "q_from": 3,
+   "formulas": [
+    "% change = (new − old)/old × 100",
+    "Pie angle = share% × 3.6°"
+   ],
+   "traps": [
+    "A, B se 25% zyada hai toh B, A se 20% kam hai (25% nahi)"
+   ]
+  }
+ ]
+}

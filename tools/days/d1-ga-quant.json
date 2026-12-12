@@ -1,0 +1,24 @@
+{
+ "day": 1,
+ "date_label": "Sat 12 Dec 2026",
+ "subtitle": "GA Quant",
+ "out": "content/files/day01-ga-quant.pdf",
+ "meta": [
+  [
+   "Subject",
+   "General Aptitude"
+  ],
+  [
+   "Practice",
+   "3"
+  ]
+ ],
+ "order": "Block D (15 min).",
+ "topics": [
+  {
+   "id": "ga-quant",
+   "label": "General Aptitude · Quantitative",
+   "json": "/tmp/claude-0/-home-claude-binaryvala/69d62e58-9780-56c0-a4e3-acc885ebd0a0/scratchpad/gaq_day1.json"
+  }
+ ]
+}

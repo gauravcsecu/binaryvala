@@ -1,6 +1,6 @@
 {
  "topic": "ga-reason",
- "v": 1,
+ "v": 2,
  "title": "Logical reasoning",
  "body": "## GATE me baar-baar aane wale patterns\n- **Statement → conclusion / assumption**: kaunsa conclusion pakka follow hota hai (sirf jo zaroor sach ho).\n- **Syllogism**: \"All / Some / No\" wale do statements se conclusion.\n- **Seating / ordering puzzle**: 4-6 log, line ya circle, kuch clues.\n- **Truth-teller / liar** aur \"kaun jhooth bol raha\" type.\n- **Direction aur blood relation** (kabhi-kabhi).\n\n## Logical reasoning\nDEF: A conclusion follows from statements only if it must be true in every situation where all the statements are true.\n- Apni knowledge mat lagao; sirf diye gaye statements maano, chahe wo ajeeb hon.\n- **Syllogism rules**: All A are B + All B are C → All A are C. Some A are B + All B are C → Some A are C. All A are B + Some B are C → kuch pakka nahi (Venn me alag kar sakte ho).\n- \"Some A are not B\" aur \"Some A are B\" — ek doosre ko imply nahi karte.\n- Either-or case: do conclusions me se exactly ek sahi aur wo ek doosre ke complement hon (jaise \"Some A are B\" / \"No A is B\") → \"either I or II follows\".\n- Direction: N-E-S-W clockwise. Right turn = clockwise 90°. Pythagoras se distance.\nTIP: Syllogism me hamesha Venn diagram ka sabse 'kam overlap' wala case banao. Usme bhi conclusion sach hai tabhi follow karta hai.\n\n## Puzzles\n- Ek grid banao (log × positions). Pehle pakke clues (fixed position) bharo, phir \"neighbour\" wale, last me negative clues.\n- Circle me n log: arrangements (n − 1)!. Line me n!.\n- Truth/lie puzzle: ek-ek aadmi ko liar maan ke contradiction dhoondho.\n- Kisi clue se do case bante hain toh dono case alag likho, aage ke clue se ek kat jaayega.\nTIP: GA puzzle 2 marks ka hota hai par 3 minute se zyada mat do; grid banao aur options se ulta check karo.",
  "formulas": [
@@ -15,8 +15,8 @@
  ],
  "files": [
   {
-   "name": "Day 2 notes + PYQs (PDF)",
-   "path": "files/day02-lists-stacks-mock1.pdf",
+   "name": "Day 2 · Reasoning notes + sawaal (PDF)",
+   "path": "files/day02-ga-reason.pdf",
    "kind": "pdf"
   }
  ],

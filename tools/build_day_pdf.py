@@ -1,5 +1,6 @@
 """Build a Binary Vala day PDF from topic JSONs (and optionally a test).
-Usage: python3 tools/build_day_pdf.py config.json
+Usage: python3 tools/build_day_pdf.py config.json [config2.json ...]
+One PDF per topic per day (Gaurav, 12 Dec 2026): never merge subjects into one PDF.
 config: {day, date_label, out, meta:[[label,value],...], order, topics:[{id, label}], test?: id}
 """
 import json, sys, html, re, subprocess, os, base64
@@ -49,13 +50,17 @@ def qhtml(i, q, extra=''):
 icon = base64.b64encode(open(os.path.join(ROOT, 'icon-192.png'), 'rb').read()).decode()
 parts = []
 for t in cfg['topics']:
-    d = json.load(open(os.path.join(ROOT, 'content/topics', t['id'] + '.json')))
-    s = f'<section><div class="kick">{esc(t["label"])}</div><h2>{esc(d["title"])}</h2>'
-    s += md(d['body'])
+    d = json.load(open(t.get('json') or os.path.join(ROOT, 'content/topics', t['id'] + '.json')))
+    body = d['body']
+    if t.get('formulas') is not None: d['formulas'] = t['formulas']
+    if t.get('traps') is not None: d['traps'] = t['traps']
+    if t.get('body_from'): body = body[body.index(t['body_from']):]
+    if t.get('body_until'): body = body[:body.index(t['body_until'])]
+    s = f'<section><div class="kick">{esc(t["label"])}</div><h2>{esc(t.get("heading") or d["title"])}</h2>'
+    s += md(body)
     s += '<div class="box f"><h4>Formulas</h4><ul>' + ''.join('<li>' + inl(x) + '</li>' for x in d['formulas']) + '</ul></div>'
     s += '<div class="box t"><h4>Traps</h4><ul>' + ''.join('<li>' + inl(x) + '</li>' for x in d['traps']) + '</ul></div>'
-    qs = d['mcqs']
-    if t.get('only_new'): qs = qs[t['only_new']:]
+    qs = d['mcqs'][t.get('q_from', 0):t.get('q_to')]
     pyq = [q for q in qs if q.get('src')]; pr = [q for q in qs if not q.get('src')]
     if pyq: s += f'<h3 class="qs">Previous year questions ({len(pyq)})</h3>' + ''.join(qhtml(i + 1, q) for i, q in enumerate(pyq))
     if pr: s += f'<h3 class="qs">Practice questions ({len(pr)})</h3>' + ''.join(qhtml(i + 1, q) for i, q in enumerate(pr))
@@ -81,8 +86,8 @@ pre{{background:#f7f8fa;border:1px solid #eceef1;border-radius:8px;padding:8px 1
 .box{{border:1px solid #e6e7eb;border-radius:10px;padding:8px 14px;margin:10px 0;break-inside:avoid}}.box h4{{margin:0 0 4px}}.box.f{{background:#fffbea}}.box.t{{background:#fff3f1}}
 .q{{border:1px solid #e6e7eb;border-radius:10px;padding:8px 12px;margin:8px 0;break-inside:avoid}}.qh{{font-size:9pt;margin-bottom:4px}}.tg{{background:#f1f2f4;border-radius:5px;padding:1px 6px;margin-left:5px;font-size:8pt}}.tg.y{{background:#fff1bf;color:#8a5d00}}
 .qt{{white-space:pre-wrap}}.op{{list-style:none;padding:0;margin:4px 0;display:grid;grid-template-columns:1fr 1fr;gap:2px 14px}}.an{{margin-top:6px;padding-top:6px;border-top:1px dashed #e0e2e6;font-size:9.5pt;color:#333}}.mute{{color:#6b7080}}
-</style></head><body><div class="hd"><img src="data:image/png;base64,{icon}"><div><h1>Binary<i>Vala</i> · Day {cfg["day"]}</h1><p>GATE CSE 2027 revision · {esc(cfg["date_label"])}</p></div></div>
-<div class="meta">{meta}</div><div class="order"><b>Aaj ka order · </b>{esc(cfg["order"])}</div>{"".join(parts)}</body></html>'''
+</style></head><body><div class="hd"><img src="data:image/png;base64,{icon}"><div><h1>Binary<i>Vala</i> · Day {cfg["day"]}{(' · ' + esc(cfg["subtitle"])) if cfg.get("subtitle") else ''}</h1><p>GATE CSE 2027 revision · {esc(cfg["date_label"])}</p></div></div>
+<div class="meta">{meta}</div>{('<div class="order"><b>Aaj ka order · </b>' + esc(cfg["order"]) + '</div>') if cfg.get("order") else ''}{"".join(parts)}</body></html>'''
 tmp = os.path.join(ROOT, 'tools', '_day.html'); open(tmp, 'w').write(doc)
 out = os.path.join(ROOT, cfg['out'])
 js = f"const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage();await p.goto('file://{tmp}');await p.waitForTimeout(300);await p.pdf({{path:'{out}',format:'A4',printBackground:true,preferCSSPageSize:true}});await b.close()}})();"
