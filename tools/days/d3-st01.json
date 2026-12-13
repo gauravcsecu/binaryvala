@@ -1,0 +1,10 @@
+{
+ "day": 3,
+ "date_label": "Mon 14 Dec 2026",
+ "subtitle": "Subject Test 01 (PDS) solutions",
+ "out": "content/files/st01-solutions.pdf",
+ "meta": [["Test", "Subject Test 01: Programming & DS"], ["Sawaal", "25"], ["Marks", "40"], ["Time", "60 min"]],
+ "order": "Test Tue 15 Dec ko hai (Block B ki jagah). Pehle app ke Tests me timed do, submit ke baad ye solutions dekho.",
+ "topics": [],
+ "test": "st01"
+}

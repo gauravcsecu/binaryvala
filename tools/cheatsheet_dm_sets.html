@@ -1,0 +1,42 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}body{font-family:Inter,sans-serif;color:#15171c;background:#fff;width:1080px;padding:52px}
+.h{display:flex;align-items:center;gap:18px;margin-bottom:28px}.h img{width:56px;height:56px;border-radius:14px}
+.h h1{font-size:38px;letter-spacing:-1px}.h p{color:#6b7080;font-size:17px;margin-top:2px}
+.c{border:1px solid #e6e7eb;border-radius:20px;padding:22px 24px;margin-bottom:18px}
+.c h2{font-size:21px;display:flex;align-items:center;gap:10px;margin-bottom:12px}.c h2:before{content:"";width:10px;height:10px;border-radius:3px;background:#f2b705}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:18px}.g .c{margin:0}.row{margin-bottom:18px}
+.m{font-family:"DejaVu Sans Mono",monospace;font-size:15px;line-height:1.75}.m b{color:#b58500;font-weight:400}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid #eceef1}th{color:#6b7080;font-weight:600;font-size:13px}
+.nodes{display:flex;align-items:center;gap:10px;margin:6px 0 10px}.nd{border:2px solid #15171c;border-radius:10px;display:flex;font-family:"DejaVu Sans Mono",monospace;font-size:15px}
+.nd span{padding:8px 12px}.nd span+span{border-left:2px solid #15171c;color:#6b7080}.ar{color:#f2b705;font-size:22px;font-weight:700}
+.f{color:#8a8f9c;font-size:14px;margin-top:8px}.k{font-size:15px;line-height:1.7}
+</style></head><body>
+<div class="h"><img src="../icon-192.png"><div><h1>Sets, relations, functions</h1><p>Discrete Maths · Day 3 cheat sheet</p></div></div>
+<div class="c"><h2>Sets (har element ke choices gino)</h2>
+<div class="m">|P(A)| = 2ⁿ &nbsp;·&nbsp; |A×B| = mn &nbsp;·&nbsp; A − B = A ∩ B′ = B′ − A′<br>(A, B) with A ⊆ B ⊆ S → <b>3ⁿ</b> &nbsp;·&nbsp; Σ k·C(n,k) = <b>n·2ⁿ⁻¹</b> &nbsp;·&nbsp; max chain = n + 1<br>|A∪B∪C| = Σ|A| − Σ|A∩B| + |A∩B∩C|</div>
+<div class="f">A = {5,{6},{7}}: ∅ ∈ 2ᴬ ✓ · ∅ ⊆ 2ᴬ ✓ · {5,{6}} ∈ 2ᴬ ✓ · {5,{6}} ⊆ 2ᴬ ✗ (GATE 2015)</div></div>
+<div class="g row"><div class="c"><h2>Countable</h2><div class="k">N, Z, Q, N×N<br>finite subsets of N<br>{0,1} → N functions<br>finite strings (Σ*)</div></div>
+<div class="c"><h2>Uncountable</h2><div class="k">R, (0,1), P(N)<br>N → {0,1} functions<br>infinite binary sequences<br>all languages over {0,1}</div></div></div>
+<div class="c"><h2>Relations ginna (|A| = n)</h2>
+<table><tr><th>Type</th><th>Count</th><th>n = 3</th></tr>
+<tr><td>All relations</td><td class="m">2^(n²)</td><td>512</td></tr>
+<tr><td>Reflexive / irreflexive</td><td class="m">2^(n² − n)</td><td>64</td></tr>
+<tr><td>Symmetric</td><td class="m">2^(n(n+1)/2)</td><td>64</td></tr>
+<tr><td>Antisymmetric</td><td class="m">2ⁿ · 3^(n(n−1)/2)</td><td>216</td></tr>
+<tr><td>Asymmetric / reflexive + antisymmetric</td><td class="m">3^(n(n−1)/2)</td><td>27</td></tr>
+<tr><td>Reflexive + symmetric</td><td class="m">2^(n(n−1)/2)</td><td>8</td></tr>
+<tr><td>Symmetric + antisymmetric</td><td class="m">2ⁿ</td><td>8</td></tr>
+<tr><td>Transitive</td><td>no formula</td><td>171</td></tr></table>
+<div class="f">Empty relation: symmetric, antisymmetric, transitive, irreflexive — reflexive nahi · ∩ sab preserve, ∪ transitive tod sakta hai</div></div>
+<div class="g row"><div class="c"><h2>Closures</h2><div class="m">reflexive: R ∪ I<br>symmetric: R ∪ R⁻¹<br>transitive: R ∪ R² ∪ … ∪ Rⁿ<br><b>Warshall O(n³)</b></div></div>
+<div class="c"><h2>Equivalence = partition</h2><div class="m">Bell Bₙ: 1, 1, 2, 5, 15, 52, 203<br>S(n,k) = k·S(n−1,k) + S(n−1,k−1)<br>S(n,2) = 2ⁿ⁻¹ − 1<br>largest n², smallest n pairs<br>pairs = Σ (class size)²</div></div></div>
+<div class="c"><h2>Functions A → B, |A| = m, |B| = n</h2>
+<table><tr><th>Kya</th><th>Count</th><th>Example 4 → 3</th></tr>
+<tr><td>Total</td><td class="m">nᵐ</td><td>81</td></tr>
+<tr><td>One-one (m ≤ n)</td><td class="m">n!/(n − m)!</td><td>0</td></tr>
+<tr><td>Onto</td><td class="m">Σ (−1)ᵏ C(n,k)(n − k)ᵐ</td><td><b>36</b> (GATE 2015)</td></tr>
+<tr><td>Onto to 2 elements</td><td class="m">2ᵐ − 2</td><td>GATE 2012</td></tr></table></div>
+<div class="g row"><div class="c"><h2>Composition f∘g</h2><div class="k">f∘g onto ⇒ <b>f</b> (bahar) onto<br>f∘g one-one ⇒ <b>g</b> (andar) one-one<br>dono onto ⇒ f∘g onto<br>(f∘g)⁻¹ = g⁻¹∘f⁻¹</div></div>
+<div class="c"><h2>Image / pre-image</h2><div class="k">f(A∪B) = f(A) ∪ f(B)<br>f(A∩B) ⊆ f(A) ∩ f(B)<br>f⁻¹ preserves ∩, ∪, complement<br>finite A → A: one-one ⇔ onto</div></div></div>
+<div class="f" style="margin-top:6px">Binary Vala · GATE CSE 2027</div>
+</body></html>

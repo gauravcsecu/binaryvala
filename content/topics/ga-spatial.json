@@ -1,0 +1,278 @@
+{
+ "topic": "ga-spatial",
+ "v": 1,
+ "title": "Spatial",
+ "body": "## GATE me baar-baar aane wale patterns\n- **Paper folding + perimeter / area** (sabse zyada, text-only): sheet ko k baar half fold karo → har fold ek dimension aadha karta hai; final perimeter ya area poochte hain (GATE 2024 CS-1: 20 × 8 sheet → 21; GATE 2021 ME: diagonal folds → 1/8; GATE 2021 CE: sheet M vs N → 13 : 7).\n- **Fold + punch / cut, phir unfold**: holes kahan aayenge (figure wala). Rule: har fold ek mirror line hai, unfold ulte order me.\n- **Cube net → cube**: kaunsa face kiske opposite (GATE 2025 CS-2 me aaya, figure wala). Dice ke 2-3 views se opposite face.\n- **Cube banana / kaatna**: chhote cubes ka painted / visible count, corner nikaalne pe surface area (GATE 2016 CS-1), min cuts for 8 pieces (GATE 2024 CS-2), sheet ko cylinder banana (GATE 2024 CS-1).\n- **Rotation / reflection**: figure P → Q → R kaunse do operations (GATE 2023 CS), mirror image, water image, lines of symmetry add karna (GATE 2024 CS-1).\n- **2D → 3D visualisation**: triangle ghumao → cone (GATE 2021), do cones ka cross-section → rhombus (GATE 2024 DA), smooth object concave/convex (GATE 2023 CS), shadow shapes.\n- **Patterns**: tiles se pattern banana / missing tiles (GATE 2026 CS-1, CS-2), squares / triangles / rectangles count, kaunsa shape plane tile karta hai (GATE 2023), grid shading puzzle (GATE 2026).\n- **Geometry with figure**: triangle me parallel line → area ratio (GATE 2025 CS-1), square ke andar rectangle (GATE 2025 CS-2), triangle ke corners kaat ke hexagon (GATE 2021).\nTIP: Spatial sawaal me dimaag me ghumane ki jagah kaagaz pe chhota sketch banao, corners pe label (A, B, C, D) lagao, aur ek-ek step karo. 1-mark sawaal 1 minute me ho jaata hai.\n\n## Folding, rotation\nDEF: Folding a sheet along a line reflects one half onto the other; the fold line acts as a mirror, so every cut or hole made through the folded layers appears mirrored across each fold line when the sheet is opened.\n- **Half fold**: jis direction me fold kiya (jo edges mile), wahi dimension aadhi hoti hai. \"Short edges ko jodo\" → lambi side aadhi hoti hai. \"Long edges ko jodo\" → chhoti side aadhi hoti hai.\n- Har step ke baad **current shape** dobara dekho: 6 × 4 me short edges jodo → 3 × 4; ab short edges 3 wale hain, unhe jodo → 3 × 2 (GATE 2021 CE trap).\n- k folds ke baad layers = 2^k, area (ek face) = original / 2^k. Perimeter seedha aadha NAHI hota — naye dimensions se nikaalo.\n- Example (GATE 2024): 20 × 8, long edge ke perpendicular 3 folds → 20 → 10 → 5 → 2.5, width 8 same. Perimeter = 2(2.5 + 8) = **21**.\n- **Punch / cut**: k folds ke through ek hole (kisi fold line pe nahi) → unfold pe 2^k holes. Hole fold line pe ho toh do halves jud ke ek hole banta hai.\n- Unfold karte waqt **ulta order**: last fold pehle kholo; har kholne pe holes ka mirror image fold line ke doosri taraf add karo.\n- Diagonal fold → triangle; har agla symmetry fold area aadha karta hai (square 1 → 1/2 → 1/4 → 1/8).\nDEF: A rotation turns a figure about a fixed point by a given angle; a reflection flips it across a line (mirror). Rotation keeps the figure's handedness; one reflection reverses it.\n- Point (x, y) ko origin ke around: 90° clockwise → (y, −x); 180° → (−x, −y); 90° anticlockwise → (−y, x).\n- n × n grid me cell (row r, col c), 0-based: 90° clockwise → (c, n − 1 − r); 180° → (n − 1 − r, n − 1 − c).\n- **Mirror image** (vertical mirror, right side): left-right ulta, upar-neeche same. **Water image** (horizontal mirror): upar-neeche ulta.\n- Do reflections (perpendicular mirrors) = 180° rotation. Vertical mirror + horizontal mirror = 180° rotation. Rotation + reflection = ek reflection (kisi aur line me).\n- Clock mirror: mirror time = 11:60 − actual time (3:40 → 8:20). 12 ke baad ho toh 23:60 se ghatao.\n- **Lines of symmetry**: square 4, rectangle 2, rhombus 2, equilateral triangle 3, regular n-gon n, circle anant. Symmetry line ke liye har shaded square ka mirror bhi shaded hona chahiye — missing mirrors gino (GATE 2024 CS-1 type).\nDEF: A net of a cube is a connected arrangement of six squares that folds into a cube; a cube has exactly 11 distinct nets.\n- **Opposite face rules (net)**: (1) ek seedhi line me 3 squares ho toh pehla aur teesra opposite. (2) Do squares jo net me edge share karte hain, cube me adjacent hote hain — kabhi opposite nahi. (3) \"Z / S\" shape me dono end wale squares opposite.\n- Ek face ke 4 neighbours = jo bhi uske saath fold hoke edge share karenge; bacha hua ek = opposite.\n- **Dice views**: do views me ek face common ho aur same position pe ho, toh baaki faces ki position ka mel = opposite pairs. Common face ke around clockwise order likho.\n- Standard die: opposite faces ka sum 7 (1-6, 2-5, 3-4).\n- **2D se 3D**: right-angled triangle ko ek leg ke around ghumao → cone (radius = doosra leg, height = wahi leg). Rectangle ke do edges jodo → cylinder; jo edge jode wo height, doosri side circumference = 2πr.\n- Double cone (common base) ko dono vertices se guzarta plane kaate → **rhombus**. Cylinder ko axis ke along kaato → rectangle; perpendicular → circle; tircha → ellipse.\n- Smooth 3D surface ek jagah concave, doosri jagah convex ho sakti hai (GATE 2023). Smooth = koi edge/corner nahi.\nTIP: Fold questions me har step ke baad dimensions ki ek chhoti table banao (length × width). Dice me common face ke around clockwise sequence likho — opposite pairs turant dikh jaate hain.\n\n## Patterns\nDEF: A tiling (tessellation) covers a plane with copies of shapes with no gaps and no overlaps; at every vertex the angles meeting must add to 360°.\n- Sirf ek regular polygon se tiling: interior angle 360 ko divide kare → **equilateral triangle (60°), square (90°), regular hexagon (120°)**. Regular pentagon (108°) aur octagon (135°) akele nahi.\n- Koi bhi triangle aur koi bhi quadrilateral (rhombus, parallelogram, trapezium bhi) plane tile karte hain. Circle kabhi nahi (gaps).\n- Tile pattern / missing tile: pehle rows aur columns me repeat dekho (rotation 90° har step? mirror?), phir colour count ka balance check karo.\n- **Counting squares**: n × n grid me squares = 1² + 2² + … + n² = n(n+1)(2n+1)/6 (4 × 4 → 30). m × n grid me k × k squares = (m − k + 1)(n − k + 1).\n- **Counting rectangles** (squares bhi shaamil): m × n grid me C(m+1, 2) × C(n+1, 2) (2 × 2 → 9, 3 × 3 → 36).\n- **Counting triangles**: triangle jiske base pe apex se k lines (base k + 1 hisson me) → C(k + 2, 2) triangles. Triangle ko n rows ke chhote triangles me baanto: n = 1, 2, 3, 4 → 1, 5, 13, 27 (upar wale + ulte dono gino).\n- Square ke dono diagonals → 8 triangles (4 chhote + 4 bade, har bada = 2 chhote). Jitni lines badhen, utna size-wise systematic gino.\n- **Painted cube** n × n × n (bahar se paint, phir 1 × 1 × 1 me kaato): 3 faces painted = 8 (corners), 2 faces = 12(n − 2) (edges), 1 face = 6(n − 2)² (face centres), 0 faces = (n − 2)³ (andar). Sum = n³.\n- **Visible faces** (n × n × n): bahar dikhne wale chhote faces = 6n², total = 6n³, chhupe = 6n³ − 6n². n = 3 → 54 : 108 = 1 : 2.\n- **Surface area tricks**: corner cube hatao → 3 faces gaye, 3 naye khule → area same. Edge (beech) cube hatao → +2. Face centre cube hatao → +4.\n- **Cuts**: a × b × c pieces ke liye (a − 1) + (b − 1) + (c − 1) cuts. 8 equal pieces → 1 + 1 + 1 = **3** cuts; 27 → 6 cuts.\n- **Figure series**: har step me kya badal raha — rotation (45°/90° clockwise), count (+1, ×2), position (corner se corner), shading alternate. Ek baar me ek hi element track karo.\n- **Geometry patterns**: triangle me base ke parallel line jo height ko beech se kaate → upar wala triangle area 1/4, trapezium 3/4 (ratio 1 : 3). Equilateral triangle ke corners (side/3) kaato → regular hexagon, area 2/3.\nTIP: Counting wale sawaal me size-wise gino (pehle 1 × 1, phir 2 × 2 ...) aur har size ka count alag likho. \"Eyeball\" se ginoge toh 1-2 chhoot jaayenge.\n\n## Exam me tareeka (2 minute rule)\n- Text-only spatial (fold dimensions, cube count, cylinder/cone): formula se 1 minute.\n- Figure wale (net, punch, rotation): options me **elimination** — ek feature pakdo (jaise dot ke saath triangle adjacent hona chahiye) aur jo option tod de usse hatao.\n- Rotation + reflection ke options: ek asymmetric corner (jaise shaded triangle) track karo, poori figure nahi.\n- 2 minute se zyada lag raha ho toh mark for review, aage badho.",
+ "formulas": [
+  "k half-folds: layers = 2^k, ek face ka area = A / 2^k",
+  "90° clockwise: (x, y) → (y, −x); 180°: (x, y) → (−x, −y); 90° anticlockwise: (x, y) → (−y, x)",
+  "Grid cell (r, c) in n × n, 90° clockwise → (c, n − 1 − r)",
+  "Clock mirror time = 11:60 − actual time",
+  "Squares in n × n grid = n(n+1)(2n+1)/6; rectangles in m × n grid = C(m+1,2)·C(n+1,2)",
+  "Painted n³ cube: 3 faces 8, 2 faces 12(n−2), 1 face 6(n−2)², 0 faces (n−2)³",
+  "Visible small faces of n³ cube = 6n²; hidden = 6n³ − 6n²",
+  "a × b × c pieces need (a−1) + (b−1) + (c−1) straight cuts",
+  "Regular polygon tiles plane alone iff interior angle divides 360° (triangle, square, hexagon)",
+  "Cone from right triangle rotated about leg h: V = πr²h/3; cylinder from sheet: 2πr = edge forming the circle"
+ ],
+ "traps": [
+  "Fold ke baad perimeter aadha nahi hota — naye dimensions se 2(l + w) nikaalo",
+  "Har fold ke baad 'short edge / long edge' current shape ke hisaab se badalte hain (GATE 2021 CE)",
+  "Net me edge share karne wale squares kabhi opposite nahi hote",
+  "Corner cube hatane se surface area same rehta hai, ghat'ta nahi",
+  "Regular pentagon aur octagon akele tile nahi karte; rhombus karta hai",
+  "Rotation figure ka handedness same rakhta hai; mirror image ulta karta hai — dono confuse mat karo",
+  "Triangle ginte waqt ulte (inverted) triangles bhi gino",
+  "Cylinder banate waqt jo edges jode gaye wo height banti hai, doosri side circumference"
+ ],
+ "files": [
+  {
+   "name": "Day 3 · Spatial notes + 14 PYQs (PDF)",
+   "path": "files/day03-ga-spatial.pdf",
+   "kind": "pdf"
+  }
+ ],
+ "mcqs": [
+  {
+   "src": "GATE 2024",
+   "q": "A rectangular paper of 20 cm × 8 cm is folded 3 times. Each fold is made along the line of symmetry, which is perpendicular to its long edge. The perimeter of the final folded sheet (in cm) is",
+   "o": [
+    "18",
+    "24",
+    "20",
+    "21"
+   ],
+   "a": 3,
+   "e": "Fold long edge (20) ke perpendicular hai, isliye har fold 20 wali side aadhi karta hai: 20 → 10 → 5 → 2.5. Width 8 same rehti hai. Perimeter = 2(2.5 + 8) = 21 cm."
+  },
+  {
+   "src": "GATE 2024",
+   "q": "A rectangular paper sheet of dimensions 54 cm × 4 cm is taken. The two longer edges of the sheet are joined together to create a cylindrical tube. A cube has a surface area in cm² equal to the area of the sheet. The ratio of the volume of the cylindrical tube to the volume of the cube is",
+   "o": [
+    "1/π",
+    "2/π",
+    "3/π",
+    "4/π"
+   ],
+   "a": 0,
+   "e": "Longer edges (54) jude → tube ki height 54, circumference = 4 → r = 2/π. V_cyl = πr²h = π·(4/π²)·54 = 216/π. Sheet area 216 = 6a² → a = 6, V_cube = 216. Ratio = 1/π."
+  },
+  {
+   "src": "GATE 2024",
+   "q": "A cube is to be cut into 8 pieces of equal size and shape. Here, each cut should be straight and it should not stop till it reaches the other end of the cube. The minimum number of such cuts required is",
+   "o": [
+    "3",
+    "4",
+    "7",
+    "8"
+   ],
+   "a": 0,
+   "e": "8 = 2 × 2 × 2. Teen directions me ek-ek cut (lambai, chaudai, unchai ke beech se) → (2−1)+(2−1)+(2−1) = 3 cuts. 2 cuts se max 4 pieces bante hain, isliye 3 minimum."
+  },
+  {
+   "src": "GATE 2016",
+   "q": "A cube is built using 64 cubic blocks of side one unit. After it is built, one cubic block is removed from every corner of the cube. The resulting surface area of the body (in square units) after the removal is",
+   "o": [
+    "56",
+    "64",
+    "72",
+    "96"
+   ],
+   "a": 3,
+   "e": "4 × 4 × 4 cube ka area = 6 × 16 = 96. Corner block hatane pe uske 3 bahar wale faces gaye, par andar ke 3 naye faces khul gaye → har corner pe net change 0. Area 96 hi rahega."
+  },
+  {
+   "src": "GATE 2023",
+   "q": "Looking at the surface of a smooth 3-dimensional object from the outside, which one of the following options is TRUE?",
+   "o": [
+    "The surface of the object must be concave everywhere.",
+    "The surface of the object must be convex everywhere.",
+    "The surface of the object may be concave in some places and convex in other places.",
+    "The object can have edges, but no corners."
+   ],
+   "a": 2,
+   "e": "Smooth object (jaise peanut ya vase) kahin bahar ubhra (convex), kahin andar dhansa (concave) ho sakta hai. 'Must everywhere' wale A, B galat. Smooth ka matlab hi hai koi edge ya corner nahi, isliye D galat."
+  },
+  {
+   "src": "GATE 2025",
+   "q": "PQRS is a square with side 2 cm. PLMN is a rectangle such that corner L lies on side QR and side MN passes through corner S of the square. The area of PLMN (in cm²) is",
+   "o": [
+    "2√2",
+    "2",
+    "8",
+    "4"
+   ],
+   "a": 3,
+   "e": "Triangle PLS socho. Base PS = 2 aur L side QR pe hai, toh L ki PS se doori = 2 → area(PLS) = ½·2·2 = 2. Rectangle PLMN me S side MN pe hai, isliye triangle PLS ka base PL aur height = LM → area(PLS) = ½·area(PLMN). Area(PLMN) = 4 cm²."
+  },
+  {
+   "src": "GATE 2025",
+   "q": "In the diagram, the lines QR and ST are parallel to each other (triangle PQR with S on PQ and T on PR). The shortest distance between these two lines is half the shortest distance between the point P and the line QR. What is the ratio of the area of the triangle PST to the area of the trapezium SQRT?",
+   "o": [
+    "1/3",
+    "1/4",
+    "2/5",
+    "1/2"
+   ],
+   "a": 0,
+   "e": "ST, QR ke parallel aur P se QR ki height ke beech me hai → triangle PST ~ PQR, scale 1/2, area 1/4. Trapezium SQRT = 1 − 1/4 = 3/4. Ratio = (1/4)/(3/4) = 1/3. (Figure: P upar, QR neeche base, S aur T sides ke midpoints.)"
+  },
+  {
+   "src": "GATE 2021",
+   "q": "Corners are cut from an equilateral triangle to produce a regular convex hexagon. The ratio of the area of the regular convex hexagon to the area of the original equilateral triangle is",
+   "o": [
+    "2 : 3",
+    "3 : 4",
+    "4 : 5",
+    "5 : 6"
+   ],
+   "a": 0,
+   "e": "Regular hexagon ke liye har side ko 3 barabar hisson me kaato: triangle side 3a, har corner pe side a ka chhota equilateral triangle hatao. Bada triangle = 9 chhote triangles, 3 hate → 6 bache. Ratio 6 : 9 = 2 : 3."
+  },
+  {
+   "src": "GATE 2021",
+   "q": "Consider a square sheet of side 1 unit. In the first step, it is cut along the main diagonal to get two triangles. In the next step, one of the cut triangles is revolved about its short edge to form a solid cone. The volume of the resulting cone, in cubic units, is",
+   "o": [
+    "π/3",
+    "2π/3",
+    "3π/2",
+    "3π"
+   ],
+   "a": 0,
+   "e": "Right isosceles triangle, dono legs 1. Ek leg (axis) ke around ghumao → height 1, radius = doosra leg = 1. V = ⅓πr²h = π/3."
+  },
+  {
+   "src": "GATE 2021",
+   "q": "Consider a square sheet of side 1 unit. The sheet is first folded along the main diagonal. This is followed by a fold along its line of symmetry. The resulting folded shape is again folded along its line of symmetry. The area of each face of the final folded shape, in square units, is",
+   "o": [
+    "1/4",
+    "1/8",
+    "1/16",
+    "1/32"
+   ],
+   "a": 1,
+   "e": "Har fold me shape apne aap pe aadha mud jaata hai, isliye face area aadha: 1 → 1/2 (diagonal fold, triangle) → 1/4 → 1/8. Teen folds → 1/2³ = 1/8."
+  },
+  {
+   "src": "GATE 2021",
+   "q": "Consider two rectangular sheets, Sheet M and Sheet N, of dimensions 6 cm × 4 cm each. Folding operation 1: the sheet is folded into half by joining the short edges of the current shape. Folding operation 2: the sheet is folded into half by joining the long edges of the current shape. Folding operation 1 is applied to Sheet M three times and folding operation 2 is applied to Sheet N three times. The ratio of the perimeter of the final folded shape of Sheet N to the final folded shape of Sheet M is",
+   "o": [
+    "13 : 7",
+    "3 : 2",
+    "7 : 5",
+    "5 : 13"
+   ],
+   "a": 0,
+   "e": "M (short edges jodo → lambi side aadhi, har baar current shape dekho): 6×4 → 3×4 → 3×2 → 1.5×2, perimeter 7. N (long edges jodo → chhoti side aadhi): 6×4 → 6×2 → 6×1 → 6×0.5, perimeter 13. N : M = 13 : 7."
+  },
+  {
+   "src": "GATE 2024",
+   "q": "Visualize two identical right circular cones such that one is inverted over the other and they share a common circular base. If a cutting plane passes through the vertices of both the cones, the resulting cross section will be a",
+   "o": [
+    "Rhombus",
+    "Triangle",
+    "Ellipse",
+    "Hexagon"
+   ],
+   "a": 0,
+   "e": "Plane dono vertices (aur isliye common axis) se guzarta hai. Har cone ka axial section ek isosceles triangle hai; dono triangles base (diameter) pe jud ke chaar barabar sides wala shape banate hain → rhombus."
+  },
+  {
+   "src": "GATE 2023",
+   "q": "Which one of the following shapes can be used to tile (completely cover by repeating) a flat plane, extending to infinity in all directions, without leaving any empty spaces in between them? The copies of the shape used to tile are identical and are not allowed to overlap.",
+   "o": [
+    "circle",
+    "regular octagon",
+    "regular pentagon",
+    "rhombus"
+   ],
+   "a": 3,
+   "e": "Circles ke beech gaps rehte hain. Regular octagon (135°) aur pentagon (108°) ke angles 360 ko divide nahi karte. Rhombus ek parallelogram hai — rows me khiska ke bina gap tile ho jaata hai."
+  },
+  {
+   "src": "GATE 2015",
+   "q": "A cube of side 3 units is formed using a set of smaller cubes of side 1 unit. Find the proportion of the number of faces of the smaller cubes visible to those which are NOT visible.",
+   "o": [
+    "1 : 4",
+    "1 : 3",
+    "1 : 2",
+    "2 : 3"
+   ],
+   "a": 2,
+   "e": "27 chhote cubes × 6 = 162 faces. Bahar dikhte: 6 faces × 9 = 54. Na dikhne wale = 162 − 54 = 108. 54 : 108 = 1 : 2."
+  },
+  {
+   "q": "Ek 4 × 4 × 4 cube ke saare bahar ke faces paint kiye, phir use 64 barabar 1 × 1 × 1 cubes me kaata. Kitne chhote cubes ke exactly 2 faces painted hain?",
+   "n": 24,
+   "e": "2 faces painted = edges pe, corners chhod ke. Har edge pe n − 2 = 2 cubes, 12 edges → 12 × 2 = 24. (Check: 8 + 24 + 24 + 8 = 64.)"
+  },
+  {
+   "q": "4 × 4 grid (16 unit squares) me kul kitne squares hain (har size ke)?",
+   "n": 30,
+   "e": "1×1: 16, 2×2: 9, 3×3: 4, 4×4: 1. Total 30 = 4·5·9/6."
+  },
+  {
+   "q": "Ek cube ka net: chaar squares 1, 2, 3, 4 ek horizontal row me (left se right), square 5 square 2 ke theek upar, square 6 square 2 ke theek neeche. Fold karne pe face 1 ke opposite kaunsa face hoga?",
+   "o": [
+    "2",
+    "3",
+    "5",
+    "6"
+   ],
+   "a": 1,
+   "e": "Seedhi line me ek chhod ke wale squares opposite: 1-3 aur 2-4. 5 aur 6 dono 2 ke upar-neeche hain → 5-6 opposite. Isliye 1 ke opposite 3."
+  },
+  {
+   "q": "Inme se kaun se shapes akele (ek hi tarah ki identical copies se) plane ko bina gap aur overlap ke tile kar sakte hain?",
+   "o": [
+    "Equilateral triangle",
+    "Square",
+    "Regular pentagon",
+    "Regular hexagon"
+   ],
+   "a": [
+    0,
+    1,
+    3
+   ],
+   "e": "Interior angles: 60, 90, 108, 120. 360 ko 60 (6 tiles), 90 (4), 120 (3) divide karte hain; 108 nahi. Isliye A, B, D."
+  },
+  {
+   "q": "Ek square paper ko pehle beech se vertical line pe fold kiya (left half right half pe), phir beech se horizontal line pe (upar ka half neeche pe). Ab ek chhota hole punch kiya jo kisi fold line pe nahi hai. Paper kholne pe kitne holes honge?",
+   "n": 4,
+   "e": "2 folds → 2² = 4 layers. Ek punch chaaron layers me jaata hai → 4 holes, har quadrant me ek (dono fold lines ke mirror positions pe)."
+  },
+  {
+   "q": "Ek ghadi asal me 3:40 dikha rahi hai. Uski mirror image (vertical mirror) me kya time dikhega?",
+   "o": [
+    "8:20",
+    "9:20",
+    "8:40",
+    "9:40"
+   ],
+   "a": 0,
+   "e": "Mirror time = 11:60 − 3:40 = 8:20."
+  },
+  {
+   "q": "Ek equilateral triangle ko har side 3 barabar hisson me baant ke, sides ke parallel lines kheench ke 9 chhote triangles me baanta gaya. Figure me kul kitne triangles hain?",
+   "n": 13,
+   "e": "Side 1: 6 upar wale + 3 ulte = 9. Side 2: 3. Side 3: 1. Total 13."
+  },
+  {
+   "q": "Ek arrow upar (North) ki taraf hai. Use 90° clockwise ghumaya, phir ek vertical mirror (left-right flip) me reflect kiya. Ab arrow kis direction me hai?",
+   "o": [
+    "North",
+    "East",
+    "South",
+    "West"
+   ],
+   "a": 3,
+   "e": "90° clockwise: North → East. Vertical mirror left-right ulta karta hai: East → West."
+  },
+  {
+   "q": "Ek die ke do views: View 1 me top = 1, front = 2, right = 3. View 2 me top = 1, front = 5, right = 4. Face 2 ke opposite kaunsa number hai?",
+   "n": 5,
+   "e": "Top 1 dono me same. 1 ke around ek hi ghoomne ki disha me order: front, right, back, left. View 1: 2 ke baad 3. View 2: 5 ke baad 4. Ek hi cycle me dono → 2, 3, 5, 4. Cycle me 2 ka opposite (do step door) = 5, aur 3 ka 4. Face 1 ka opposite 6."
+  }
+ ]
+}

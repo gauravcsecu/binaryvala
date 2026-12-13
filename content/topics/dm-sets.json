@@ -1,0 +1,386 @@
+{
+ "topic": "dm-sets",
+ "v": 1,
+ "title": "Sets, relations, functions",
+ "body": "## GATE me baar-baar aane wale patterns\n- **Relations ginna (NAT/MCQ)**: reflexive, symmetric, antisymmetric, reflexive + symmetric… n elements pe kitne? (GATE 2004, 2010, 2020).\n- **Di hui relation ki properties**: \"common divisor\", \"xy perfect square\", \"(x,y) R (u,v) if x < u and y > v\" — reflexive / symmetric / antisymmetric / transitive / equivalence / partial order? (GATE 2001, 2006, 2015, 2026).\n- **Functions ginna**: total, one-one, onto (inclusion-exclusion), bijection (GATE 2012, 2015).\n- **Composition ke rules**: f∘g onto ho toh f onto; g kuch bhi ho sakta hai (GATE 2005, 2025).\n- **Image / pre-image identities**: f(A∩B) vs f(A)∩f(B), f⁻¹(S∩T) (GATE 2014).\n- **Power set: ∈ vs ⊆** aur subsets ke pairs ginna: {5,{6},{7}}, A ⊆ B pairs = 3ⁿ, Σ k·C(n,k) = n·2ⁿ⁻¹ (GATE 2015, 2019, 2021).\n- **Countable vs uncountable** aur bijection se cardinality compare karna (GATE 2018, 2021, 2024).\n- **Equivalence relation**: sabse badi / sabse chhoti, classes, partitions (Bell number).\nTIP: Property check karne ka pakka tareeka: 3-4 chhote numbers lo aur counter-example dhoondo. Ek counter-example mil gaya toh property gayi; \"hamesha true\" bolne se pehle chhota proof socho.\n\n## Sets\nDEF: A set is an unordered collection of distinct objects; A ⊆ B means every element of A is in B, and the power set P(A) is the set of all subsets of A.\n- Operations: A ∪ B, A ∩ B, A − B = A ∩ B', complement A', symmetric difference A ⊕ B = (A − B) ∪ (B − A).\n- De Morgan: (A ∪ B)' = A' ∩ B', (A ∩ B)' = A' ∪ B'. Distributive: A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C).\n- **A − B = B' − A'** (dono = A ∩ B'). GATE 2015 isi pe tha.\n- Inclusion-exclusion: |A ∪ B| = |A| + |B| − |A ∩ B|; |A ∪ B ∪ C| = Σ|A| − Σ|A ∩ B| + |A ∩ B ∩ C|.\n- |A| = n → |P(A)| = 2ⁿ, |A × B| = |A|·|B|. ∅ har set ka subset hai, aur ∅ ∈ P(A) hamesha.\n- **∈ vs ⊆**: A = {5, {6}, {7}} me 5 aur {6} elements hain. {5, {6}} ⊆ A, isliye {5, {6}} ∈ P(A). Par {5, {6}} ⊆ P(A) galat, kyunki 5 ∈ P(A) nahi (5 koi subset nahi).\n- **Har element ke choices ginna** (sabse kaam ka trick): ordered pairs (A, B) with A ⊆ B ⊆ S: har element ke 3 options (B ke bahar, sirf B me, A aur B dono me) → **3ⁿ**. Disjoint pairs (A ∩ B = ∅) bhi 3ⁿ.\n- Σₖ k·C(n, k) = n·2ⁿ⁻¹ (har element n me se chuno, baaki n − 1 elements free).\n- Chain (har do sets me ek doosre ka subset): maximum size n + 1 (∅ ⊂ {a} ⊂ {a,b} ⊂ … ⊂ A).\nDEF: A set is countable if it is finite or has a bijection with the natural numbers N; otherwise it is uncountable.\n- **Countable**: N, Z, Q, N × N, finite subsets of N, finite strings over a finite alphabet, functions from a finite set to N (jaise {0,1} → N ≅ N × N).\n- **Uncountable**: R, (0, 1), P(N), functions N → {0, 1} (infinite binary sequences, Cantor diagonal), saari languages over {0,1}.\n- Countable sets ka countable union countable hai. Uncountable ka koi bhi superset uncountable.\n- Example: |A| = 4, |B| = 5, |C| = 6, |A∩B| = 2, |B∩C| = 3, |A∩C| = 1, |A∩B∩C| = 1 → |A ∪ B ∪ C| = 15 − 6 + 1 = **10**.\nTIP: Finite sets ki cardinality compare karni ho (GATE 2021: 3^(n²) vs 3^(n²)) toh dono ko ginke dekho; barabar → bijection, injection, surjection sab exist karte hain.\n\n## Relations and properties\nDEF: A binary relation R on a set A is a subset of A × A; we write aRb when (a, b) ∈ R.\n- |A| = n → total relations 2^(n²) (n² pairs, har pair in/out).\nDEF: R is reflexive if (a, a) ∈ R for every a; irreflexive if (a, a) ∉ R for every a; symmetric if aRb ⇒ bRa; antisymmetric if aRb and bRa ⇒ a = b; asymmetric if aRb ⇒ not bRa; transitive if aRb and bRc ⇒ aRc.\n- **Matrix view** (n × n 0/1 matrix): reflexive = diagonal saara 1; irreflexive = diagonal saara 0; symmetric = M = Mᵀ; antisymmetric = i ≠ j ke liye M[i][j] aur M[j][i] dono 1 nahi.\n- **Counting** (diagonal ke n cells + off-diagonal ke n(n − 1)/2 pairs alag socho):\n\n- Reflexive: **2^(n² − n)**\n- Irreflexive: **2^(n² − n)**\n- Symmetric: **2^(n(n+1)/2)**\n- Antisymmetric: **2ⁿ · 3^(n(n−1)/2)**\n- Asymmetric: **3^(n(n−1)/2)**\n- Reflexive and symmetric: **2^(n(n−1)/2)**\n- Reflexive and antisymmetric: **3^(n(n−1)/2)**\n- Symmetric and antisymmetric: **2ⁿ**\n- Neither reflexive nor irreflexive: **2^(n²) − 2·2^(n² − n)**\n\n- Off-diagonal pair {i, j} ke options: symmetric me 2 (dono ya koi nahi); antisymmetric me 3 (koi nahi, sirf (i,j), sirf (j,i)).\n- Transitive relations ka simple formula nahi hai (n = 1: 2, n = 2: 13, n = 3: 171).\n- Empty relation ∅: symmetric, antisymmetric, transitive, irreflexive (sab \"vacuously\" true); reflexive nahi (A ≠ ∅).\n- Asymmetric ⇔ antisymmetric + irreflexive. Symmetric aur antisymmetric dono ho sakti hai (sirf diagonal wali relation).\n- Inverse R⁻¹ = {(b, a) | (a, b) ∈ R}. Composition S∘R = {(a, c) | ∃b: aRb aur bSc}; matrix me Boolean product.\nDEF: The reflexive closure of R is R ∪ {(a, a)}, the symmetric closure is R ∪ R⁻¹, and the transitive closure R⁺ is the smallest transitive relation containing R (R ∪ R² ∪ … ∪ Rⁿ).\n- Transitive closure: Warshall algorithm, O(n³): for k, for i, for j: M[i][j] = M[i][j] OR (M[i][k] AND M[k][j]).\n- Preserve kya hota hai: intersection reflexive/symmetric/antisymmetric/transitive sab preserve karta hai. Union reflexive aur symmetric preserve karta hai, **transitive nahi**.\n- Example (GATE 2006): (x, y) R (u, v) if x < u and y > v. (1,1) R (1,1)? 1 < 1 galat → reflexive nahi → na partial order na equivalence.\n- Example (GATE 2015): aRb iff a ≠ b aur gcd > 1. Symmetric haan; reflexive nahi (a ≠ b chahiye); transitive nahi: 2R6, 6R3 par 2 aur 3 ka gcd 1.\nTIP: Ordered pairs pe relation ho toh pehle reflexive check karo (x = u, y = v daal ke). Aksar wahi fail hoti hai aur answer seedha mil jaata hai.\n\n## Equivalence relations\nDEF: An equivalence relation is reflexive, symmetric and transitive; the equivalence class of a is [a] = {x | xRa}.\n- Classes ek **partition** banati hain: har element exactly ek class me, classes disjoint, union = A. Har partition se ek equivalence relation milti hai aur ulta bhi (1-1 correspondence).\n- Equivalence relations on n elements = partitions = **Bell number** Bₙ: 1, 1, 2, 5, 15, 52, 203 (n = 0..6).\n- Exactly k classes wali = Stirling number S(n, k). S(n, 2) = 2ⁿ⁻¹ − 1, S(n, n − 1) = C(n, 2), S(n, 1) = S(n, n) = 1.\n- Recurrence: S(n, k) = k·S(n − 1, k) + S(n − 1, k − 1). Bₙ = Σₖ S(n, k).\n- Sabse badi equivalence = A × A (n² pairs); sabse chhoti = identity {(a, a)} (n pairs).\n- Classes ke size k₁, k₂, … ho toh relation me ordered pairs = k₁² + k₂² + ….\n- Examples: a ≡ b (mod m) → m classes. a + b even → 2 classes (even, odd). xy perfect square (positive integers) → class = same square-free part, jaise {1, 4, 9}, {2, 8}.\n- Intersection of two equivalences = equivalence. Union zaroori nahi (transitive toot sakti hai).\n- Example: {1..10} pe xy square: classes {1,4,9}, {2,8}, {3}, {5}, {6}, {7}, {10} → pairs = 9 + 4 + 5·1 = **18**.\nTIP: \"Equivalence hai?\" ka fast check: kya ek \"same label\" function hai (same parity, same remainder, same square-free part)? Agar aRb ⇔ label(a) = label(b), toh equivalence pakka.\n\n## Functions\nDEF: A function f: A → B assigns to every element of A exactly one element of B; A is the domain, B the codomain and f(A) the range.\nDEF: f is one-one (injective) if f(x) = f(y) ⇒ x = y; onto (surjective) if every b ∈ B has a pre-image; a bijection if it is both.\n- |A| = m, |B| = n:\n- Total functions = nᵐ. Partial functions = (n + 1)ᵐ.\n- One-one = n!/(n − m)! (m ≤ n, warna 0 — pigeonhole).\n- Onto = Σₖ (−1)ᵏ C(n, k)(n − k)ᵐ = n!·S(m, n). m → 2 onto = 2ᵐ − 2. m → 3 onto = 3ᵐ − 3·2ᵐ + 3.\n- Bijection = n! (sirf m = n).\n- Example: onto {1,2,3,4} → {a,b,c} = 3⁴ − 3·2⁴ + 3·1⁴ = 81 − 48 + 3 = **36**.\n- **Composition** (f∘g)(x) = f(g(x)), g: A → B, f: B → C.\n- f, g dono one-one ⇒ f∘g one-one; dono onto ⇒ f∘g onto.\n- **f∘g onto ⇒ f (bahar wala) onto**; g ke baare me kuch pakka nahi.\n- **f∘g one-one ⇒ g (andar wala) one-one**; f ke baare me kuch pakka nahi.\n- Inverse f⁻¹ sirf bijection ka hota hai; (f∘g)⁻¹ = g⁻¹∘f⁻¹.\n- Finite set A → A: one-one ⇔ onto ⇔ bijection. Infinite set pe nahi (n ↦ 2n one-one hai, onto nahi).\n- **Image / pre-image**: f(A ∪ B) = f(A) ∪ f(B); f(A ∩ B) ⊆ f(A) ∩ f(B) (barabar sirf one-one me). Pre-image sab preserve karta hai: f⁻¹(S ∩ T) = f⁻¹(S) ∩ f⁻¹(T), f⁻¹(S ∪ T) = f⁻¹(S) ∪ f⁻¹(T), f⁻¹(S') = (f⁻¹(S))'.\n- Binary operation * on A ek function A × A → A hai. Associative: (a*b)*c = a*(b*c). Distributive check bhi values daal ke (GATE 2024).\n- Bijection exist ⇔ |A| = |B| (finite). Isse cardinality ke sawaal hal hote hain: |A × A| = |A ∪ B| ⇒ n² ≤ 2n ⇒ n ≤ 2.\nTIP: Composition ka rule yaad rakhne ka tareeka: \"onto ke liye last wala (bahar) zimmedar, one-one ke liye pehla wala (andar) zimmedar\".",
+ "formulas": [
+  "|P(A)| = 2ⁿ, |A × B| = |A|·|B|, total relations on A = 2^(n²)",
+  "Pairs (A, B) with A ⊆ B ⊆ S = 3ⁿ; Σ k·C(n,k) = n·2ⁿ⁻¹",
+  "Reflexive = 2^(n²−n), symmetric = 2^(n(n+1)/2), reflexive & symmetric = 2^(n(n−1)/2)",
+  "Antisymmetric = 2ⁿ·3^(n(n−1)/2), asymmetric = 3^(n(n−1)/2)",
+  "Equivalence relations = Bell Bₙ: 1, 1, 2, 5, 15, 52, 203; with k classes = S(n,k)",
+  "S(n,2) = 2ⁿ⁻¹ − 1; S(n,k) = k·S(n−1,k) + S(n−1,k−1)",
+  "Functions m → n: total nᵐ, one-one n!/(n−m)!, onto Σ(−1)ᵏC(n,k)(n−k)ᵐ, m → 2 onto 2ᵐ − 2",
+  "f∘g onto ⇒ f onto; f∘g one-one ⇒ g one-one",
+  "f(A∩B) ⊆ f(A)∩f(B); f⁻¹ preserves ∩, ∪, complement"
+ ],
+ "traps": [
+  "Empty relation symmetric, antisymmetric, transitive sab hai — par reflexive nahi",
+  "Symmetric aur antisymmetric ek saath ho sakti hai (sirf diagonal pairs)",
+  "Antisymmetric ka matlab 'not symmetric' NAHI hai",
+  "Union of transitive relations transitive zaroori nahi; intersection hamesha transitive",
+  "∅ ∈ P(A) aur ∅ ⊆ P(A) dono true; {5,{6}} ∈ P(A) par ⊆ P(A) nahi",
+  "f∘g onto se g onto nahi aata — sirf f (bahar wala) onto hota hai",
+  "f(A ∩ B) = f(A) ∩ f(B) sirf one-one f ke liye",
+  "Functions N → {0,1} uncountable hain, par finite subsets of N countable",
+  "Onto ginne me sirf nᵐ/n! mat karo — inclusion-exclusion lagao"
+ ],
+ "files": [
+  {
+   "name": "Day 3 · Sets, relations, functions notes + PYQs (PDF)",
+   "path": "files/day03-dm-sets.pdf",
+   "kind": "pdf"
+  },
+  {
+   "name": "Day 3 · Sets, relations, functions cheat sheet",
+   "path": "files/dm-sets-cheatsheet.png",
+   "kind": "img"
+  }
+ ],
+ "mcqs": [
+  {
+   "src": "GATE 2010",
+   "q": "What is the possible number of reflexive relations on a set of 5 elements?",
+   "o": [
+    "2¹⁰",
+    "2¹⁵",
+    "2²⁰",
+    "2²⁵"
+   ],
+   "a": 2,
+   "e": "25 pairs me se 5 diagonal pairs (a,a) fix hain (hone hi chahiye). Baaki 25 − 5 = 20 pairs free → 2²⁰."
+  },
+  {
+   "src": "GATE 2020",
+   "q": "Let R be the set of all binary relations on the set {1, 2, 3}. Suppose a relation is chosen from R at random. The probability that the chosen relation is reflexive (round off to 3 decimal places) is ______.",
+   "n": 0.125,
+   "tol": 0.001,
+   "e": "Total relations 2⁹. Reflexive: 3 diagonal pairs fix, 6 free → 2⁶. Probability = 2⁶/2⁹ = 1/8 = 0.125."
+  },
+  {
+   "src": "GATE 2004",
+   "q": "The number of different n × n symmetric matrices with each element being either 0 or 1 is: (Note: power(2, x) is same as 2ˣ)",
+   "o": [
+    "power(2, n)",
+    "power(2, n²)",
+    "power(2, (n² + n)/2)",
+    "power(2, (n² − n)/2)"
+   ],
+   "a": 2,
+   "e": "Symmetric matrix upper triangle + diagonal se poora tay ho jaata hai: n(n+1)/2 cells, har cell 0/1 → 2^((n² + n)/2). Yahi symmetric relations ka count bhi hai."
+  },
+  {
+   "src": "GATE 2007",
+   "q": "Let S be a set of n elements. The number of ordered pairs in the largest and the smallest equivalence relations on S are:",
+   "o": [
+    "n and n",
+    "n² and n",
+    "n² and 0",
+    "n and 1"
+   ],
+   "a": 1,
+   "e": "Sabse badi equivalence S × S = n² pairs. Sabse chhoti identity relation {(a,a)} — reflexive hona zaroori hai, isliye n pairs (0 nahi)."
+  },
+  {
+   "src": "GATE 2001",
+   "q": "Consider the following relations: R1(a, b) iff (a + b) is even over the set of integers; R2(a, b) iff (a + b) is odd over the set of integers; R3(a, b) iff a·b > 0 over the set of non-zero rational numbers; R4(a, b) iff |a − b| ≤ 2 over the set of natural numbers. Which of the following statements is correct?",
+   "o": [
+    "R1 and R2 are equivalence relations, R3 and R4 are not",
+    "R1 and R3 are equivalence relations, R2 and R4 are not",
+    "R1 and R4 are equivalence relations, R2 and R3 are not",
+    "R1, R2, R3 and R4 are all equivalence relations"
+   ],
+   "a": 1,
+   "e": "R1: a + b even ⇔ same parity → equivalence (2 classes). R2: a + a = 2a even, toh reflexive nahi. R3: ab > 0 ⇔ same sign → equivalence (positive, negative). R4: 1R3, 3R5 par |1 − 5| = 4 → transitive nahi. Answer: R1 aur R3."
+  },
+  {
+   "src": "GATE 2006",
+   "q": "A relation R is defined on ordered pairs of integers as follows: (x, y) R (u, v) if x < u and y > v. Then R is:",
+   "o": [
+    "Neither a Partial Order nor an Equivalence Relation",
+    "A Partial Order but not a Total Order",
+    "A Total Order",
+    "An Equivalence Relation"
+   ],
+   "a": 0,
+   "e": "(1,1) R (1,1) ke liye 1 < 1 chahiye — galat. Reflexive hi nahi, isliye na partial order na equivalence. (Ye irreflexive + transitive hai, yaani strict order.)"
+  },
+  {
+   "src": "GATE 2015",
+   "q": "Let R be the relation on the set of positive integers such that aRb if and only if a and b are distinct and have a common divisor other than 1. Which one of the following statements about R is true?",
+   "o": [
+    "R is symmetric and reflexive but not transitive",
+    "R is reflexive but not symmetric and not transitive",
+    "R is transitive but not reflexive and not symmetric",
+    "R is symmetric but not reflexive and not transitive"
+   ],
+   "a": 3,
+   "e": "Distinct chahiye → aRa kabhi nahi → reflexive nahi. gcd(a,b) = gcd(b,a) → symmetric. 2R6 (gcd 2), 6R3 (gcd 3) par 2 aur 3 ka gcd 1 → transitive nahi."
+  },
+  {
+   "src": "GATE 2026",
+   "q": "Let R be a binary relation on the set {1, 2, …, 10}, where (x, y) ∈ R if the product of x and y is a square of an integer. Which of the following properties is/are satisfied by R?",
+   "o": [
+    "Reflexive",
+    "Symmetric",
+    "Transitive",
+    "Antisymmetric"
+   ],
+   "a": [
+    0,
+    1,
+    2
+   ],
+   "e": "x·x = x² → reflexive. xy = yx → symmetric. xy = a², yz = b² ⇒ xz·y² = (ab)² ⇒ xz perfect square → transitive (asal me x aur z ka square-free part same hai). 1R4 aur 4R1 par 1 ≠ 4 → antisymmetric nahi. Python se saare pairs check kiye."
+  },
+  {
+   "src": "GATE 2015",
+   "q": "Suppose U is the power set of the set S = {1, 2, 3, 4, 5, 6}. For any T ∈ U, let |T| denote the number of elements in T and T' denote the complement of T. For any T, R ∈ U, let T \\ R be the set of all elements in T which are not in R. Which one of the following is true?",
+   "o": [
+    "∀X ∈ U (|X| = |X'|)",
+    "∃X ∈ U ∃Y ∈ U (|X| = 5, |Y| = 5 and X ∩ Y = ∅)",
+    "∀X ∈ U ∀Y ∈ U (|X| = 2, |Y| = 3 and X \\ Y = ∅)",
+    "∀X ∈ U ∀Y ∈ U (X \\ Y = Y' \\ X')"
+   ],
+   "a": 3,
+   "e": "X \\ Y = X ∩ Y'. Y' \\ X' = Y' ∩ (X')' = Y' ∩ X. Dono same → D hamesha true. A: X = ∅ pe fail. B: 6 elements me do disjoint 5-size sets nahi ho sakte. C: har X ka size 2 nahi hota."
+  },
+  {
+   "src": "GATE 2015",
+   "q": "For a set A, the power set of A is denoted by 2ᴬ. If A = {5, {6}, {7}}, which of the following options are TRUE? I. ∅ ∈ 2ᴬ  II. ∅ ⊆ 2ᴬ  III. {5, {6}} ∈ 2ᴬ  IV. {5, {6}} ⊆ 2ᴬ",
+   "o": [
+    "I and III only",
+    "II and III only",
+    "I, II and III only",
+    "I, II and IV only"
+   ],
+   "a": 2,
+   "e": "I: ∅ har set ka subset → ∅ ∈ 2ᴬ. II: ∅ har set ka subset → true. III: 5 aur {6} dono A ke elements → {5, {6}} ⊆ A → ∈ 2ᴬ. IV: iske liye 5 ∈ 2ᴬ chahiye, par 5 koi set/subset nahi → false."
+  },
+  {
+   "src": "GATE 2015",
+   "q": "The cardinality of the power set of {0, 1, 2, …, 10} is ______.",
+   "n": 2048,
+   "e": "{0, 1, …, 10} me 11 elements → 2¹¹ = 2048. (Trap: 10 elements samajh ke 1024 mat likhna.)"
+  },
+  {
+   "src": "GATE PYQ",
+   "q": "Let S be a set consisting of 10 elements. The number of tuples of the form (A, B) such that A and B are subsets of S, and A ⊆ B is ______.",
+   "n": 59049,
+   "e": "Har element ke 3 options: B me nahi; B me par A me nahi; A me (toh B me bhi). Choices independent → 3¹⁰ = 59049."
+  },
+  {
+   "src": "GATE 2019",
+   "q": "Let U = {1, 2, …, n}. Let A = {(x, X) | x ∈ X, X ⊆ U}. Consider the following two statements on |A|. I. |A| = n·2ⁿ⁻¹  II. |A| = Σₖ₌₁ⁿ k·C(n, k). Which of the above statements is/are TRUE?",
+   "o": [
+    "Only I",
+    "Only II",
+    "Both I and II",
+    "Neither I nor II"
+   ],
+   "a": 2,
+   "e": "Size k wale C(n,k) subsets, har ek me x ke k choices → Σ k·C(n,k) (II). Doosra tareeka: pehle x chuno (n), baaki n − 1 elements X me ho ya na ho (2ⁿ⁻¹) → n·2ⁿ⁻¹ (I). Dono same cheez ginte hain."
+  },
+  {
+   "src": "GATE 2005",
+   "q": "Let A be a set with n elements. Let C be a collection of distinct subsets of A such that for any two subsets S1 and S2 in C, either S1 ⊂ S2 or S2 ⊂ S1. What is the maximum cardinality of C?",
+   "o": [
+    "n",
+    "n + 1",
+    "2ⁿ⁻¹ + 1",
+    "n!"
+   ],
+   "a": 1,
+   "e": "Ye ek chain hai; har step pe size kam se kam 1 badhta hai, sizes 0 se n tak → maximum n + 1 sets: ∅ ⊂ {a₁} ⊂ {a₁,a₂} ⊂ … ⊂ A."
+  },
+  {
+   "src": "GATE 2006",
+   "q": "Let S = {1, 2, 3, …, m}, m > 3. Let X₁, …, Xₙ be subsets of S each of size 3. Define a function f from S to the set of natural numbers as, f(i) is the number of sets Xⱼ that contain the element i. That is f(i) = |{j | i ∈ Xⱼ}|. Then Σᵢ₌₁ᵐ f(i) is:",
+   "o": [
+    "3m",
+    "3n",
+    "2m + 1",
+    "2n + 1"
+   ],
+   "a": 1,
+   "e": "Double counting: (element, set) pairs jahan element set me hai. Element-wise gino → Σ f(i). Set-wise gino → har set me 3 → 3n. Dono barabar."
+  },
+  {
+   "src": "GATE 2018",
+   "q": "Let N be the set of natural numbers. Consider the following sets. P: Set of Rational numbers (positive and negative). Q: Set of functions from {0, 1} to N. R: Set of functions from N to {0, 1}. S: Set of finite subsets of N. Which of the sets above are countable?",
+   "o": [
+    "Q and S only",
+    "P and S only",
+    "P and R only",
+    "P, Q and S only"
+   ],
+   "a": 3,
+   "e": "P: Q countable (p/q pairs). Q: {0,1} → N function = (f(0), f(1)) ∈ N × N → countable. R: N → {0,1} = infinite binary sequences → uncountable (Cantor diagonal, P(N) jaisa). S: finite subsets of N countable (size-wise list kar sakte hain). Answer P, Q, S."
+  },
+  {
+   "src": "GATE 2021",
+   "q": "Consider the following sets, where n ≥ 2: S1: Set of all n × n matrices with entries from the set {a, b, c}; S2: Set of all functions from the set {0, 1, 2, …, n² − 1} to the set {0, 1, 2}. Which of the following choice(s) is/are correct?",
+   "o": [
+    "There does not exist an injection from S1 to S2",
+    "There exists a bijection from S1 to S2",
+    "There exists a surjection from S1 to S2",
+    "There does not exist a bijection from S1 to S2"
+   ],
+   "a": [
+    1,
+    2
+   ],
+   "e": "|S1| = 3^(n²) (n² cells, 3 choices). |S2| = 3^(n²) (n² inputs, 3 outputs). Barabar finite size → bijection hai, isliye injection aur surjection bhi. B aur C."
+  },
+  {
+   "src": "GATE 2012",
+   "q": "How many onto (or surjective) functions are there from an n-element (n ≥ 2) set to a 2-element set?",
+   "o": [
+    "2ⁿ",
+    "2ⁿ − 1",
+    "2ⁿ − 2",
+    "2(2ⁿ − 2)"
+   ],
+   "a": 2,
+   "e": "Total 2ⁿ functions, unme se 2 constant functions (sab ko ek hi element pe bhejna) onto nahi → 2ⁿ − 2."
+  },
+  {
+   "src": "GATE 2015",
+   "q": "The number of onto functions (surjective functions) from set X = {1, 2, 3, 4} to set Y = {a, b, c} is ______.",
+   "n": 36,
+   "e": "Inclusion-exclusion: 3⁴ − C(3,1)·2⁴ + C(3,2)·1⁴ = 81 − 48 + 3 = 36. Check: S(4,3)·3! = 6·6 = 36."
+  },
+  {
+   "src": "GATE 2005",
+   "q": "Let f: B → C and g: A → B be two functions and let h = f o g. Given that h is an onto function. Which one of the following is TRUE?",
+   "o": [
+    "f and g should both be onto functions",
+    "f should be onto but g need not be onto",
+    "g should be onto but f need not be onto",
+    "both f and g need not be onto"
+   ],
+   "a": 1,
+   "e": "h(x) = f(g(x)). C ka har element f ki range me aana chahiye → f onto. g onto zaroori nahi: A = {1}, B = {x, y}, C = {p}, g(1) = x, f(x) = f(y) = p → h onto, g onto nahi."
+  },
+  {
+   "src": "GATE 2025",
+   "q": "Let g: A → B and f: B → C, so that f∘g: A → C. If f and f∘g are both onto (surjective), which one of the following statements must be TRUE?",
+   "o": [
+    "g must be onto",
+    "g must be one-to-one",
+    "g must be a bijection",
+    "g is not required to be a one-to-one or onto function"
+   ],
+   "a": 3,
+   "e": "Counter-example: A = {1, 2}, B = {x, y, z}, C = {p, q}; g(1) = x, g(2) = y; f(x) = p, f(y) = f(z) = q. f aur f∘g onto, g onto nahi (z chhoot gaya). Aur A = {1,2}, B = {x}, C = {p} me g one-one nahi. Isliye g pe koi shart nahi."
+  },
+  {
+   "src": "GATE 2014",
+   "q": "Let X and Y be finite sets and f: X → Y be a function. Which one of the following statements is TRUE?",
+   "o": [
+    "For any subsets A and B of X, |f(A ∪ B)| = |f(A)| + |f(B)|",
+    "For any subsets A and B of X, f(A ∩ B) = f(A) ∩ f(B)",
+    "For any subsets A and B of X, |f(A ∩ B)| = min{|f(A)|, |f(B)|}",
+    "For any subsets S and T of Y, f⁻¹(S ∩ T) = f⁻¹(S) ∩ f⁻¹(T)"
+   ],
+   "a": 3,
+   "e": "Pre-image hamesha ∩, ∪ preserve karta hai: x ∈ f⁻¹(S ∩ T) ⇔ f(x) ∈ S aur f(x) ∈ T. B galat: f(1) = f(2) = y, A = {1}, B = {2} → f(A ∩ B) = ∅ par f(A) ∩ f(B) = {y}. A aur C bhi isi example se fail."
+  },
+  {
+   "src": "GATE 2016",
+   "q": "A function f: N⁺ → N⁺, defined on the set of positive integers N⁺, satisfies the following properties: f(n) = f(n/2) if n is even; f(n) = f(n + 5) if n is odd. Let R = {i | ∃j: f(j) = i} be the set of distinct values that f takes. The maximum possible size of R is ______.",
+   "n": 2,
+   "e": "Chains banao: 1 → 6 → 3 → 8 → 4 → 2 → 1, aur 7 → 12 → 6, 9 → 14 → 7 … — 5 ke non-multiples sab ek group me. Multiples of 5: 5 → 10 → 5, 15 → 20 → 10 … — doosra group. Do groups ke beech koi rasta nahi, isliye maximum 2 alag values. (Union-find program se 1..2000 pe check kiya.)"
+  },
+  {
+   "src": "GATE 2024",
+   "q": "Let A and B be non-empty finite sets such that there exist one-to-one and onto functions (i) from A to B and (ii) from A × A to A ∪ B. The number of possible values of |A| is ______.",
+   "n": 2,
+   "e": "(i) se |A| = |B| = n. (ii) se n² = |A ∪ B|, aur n ≤ |A ∪ B| ≤ 2n. Toh n² ≤ 2n ⇒ n ≤ 2. n = 1: A = B, |A ∪ B| = 1 ✓. n = 2: A, B disjoint, |A ∪ B| = 4 ✓. Do values."
+  },
+  {
+   "src": "GATE 2024",
+   "q": "Consider the operators ◊ and □ defined by a ◊ b = a + 2b, a □ b = ab, for positive integers a and b. Which of the following statements is/are TRUE?",
+   "o": [
+    "Operator ◊ obeys the associative law",
+    "Operator □ obeys the associative law",
+    "Operator ◊ over the operator □ obeys the distributive law",
+    "Operator □ over the operator ◊ obeys the distributive law"
+   ],
+   "a": [
+    1,
+    3
+   ],
+   "e": "◊: (a◊b)◊c = a + 2b + 2c, a◊(b◊c) = a + 2b + 4c → associative nahi. □ normal multiplication → associative. C: a◊(b□c) = a + 2bc, (a◊b)□(a◊c) = (a+2b)(a+2c) → nahi. D: a□(b◊c) = ab + 2ac = (a□b)◊(a□c) → haan. Answer B, D."
+  },
+  {
+   "src": "GATE PYQ",
+   "q": "Let R be a relation on the set of ordered pairs of positive integers such that ((p, q), (r, s)) ∈ R if and only if p − s = q − r. Which one of the following is true about R?",
+   "o": [
+    "Both reflexive and symmetric",
+    "Reflexive but not symmetric",
+    "Not reflexive but symmetric",
+    "Neither reflexive nor symmetric"
+   ],
+   "a": 2,
+   "e": "Reflexive ke liye (p,q) R (p,q): p − q = q − p ⇒ p = q, jo hamesha nahi → reflexive nahi. Symmetric: p − s = q − r diya hai; (r,s) R (p,q) ke liye r − q = s − p chahiye, jo pehli equation ko rearrange karke milta hai → symmetric."
+  },
+  {
+   "q": "Set A me 4 elements hain. A pe kitni equivalence relations hain?",
+   "n": 15,
+   "e": "Equivalence relations = partitions = Bell number B₄. Classes ke hisaab se: 1 class (1) + 2 classes S(4,2) = 7 + 3 classes S(4,3) = 6 + 4 classes (1) = 15."
+  },
+  {
+   "q": "3 elements ke set pe kitni antisymmetric relations hain?",
+   "n": 216,
+   "e": "Diagonal ke 3 cells free: 2³. Off-diagonal ke 3 pairs {i,j}, har pair ke 3 options (koi nahi, (i,j), (j,i)): 3³. Total 8 × 27 = 216."
+  },
+  {
+   "q": "|A| = 5, |B| = 3. A se B ke kitne onto functions hain?",
+   "n": 150,
+   "e": "3⁵ − 3·2⁵ + 3·1⁵ = 243 − 96 + 3 = 150. (S(5,3) = 25, 25 × 3! = 150.)"
+  },
+  {
+   "q": "A = {1, 2, 3, 4} pe R = {(1,2), (2,3), (3,4)}. Transitive closure R⁺ me kitne ordered pairs hain?",
+   "n": 6,
+   "e": "R² se (1,3), (2,4); R³ se (1,4). R⁺ = {(1,2),(2,3),(3,4),(1,3),(2,4),(1,4)} → 6 pairs. Ye ek chain hai, isliye C(4,2) = 6."
+  },
+  {
+   "q": "Sets A, B, C ke liye kaun se statements HAMESHA true hain?",
+   "o": [
+    "A − (B ∪ C) = (A − B) ∩ (A − C)",
+    "A − (B ∩ C) = (A − B) ∩ (A − C)",
+    "A ∩ (B − C) = (A ∩ B) − (A ∩ C)",
+    "(A − B) ∪ (B − A) = (A ∪ B) − (A ∩ B)"
+   ],
+   "a": [
+    0,
+    2,
+    3
+   ],
+   "e": "A: A ∩ B' ∩ C' — De Morgan se sahi. B: A − (B ∩ C) = (A − B) ∪ (A − C), ∩ nahi → galat. C: dono taraf A ∩ B ∩ C' → sahi. D: symmetric difference ki do definitions → sahi."
+  },
+  {
+   "q": "Ek set S pe R₁ aur R₂ dono equivalence relations hain. Kaunsa hamesha equivalence relation hai?",
+   "o": [
+    "R₁ ∪ R₂",
+    "R₁ ∩ R₂",
+    "R₁ − R₂",
+    "R₁ ∘ R₂"
+   ],
+   "a": 1,
+   "e": "Intersection reflexive, symmetric, transitive teeno preserve karta hai. Union transitive tod sakta hai: S = {1,2,3}, R₁ me 1~2, R₂ me 2~3 → union me (1,2), (2,3) par (1,3) nahi. R₁ − R₂ me diagonal hi hat jaata hai."
+  },
+  {
+   "q": "|A| = 3, |B| = 5. A se B ke kitne one-one functions hain, aur kitne functions bilkul one-one nahi hain (total − one-one)?",
+   "o": [
+    "60 aur 65",
+    "60 aur 125",
+    "15 aur 110",
+    "125 aur 60"
+   ],
+   "a": 0,
+   "e": "One-one = 5 × 4 × 3 = 60. Total = 5³ = 125. Not one-one = 125 − 60 = 65."
+  }
+ ]
+}

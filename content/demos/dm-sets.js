@@ -1,0 +1,207 @@
+/* demos for dm-sets */
+(function({S,B,A,L,G,K,P,X,row,TT,VALID,tf}){
+/* groups: [["Sets",0,7],["Relations",7,14],["Equivalence relations",14,18],["Functions",18,25]] */
+/* Day 3 · Sets, relations, functions demos */
+const DST=[];
+const sb=(k,x,y,v,o)=>B(k,x,y,v,Object.assign({w:44,h:36},o||{}));
+const cell=(k,x,y,v,o)=>B(k,x,y,v,Object.assign({w:44,h:34},o||{}));
+const mp=(k,f,t,o)=>A(k,f,t,Object.assign({hz:1},o||{}));
+
+/* ===== Sets ===== */
+/* 1 */{const pos={1:[45,74],2:[105,74],3:[205,74],4:[265,74],5:[365,74],6:[425,74],7:[205,156],8:[265,156]};
+const el=(n,t)=>P('e'+n,{t:t||''});
+const only=(ns,t)=>[1,2,3,4,5,6,7,8].map(n=>el(n,ns.includes(n)?t:''));
+DST.push({title:'Set operations: ∪ ∩ − ⊕ complement',H:240,code:['U = {1..8}, A = {1,2,3,4}, B = {3,4,5,6}','A ∪ B','A ∩ B','A − B = A ∩ B′','A ⊕ B = (A − B) ∪ (B − A)','(A ∪ B)′ = A′ ∩ B′  (De Morgan)'],steps:[
+ S(0,[G('u',10,8,500,220,'U'),G('ga',30,34,140,92,'A only',{lt:1}),G('gab',190,34,140,92,'A ∩ B',{lt:1}),G('gb',350,34,140,92,'B only',{lt:1}),L('nn',130,180,'neither',{an:'end'}),...Object.entries(pos).map(([n,[x,y]])=>sb('e'+n,x,y,n))]),
+ S(1,only([1,2,3,4,5,6],'hi'),'{1,2,3,4,5,6}'),
+ S(2,only([3,4],'hi'),'{3,4}'),
+ S(3,only([1,2],'hi'),'{1,2}'),
+ S(4,only([1,2,5,6],'hi'),'{1,2,5,6}'),
+ S(5,only([7,8],'ok'),'{7,8}')]})}
+
+/* 2 */{const subs=['∅','{a}','{b}','{a,b}','{c}','{a,c}','{b,c}','{a,b,c}'];
+const bx=(i,t)=>B('s'+i,20+(i%4)*124,70+(i/4|0)*64,subs[i],{w:104,h:38,t:t||''});
+DST.push({title:'Power set: har naya element count double karta hai',H:230,code:['P(∅) = {∅}','add a: har purane set ki copy me a daalo','add b: phir copy → 4','add c → 8 = 2³'],steps:[
+ S(0,[bx(0),L('c',260,30,'1 subset',{fs:15,t:'b'})],'1'),
+ S(1,[bx(1,'hi'),P('c',{s:'2 subsets'})],'2'),
+ S(2,[P('s1',{t:''}),bx(2,'hi'),bx(3,'hi'),P('c',{s:'4 subsets'})],'4'),
+ S(3,[P('s2',{t:''}),P('s3',{t:''}),bx(4,'hi'),bx(5,'hi'),bx(6,'hi'),bx(7,'hi'),P('c',{s:'8 subsets = 2³'})],'|P(A)| = 2ⁿ')]})}
+
+/* 3 */{const st=(i,s)=>B('q'+i,20,96+i*46,s,{w:190,h:36,t:'fr'});
+const why=(i,s,t)=>L('w'+i,226,119+i*46,s,{an:'start',t});
+DST.push({title:'GATE 2015: ∈ vs ⊆ in 2ᴬ, A = {5, {6}, {7}}',H:300,code:['A = {5, {6}, {7}}  → elements: 5, {6}, {7}','I.  ∅ ∈ 2ᴬ','II. ∅ ⊆ 2ᴬ','III. {5,{6}} ∈ 2ᴬ','IV. {5,{6}} ⊆ 2ᴬ'],steps:[
+ S(0,[L('a',90,44,'A =',{an:'end',fs:16,t:'b'}),sb('x5',110,24,'5',{w:60}),sb('x6',190,24,'{6}',{w:60}),sb('x7',270,24,'{7}',{w:60}),st(0,'I.  ∅ ∈ 2ᴬ'),st(1,'II. ∅ ⊆ 2ᴬ'),st(2,'III. {5,{6}} ∈ 2ᴬ'),st(3,'IV. {5,{6}} ⊆ 2ᴬ')]),
+ S(1,[P('q0',{t:'fr ok',m:'ok'}),why(0,'∅ ⊆ A, so ∅ is a subset → member','ok')]),
+ S(2,[P('q1',{t:'fr ok',m:'ok'}),why(1,'∅ is a subset of every set','ok')]),
+ S(3,[P('x5',{t:'hi'}),P('x6',{t:'hi'}),P('q2',{t:'fr ok',m:'ok'}),why(2,'5 and {6} are in A → subset of A','ok')]),
+ S(4,[P('x6',{t:''}),P('x5',{t:'bad',sh:1}),P('q3',{t:'fr bad',m:'x'}),why(3,'needs 5 ∈ 2ᴬ — 5 is not a set','bad')],'I, II, III → option C')]})}
+
+/* 4 */{const z=i=>G('z'+i,20+i*166,40,150,120,['not in B','in B, not A','in A (and B)'][i],{lt:1});
+const ex=(i,y)=>P('x',{x:60+i*166,y});
+DST.push({title:'Pairs (A, B) with A ⊆ B ⊆ S = 3ⁿ',H:250,code:['har element ke 3 options','x ∉ B','x ∈ B but x ∉ A','x ∈ A (so x ∈ B)','choices independent: 3 × 3 × … = 3ⁿ','|S| = 10 → 3¹⁰ = 59049'],steps:[
+ S(0,[z(0),z(1),z(2),sb('x',60,90,'x',{t:'hi'})]),
+ S(1,ex(0,90)),
+ S(2,ex(1,90)),
+ S(3,ex(2,90)),
+ S(4,[P('x',{t:''}),L('m',260,200,'3 options per element  →  3ⁿ',{fs:16,t:'b'})],'3ⁿ'),
+ S(5,P('m',{s:'n = 10  →  3¹⁰ = 59049'}),'59049')]})}
+
+/* 5 */{const t=(k,x,y,v,tt)=>B(k,x,y,v,{w:124,h:36,t:tt||''});
+DST.push({title:'Inclusion-exclusion: |A ∪ B ∪ C|',H:250,code:['|A| = 4, |B| = 5, |C| = 6','|A∩B| = 2, |B∩C| = 3, |A∩C| = 1','|A∩B∩C| = 1','|A ∪ B ∪ C| = 15 − 6 + 1'],steps:[
+ S(0,[t('a',20,30,'|A| = 4'),t('b',160,30,'|B| = 5'),t('c',300,30,'|C| = 6'),L('s1',470,54,'+ 15',{fs:18,t:'ok'})]),
+ S(1,[t('ab',20,100,'|A∩B| = 2','bad'),t('bc',160,100,'|B∩C| = 3','bad'),t('ac',300,100,'|A∩C| = 1','bad'),L('s2',470,124,'− 6',{fs:18,t:'bad'})]),
+ S(2,[t('abc',160,170,'|A∩B∩C| = 1','ok'),L('s3',470,194,'+ 1',{fs:18,t:'ok'})]),
+ S(3,L('r',470,236,'= 10',{fs:20,t:'b'}),'10')]})}
+
+/* 6 */{const gx=q=>90+(q-1)*96,gy=p=>30+(p-1)*60;const id=(p,q)=>'r'+p+q;
+const order=[[1,1],[1,2],[2,1],[1,3],[2,2],[3,1],[1,4],[2,3],[3,2],[4,1]];
+const gcd=(a,b)=>b?gcd(b,a%b):a;let n=0;const lab={};order.forEach(([p,q])=>{if(gcd(p,q)===1)lab[id(p,q)]='#'+(++n)});
+const diag=s=>order.filter(([p,q])=>p+q===s).map(([p,q])=>P(id(p,q),gcd(p,q)===1?{t:'ok',a:lab[id(p,q)]}:{t:'gh',a:'skip'}));
+DST.push({title:'Positive rationals are countable (diagonal listing)',H:270,code:['grid: row p, column q → p/q','walk diagonals p + q = 2, 3, 4, 5 …','already seen value (2/2 = 1/1) → skip','every p/q gets a number → countable'],steps:[
+ S(0,[1,2,3,4].flatMap(p=>[1,2,3,4].map(q=>B(id(p,q),gx(q),gy(p),p+'/'+q,{w:64,h:32})))),
+ S(1,diag(2)),S(1,diag(3)),S(2,diag(4)),S(1,diag(5)),
+ S(3,[],'Q ↔ N bijection exists')]})}
+
+/* 7 */{const bits=[[0,1,1,0,1],[1,1,0,0,1],[0,0,0,1,1],[1,0,1,1,0],[0,1,0,0,0]];
+const cx=j=>120+j*56,cy=i=>24+i*42;
+DST.push({title:'Cantor diagonal: functions N → {0,1} uncountable',H:330,code:['maan lo saari sequences ek list me hain: f1, f2, f3 …','diagonal: fi ka i-th bit lo','har bit ulta karo → naya d','d ≠ fi (i-th bit alag) → list adhoori → uncountable'],steps:[
+ S(0,[...bits.flatMap((r,i)=>[L('f'+i,100,cy(i)+21,'f'+(i+1),{an:'end',t:'b'}),...r.map((b,j)=>B('c'+i+j,cx(j),cy(i),b,{w:44,h:32}))])]),
+ S(1,bits.map((r,i)=>P('c'+i+i,{t:'hi'}))),
+ S(2,[L('fd',100,262+21,'d',{an:'end',t:'b'}),...bits.map((r,i)=>B('d'+i,cx(i),262,1-r[i],{w:44,h:32,t:'ok'}))]),
+ S(3,bits.map((r,i)=>P('c'+i+i,{t:'bad',m:'x'})),'d is missing → uncountable')]})}
+
+/* ===== Relations ===== */
+const MX=(pre,x0,y0,n,on,o={})=>{const w=o.w||44,h=o.h||34,g=o.g||50,out=[];for(let i=1;i<=n;i++){out.push(L(pre+'r'+i,x0-10,y0+(i-1)*(h+6)+h/2+5,String(i),{an:'end',t:'b'}));out.push(L(pre+'c'+i,x0+(i-1)*g+w/2,y0-8,String(i),{t:'b'}));for(let j=1;j<=n;j++){const v=on.some(([a,b])=>a===i&&b===j);out.push(B(pre+i+j,x0+(j-1)*g,y0+(i-1)*(h+6),v?1:0,{w,h,t:v?'':'gh'}))}}return out};
+
+/* 8 */{const R=[[1,1],[2,2],[3,3],[1,2],[2,1],[2,3]];
+DST.push({title:'Relation matrix: property check',H:250,code:['R = {(1,1),(2,2),(3,3),(1,2),(2,1),(2,3)} on {1,2,3}','reflexive: diagonal saara 1?','symmetric: M = Mᵀ ? (2,3) hai, (3,2)?','antisymmetric: (1,2) aur (2,1) dono?','transitive: (1,2),(2,3) ⇒ (1,3)?'],steps:[
+ S(0,MX('m',60,40,3,R)),
+ S(1,[P('m11',{t:'ok'}),P('m22',{t:'ok'}),P('m33',{t:'ok'}),L('v',300,60,'reflexive ✓',{an:'start',t:'ok'})]),
+ S(2,[P('m23',{t:'hi'}),P('m32',{t:'bad',sh:1}),L('v2',300,100,'symmetric ✗',{an:'start',t:'bad'})]),
+ S(3,[P('m23',{t:''}),P('m32',{t:'gh'}),P('m12',{t:'bad'}),P('m21',{t:'bad',sh:1}),L('v3',300,140,'antisymmetric ✗',{an:'start',t:'bad'})]),
+ S(4,[P('m12',{t:'hi'}),P('m21',{t:''}),P('m23',{t:'hi'}),P('m13',{t:'bad',sh:1}),L('v4',300,180,'transitive ✗',{an:'start',t:'bad'})],'only reflexive')]})}
+
+/* 9 */{const all=[];for(let i=1;i<=3;i++)for(let j=1;j<=3;j++)all.push([i,j]);
+const g=(f)=>all.map(([i,j])=>P('m'+i+j,f(i,j)));
+DST.push({title:'Counting relations on n = 3 (+ GATE 2020)',H:190,code:['total: 9 cells, har cell 0/1 → 2⁹ = 512','reflexive: diagonal fixed 1, 6 free → 2⁶ = 64','symmetric: diagonal 3 + upper pairs 3 free → 2⁶ = 64','antisymmetric: diagonal 2³ × each pair 3 options → 2³·3³ = 216','GATE 2020: P(reflexive) = 2⁶ / 2⁹ = 0.125'],steps:[
+ S(0,[...MX('m',60,40,3,[]),...all.map(([i,j])=>P('m'+i+j,{v:'?',t:''})),L('o',290,80,'2⁹ = 512',{an:'start',fs:18,t:'b'})],'512'),
+ S(1,[g((i,j)=>i===j?{v:1,t:'ok'}:{v:'?',t:''}),P('o',{s:'2⁶ = 64'})],'64'),
+ S(2,[g((i,j)=>i===j?{v:'?',t:'hi'}:i<j?{v:'?',t:'hi'}:{v:'=',t:'gh'}),P('o',{s:'2⁶ = 64'})],'64'),
+ S(3,[g((i,j)=>i===j?{v:'2',t:'hi'}:i<j?{v:'3',t:'ok'}:{v:'',t:'gh'}),P('o',{s:'2³·3³ = 216'}),L('o2',280,110,'pair {i,j}: none/(i,j)/(j,i)',{an:'start'})],'216'),
+ S(4,[g((i,j)=>i===j?{v:1,t:'ok'}:{v:'?',t:''}),X('o2'),P('o',{s:'64 / 512 = 0.125'})],'0.125')]})}
+
+/* 10 */DST.push({title:'GATE 2015: distinct + common divisor > 1',H:260,code:['aRb ⇔ a ≠ b and gcd(a,b) > 1','reflexive? (2,2): a ≠ b fails','symmetric? gcd(a,b) = gcd(b,a)','transitive? 2R6, 6R3 … 2R3?'],steps:[
+ S(0,[sb('a',60,110,2,{w:56}),sb('b',230,110,6,{w:56}),sb('c',400,110,3,{w:56})]),
+ S(1,[P('a',{t:'bad',sh:1}),L('l1',88,90,'(2,2) ∉ R',{t:'bad'})],'not reflexive'),
+ S(2,[P('a',{t:''}),A('ab',  'a','b',{hz:1,oy:-6,c:'ok'}),A('ba','b','a',{hz:1,oy:6,c:'ok'}),L('l2',172,168,'gcd 2',{t:'ok'})],'symmetric'),
+ S(3,[X('ba'),A('bc','b','c',{hz:1,c:'ok'}),L('l3',344,168,'gcd 3',{t:'ok'})]),
+ S(3,[A('ac','a','c',{arcd:70,c:'bad',ds:1}),L('l4',258,244,'gcd(2,3) = 1 → (2,3) ∉ R',{t:'bad'}),P('c',{t:'bad',sh:1})],'symmetric only → D')]});
+
+/* 11 */DST.push({title:'GATE 2006: (x,y) R (u,v) if x < u and y > v',H:240,code:['(x,y) R (u,v)  ⇔  x < u  and  y > v','reflexive? (1,1) R (1,1) needs 1 < 1','not reflexive → not a partial order, not an equivalence'],steps:[
+ S(0,[B('p',60,60,'(1,1)',{w:90,h:40}),B('q',330,60,'(1,1)',{w:90,h:40})]),
+ S(1,[A('pq','p','q',{hz:1,c:'bad',ds:1}),L('c1',240,50,'1 < 1 ?',{t:'bad'}),P('q',{t:'bad',sh:1})],'false'),
+ S(2,[B('r',60,150,'(1,5)',{w:90,h:40,t:'ok'}),B('s',330,150,'(2,3)',{w:90,h:40,t:'ok'}),A('rs','r','s',{hz:1,c:'ok'}),L('c2',240,140,'1 < 2, 5 > 3 ✓',{t:'ok'})],'neither PO nor equivalence (A)')]});
+
+/* 12 */{const R=[[1,2],[2,3]];const ttl=(k,x,s)=>L(k,x+70,22,s,{t:'b'});
+DST.push({title:'Closures of R = {(1,2), (2,3)}',H:200,code:['reflexive closure = R ∪ {(a,a)}','symmetric closure = R ∪ R⁻¹','transitive closure = R ∪ R² ∪ …'],steps:[
+ S(0,[ttl('t1',30,'reflexive'),ttl('t2',200,'symmetric'),ttl('t3',370,'transitive'),...MX('a',30,52,3,R,{w:36,h:30,g:44}),...MX('b',200,52,3,R,{w:36,h:30,g:44}),...MX('c',370,52,3,R,{w:36,h:30,g:44})]),
+ S(0,[P('a11',{v:1,t:'ok'}),P('a22',{v:1,t:'ok'}),P('a33',{v:1,t:'ok'})],'+3 diagonal'),
+ S(1,[P('b21',{v:1,t:'ok'}),P('b32',{v:1,t:'ok'})],'+ (2,1), (3,2)'),
+ S(2,[P('c13',{v:1,t:'ok'})],'+ (1,3)')]})}
+
+/* 13 */{const R=[[1,2],[2,3],[3,4]];
+DST.push({title:'Warshall: transitive closure of 1→2→3→4',H:250,code:['for k = 1..4: if M[i][k] and M[k][j] then M[i][j] = 1','k = 1: koi i → 1 nahi, kuch nahi','k = 2: 1→2, 2→3 ⇒ (1,3)','k = 3: 1,2 → 3, 3→4 ⇒ (1,4), (2,4)','k = 4: 4 se koi edge nahi → total 6 pairs'],steps:[
+ S(0,MX('w',90,40,4,R)),
+ S(1,[P('wc1',{t:'ok'}),L('k',360,70,'k = 1',{an:'start',fs:16,t:'b'})]),
+ S(2,[P('wc1',{t:'b'}),P('wc2',{t:'ok'}),P('k',{s:'k = 2'}),P('w12',{t:'hi'}),P('w23',{t:'hi'}),P('w13',{v:1,t:'ok'})]),
+ S(3,[P('wc2',{t:'b'}),P('wc3',{t:'ok'}),P('k',{s:'k = 3'}),P('w12',{t:''}),P('w23',{t:''}),P('w13',{t:'hi'}),P('w34',{t:'hi'}),P('w14',{v:1,t:'ok'}),P('w24',{v:1,t:'ok'})]),
+ S(4,[P('wc3',{t:'b'}),P('wc4',{t:'ok'}),P('k',{s:'k = 4'}),P('w13',{t:''}),P('w34',{t:''}),P('w14',{t:''}),P('w24',{t:''})],'6 pairs')]})}
+
+/* 14 */{const col=(pre,x,vals)=>vals.map((v,i)=>sb(pre+v,x,40+i*60,v));
+DST.push({title:'Composition S∘R: R then S',H:250,code:['R ⊆ A×B: 1→a, 2→a, 3→b','S ⊆ B×C: a→x, b→x, b→y','S∘R: (p, r) if p R q and q S r for some q','S∘R = {(1,x), (2,x), (3,x), (3,y)}'],steps:[
+ S(0,[...col('A',40,['1','2','3']),...col('B',238,['a','b']),...col('C',436,['x','y']),L('la',62,226,'A'),L('lb',260,226,'B'),L('lc',458,226,'C')]),
+ S(0,[mp('r1','A1','Ba'),mp('r2','A2','Ba'),mp('r3','A3','Bb')]),
+ S(1,[mp('s1','Ba','Cx'),mp('s2','Bb','Cx'),mp('s3','Bb','Cy')]),
+ S(2,[P('r3',{c:'y'}),P('s3',{c:'y'}),P('A3',{t:'hi'}),P('Cy',{t:'hi'})],'(3, y) via b'),
+ S(3,[P('r3',{c:''}),P('s3',{c:''}),P('A3',{t:''}),P('Cy',{t:''}),...['1','2','3'].map(v=>P('A'+v,{t:'ok'})),P('Cx',{t:'ok'}),P('Cy',{t:'ok'})],'{(1,x),(2,x),(3,x),(3,y)}')]})}
+
+/* ===== Equivalence ===== */
+/* 15 */{const gx=c=>20+c*168;
+DST.push({title:'a ≡ b (mod 3): classes = partition',H:260,code:['a R b ⇔ 3 | (a − b) on {1..9}','label(a) = a mod 3 → same label ⇒ related','classes [1], [2], [3] disjoint, union = A','pairs = 3² + 3² + 3² = 27'],steps:[
+ S(0,[1,2,3,4,5,6,7,8,9].map(v=>sb('n'+v,16+(v-1)*55,40,v))),
+ S(1,[G('c1',gx(0),110,150,130,'[1]',{lt:1}),G('c2',gx(1),110,150,130,'[2]',{lt:1}),G('c0',gx(2),110,150,130,'[3]',{lt:1})]),
+ S(2,[1,2,3,4,5,6,7,8,9].map(v=>{const c=(v+2)%3,r=((v-1)/3|0);return P('n'+v,{x:gx(c)+10+(r%3)*46,y:160,w:40,t:['ok','hi','fr'][c]})})),
+ S(3,[],'3 classes · 27 ordered pairs')]})}
+
+/* 16 */{const cls=[[1,4,9],[2,8],[3],[5],[6],[7],[10]];const gx=[18,174,280,346,412,18,96];
+DST.push({title:'GATE 2026: xy is a perfect square on {1..10}',H:300,code:['x R y ⇔ x·y is a square','label = square-free part (12 → 3, 8 → 2)','same label ⇔ related → equivalence','reflexive ✓ symmetric ✓ transitive ✓, antisymmetric ✗ (1R4, 4R1)','pairs = 9 + 4 + 1·5 = 18'],steps:[
+ S(0,[1,2,3,4,5,6,7,8,9,10].map(v=>sb('n'+v,10+(v-1)*50,30,v))),
+ S(1,[P('n4',{t:'hi'}),P('n1',{t:'hi'}),P('n9',{t:'hi'}),P('n2',{t:'ok'}),P('n8',{t:'ok'})]),
+ S(2,cls.flatMap((c,i)=>{const row=i<5?0:1,x=i<5?[18,184,300,366,432][i]:[18,96][i-5];return [G('g'+i,x-8,row?200:100,c.length*50+6,82,'',{}),...c.map((v,j)=>P('n'+v,{x:x+j*50,y:(row?200:100)+24}))]})),
+ S(3,[P('n1',{m:'ok'}),P('n4',{m:'ok'}),L('as',160,250,'(1,4) and (4,1), 1 ≠ 4 → not antisymmetric',{t:'bad',an:'start',fs:12})],'A, B, C'),
+ S(4,[],'18 pairs')]})}
+
+/* 17 */{const S_=[[1],[1,1],[1,3,1],[1,7,6,1]];const cx=k=>100+(k-1)*70,cy=n=>40+(n-1)*46;
+DST.push({title:'Bell number B₄ = 15 via Stirling S(n,k)',H:280,code:['S(n,k) = k·S(n−1,k) + S(n−1,k−1)','row n = 4: S(4,2) = 2·S(3,2) + S(3,1) = 2·3 + 1 = 7','S(4,3) = 3·S(3,3) + S(3,2) = 3 + 3 = 6','B₄ = 1 + 7 + 6 + 1 = 15 equivalence relations'],steps:[
+ S(0,[...[1,2,3].flatMap(n=>[L('rn'+n,80,cy(n)+22,'n = '+n,{an:'end',t:'b'}),...S_[n-1].map((v,k)=>B('s'+n+(k+1),cx(k+1),cy(n),v,{w:56,h:36}))]),L('rn4',80,cy(4)+22,'n = 4',{an:'end',t:'b'}),...[1,2,3,4].map(k=>L('kh'+k,cx(k)+28,26,'k = '+k,{fs:12}))]),
+ S(1,[P('s32',{t:'hi'}),P('s31',{t:'hi'}),B('s42',cx(2),cy(4),7,{w:56,h:36,t:'ok'}),B('s41',cx(1),cy(4),1,{w:56,h:36,t:'ok'})]),
+ S(2,[P('s32',{t:'hi'}),P('s31',{t:''}),P('s33',{t:'hi'}),B('s43',cx(3),cy(4),6,{w:56,h:36,t:'ok'}),B('s44',cx(4),cy(4),1,{w:56,h:36,t:'ok'})]),
+ S(3,[P('s32',{t:''}),P('s33',{t:''}),L('sum',400,cy(4)+22,'Σ = 15',{an:'start',fs:18,t:'b'}),L('b1',400,cy(1)+22,'B₁ = 1',{an:'start'}),L('b2',400,cy(2)+22,'B₂ = 2',{an:'start'}),L('b3',400,cy(3)+22,'B₃ = 5',{an:'start'})],'15')]})}
+
+/* 18 */{const all=[];for(let i=1;i<=3;i++)for(let j=1;j<=3;j++)all.push([i,j]);
+DST.push({title:'GATE 2007: largest and smallest equivalence',H:220,code:['largest = S × S: sab 1 → n² pairs','smallest = identity: sirf diagonal → n pairs','∅ nahi chalega: reflexive hona zaroori → answer n² and n'],steps:[
+ S(0,[...MX('m',60,40,3,all),L('o',260,80,'n² = 9 pairs',{an:'start',fs:16,t:'b'})],'n²'),
+ S(1,[...all.map(([i,j])=>P('m'+i+j,i===j?{v:1,t:'ok'}:{v:0,t:'gh'})),P('o',{s:'n = 3 pairs'})],'n'),
+ S(2,[L('o2',260,120,'empty relation: (a,a) missing ✗',{an:'start',t:'bad'})],'n² and n (B)')]})}
+
+/* ===== Functions ===== */
+/* 19 */{const a=i=>sb('a'+i,70,i*52-12,i),b=(c,i)=>sb('b'+c,400,i*52-12,c);
+DST.push({title:'One-one, onto, bijection',H:250,code:['f: {1,2,3} → {a,b,c}: 1→a, 2→b, 3→c  (bijection)','3→a: a ko do log, c ko koi nahi → neither','B me d jodo: one-one, par d bacha → not onto','A me 4 jodo, 4→c: onto, par c ko do → not one-one'],steps:[
+ S(0,[a(1),a(2),a(3),b('a',1),b('b',2),b('c',3),mp('f1','a1','ba'),mp('f2','a2','bb'),mp('f3','a3','bc')],'one-one + onto'),
+ S(1,[P('f3',{t:'ba',c:'bad'}),P('ba',{t:'bad',sh:1}),P('bc',{t:'hi'})],'neither'),
+ S(2,[P('f3',{t:'bc',c:''}),P('ba',{t:''}),P('bc',{t:''}),b('d',4),P('bd',{t:'hi'})],'one-one, not onto'),
+ S(3,[X('bd'),P('bc',{t:''}),a(4),mp('f4','a4','bc',{c:'y'}),P('bc',{t:'hi'})],'onto, not one-one')]})}
+
+/* 20 */{const slot=i=>B('f'+i,60+i*150,70,'',{w:96,h:44,n:'f('+(i+1)+')'});
+DST.push({title:'Counting functions: |A| = 3, |B| = 5',H:240,code:['total: har input ke 5 choices → 5³ = 125','one-one: 5, phir 4, phir 3 → 60','not one-one = 125 − 60 = 65'],steps:[
+ S(0,[slot(0),slot(1),slot(2),L('x1',182,98,'×'),L('x2',332,98,'×')]),
+ S(0,[P('f0',{v:5}),P('f1',{v:5}),P('f2',{v:5}),L('r',260,170,'5³ = 125',{fs:18,t:'b'})],'125'),
+ S(1,[P('f0',{v:5,t:'ok'}),P('f1',{v:4,t:'ok'}),P('f2',{v:3,t:'ok'}),P('r',{s:'5 · 4 · 3 = 60'})],'60'),
+ S(2,[P('r',{s:'125 − 60 = 65 (not one-one)'})],'65')]})}
+
+/* 21 */{const t=(k,x,y,v,tt)=>B(k,x,y,v,{w:130,h:36,t:tt||''});
+DST.push({title:'GATE 2015: onto {1,2,3,4} → {a,b,c} = 36',H:260,code:['all functions: 3⁴ = 81','subtract: some value missed — C(3,1)·2⁴ = 48','add back: two values missed — C(3,2)·1⁴ = 3','onto = 81 − 48 + 3 = 36'],steps:[
+ S(0,[t('all',30,30,'3⁴ = 81'),L('p1',200,54,'+81',{t:'ok',fs:16})]),
+ S(1,[t('ma',30,90,'miss a: 2⁴'),t('mb',180,90,'miss b: 2⁴'),t('mc',330,90,'miss c: 2⁴'),L('p2',260,150,'− 3 × 16 = − 48',{t:'bad',fs:16})]),
+ S(2,[t('mab',30,170,'only c: 1'),t('mbc',180,170,'only a: 1'),t('mac',330,170,'only b: 1'),L('p3',260,230,'+ 3',{t:'ok',fs:16})]),
+ S(3,[P('all',{t:'ok'}),L('ans',420,54,'= 36',{fs:20,t:'b'})],'36')]})}
+
+/* 22 */{const col=(pre,x,vals)=>vals.map((v,i)=>sb(pre+v,x,40+i*60,v));
+DST.push({title:'GATE 2025 / 2005: f∘g onto ⇒ f onto, g free',H:260,code:['g: A → B, f: B → C, (f∘g)(x) = f(g(x))','g: 1→x, 2→y   (z chhoot gaya → g not onto)','f: x→p, y→q, z→q   (f onto)','f∘g: 1→p, 2→q → onto!  so g need not be onto'],steps:[
+ S(0,[...col('A',40,['1','2']),...col('B',238,['x','y','z']),...col('C',436,['p','q']),L('la',62,236,'A'),L('lb',260,236,'B'),L('lc',458,236,'C')]),
+ S(1,[mp('g1','A1','Bx'),mp('g2','A2','By'),P('Bz',{t:'hi'})]),
+ S(2,[mp('f1','Bx','Cp'),mp('f2','By','Cq'),mp('f3','Bz','Cq')]),
+ S(3,[P('Cp',{t:'ok'}),P('Cq',{t:'ok'}),P('g1',{c:'ok'}),P('f1',{c:'ok'}),P('g2',{c:'ok'}),P('f2',{c:'ok'})],'f onto; g need not be onto or one-one')]})}
+
+/* 23 */DST.push({title:'GATE 2014: image vs pre-image',H:270,code:['f(1) = f(2) = y,  A = {1}, B = {2}','f(A ∩ B) = f(∅) = ∅','f(A) ∩ f(B) = {y} ∩ {y} = {y}  → not equal','pre-image: f⁻¹(S ∩ T) = f⁻¹(S) ∩ f⁻¹(T) always'],steps:[
+ S(0,[sb('x1',80,50,'1'),sb('x2',80,130,'2'),sb('yy',380,90,'y'),sb('yz',380,170,'z'),mp('a1','x1','yy'),mp('a2','x2','yy'),L('X',102,36,'X'),L('Y',402,78,'Y')]),
+ S(1,[P('x1',{t:'hi'}),P('x2',{t:'ok'}),L('e1',240,40,'A ∩ B = ∅ → f(∅) = ∅',{t:'b'})],'∅'),
+ S(2,[P('yy',{t:'hi'}),L('e2',240,226,'f(A) ∩ f(B) = {y}',{t:'bad'})],'∅ ≠ {y}'),
+ S(3,[X('e1','e2'),P('x1',{t:''}),P('x2',{t:''}),P('yy',{t:''}),L('e3',240,226,'x ∈ f⁻¹(S∩T) ⇔ f(x) ∈ S and f(x) ∈ T',{t:'ok'})],'option D')]});
+
+/* 24 */{const ch=[1,6,3,8,4,2];
+DST.push({title:'GATE 2016: f(n) = f(n/2) even, f(n+5) odd',H:310,code:['n even → n/2,  n odd → n + 5  (same f value)','1 → 6 → 3 → 8 → 4 → 2 → 1  (one group)','5 → 10 → 5: multiples of 5 stay together','5 ke non-multiples ek group, multiples doosra → max |R| = 2'],steps:[
+ S(0,[1,2,3,4,5,6,7,8,9,10].map(v=>sb('n'+v,12+(v-1)*50,20,v))),
+ S(1,[...ch.map((v,i)=>sb('c'+i,20+i*84,100,v,{t:'hi'})),...ch.slice(1).map((v,i)=>mp('ce'+i,'c'+i,'c'+(i+1),{c:'y'})),A('cb','c5','c0',{arcd:28,c:'y'}),...ch.map(v=>P('n'+v,{t:'hi'}))]),
+ S(2,[sb('m0',20,206,5,{t:'ok'}),sb('m1',150,206,10,{t:'ok'}),A('me','m0','m1',{arc:20,c:'ok'}),A('mf','m1','m0',{arcd:20,c:'ok'}),P('n5',{t:'ok'}),P('n10',{t:'ok'}),L('g2',350,222,'7 → 12 → 6,  9 → 14 → 7',{fs:13}),L('g2b',350,240,'→ dono pehle group me',{fs:13})]),
+ S(3,[P('n7',{t:'hi'}),P('n9',{t:'hi'}),L('g3',260,296,'2 groups → at most 2 distinct values',{t:'b',fs:15})],'2')]})}
+
+/* 25 */{const r=(i,n,ok)=>[B('n'+i,60,40+i*54,'n = '+n,{w:80,h:38}),B('q'+i,170,40+i*54,'n² = '+n*n,{w:96,h:38,t:ok?'ok':'bad'}),B('w'+i,300,40+i*54,'2n = '+2*n,{w:96,h:38})];
+DST.push({title:'GATE 2024: bijections A→B and A×A → A∪B',H:210,code:['A→B bijection ⇒ |A| = |B| = n','|A ∪ B| between n and 2n','A×A → A∪B bijection ⇒ n ≤ n² ≤ 2n','n = 1 ✓ (A = B), n = 2 ✓ (disjoint), n = 3: 9 > 6 ✗'],steps:[
+ S(0,[L('t',260,24,'|A| = |B| = n',{t:'b'})]),
+ S(1,[P('t',{s:'n ≤ |A ∪ B| ≤ 2n'})]),
+ S(2,[P('t',{s:'need n² ≤ 2n'})]),
+ S(3,[...r(0,1,1),...r(1,2,1),...r(2,3,0),P('q2',{m:'x'}),P('q0',{m:'ok'}),P('q1',{m:'ok'})],'2 values')]})}
+
+BVD.add("dm-sets",[["Sets", 0, 7], ["Relations", 7, 14], ["Equivalence relations", 14, 18], ["Functions", 18, 25]],DST);
+})(BVD.h);

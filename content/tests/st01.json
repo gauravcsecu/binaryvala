@@ -1,0 +1,383 @@
+{
+ "id": "st01",
+ "title": "Subject Test: PDS",
+ "minutes": 60,
+ "v": 1,
+ "questions": [
+  {
+   "src": "GATE 2022",
+   "q": "What is printed by the following ANSI C program?",
+   "code": "#include <stdio.h>\nint main(int argc, char *argv[]) {\n  int x = 1, z[2] = {10, 11};\n  int *p = NULL;\n  p = &x;\n  *p = 10;\n  p = &z[1];\n  *(&z[0] + 1) += 3;\n  printf(\"%d, %d, %d\\n\", x, z[0], z[1]);\n  return 0;\n}",
+   "o": [
+    "1, 10, 11",
+    "1, 10, 14",
+    "10, 14, 11",
+    "10, 10, 14"
+   ],
+   "a": 3,
+   "e": "Line by line chalo:\n| Statement | Effect | x | z[0] | z[1] |\n|---|---|---|---|---|\n| p = &x; *p = 10; | p ke through x badla | 10 | 10 | 11 |\n| p = &z[1]; | sirf p hila, value nahi badli | 10 | 10 | 11 |\n| *(&z[0] + 1) += 3; | &z[0] + 1 = &z[1], toh z[1] += 3 | 10 | 10 | **14** |\nOutput: **10, 10, 14** (gcc pe run karke confirm). Trap: option C socha ki +3 z[0] me gaya — nahi, pointer +1 ek int aage jaata hai.",
+   "marks": 1,
+   "sub": "pds",
+   "topic": "pds-c",
+   "sec": "Pointers and dereferencing"
+  },
+  {
+   "src": "GATE 2021",
+   "q": "Consider the following ANSI C program. Which one of the following is correct?",
+   "code": "#include <stdio.h>\nint main() {\n  int i, j, count;\n  count = 0;\n  i = 0;\n  for (j = -3; j <= 3; j++) {\n    if ((j >= 0) && (i++))\n      count = count + j;\n  }\n  count = count + i;\n  printf(\"%d\", count);\n  return 0;\n}",
+   "o": [
+    "The program will not compile successfully",
+    "The program will compile successfully and output 10 when executed",
+    "The program will compile successfully and output 8 when executed",
+    "The program will compile successfully and output 13 when executed"
+   ],
+   "a": 1,
+   "e": "&& short-circuit hai: j < 0 pe i++ chalta hi nahi. Post-increment purani value deta hai.\n| j | j >= 0 | i++ ki value (i baad me) | count |\n|---|---|---|---|\n| −3, −2, −1 | F | chala hi nahi (i = 0) | 0 |\n| 0 | T | 0 → false (i = 1) | 0 |\n| 1 | T | 1 → true (i = 2) | 1 |\n| 2 | T | 2 → true (i = 3) | 3 |\n| 3 | T | 3 → true (i = 4) | 6 |\nAkhir me count = 6 + i = 6 + 4 = **10**. gcc pe output 10.",
+   "marks": 1,
+   "sub": "pds",
+   "topic": "pds-c",
+   "sec": "Operators, loops, switch"
+  },
+  {
+   "src": "GATE 2020",
+   "q": "Consider the following C program. The output of the program is ______ (NAT)",
+   "code": "#include <stdio.h>\nint main() {\n  int a[4][5] = {{1, 2, 3, 4, 5},\n                 {6, 7, 8, 9, 10},\n                 {11, 12, 13, 14, 15},\n                 {16, 17, 18, 19, 20}};\n  printf(\"%d\\n\", *(*(a + **a + 2) + 3));\n  return 0;\n}",
+   "n": 19,
+   "e": "**a = a[0][0] = 1. Isliye a + **a + 2 = a + 3 (row pointer, 3 rows aage) → *(a + 3) = a[3] (row 3 ka pehla address). *(a[3] + 3) = a[3][3].\n| Row 3 | 16 | 17 | 18 | **19** | 20 |\n|---|---|---|---|---|---|\nAnswer **19** (gcc pe confirm).",
+   "marks": 1,
+   "sub": "pds",
+   "topic": "pds-c",
+   "sec": "Arrays vs pointers"
+  },
+  {
+   "src": "GATE 2014",
+   "q": "Consider the function func shown below. The value returned by func(435) is ______ (NAT)",
+   "code": "int func(int num) {\n  int count = 0;\n  while (num) {\n    count++;\n    num >>= 1;\n  }\n  return (count);\n}",
+   "n": 9,
+   "e": "Har iteration me num ek bit right shift hota hai, toh loop utni baar chalta hai jitne bits num ke binary me hain (leading 1 tak). 435 = 110110011₂ (256 ≤ 435 < 512) → **9 bits** → count = 9. Shortcut: positive num ke liye answer = ⌊log₂ num⌋ + 1 = 8 + 1 = 9.",
+   "marks": 1,
+   "sub": "pds",
+   "topic": "pds-c",
+   "sec": "Operators, loops, switch"
+  },
+  {
+   "src": "GATE 2004",
+   "q": "A program attempts to generate as many permutations as possible of the string 'abcd' by pushing the characters a, b, c, d in the same order onto a stack, but it may pop off the top character at any time. Which one of the following strings CANNOT be generated using this program?",
+   "o": [
+    "abcd",
+    "dcba",
+    "cbad",
+    "cabd"
+   ],
+   "a": 3,
+   "e": "cabd ke liye pehle c niklna chahiye → a, b, c push, c pop. Ab stack me (neeche se) a, b hai, top = b. Agla output a chahiye par a ke upar b baitha hai → impossible.\n| String | Kaise |\n|---|---|\n| abcd | har push ke turant baad pop |\n| dcba | sab push, phir sab pop |\n| cbad | a b c push, pop c, pop b, pop a, push d, pop d |\n| **cabd** | c ke baad a nahi aa sakta (b upar hai) |\nRule: x output hone ke baad, stack me bache x se pehle wale elements ulte order me hi niklenge.",
+   "marks": 1,
+   "sub": "pds",
+   "topic": "pds-lin",
+   "sec": "Stack, infix to postfix"
+  },
+  {
+   "src": "GATE 2017",
+   "q": "A circular queue has been implemented using a singly linked list where each node consists of a value and a single pointer pointing to the next node. We maintain exactly two external pointers FRONT and REAR pointing to the front node and the rear node of the queue, respectively. Which of the following statements is/are CORRECT for such a circular queue, so that insertion and deletion operations can be performed in O(1) time? I. Next pointer of front node points to the rear node. II. Next pointer of rear node points to the front node.",
+   "o": [
+    "I only",
+    "II only",
+    "Both I and II",
+    "Neither I nor II"
+   ],
+   "a": 1,
+   "e": "Front se rear ki taraf next pointers chalte hain (FIFO order). Circular banane ke liye last node (rear) ka next = front.\n| Operation | Kaise O(1) |\n|---|---|\n| Insert (rear pe) | naya->next = FRONT; REAR->next = naya; REAR = naya |\n| Delete (front se) | FRONT = FRONT->next; REAR->next = FRONT |\nStatement I galat hai: front ka next toh doosra node hai, rear nahi (sirf 2 nodes ho tab hi aisa hoga). Answer **II only**.",
+   "marks": 1,
+   "sub": "pds",
+   "topic": "pds-lin",
+   "sec": "Queue, circular queue, deque"
+  },
+  {
+   "src": "GATE 2015",
+   "q": "Given a hash table T with 25 slots that stores 2000 elements, the load factor α for T is ______ (NAT)",
+   "n": 80,
+   "e": "DEF: Load factor α = n / m, where n = number of stored keys and m = number of slots.\nα = 2000 / 25 = **80**. (Chaining me α > 1 ho sakta hai; average chain length = α. Open addressing me α ≤ 1 hi rehta hai.)",
+   "marks": 1,
+   "sub": "pds",
+   "topic": "pds-graph",
+   "sec": "Load factor, expected probes"
+  },
+  {
+   "src": "GATE 2020",
+   "q": "Consider a double hashing scheme in which the primary hash function is h1(k) = k mod 23, and the secondary hash function is h2(k) = 1 + (k mod 19). Assume that the table size is 23. Then the address returned by probe 1 in the probe sequence (assume that the probe sequence begins at probe 0) for key value k = 90 is ______ (NAT)",
+   "n": 13,
+   "e": "Double hashing: probe i ka address = (h1(k) + i × h2(k)) mod m.\n| Quantity | Value |\n|---|---|\n| h1(90) = 90 mod 23 | 21 (23 × 3 = 69, 90 − 69 = 21) |\n| h2(90) = 1 + (90 mod 19) | 1 + 14 = 15 |\n| Probe 0 | 21 |\n| Probe 1 = (21 + 15) mod 23 | 36 mod 23 = **13** |\nTrap: probe 0 se ginti shuru hoti hai, isliye \"probe 1\" = pehla collision ke baad wala slot.",
+   "marks": 1,
+   "sub": "pds",
+   "topic": "pds-graph",
+   "sec": "Open addressing (linear, quadratic, double)"
+  },
+  {
+   "src": "GATE 2015",
+   "q": "Which of the following is/are correct inorder traversal sequence(s) of binary search tree(s)? 1. 3, 5, 7, 8, 15, 19, 25 2. 5, 8, 9, 12, 10, 15, 25 3. 2, 7, 10, 8, 14, 16, 20 4. 4, 6, 7, 9, 18, 20, 25",
+   "o": [
+    "1 and 4 only",
+    "2 and 3 only",
+    "2 and 4 only",
+    "2 only"
+   ],
+   "a": 0,
+   "e": "BST ka inorder hamesha strictly increasing (sorted) hota hai — koi bhi sorted sequence kisi na kisi BST ka inorder hai.\n| Sequence | Sorted? |\n|---|---|\n| 1: 3 5 7 8 15 19 25 | Haan |\n| 2: … 12, 10 … | Nahi (12 ke baad 10) |\n| 3: … 10, 8 … | Nahi (10 ke baad 8) |\n| 4: 4 6 7 9 18 20 25 | Haan |\nAnswer **1 and 4 only**.",
+   "marks": 1,
+   "sub": "pds",
+   "topic": "pds-tree",
+   "sec": "BST insert, delete, search"
+  },
+  {
+   "src": "GATE 2015",
+   "q": "The height of a tree is the length of the longest root-to-leaf path in it. The maximum and minimum number of nodes in a binary tree of height 5 are",
+   "o": [
+    "63 and 6, respectively",
+    "64 and 5, respectively",
+    "32 and 6, respectively",
+    "31 and 5, respectively"
+   ],
+   "a": 0,
+   "e": "Height h = edges ki ginti (single node ka height 0).\n| Case | Shape | Nodes |\n|---|---|---|\n| Maximum | har level full: levels 0..5 | 2⁰ + … + 2⁵ = 2^(h+1) − 1 = **63** |\n| Minimum | ek seedhi chain, 5 edges | h + 1 = **6** |\nTrap: height ko \"levels ki ginti\" maan liya toh 31 aur 5 aata — question ne height = path length bola hai.",
+   "marks": 1,
+   "sub": "pds",
+   "topic": "pds-tree",
+   "sec": "Tree properties (nodes, height)"
+  },
+  {
+   "src": "GATE 2018",
+   "q": "Consider the following C program. The output of the program is:",
+   "code": "#include <stdio.h>\nvoid fun1(char *s1, char *s2) {\n  char *tmp;\n  tmp = s1; s1 = s2; s2 = tmp;\n}\nvoid fun2(char **s1, char **s2) {\n  char *tmp;\n  tmp = *s1; *s1 = *s2; *s2 = tmp;\n}\nint main() {\n  char *str1 = \"Hi\", *str2 = \"Bye\";\n  fun1(str1, str2); printf(\"%s %s \", str1, str2);\n  fun2(&str1, &str2); printf(\"%s %s\", str1, str2);\n  return 0;\n}",
+   "o": [
+    "Hi Bye Bye Hi",
+    "Hi Bye Hi Bye",
+    "Bye Hi Hi Bye",
+    "Bye Hi Bye Hi"
+   ],
+   "a": 0,
+   "e": "C me sab kuch call by value hai.\n| Call | Kya pass hua | main ke str1, str2 |\n|---|---|---|\n| fun1(str1, str2) | pointers ki copies; copies swap hui | badle nahi: Hi Bye |\n| fun2(&str1, &str2) | pointers ke address; *s1, *s2 swap = asli str1, str2 swap | Bye Hi |\nOutput: **Hi Bye Bye Hi**. Rule: kisi variable ko function me badalna hai toh uska address bhejo — pointer badalna hai toh pointer ka address (char **).",
+   "marks": 2,
+   "sub": "pds",
+   "topic": "pds-c",
+   "sec": "Parameter passing"
+  },
+  {
+   "src": "GATE 2017",
+   "q": "Consider the following C program. The output of the program is ______ (NAT)",
+   "code": "#include <stdio.h>\nint main() {\n  int m = 10;\n  int n, n1;\n  n = ++m;\n  n1 = m++;\n  n--;\n  --n1;\n  n -= n1;\n  printf(\"%d\", n);\n  return 0;\n}",
+   "n": 0,
+   "e": "| Statement | m | n | n1 |\n|---|---|---|---|\n| n = ++m | 11 | 11 | – |\n| n1 = m++ | 12 | 11 | 11 |\n| n-- | 12 | 10 | 11 |\n| --n1 | 12 | 10 | 10 |\n| n -= n1 | 12 | **0** | 10 |\nPre-increment pehle badhata hai phir value deta hai; post-increment purani value deta hai. Output **0**.",
+   "marks": 2,
+   "sub": "pds",
+   "topic": "pds-c",
+   "sec": "Operators, loops, switch"
+  },
+  {
+   "src": "GATE 2025",
+   "q": "The value printed by the given C program is ______ (NAT)",
+   "code": "#include <stdio.h>\nint foo(int S[], int size) {\n  if (size == 0) return 0;\n  if (size == 1) return 1;\n  if (S[0] != S[1]) return 1 + foo(S + 1, size - 1);\n  return foo(S + 1, size - 1);\n}\nint main() {\n  int A[] = {0, 1, 2, 2, 2, 0, 0, 1, 1};\n  printf(\"%d\", foo(A, 9));\n  return 0;\n}",
+   "n": 5,
+   "e": "foo har adjacent pair (S[0], S[1]) dekhta hai: alag hon toh +1. Aakhri element pe size 1 → 1 return. Matlab = (adjacent changes) + 1 = consecutive equal values ke \"runs\" ki ginti.\n| Runs | (0) | (1) | (2, 2, 2) | (0, 0) | (1, 1) |\n|---|---|---|---|---|---|\nChanges: 0→1, 1→2, 2→0, 0→1 = 4. Answer 4 + 1 = **5** (gcc pe confirm).",
+   "marks": 2,
+   "sub": "pds",
+   "topic": "pds-c",
+   "sec": "Recursion tracing"
+  },
+  {
+   "src": "GATE 2013",
+   "q": "Consider the following operation along with Enqueue and Dequeue operations on queues, where k is a global parameter. What is the worst case time complexity of a sequence of n queue operations on an initially empty queue?",
+   "code": "MultiDequeue(Q) {\n  m = k;\n  while (Q is not empty) and (m > 0) {\n    Dequeue(Q);\n    m = m - 1;\n  }\n}",
+   "o": [
+    "Θ(n)",
+    "Θ(n + k)",
+    "Θ(nk)",
+    "Θ(n²)"
+   ],
+   "a": 0,
+   "e": "Amortized soch: har element ek hi baar enqueue hota hai aur zyada se zyada ek hi baar dequeue (chahe Dequeue se ya MultiDequeue ke andar). n operations me enqueues ≤ n, toh total dequeues ≤ n. Har MultiDequeue call ka apna O(1) overhead + jitne elements nikale.\n| Cost | Upper bound |\n|---|---|\n| Enqueues | ≤ n |\n| Saare dequeues milake | ≤ n (jitne daale utne hi nikal sakte hain) |\n| Calls ka overhead | ≤ n |\nTotal **Θ(n)**. Trap: Θ(nk) tab hota jab har MultiDequeue sach me k elements nikaalta — par itne elements queue me hain hi nahi.",
+   "marks": 2,
+   "sub": "pds",
+   "topic": "pds-lin",
+   "sec": "Queue, circular queue, deque"
+  },
+  {
+   "src": "GATE 2023",
+   "q": "Consider a sequence a of elements a0 = 1, a1 = 5, a2 = 7, a3 = 8, a4 = 9, and a5 = 2. The following operations are performed on a stack S and a queue Q, both of which are initially empty. I: push the elements of a from a0 to a5 in that order into S. II: enqueue the elements of a from a0 to a5 in that order into Q. III: pop an element from S. IV: dequeue an element from Q. V: pop an element from S. VI: dequeue an element from Q. VII: dequeue an element from Q and push the same element into S. VIII: Repeat operation VII three times. IX: pop an element from S. X: pop an element from S. The top element of S after executing the above operations is ______ (NAT)",
+   "n": 8,
+   "e": "| Step | S (bottom → top) | Q (front → rear) |\n|---|---|---|\n| I, II | 1 5 7 8 9 2 | 1 5 7 8 9 2 |\n| III pop S (2) | 1 5 7 8 9 | 1 5 7 8 9 2 |\n| IV dequeue (1) | 1 5 7 8 9 | 5 7 8 9 2 |\n| V pop S (9) | 1 5 7 8 | 5 7 8 9 2 |\n| VI dequeue (5) | 1 5 7 8 | 7 8 9 2 |\n| VII: 7 → S | 1 5 7 8 7 | 8 9 2 |\n| VIII: 8, 9, 2 → S | 1 5 7 8 7 8 9 2 | – |\n| IX pop (2), X pop (9) | 1 5 7 8 7 **8** | – |\nTop = **8** (python simulation se bhi confirm).",
+   "marks": 2,
+   "sub": "pds",
+   "topic": "pds-lin",
+   "sec": "Stack, infix to postfix"
+  },
+  {
+   "src": "GATE 2024",
+   "q": "Let S1 and S2 be two stacks. S1 has capacity of 4 elements. S2 has capacity of 2 elements. S1 already has 4 elements: 100, 200, 300, and 400, whereas S2 is empty, as shown below (S1 from bottom to top: 100, 200, 300, 400). Only the following three operations are available: PushToS2: Pop the top element from S1 and push it on S2. PushToS1: Pop the top element from S2 and push it on S1. GenerateOutput: Pop the top element from S1 and output it to the user. Note that the pop operation is not allowed on an empty stack and the push operation is not allowed on a full stack. Which of the following output sequences can be generated by using the above operations? (MSQ)",
+   "o": [
+    "100, 200, 400, 300",
+    "200, 300, 400, 100",
+    "400, 200, 100, 300",
+    "300, 200, 400, 100"
+   ],
+   "a": [
+    1,
+    2,
+    3
+   ],
+   "e": "S2 me sirf 2 jagah hai, isliye S1 se ek waqt me max 2 elements hata sakte ho.\n| Option | Sequence of moves | Possible? |\n|---|---|---|\n| A: 100 pehle | 100 tak pahunchne ke liye 400, 300, 200 (teen) hatane padenge, S2 me sirf 2 | **Nahi** |\n| B | 400, 300 → S2; out 200; 300 → S1, out 300; 400 → S1, out 400; out 100 | Haan |\n| C | out 400; 300 → S2; out 200; out 100; 300 → S1, out 300 | Haan |\n| D | 400 → S2; out 300; out 200; 400 → S1, out 400; out 100 | Haan |\nAnswer **B, C, D** (saare reachable states BFS se check kiye).",
+   "marks": 2,
+   "sub": "pds",
+   "topic": "pds-lin",
+   "sec": "Stack, infix to postfix"
+  },
+  {
+   "src": "GATE 2010",
+   "q": "A hash table of length 10 uses open addressing with hash function h(k) = k mod 10, and linear probing. After inserting 6 values into an empty hash table, the table is as shown below. Which one of the following choices gives a possible order in which the key values could have been inserted in the table?\n| Slot | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |\n|---|---|---|---|---|---|---|---|---|---|---|\n| Key | – | – | 42 | 23 | 34 | 52 | 46 | 33 | – | – |",
+   "o": [
+    "46, 42, 34, 52, 23, 33",
+    "34, 42, 23, 52, 33, 46",
+    "46, 34, 42, 23, 52, 33",
+    "42, 46, 33, 23, 34, 52"
+   ],
+   "a": 2,
+   "e": "Home slots: 42→2, 23→3, 34→4, 46→6 apne ghar me hain, toh ye 52 aur 33 se pehle aane chahiye. 52 (home 2) slot 5 me hai → jab 52 aaya tab 2, 3, 4 bhare the (42, 23, 34 pehle). 33 (home 3) slot 7 me → tab 3, 4, 5, 6 bhare the (52 aur 46 pehle).\n| Option | Simulation ka result | Match? |\n|---|---|---|\n| A | 52 slot 3 me chala jaata (23 abhi nahi aaya) | Nahi |\n| B | 33 slot 6 me (46 baad me aaya) | Nahi |\n| **C** | 42, 23, 34, 52, 46, 33 at 2..7 | **Haan** |\n| D | 33 slot 3 me | Nahi |\nAnswer **C** (python simulation se confirm).",
+   "marks": 2,
+   "sub": "pds",
+   "topic": "pds-graph",
+   "sec": "Open addressing (linear, quadratic, double)"
+  },
+  {
+   "src": "GATE 2014",
+   "q": "Consider a hash table with 100 slots. Collisions are resolved using chaining. Assuming simple uniform hashing, what is the probability that the first 3 slots are unfilled after the first 3 insertions?",
+   "o": [
+    "(97 × 97 × 97) / 100³",
+    "(99 × 98 × 97) / 100³",
+    "(97 × 96 × 95) / 100³",
+    "(97 × 96 × 95) / (3! × 100³)"
+   ],
+   "a": 0,
+   "e": "Simple uniform hashing: har key independently kisi bhi slot me 1/100 probability se jaati hai. Chaining me ek slot me kai keys aa sakti hain, toh slots \"use up\" nahi hote.\nHar insertion ko pehle 3 slots avoid karne hain: probability 97/100. Teeno independent → (97/100)³ = **(97 × 97 × 97) / 100³** ≈ 0.913.\nTrap: option B/C jaisa \"ghatta hua\" product tab hota jab har key alag slot me jaana zaroori hota (without replacement) — chaining me aisa nahi hai.",
+   "marks": 2,
+   "sub": "pds",
+   "topic": "pds-graph",
+   "sec": "Hashing with chaining"
+  },
+  {
+   "src": "GATE 2015",
+   "q": "Which one of the following hash functions on integers will distribute keys most uniformly over 10 buckets numbered 0 to 9 for i ranging from 0 to 2020?",
+   "o": [
+    "h(i) = (12 × i) mod 10",
+    "h(i) = (11 × i²) mod 10",
+    "h(i) = i³ mod 10",
+    "h(i) = i² mod 10"
+   ],
+   "a": 2,
+   "e": "mod 10 sirf last digit pe depend karta hai. Last digit 0–9 pe har function kya deta hai:\n| Last digit d | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |\n|---|---|---|---|---|---|---|---|---|---|---|\n| 12d mod 10 | 0 | 2 | 4 | 6 | 8 | 0 | 2 | 4 | 6 | 8 |\n| d² mod 10 (11d² same) | 0 | 1 | 4 | 9 | 6 | 5 | 6 | 9 | 4 | 1 |\n| **d³ mod 10** | 0 | 1 | 8 | 7 | 4 | 5 | 6 | 3 | 2 | 9 |\nSirf i³ har digit ko alag bucket pe bhejta hai (permutation) → 0 se 2020 tak har bucket me ~202 keys. Answer **i³ mod 10**.",
+   "marks": 2,
+   "sub": "pds",
+   "topic": "pds-graph",
+   "sec": "Hashing with chaining"
+  },
+  {
+   "q": "A simple directed graph G has n vertices and e edges, with e much smaller than n². Which of the following statements is/are TRUE? (MSQ)",
+   "o": [
+    "Adjacency matrix needs Θ(n²) space, adjacency list needs Θ(n + e) space",
+    "Checking whether edge (u, v) exists takes O(1) with the adjacency matrix but O(out-degree(u)) with the adjacency list",
+    "Computing the in-degree of every vertex takes Θ(n + e) with the adjacency list",
+    "BFS or DFS on G takes Θ(n + e) time with the adjacency matrix"
+   ],
+   "a": [
+    0,
+    1,
+    2
+   ],
+   "e": "| Statement | Sahi? | Kyun |\n|---|---|---|\n| A | Haan | Matrix n × n hai; list me n heads + har edge ka ek node |\n| B | Haan | Matrix me M[u][v] seedha dekho; list me u ki list scan karni padti hai |\n| C | Haan | Saari lists ek baar scan karo, har (u → v) pe indeg[v]++ : Θ(n + e) |\n| D | **Nahi** | Matrix me har vertex ke neighbours dhoondhne ke liye poori row (n entries) dekhni padti hai → Θ(n²) |\nAnswer **A, B, C**. Rule: sparse graph → list, dense graph ya fast edge-check → matrix.",
+   "marks": 2,
+   "sub": "pds",
+   "topic": "pds-graph",
+   "sec": "Adjacency matrix vs list"
+  },
+  {
+   "src": "GATE 2006",
+   "q": "Suppose that we have numbers between 1 and 100 in a binary search tree and want to search for the number 55. Which of the following sequences CANNOT be the sequence of nodes examined?",
+   "o": [
+    "{10, 75, 64, 43, 60, 57, 55}",
+    "{90, 12, 68, 34, 62, 45, 55}",
+    "{9, 85, 47, 68, 43, 57, 55}",
+    "{79, 14, 72, 56, 16, 53, 55}"
+   ],
+   "a": 2,
+   "e": "Tareeka: (low, high) range rakho. Har node pe 55 chhota ho toh high = node, bada ho toh low = node. Agla node is range ke andar hona chahiye.\n| Option C | Node | 55 kidhar | Range baad me |\n|---|---|---|---|\n| | 9 | right | (9, 100) |\n| | 85 | left | (9, 85) |\n| | 47 | right | (47, 85) |\n| | 68 | left | (47, 68) |\n| | **43** | 43 < 47 → range ke bahar | ✗ |\n47 pe hum right gaye the, toh aage ke saare nodes 47 se bade hone chahiye. Baaki A, B, D range test pass karte hain. Answer **C** (GATE IT 2006 paper ka question).",
+   "marks": 2,
+   "sub": "pds",
+   "topic": "pds-tree",
+   "sec": "BST insert, delete, search"
+  },
+  {
+   "src": "GATE 2026",
+   "q": "Let P be the set of all integers from 1 to 15. Consider any order of insertion of the elements of P into an initially empty binary search tree such that the resulting binary search tree is a complete binary tree. Which one of the following elements can never be the third element inserted?",
+   "o": [
+    "4",
+    "2",
+    "10",
+    "5"
+   ],
+   "a": 3,
+   "e": "15 nodes ka complete BST = perfect tree (height 3), shape fixed hai: root 8, uske children 4 aur 12, phir 2, 6, 10, 14, phir odd numbers leaves.\nBST insertion me har node apne parent ke baad hi aa sakta hai (parent ke bina wo us jagah nahi baithega).\n| Insert # | Possible keys |\n|---|---|\n| 1st | sirf 8 |\n| 2nd | 4 ya 12 |\n| 3rd | doosra (12 ya 4), ya second ka child: 2, 6 (agar 4) / 10, 14 (agar 12) |\nTeesra = {2, 4, 6, 10, 12, 14}. 5 ek leaf hai jiske parent 6 aur grandparent 4 pehle chahiye → 5 kam se kam 4th position pe aayega. Answer **5** (code se saare valid prefixes check kiye).",
+   "marks": 2,
+   "sub": "pds",
+   "topic": "pds-tree",
+   "sec": "BST insert, delete, search"
+  },
+  {
+   "src": "GATE 2007",
+   "q": "A complete n-ary tree is a tree in which each node has n children or no children. Let I be the number of internal nodes and L be the number of leaves in a complete n-ary tree. If L = 41, and I = 10, what is the value of n?",
+   "o": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "a": 2,
+   "e": "Edges ginke formula nikalo: har internal node n edges deta hai → edges = nI. Tree me edges = nodes − 1 = (I + L) − 1.\nnI = I + L − 1 → L = (n − 1)I + 1.\n41 = (n − 1) × 10 + 1 → n − 1 = 4 → **n = 5**.\nCheck: binary (n = 2) pe ye L = I + 1 deta hai, jo jaana-pehchana result hai.",
+   "marks": 2,
+   "sub": "pds",
+   "topic": "pds-tree",
+   "sec": "Tree properties (nodes, height)"
+  },
+  {
+   "src": "GATE 2023",
+   "q": "Let A be a priority queue for maintaining a set of elements. Suppose A is implemented using a max-heap data structure. The operation EXTRACT-MAX(A) extracts and deletes the maximum element from A. The operation INSERT(A, key) inserts a new element key in A. The properties of a max-heap are preserved at the end of each of these operations. When A contains n elements, which one of the following statements about the worst case running time of these two operations is TRUE?",
+   "o": [
+    "Both EXTRACT-MAX(A) and INSERT(A, key) run in O(1).",
+    "Both EXTRACT-MAX(A) and INSERT(A, key) run in O(log(n)).",
+    "EXTRACT-MAX(A) runs in O(1) whereas INSERT(A, key) runs in O(n).",
+    "EXTRACT-MAX(A) runs in O(1) whereas INSERT(A, key) runs in O(log(n))."
+   ],
+   "a": 1,
+   "e": "| Operation | Kya hota hai | Worst case |\n|---|---|---|\n| EXTRACT-MAX | root (max) lo, last element root pe rakho, neeche heapify (sift-down) | height = O(log n) |\n| INSERT | last me daalo, upar bubble-up (sift-up) | O(log n) |\nTrap: max ko sirf DEKHNA (find-max) O(1) hai; nikaalna O(1) nahi kyunki heap fix karna padta hai. Answer **B**.",
+   "marks": 2,
+   "sub": "pds",
+   "topic": "pds-tree",
+   "sec": "Binary heap, build-heap"
+  },
+  {
+   "q": "Which of the following can be the preorder traversal of a binary search tree with distinct keys? (MSQ)",
+   "o": [
+    "50, 30, 20, 40, 70, 60, 80",
+    "50, 30, 40, 20, 70, 60, 80",
+    "40, 30, 35, 80, 100",
+    "40, 30, 35, 20, 80"
+   ],
+   "a": [
+    0,
+    2
+   ],
+   "e": "Preorder = root, left subtree, right subtree. Root ke baad pehle saare chhote, phir saare bade aane chahiye — aur yahi rule har subtree pe.\nTareeka: jab kisi node ke right subtree me chale gaye (koi bada element aaya), toh lower bound us node pe set ho jaata hai; aage koi bhi element isse chhota nahi aa sakta.\n| Option | Check | Valid? |\n|---|---|---|\n| A | 50 → left {30: 20, 40} → right {70: 60, 80} | Haan |\n| B | 30 ke baad 40 (30 ka right) → lower bound 30; phir 20 < 30 | **Nahi** |\n| C | 40 → left {30 → right 35} → right {80 → right 100} | Haan |\n| D | 35 (30 ka right) → bound 30; phir 20 < 30 | **Nahi** |\nAnswer **A, C** (stack-based checker se bhi confirm).",
+   "marks": 2,
+   "sub": "pds",
+   "topic": "pds-tree",
+   "sec": "Binary tree traversals"
+  }
+ ]
+}

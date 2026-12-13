@@ -10,6 +10,9 @@ PYQ count = questions jinke paas `src` hai ("GATE YYYY" ya "GATE PYQ").
 | pds-lin | 2026-12-13 (Day 2) | 4/4: array address, linked lists (singly/doubly/circular), stack + infix/postfix, queue/circular queue/deque | 20 | 8 | — |
 | ga-verbal | 2026-12-12 (Day 1), gap fill 2026-12-13 (Day 2) | 2/2 + patterns section: grammar/articles/analogy/vocab, RC inference | 9 (GATE 2024-26) | 5 | — |
 | ga-quant | 2026-12-12 (Day 1), gap fill 2026-12-13 | 3/3: percentages/ratios, data interpretation, series + patterns + averages/probability/counting/geometry | 9 (GATE 2025-26) | 7 | Graph/figure wale 2 PYQs ka figure text me likha hai |
+| pds-tree | 2026-12-13 run (Day 3, 14 Dec) | 4/4: traversals (+ reconstruction, level order), properties (n0 = n2 + 1, height bounds, n-ary), BST search/insert/delete (3 cases), binary heap insert/delete/build-heap + array indexing. AVL nahi (2027 syllabus me sirf trees, BST, binary heaps) | 19 | 7 | GATE 2014 heap-insert ka year ek hi source se; 2015 Set 3 aur 2010 ke options memory se (answers confirm). 2025 Set 2 "exactly two children" options na milne se skip |
+| dm-sets | 2026-12-13 run (Day 3) | 4/4: sets (power set, ∈ vs ⊆, countable/uncountable), relations + properties + 9 counting formulas + closures/Warshall, equivalence (partition, Bell, Stirling), functions (one-one/onto counts, composition) | 26 (2 "GATE PYQ") | 7 | — |
+| ga-spatial | 2026-12-13 run (Day 3) | 2/2: folding/rotation (fold-punch, cube net, dice, mirror, 2D→3D), patterns (tiling, counting squares/triangles, painted cube, series) + exam tareeka | 14 (GATE 2015-25, CS + other papers ka common GA) | 9 | 2 PYQ ka text paraphrase se rebuild (2021 CE sheets, 2015 EC visible faces options); 2025 CS-1 ST∥QR ka figure apna description. ~10 figure-wale PYQs (2021-26) text me faithfully describe nahi ho sakte → skip |
 | ga-reason | 2026-12-13 (Day 2) | 2/2: logical reasoning (if-then, counterfactual, coding, blood relation), puzzles (constraint, ranking) | 8 (GATE 2025-26) | 6 | Figure-based GA (paper folding, cube net, tiles) PYQs ga-spatial ke din aayenge |
 
 ## Tests
@@ -17,16 +20,19 @@ PYQ count = questions jinke paas `src` hai ("GATE YYYY" ya "GATE PYQ").
 | Test | Date | Status | Notes |
 |---|---|---|---|
 | fm1 | 2026-12-13 | Done (v1) | 65 Q, 100 marks, 180 min. GA 10 (fresh), 55 technical sab genuine PYQs (2 ka year unconfirmed → "GATE PYQ"). NAT 20, MSQ 6 |
-| st01 | 2026-12-15 | Pending | 14 Dec ke run me banega |
+| st01 | 2026-12-15 | Done (v1) | 25 Q, 40 marks, 60 min: 10×1 + 15×2; MCQ 15, NAT 7, MSQ 3; C 7, lists 5, graph+hashing 6, trees 7; 23 PYQs + 2 fresh. Solutions: st01-solutions.pdf. 2010 hash table aur 2013 MultiDequeue options memory se (simulation se consistent). Kal ke pds-graph me ye na dohrao: 2015 load factor 80, 2020 double hashing 13, 2010 linear probing order, 2014 100 slots (97/100)³, 2015 i³ mod 10, adjacency MSQ |
 
 ## Files (rule: har topic ki har din ki alag PDF, subjects kabhi merge nahi)
 - Day 1: day01-pds-c.pdf, day01-dm-logic.pdf, day01-ga-verbal.pdf, day01-ga-quant.pdf, pds-c-cheatsheet.png, dm-logic-cheatsheet.png
 - Day 2: day02-pds-lin.pdf, day02-dm-logic.pdf (sirf Day 2 ka naya hissa), day02-ga-reason.pdf (8 PYQs), day02-ga-quant.pdf (patterns + DI + numerical PYQs), day02-ga-verbal.pdf (gap fill: patterns + 9 PYQs), pds-lin-cheatsheet.png
-- Tests: fm1-solutions.pdf (kisi topic me attach nahi; app me submit ke baad Review me bhi solutions hain)
+- Day 3: day03-pds-tree.pdf, day03-dm-sets.pdf, day03-ga-spatial.pdf, pds-tree-cheatsheet.png, dm-sets-cheatsheet.png
+- Tests: st01-solutions.pdf, fm1-solutions.pdf (kisi topic me attach nahi; app me submit ke baad Review me bhi solutions hain)
 
 ## Demos (app ka Demo tab)
 - pds-c: 24, dm-logic: 18 (Day 1)
 - pds-lin: 19 (13 Dec ko joda: array address, linked list insert/delete/reverse/doubly/circular/middle, PYQ 2008 + 2010 trace, stack, infix→postfix, postfix eval, PYQ 2007, stack permutation, circular queue, queue via 2 stacks, GATE 2021)
+- Day 3: pds-tree 25, dm-sets 25, ga-spatial 22
+- Gap fill (13 Dec run): ga-verbal 13, ga-quant 17, ga-reason 15 → ab har content wale topic ka Demo tab hai
 - Rule (Gaurav, 13 Dec 2026): har naye topic ke saath demos bhi, jo bhi concept visualize ho sakta hai.
 
 ## Build tools
@@ -35,3 +41,4 @@ PYQ count = questions jinke paas `src` hai ("GATE YYYY" ya "GATE PYQ").
 
 ## Run log
 - 2026-12-12 6 PM run (target 13 Dec, Day 2): Day 2 content pehle se tha. GA gap fill kiya: ga-verbal +9 PYQs, ga-quant +9, ga-reason +8 (sab GATE 2024-26, text official QP / GATE Overflow / examside se cross-check, answers khud verify). Agle run me: Day 3 (14 Dec: pds-tree, dm-sets, GA) + st01 (15 Dec).
+- 2026-12-13 6 PM run (target 14 Dec, Day 3): pds-tree, dm-sets, ga-spatial (notes + PYQs + demos + PDFs, 2 cheat sheets), st01 test + solutions, GA demos gap fill (45). PDF order lines ab app ke blocks se match: A Concept, B PYQs, C Maths, D GA. build.py: Day 3 se demo groups source ki pehli line (/* groups: [...] */) se. Agle run: Day 4 (15 Dec: pds-graph, dm-sets revisit, ga-verbal) — st01 isi din hai.

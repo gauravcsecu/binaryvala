@@ -1,0 +1,27 @@
+{
+ "day": 3,
+ "date_label": "Mon 14 Dec 2026",
+ "subtitle": "Sets, relations, functions",
+ "out": "content/files/day03-dm-sets.pdf",
+ "meta": [
+  [
+   "Subject",
+   "Discrete Maths"
+  ],
+  [
+   "PYQs",
+   "26"
+  ],
+  [
+   "Practice",
+   "7"
+  ]
+ ],
+ "order": "Block C (Maths): notes + counting formulas + Demo tab, phir 26 PYQs (relations aur functions wale pehle).",
+ "topics": [
+  {
+   "id": "dm-sets",
+   "label": "Discrete Maths · Sets, relations, functions"
+  }
+ ]
+}

@@ -80,8 +80,20 @@ topics = {
  'pds-c': ('demos-c.js','DC',[['Pointers & arrays',0,15],['Recursion, storage, passing',15,23],['PYQ',23,24]]),
  'dm-logic': ('demos-logic.js','DL',[['Truth tables & equivalences',0,9],['Fast method',9,10],['Inference',10,17],['English → logic',17,18]]),
  'pds-lin': ('demos-lin.js','DLN',[['Array address',0,3],['Linked lists',3,11],['Stack',11,16],['Queue',16,19]]),
+ # Day 3 onwards: groups come from the source's first line: /* groups: [["Name",from,to],...] */
+ 'pds-tree': ('demos-tree.js','DTR',None),
+ 'dm-sets': ('demos-sets.js','DST',None),
+ 'ga-spatial': ('demos-spatial.js','DGS',None),
+ 'ga-verbal': ('demos-gav.js','DGV',None),
+ 'ga-quant': ('demos-gaq.js','DGQ',None),
+ 'ga-reason': ('demos-gar.js','DGR',None),
 }
 for tid,(f,var,groups) in topics.items():
+    if not (SRC/f).exists():
+        print('skip (no source yet):', f); continue
     src = (SRC/f).read_text()
+    m = re.match(r'\s*/\*\s*groups:\s*(\[.*?\])\s*\*/', src)
+    if m: groups = json.loads(m.group(1))
+    assert groups, 'no groups for ' + tid
     (OUT/f'{tid}.js').write_text(f"/* demos for {tid} */\n(function({{S,B,A,L,G,K,P,X,row,TT,VALID,tf}}){{\n{src}\nBVD.add({json.dumps(tid)},{json.dumps(groups, ensure_ascii=False)},{var});\n}})(BVD.h);\n")
 print('built')

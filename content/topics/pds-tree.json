@@ -1,0 +1,295 @@
+{
+ "topic": "pds-tree",
+ "v": 1,
+ "title": "Trees, BST, heaps",
+ "body": "## GATE me baar-baar aane wale patterns\n- **Do traversals do, tree banao** (sabse zyada): inorder + preorder/postorder se tree reconstruct karke height, postorder ya koi node poochna (GATE 2018, 2013, 2017).\n- **BST ka preorder/postorder diya, doosra traversal nikalo**: BST ka inorder = sorted, isliye ek traversal hi kaafi hai (GATE 2017, 2013).\n- **BST me insertion order**: kaunsa element sabse neeche, root se kitne edges (GATE 2015, 2025), ya kitne insertion orders se height h aati hai (GATE 2016: 64).\n- **Node counting**: leaves vs 2-child nodes (n₀ = n₂ + 1), height h me max nodes, n nodes ki min/max height (GATE 2017, 2002, 2010).\n- **Heap array me insert / delete / build-heap**: final array ya level-order poochna (GATE 2014, 2009, 2015), \"kaunsa array max-heap hai\" (GATE 2023).\n- **Heap index aur leaves ke sawaal (NAT)**: max element kaun se index pe ho sakta hai (GATE 2024: 53), max dhoondhne me kitne comparisons (GATE 2020: 511), complete BST me kth largest ka index (GATE 2022: 509), ek value max kitni depth pe (GATE 2016: 8).\n- **Counting heaps / BSTs**: 1..7 se kitne min-heaps (GATE 2018: 80), n keys se kitne BST (Catalan).\n- **Complexity one-liners**: BST search worst O(n), heap me min (max-heap me) Θ(n), build-heap O(n).\nTIP: Har tree sawaal me pehle chhota sa tree kaagaz pe banao. Heap sawaal me array ko level-by-level tree me likho (index i ke bachche 2i, 2i + 1) — dimaag me sift mat karo.\n\n## Binary tree traversals\nDEF: A binary tree is a tree in which every node has at most two children, called the left child and the right child.\nDEF: A traversal visits every node exactly once; preorder visits Root-Left-Right, inorder Left-Root-Right, postorder Left-Right-Root, and level order visits nodes level by level from the root.\n- **Preorder (NLR)**: root pehle. Preorder ka **pehla** element = root.\n- **Inorder (LNR)**: left subtree, root, right subtree. BST ka inorder hamesha **sorted** aata hai.\n- **Postorder (LRN)**: root sabse last. Postorder ka **aakhri** element = root.\n- **Level order (BFS)**: queue use karke level by level. Preorder = DFS ka order (stack/recursion).\n- Har traversal O(n) time leta hai. Recursion ki stack space O(h) (h = height).\n- Example tree: A ke bachche B, C; B ke D, E; C ke F, G.\n- Preorder: A B D E C F G · Inorder: D B E A F C G · Postorder: D E B F G C A · Level: A B C D E F G.\n```\nvoid inorder(struct node *t) {\n  if (t == NULL) return;\n  inorder(t->left);\n  printf(\"%d \", t->data);\n  inorder(t->right);\n}\n```\n- **Reconstruction rule**: inorder + preorder (ya inorder + postorder) se tree **unique** banta hai. Preorder + postorder se unique sirf tab jab tree **full** ho (har node ke 0 ya 2 bachche).\n- Reconstruct karne ka tareeka: preorder ka pehla (ya postorder ka aakhri) = root. Inorder me root dhoondho: uske left wale left subtree, right wale right subtree. Yahi recursively karo.\n- Example (GATE 2018): postorder 8 9 6 7 4 5 2 3 1, inorder 8 6 9 4 7 2 5 1 3. Root 1 → left {8 6 9 4 7 2 5}, right {3}. Left ka root 2 (postorder me 1 se pehle 3, uske pehle 2) → 2 ke left {8 6 9 4 7} root 4, 4 ke left {8 6 9} root 6. Path 1-2-4-6-8 → height **4**.\n- **Expression tree**: inorder = infix, preorder = prefix, postorder = postfix.\nTIP: \"First 3 elements of BFS vs DFS\" jaise sawaal (GATE 2021) me BFS = level order (root + dono bachche), DFS = root, left child, left child ka left child.\n\n## Tree properties (nodes, height)\nDEF: The height of a tree is the number of edges on the longest path from the root to a leaf (a single node has height 0); the depth of a node is the number of edges from the root to that node.\nDEF: A full (strict) binary tree has every node with 0 or 2 children; a complete binary tree has all levels full except possibly the last, which is filled from the left; a perfect binary tree has all levels completely full.\n- Level i pe max nodes = 2^i (root level 0).\n- Height h ke binary tree me max nodes = 2^(h+1) − 1, min nodes = h + 1 (skewed).\n- n nodes ki min height = ⌈log₂(n + 1)⌉ − 1 = ⌊log₂ n⌋, max height = n − 1. Example: 15 nodes → min 3, max 14 (GATE 2017).\n- **n₀ = n₂ + 1**: leaves = (2 bachche wale nodes) + 1, chahe 1-child wale nodes kitne bhi hon. 200 leaves → 199 two-child nodes.\n- Total nodes n = n₀ + n₁ + n₂, edges = n − 1.\n- Full binary tree me n₁ = 0, isliye n = 2n₀ − 1, internal = (n − 1)/2, leaves = (n + 1)/2.\n- **k-ary full tree** (har node ke 0 ya k bachche) me i internal nodes: n = k·i + 1, leaves L = (k − 1)·i + 1. k = 3 → L = (2n + 1)/3 (GATE 2002).\n- Complete binary tree with n nodes: leaves = ⌈n/2⌉, internal = ⌊n/2⌋, height = ⌊log₂ n⌋.\n- Distinct binary tree **shapes** (unlabelled) with n nodes = Catalan C(n) = (2n)! / ((n + 1)!·n!): 1, 1, 2, 5, 14, 42 (n = 0..5). Labelled binary trees = C(n)·n!.\n- Worked example: tree me 20 leaves aur 10 one-child nodes → n₂ = 19, n = 20 + 10 + 19 = **49**.\nTIP: Height ki definition sawaal me dhyaan se padho: \"edges\" (single node = 0) ya \"nodes\" (single node = 1). GATE aksar note me likh deta hai.\n\n## BST insert, delete, search\nDEF: A binary search tree (BST) is a binary tree in which, for every node, all keys in its left subtree are smaller and all keys in its right subtree are larger than the node's key.\n- **Search**: root se shuru, key chhoti → left, badi → right. Time O(h): balanced O(log n), skewed (sorted insert) **O(n)** worst case.\n- **Insert**: search jaisa neeche jao, jahan NULL mile wahan naya leaf. Har insert leaf pe hi hota hai, isliye insertion order se shape tay hoti hai. Pehla inserted element = root.\n- **Delete** ke 3 cases:\n- Case 1 — leaf: seedha hata do.\n- Case 2 — ek child: node ko uske child se replace karo (parent ko child se jod do).\n- Case 3 — do children: **inorder successor** (right subtree ka sabse chhota, yaani right me ek baar jao phir left-left) ki value copy karo, phir successor ko delete karo (uske paas max ek right child hota hai). Inorder predecessor (left subtree ka max) bhi chalta hai.\n- Min = sabse left node, max = sabse right node (dono O(h)).\n- \"Max se chhota koi bhi ek element\" O(1) me: root ka right child hai toh root khud max nahi → root lo; right child nahi hai toh root hi max hai → uska left child lo (GATE 2021: Θ(1)).\n- BST ka **inorder sorted** hota hai, isliye BST ka preorder diya ho toh inorder = sort karke mil jaata hai → tree unique.\n- Preorder se postorder (GATE 2017): pre 12 8 6 2 7 9 10 16 15 19 17 20 → root 12, left {8 6 2 7 9 10}, right {16 15 19 17 20} → post **2 7 6 10 9 8 15 17 20 19 16 12**.\n- Insertion orders jo same BST dein: root pehle aana chahiye, phir left aur right subtree ke sequences ko interleave: ways = C(L + R, L) × ways(left) × ways(right).\n- Height n − 1 (fully skewed) wale insertion orders for 1..n = 2^(n−1). n = 7 → **64** (GATE 2016): har step pe bacha hua min ya max hi insert ho sakta hai.\n- n distinct keys se distinct BSTs = Catalan C(n): 3 keys → 5, 4 → 14, 5 → 42. Ek given shape ko n keys se BST banana: sirf **1** tareeka.\n- Range query [a, b] balanced BST me: Θ(log n + k) (k = reported elements).\n- Example: 71, 65, 84, 69, 67, 83 insert → 67 sabse neeche (level 3) (GATE 2015).\n```\nstruct node *search(struct node *t, int k) {\n  while (t && t->key != k)\n    t = (k < t->key) ? t->left : t->right;\n  return t;\n}\n```\nTIP: \"BST me har node ka left child chhota hai\" kaafi nahi — poore left subtree ki saari keys chhoti honi chahiye. Options me yahi galti chhupi hoti hai.\n\n## Binary heap, build-heap\nDEF: A binary heap is a complete binary tree stored in an array that satisfies the heap property: in a max-heap every parent is greater than or equal to its children, in a min-heap every parent is less than or equal to its children.\n- Array index (1-based): parent(i) = ⌊i/2⌋, left = 2i, right = 2i + 1. (0-based: parent ⌊(i−1)/2⌋, left 2i + 1, right 2i + 2.)\n- n elements: leaves index ⌊n/2⌋ + 1 se n tak (⌈n/2⌉ leaves), internal 1 se ⌊n/2⌋. Height = ⌊log₂ n⌋.\n- **Insert**: last me daalo (index n + 1), phir **sift-up** (parent se compare karke swap jab tak property theek na ho). O(log n).\n- **Delete-max (extract)**: root nikalo, **last element root pe** lao, phir **sift-down** (bade child se swap). O(log n).\n- **Build-heap (bottom-up, Floyd)**: i = ⌊n/2⌋ se 1 tak har node pe sift-down. Total **O(n)** (zyada nodes neeche hain aur unki sift-down choti hai). n baar insert karke banao toh O(n log n).\n- Example build-heap: [4, 1, 3, 2, 16, 9, 10, 14, 8, 7] → [16, 14, 10, 8, 7, 9, 3, 2, 4, 1].\n- Example insert (GATE 2014): max-heap 10 8 5 3 2, insert 1 (index 6, parent 5, theek) phir 7 (index 7, parent 5 → swap) → **10 8 7 3 2 1 5**.\n- Example delete twice (GATE 2009): 25 14 16 13 10 8 12 → delete: 12 root pe, sift → 16 14 12 13 10 8 → delete: 8 root pe → **14 13 12 8 10**.\n- Max-heap me **min** sirf leaves me → Θ(n) (⌈n/2⌉ leaves dekho). Min-heap me max bhi leaves me: 1023 elements → 512 leaves → **511** comparisons (GATE 2020).\n- Max-heap me kth largest: O(k log k) (candidate heap). Arbitrary search: O(n).\n- Min-heap me value v ki max depth: root se v tak path pe saare ancestors v se chhote hone chahiye. 9 ke liye 1..8 ancestors → depth **8** (GATE 2016).\n- **Number of heaps** with n distinct keys: T(n) = C(n − 1, L) × T(L) × T(R), L = left subtree size. n = 7 (perfect) → C(6, 3)·2·2 = **80** (GATE 2018). n = 3 → 2, n = 4 → 3, n = 5 → 8.\n- Heap sort: build-heap O(n) + n delete-max O(n log n) → O(n log n), in-place, not stable.\nTIP: Heap check karne ke liye array ko level me tod do: [1] | [2 3] | [4 5 6 7] | [8 9 10]. Har index i ko 2i aur 2i + 1 se compare karo — 30 second me ho jaata hai.",
+ "formulas": [
+  "n₀ = n₂ + 1 (leaves = two-child nodes + 1)",
+  "Height h: max nodes 2^(h+1) − 1, min nodes h + 1",
+  "n nodes: min height ⌊log₂ n⌋, max height n − 1",
+  "Full k-ary tree, i internal: n = k·i + 1, leaves = (k − 1)·i + 1",
+  "Binary trees / BSTs with n keys = Catalan (2n)! / ((n + 1)!·n!)",
+  "Heap (1-based): parent ⌊i/2⌋, children 2i, 2i + 1; leaves ⌊n/2⌋ + 1 … n",
+  "Heap (0-based): parent ⌊(i − 1)/2⌋, children 2i + 1, 2i + 2",
+  "Build-heap O(n); insert / delete O(log n); heap sort O(n log n)",
+  "BST search / insert / delete O(h): balanced O(log n), skewed O(n)",
+  "Heaps count: T(n) = C(n − 1, L)·T(L)·T(R); T(7) = 80",
+  "Skewed BST insertion orders of 1..n = 2^(n − 1)"
+ ],
+ "traps": [
+  "Height \"edges\" me (single node = 0) ya \"nodes\" me — note padho, answer 1 se badal jaata hai",
+  "Preorder + postorder se tree unique sirf full binary tree me hota hai",
+  "BST property poore subtree pe lagti hai, sirf direct child pe nahi",
+  "Max-heap me minimum dhoondhna Θ(n) hai, O(log n) nahi — sirf leaves ka pata hai",
+  "Delete-max me last element root pe aata hai, bachchon me se bada child upar nahi chadhta seedha",
+  "Build-heap bottom-up O(n) hai; n baar insert karna O(n log n)",
+  "0-based aur 1-based index formulas alag hain (GATE 2022 me 0-based tha)",
+  "BST me search worst case O(n) (skewed), O(log n) sirf balanced me",
+  "n₀ = n₂ + 1 me one-child nodes (n₁) ka koi role nahi"
+ ],
+ "files": [
+  {
+   "name": "Day 3 · Trees, BST, heaps notes + PYQs (PDF)",
+   "path": "files/day03-pds-tree.pdf",
+   "kind": "pdf"
+  },
+  {
+   "name": "Day 3 · Trees, BST, heaps cheat sheet",
+   "path": "files/pds-tree-cheatsheet.png",
+   "kind": "img"
+  }
+ ],
+ "mcqs": [
+  {
+   "q": "The postorder traversal of a binary tree is 8, 9, 6, 7, 4, 5, 2, 3, 1. The inorder traversal of the same tree is 8, 6, 9, 4, 7, 2, 5, 1, 3. The height of a tree is the length of the longest path from the root to any leaf. The height of the binary tree above is ______.",
+   "n": 4,
+   "e": "Postorder ka last = root 1. Inorder me 1 ke left {8 6 9 4 7 2 5}, right {3}. Left part ka root = postorder me uska last = 2; 2 ke left {8 6 9 4 7}, right {5}. Uska root 4; 4 ke left {8 6 9} (root 6, bachche 8 aur 9), right {7}. Longest path 1 → 2 → 4 → 6 → 8 = 4 edges.",
+   "src": "GATE 2018"
+  },
+  {
+   "q": "The pre-order traversal of a binary search tree is given by 12, 8, 6, 2, 7, 9, 10, 16, 15, 19, 17, 20. Then the post-order traversal of this tree is:",
+   "o": [
+    "2, 6, 7, 8, 9, 10, 12, 15, 16, 17, 19, 20",
+    "2, 7, 6, 10, 9, 8, 15, 17, 20, 19, 16, 12",
+    "7, 2, 6, 8, 9, 10, 20, 17, 19, 15, 16, 12",
+    "7, 6, 2, 10, 9, 8, 15, 16, 17, 20, 19, 12"
+   ],
+   "a": 1,
+   "e": "BST me root 12; 12 se chhote {8 6 2 7 9 10} left, bade {16 15 19 17 20} right. Left: root 8, left {6 2 7} (6 ke bachche 2, 7), right {9 10} (9 → 10). Right: root 16, left 15, right {19 17 20}. Postorder: 2 7 6 10 9 8 | 15 17 20 19 16 | 12. Option A to inorder hai (sorted).",
+   "src": "GATE 2017"
+  },
+  {
+   "q": "Consider a complete binary tree with 7 nodes. Let A denote the set of first 3 elements obtained by performing Breadth-First Search (BFS) starting from the root. Let B denote the set of first 3 elements obtained by performing Depth-First Search (DFS) starting from the root. The value of |A − B| is ______.",
+   "n": 1,
+   "e": "Nodes 1..7 level order me socho. BFS ke pehle 3: {1, 2, 3}. DFS ke pehle 3: root, uska ek child, us child ka child → {1, 2, 4}. A − B = {3} → 1.",
+   "src": "GATE 2021"
+  },
+  {
+   "q": "Let T be a binary search tree with 15 nodes. The minimum and maximum possible heights of T are: (Note: The height of a tree with a single node is 0.)",
+   "o": [
+    "4 and 15 respectively",
+    "3 and 14 respectively",
+    "4 and 14 respectively",
+    "3 and 15 respectively"
+   ],
+   "a": 1,
+   "e": "Min height: perfect tree, 2^(h+1) − 1 = 15 → h = 3. Max height: skewed chain, n − 1 = 14.",
+   "src": "GATE 2017"
+  },
+  {
+   "q": "The number of leaf nodes in a rooted tree of n nodes, with each node having 0 or 3 children is:",
+   "o": [
+    "n/2",
+    "(n − 1)/3",
+    "(n − 1)/2",
+    "(2n + 1)/3"
+   ],
+   "a": 3,
+   "e": "i internal nodes → har ek ke 3 bachche → n = 3i + 1 → i = (n − 1)/3. Leaves = n − i = (2n + 1)/3. Check: n = 4 → 3 leaves.",
+   "src": "GATE 2002"
+  },
+  {
+   "q": "In a binary tree with n nodes, every node has an odd number of descendants. Every node is considered to be its own descendant. What is the number of nodes in the tree that have exactly one child?",
+   "o": [
+    "0",
+    "1",
+    "(n − 1)/2",
+    "n − 1"
+   ],
+   "a": 0,
+   "e": "Leaf ke descendants = 1 (odd). Agar node ke 2 bachche hain: 1 + odd + odd = odd. Agar sirf 1 child ho: 1 + odd = even → mana hai. Isliye exactly-one-child node 0.",
+   "src": "GATE 2010"
+  },
+  {
+   "q": "Let T be a full binary tree with 8 leaves. (A full binary tree has every level full.) Suppose two leaves a and b of T are chosen uniformly and independently at random. The expected value of the distance between a and b in T (i.e., the number of edges in the unique path between a and b) is (rounded off to 2 decimal places) ______.",
+   "n": 4.25,
+   "e": "Height 3, 8 leaves. a fix karo; b: same leaf (prob 1/8, distance 0), sibling (1/8, 2), same grandparent ke 2 (2/8, 4), doosre half ke 4 (4/8, 6). E = (0 + 2 + 8 + 24)/8 = 34/8 = 4.25. (Independent choice, isliye a = b bhi allowed.)",
+   "tol": 0.01,
+   "src": "GATE 2019"
+  },
+  {
+   "q": "While inserting the elements 71, 65, 84, 69, 67, 83 in an empty binary search tree in the sequence shown, the element in the lowest level is",
+   "o": [
+    "65",
+    "67",
+    "69",
+    "83"
+   ],
+   "a": 1,
+   "e": "71 root; 65 left, 84 right; 69 → 65 ka right; 67 → 69 ka left (level 3); 83 → 84 ka left (level 2). Sabse neeche 67.",
+   "src": "GATE 2015"
+  },
+  {
+   "q": "Suppose the values 10, −4, 15, 30, 20, 5, 60, 19 are inserted in that order into an initially empty binary search tree. Let T be the resulting binary search tree. The number of edges in the path from the node containing 19 to the root node of T is ______.",
+   "n": 4,
+   "e": "10 root; −4 left; 15 right; 30 → 15 ka right; 20 → 30 ka left; 5 → −4 ka right; 60 → 30 ka right; 19 → 20 ka left. Path 19 → 20 → 30 → 15 → 10 = 4 edges.",
+   "src": "GATE 2025"
+  },
+  {
+   "q": "The number of ways in which the numbers 1, 2, 3, 4, 5, 6, 7 can be inserted in an empty binary search tree, such that the resulting tree has height 6, is ______. (Note: The height of a tree with a single node is 0.)",
+   "n": 64,
+   "e": "7 nodes, height 6 → har level pe ek node (chain). Chain tabhi banegi jab har step pe bache hue numbers ka min ya max hi insert ho. Pehle 6 inserts me har baar 2 choice, aakhri fix → 2^6 = 64 (saare 5040 orders try karke bhi 64 hi aata hai).",
+   "src": "GATE 2016"
+  },
+  {
+   "src": "GATE 2025",
+   "q": "Which of the following statement(s) is/are TRUE for any binary search tree (BST) having n distinct integers?",
+   "o": [
+    "The maximum length of a path from the root node to any other node is (n − 1).",
+    "An inorder traversal will always produce a sorted sequence of elements.",
+    "Finding an element takes O(log₂ n) time in the worst case.",
+    "Every BST is also a Min-Heap."
+   ],
+   "a": [
+    0,
+    1
+   ],
+   "e": "A: n nodes me koi bhi path n − 1 edges se lamba nahi ho sakta (skewed tree me exactly n − 1) → TRUE. B: BST property se inorder sorted → TRUE. C: skewed BST me O(n) → FALSE. D: BST me left child parent se chhota hota hai, min-heap me parent sabse chhota chahiye → FALSE."
+  },
+  {
+   "q": "A priority queue is implemented as a Max-Heap. Initially, it has 5 elements. The level-order traversal of the heap is: 10, 8, 5, 3, 2. Two new elements 1 and 7 are inserted into the heap in that order. The level-order traversal of the heap after the insertion of the elements is:",
+   "o": [
+    "10, 8, 7, 3, 2, 1, 5",
+    "10, 8, 7, 2, 3, 1, 5",
+    "10, 8, 7, 1, 2, 3, 5",
+    "10, 8, 7, 5, 3, 2, 1"
+   ],
+   "a": 0,
+   "e": "1 index 6 pe, parent index 3 = 5 > 1, koi swap nahi. 7 index 7 pe, parent 5 < 7 → swap; ab parent 10 > 7, ruk jao. Array: 10 8 7 3 2 1 5.",
+   "src": "GATE 2014"
+  },
+  {
+   "q": "Consider a binary max-heap implemented using an array. The array that represents a binary max-heap among {25, 12, 16, 13, 10, 8, 14}, {25, 14, 13, 16, 10, 8, 12}, {25, 14, 16, 13, 10, 8, 12}, {25, 14, 12, 13, 10, 8, 16} is {25, 14, 16, 13, 10, 8, 12}. What is the content of the array after two delete operations on this max-heap?",
+   "o": [
+    "{14, 13, 12, 10, 8}",
+    "{14, 12, 13, 8, 10}",
+    "{14, 13, 8, 12, 10}",
+    "{14, 13, 12, 8, 10}"
+   ],
+   "a": 3,
+   "e": "Delete 1: 25 hatao, last 12 root pe → 12 vs bachche 14, 16 → 16 se swap → 16 14 12 13 10 8. Delete 2: 16 hatao, last 8 root pe → 14 se swap → 8 ke bachche 13, 10 → 13 se swap → 14 13 12 8 10. (GATE 2009 me ye linked pair tha: pehle part ka answer {25, 14, 16, 13, 10, 8, 12}.)",
+   "src": "GATE 2009"
+  },
+  {
+   "q": "Which one of the following sequences when stored in an array at locations A[1], ..., A[10] forms a max-heap?",
+   "o": [
+    "23, 17, 10, 6, 13, 14, 1, 5, 7, 12",
+    "23, 17, 14, 7, 13, 10, 1, 5, 6, 12",
+    "23, 17, 14, 6, 13, 10, 1, 5, 7, 15",
+    "23, 14, 17, 1, 10, 13, 16, 12, 7, 5"
+   ],
+   "a": 1,
+   "e": "A[i] ≥ A[2i], A[2i+1] check karo. A: A[3] = 10 < A[6] = 14 ✗. C: A[5] = 13 < A[10] = 15 ✗. D: A[4] = 1 < A[8] = 12 ✗. B me har parent bada hai ✓.",
+   "src": "GATE 2023"
+  },
+  {
+   "q": "Consider a binary min-heap containing 105 distinct elements. Let k be the index (in the underlying array) of the maximum element stored in the heap. The number of possible values of k is",
+   "o": [
+    "53",
+    "52",
+    "27",
+    "1"
+   ],
+   "a": 0,
+   "e": "Min-heap me maximum kabhi internal node nahi ho sakta (uska child usse chhota hona chahiye, jo possible nahi) → max kisi bhi leaf pe ho sakta hai. Leaves = index ⌊105/2⌋ + 1 = 53 se 105 tak = 53 positions.",
+   "src": "GATE 2024"
+  },
+  {
+   "q": "Consider the array representation of a binary min-heap containing 1023 elements. The minimum number of comparisons required to find the maximum in the heap is ______.",
+   "n": 511,
+   "e": "Max sirf leaves me. 1023 = perfect tree, leaves = 512 (index 512..1023). 512 elements ka max = 511 comparisons.",
+   "src": "GATE 2020"
+  },
+  {
+   "q": "Suppose a binary search tree with 1000 distinct elements is also a complete binary tree. The tree is stored using the array representation of binary heap trees. Assuming that the array indices start with 0, the 3rd largest element of the tree is stored at index ______.",
+   "n": 509,
+   "e": "Largest = sabse right path ka last: 0 → 2 → 6 → 14 → 30 → 62 → 126 → 254 → 510 (510 ka right 1022 > 999, nahi hai; left 1021 bhi nahi) → max index 510. 2nd largest = 510 ka parent 254 (510 ke left subtree nahi). 3rd largest = 254 ke left subtree (index 509) ka max: 509 ke bachche 1019, 1020 exist nahi → 509 khud. Answer 509 (program se inorder nikaal ke bhi 509).",
+   "src": "GATE 2022"
+  },
+  {
+   "q": "A complete binary min-heap is made by including each integer in [1, 1023] exactly once. The depth of a node in the heap is the length of the path from the root of the heap to that node. Thus, the root is at depth 0. The maximum depth at which integer 9 can appear is ______.",
+   "n": 8,
+   "e": "9 ke saare ancestors 9 se chhote hone chahiye → sirf 1..8 available, yaani max 8 ancestors → depth 8. Tree ki height 9 hai, isliye depth 8 possible hai (1, 2, ..., 8, 9 ek path pe, baaki bade numbers side me).",
+   "src": "GATE 2016"
+  },
+  {
+   "q": "The number of possible min-heaps containing each value from {1, 2, 3, 4, 5, 6, 7} exactly once is ______.",
+   "n": 80,
+   "e": "1 root pe fix. Baaki 6 me se 3 left subtree ko: C(6, 3) = 20. Har 3-node subtree me sabse chhota uska root, baaki 2 bachche kisi bhi order me: 2 × 2. Total 20 × 2 × 2 = 80.",
+   "src": "GATE 2018"
+  },
+  {
+   "q": "Ek binary tree ka inorder D B E A F C G aur preorder A B D E C F G hai. Postorder kya hoga?",
+   "o": [
+    "D E B F G C A",
+    "D B E F C G A",
+    "E D B G F C A",
+    "D E F B G C A"
+   ],
+   "a": 0,
+   "e": "Preorder ka pehla A = root. Inorder me A ke left {D B E} (root B: bachche D, E), right {F C G} (root C: bachche F, G). Postorder: D E B F G C A."
+  },
+  {
+   "q": "Keys 50, 30, 70, 20, 40, 60, 80 is order me khaali BST me insert kiye. Phir 50 ko inorder successor se delete kiya. Naye tree ka preorder kya hai?",
+   "o": [
+    "60 30 20 40 70 80",
+    "40 30 20 70 60 80",
+    "60 30 20 40 80 70",
+    "70 30 20 40 60 80"
+   ],
+   "a": 0,
+   "e": "50 ke do bachche → inorder successor = right subtree (70) ka sabse left = 60. 60 ki value root pe copy, phir leaf 60 hatao. Tree: 60 (30: 20, 40) (70: –, 80). Preorder 60 30 20 40 70 80."
+  },
+  {
+   "q": "Array [4, 1, 3, 2, 16, 9, 10, 14, 8, 7] (index 1 se) pe bottom-up build-max-heap chalaya. Result kya hai?",
+   "o": [
+    "16, 14, 10, 8, 7, 9, 3, 2, 4, 1",
+    "16, 14, 10, 4, 7, 9, 3, 2, 8, 1",
+    "16, 10, 14, 8, 7, 9, 3, 2, 4, 1",
+    "16, 14, 9, 8, 7, 10, 3, 2, 4, 1"
+   ],
+   "a": 0,
+   "e": "i = 5..1 pe sift-down: i=5 (16 > 7 ok), i=4: 2 ↔ 14, i=3: 3 ↔ 10, i=2: 1 ↔ 16 phir 1 ↔ 7, i=1: 4 ↔ 16, 4 ↔ 14, 4 ↔ 8. Result 16 14 10 8 7 9 3 2 4 1 (program se check)."
+  },
+  {
+   "q": "Ek binary tree me 20 leaves aur 10 nodes aise hain jinka exactly ek child hai. Tree me kul kitne nodes hain?",
+   "n": 49,
+   "e": "n₂ = n₀ − 1 = 19. n = n₀ + n₁ + n₂ = 20 + 10 + 19 = 49."
+  },
+  {
+   "q": "5 distinct keys se kitne structurally different binary search trees ban sakte hain?",
+   "n": 42,
+   "e": "Catalan C(5) = (10)! / (6!·5!) = 42. Root ke har choice pe left × right: 14 + 5 + 4 + 5 + 14 = 42."
+  },
+  {
+   "q": "n elements ke binary max-heap ke baare me kaun se statements sahi hain?",
+   "o": [
+    "Bottom-up build-heap O(n) time leta hai",
+    "Heap ka minimum element hamesha kisi leaf pe hota hai",
+    "Kisi arbitrary key ko search karna O(log n) me ho jaata hai",
+    "Delete-max ke baad last element root pe aata hai aur sift-down hota hai"
+   ],
+   "a": [
+    0,
+    1,
+    3
+   ],
+   "e": "A sahi (Σ height = O(n)). B sahi: internal node ka child usse chhota hota hai, min ka koi child nahi ho sakta. C galat: heap me order sirf parent-child ka hai → O(n). D sahi: delete-max ka standard tareeka."
+  },
+  {
+   "q": "Binary tree traversals ke baare me kaun se statements sahi hain?",
+   "o": [
+    "Inorder + preorder se binary tree unique banta hai",
+    "Preorder + postorder se koi bhi binary tree unique banta hai",
+    "BST ka sirf postorder diya ho toh tree unique ban jaata hai",
+    "Level order + inorder se binary tree unique banta hai"
+   ],
+   "a": [
+    0,
+    2,
+    3
+   ],
+   "e": "A sahi. B galat: sirf full binary tree ke liye (ek child left hai ya right, pata nahi chalta). C sahi: BST ka inorder = sorted keys, toh inorder + postorder mil gaye. D sahi: level order ka pehla = root, inorder se left/right split hota hai."
+  }
+ ]
+}

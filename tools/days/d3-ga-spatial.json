@@ -1,0 +1,27 @@
+{
+ "day": 3,
+ "date_label": "Mon 14 Dec 2026",
+ "subtitle": "GA Spatial",
+ "out": "content/files/day03-ga-spatial.pdf",
+ "meta": [
+  [
+   "Subject",
+   "General Aptitude"
+  ],
+  [
+   "PYQs",
+   "14"
+  ],
+  [
+   "Practice",
+   "9"
+  ]
+ ],
+ "order": "Block D (GA, 25 min): notes + Demo tab (folding, net, painted cube), phir 14 PYQs timed.",
+ "topics": [
+  {
+   "id": "ga-spatial",
+   "label": "General Aptitude · Spatial"
+  }
+ ]
+}

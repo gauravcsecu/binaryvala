@@ -112,7 +112,7 @@ section{{page-break-before:always}}section:first-of-type{{page-break-before:auto
 h3{{font-size:12.5pt;margin:16px 0 6px;padding-top:8px;border-top:1px solid #eceef1;break-after:avoid}}h3.qs{{border-top:2px solid #f2b705}}
 ul{{margin:4px 0;padding-left:18px}}li{{margin:2px 0}}code,pre{{font-family:"DejaVu Sans Mono",monospace;font-size:8.8pt}}code{{background:#f4f5f7;padding:0 3px;border-radius:3px}}
 pre{{background:#f7f8fa;border:1px solid #eceef1;border-radius:8px;padding:8px 10px;white-space:pre-wrap;break-inside:avoid}}
-.def{{border-left:3px solid #f2b705;background:#fffbea;padding:6px 10px;margin:6px 0;border-radius:0 6px 6px 0}}.def span{{display:block;font-size:8pt;font-weight:600;color:#b58500}}
+.def{{border-left:3px solid #f2b705;background:#fffbea;padding:6px 10px;margin:6px 0;border-radius:0 6px 6px 0;break-inside:avoid}}.def span{{display:block;font-size:8pt;font-weight:600;color:#b58500}}
 .tip{{background:#f4f5f7;padding:6px 10px;border-radius:6px;margin:6px 0}}
 .box{{border:1px solid #e6e7eb;border-radius:10px;padding:8px 14px;margin:10px 0;break-inside:avoid}}.box h4{{margin:0 0 4px}}.box.f{{background:#fffbea}}.box.t{{background:#fff3f1}}
 .q{{border:1px solid #e6e7eb;border-radius:10px;padding:8px 12px;margin:8px 0;break-inside:avoid}}.qh{{font-size:9pt;margin-bottom:4px}}.tg{{background:#f1f2f4;border-radius:5px;padding:1px 6px;margin-left:5px;font-size:8pt}}.tg.y{{background:#fff1bf;color:#8a5d00}}

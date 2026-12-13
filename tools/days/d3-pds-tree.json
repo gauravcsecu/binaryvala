@@ -1,0 +1,27 @@
+{
+ "day": 3,
+ "date_label": "Mon 14 Dec 2026",
+ "subtitle": "Trees, BST, heaps",
+ "out": "content/files/day03-pds-tree.pdf",
+ "meta": [
+  [
+   "Subject",
+   "Programming & DS"
+  ],
+  [
+   "PYQs",
+   "19"
+  ],
+  [
+   "Practice",
+   "7"
+  ]
+ ],
+ "order": "Block A + B (Concept + PYQs): notes + Demo tab (traversal, BST delete, heap), phir 19 PYQs timed.",
+ "topics": [
+  {
+   "id": "pds-tree",
+   "label": "Programming & DS · Trees, BST, heaps"
+  }
+ ]
+}
