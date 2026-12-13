@@ -233,6 +233,7 @@ a.hero{color:inherit;flex-wrap:wrap;transition:transform .25s var(--e),box-shado
 .calc .cg{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;padding:0 10px 10px}
 .calc .cg button{height:34px;border:1px solid var(--line);background:var(--card);border-radius:8px;font-size:12.5px;font-weight:600;padding:0;color:var(--ink)}
 .calc .cg button:active{transform:scale(.96)}.calc .cg .n{background:var(--soft);font-size:14px}.calc .cg .o{background:var(--accs);color:var(--tagy);font-size:14px}.calc .cg .eq{background:#F5B700;color:#10131b;border-color:#F5B700}.calc .cg .cl{color:var(--weak)}
+.calcpill{position:fixed;right:18px;bottom:18px;z-index:60;border:1px solid #F5B700;background:#10131b;color:#fff;border-radius:99px;padding:9px 16px;font-weight:700;font-size:13.5px;box-shadow:0 12px 30px -12px #0b0f1999;font-variant-numeric:tabular-nums}.calcpill span{color:#F5B700}
 
 .soon{border:1px dashed var(--line);border-left:3px solid #F5B700;border-radius:12px;padding:12px 14px;margin:0 0 14px;background:var(--accs);font-size:14px}.soon b{display:block;color:var(--tagy);font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
 .hl{animation:hlf 2.6s ease}@keyframes hlf{0%,40%{background:#F5B70055;box-shadow:0 0 0 6px #F5B70055;border-radius:8px}100%{background:transparent;box-shadow:none}}
@@ -451,17 +452,18 @@ function cKey(v){K.err=0;if(K.done&&!/^@/.test(v)&&!'+-*/^!%'.includes(v[0])&&v!
  else if(v==='@root'){K.ex='root('+(K.ex||'0')+',';K.res='ab x likho, phir ) ya ='}else if(v==='@logb'){K.ex='logb('+(K.ex||'')+',';K.res='base likh diya, ab x likho'}
  else if(v==='@mc')K.mem=0;else if(v==='@mr')K.ex+='('+K.mem+')';else if(v==='@mp'||v==='@mm'){const r=K.res&&!K.err&&K.done!==0?K.ans:cur();if(!isNaN(r))K.mem+=v==='@mp'?r:-r}
  else K.ex+=v;cDisp()}
-function calcOpen(){let el=$('calc');if(el){el.remove();return}
+function calcMin(){const el=$('calc');if(el)el.style.display='none';let p=$('calcpill');if(!p){p=document.createElement('button');p.id='calcpill';p.className='calcpill';p.type='button';p.title='Calculator kholo';p.onclick=e=>{e.stopPropagation();calcOpen()};document.body.appendChild(p)}p.innerHTML='<span>🖩</span> '+(K.res&&!K.err?esc(K.res):'Calculator')}
+function calcOpen(){let el=$('calc');const pl=$('calcpill');if(el&&el.style.display!=='none'){calcMin();return}if(pl)pl.remove();if(el){el.style.display='';el.focus();return}
  el=document.createElement('div');el.id='calc';el.className='calc';el.tabIndex=0;
- el.innerHTML=`<div class="ch"><b>Calculator</b><button data-cdeg title="Degree / Radian">${K.deg?'Deg':'Rad'}</button><button data-cx aria-label="Band karo">✕</button></div><div class="cd"><div class="ce"></div><div class="cr">0</div></div><div class="cm"><span class="cmem"></span></div><div class="cg">${CB.map(([l,v,c])=>`<button class="${c}" data-ck="${esc(v)}">${l}</button>`).join('')}</div>`;
+ el.innerHTML=`<div class="ch"><b>Calculator</b><button data-cdeg title="Degree / Radian">${K.deg?'Deg':'Rad'}</button><button data-cmin title="Chhota karo" aria-label="Minimize">–</button><button data-cx title="Band karo" aria-label="Band karo">✕</button></div><div class="cd"><div class="ce"></div><div class="cr">0</div></div><div class="cm"><span class="cmem"></span></div><div class="cg">${CB.map(([l,v,c])=>`<button class="${c}" data-ck="${esc(v)}">${l}</button>`).join('')}</div>`;
  document.body.appendChild(el);const w=Math.min(356,innerWidth-16);el.style.left=(K.x??Math.max(8,innerWidth-w-24))+'px';el.style.top=(K.y??Math.max(8,innerHeight-560))+'px';
- el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();if('cx' in b.dataset){el.remove();return}if('cdeg' in b.dataset){K.deg=1-K.deg;b.textContent=K.deg?'Deg':'Rad';return}cKey(b.dataset.ck)});
+ el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();if('cx' in b.dataset){calcClose();return}if('cmin' in b.dataset){calcMin();return}if('cdeg' in b.dataset){K.deg=1-K.deg;b.textContent=K.deg?'Deg':'Rad';return}cKey(b.dataset.ck)});
  el.addEventListener('keydown',e=>{const k=e.key,m={'Enter':'@eq','=':'@eq','Backspace':'@bs','Escape':'@clr','x':'*','X':'*'};if(/^[0-9.+\-*/()^!]$/.test(k)||m[k]){e.preventDefault();cKey(m[k]||k)}});
  const hd=el.querySelector('.ch');hd.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const r=el.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;hd.setPointerCapture(e.pointerId);
   const mv=ev=>{K.x=Math.min(innerWidth-60,Math.max(0,ev.clientX-dx));K.y=Math.min(innerHeight-40,Math.max(0,ev.clientY-dy));el.style.left=K.x+'px';el.style.top=K.y+'px'};
   const up=()=>{hd.removeEventListener('pointermove',mv);hd.removeEventListener('pointerup',up)};hd.addEventListener('pointermove',mv);hd.addEventListener('pointerup',up)});
  cDisp();el.focus()}
-const calcClose=()=>{const el=$('calc');if(el)el.remove()};
+const calcClose=()=>{const el=$('calc'),p=$('calcpill');if(el)el.remove();if(p)p.remove()};
 
 let secRetry=null;
 function jumpSec(id,sx){secRetry=null;const el=$('sec-'+sx),ch=$('sub-'+sx),nm=TOP[id]?.subs.find(x=>slug(x)===sx)||(el?el.textContent:sx.replace(/-/g,' '));
