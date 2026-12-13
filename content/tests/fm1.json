@@ -15,7 +15,8 @@
    "e": "Ephemeral ka matlab hai bahut kam der tikne wala.\n| Option | Meaning | Ephemeral jaisa? |\n|---|---|---|\n| Permanent | hamesha rehne wala | Nahi, ulta |\n| **Transient** | thodi der ka | **Haan** |\n| Ethereal | halka, divya | Nahi (sound milta hai, meaning nahi: trap) |\n| Eternal | kabhi khatam na ho | Nahi, ulta |",
    "marks": 1,
    "sub": "ga",
-   "topic": "ga-verbal"
+   "topic": "ga-verbal",
+   "sec": "Grammar, vocabulary"
   },
   {
    "q": "He is one of those people who ______ always late for meetings.",
@@ -29,7 +30,8 @@
    "e": "'who' kis noun ke liye hai, wahi verb decide karta hai.\n| Part | Kiske liye | Number | Verb |\n|---|---|---|---|\n| one of those **people** who ___ | who → people | Plural | **are** |\n| one | sentence ka subject, 'who' ka nahi | Singular | (is → 'one' ke saath) |\nIsliye blank me **are**.",
    "marks": 1,
    "sub": "ga",
-   "topic": "ga-verbal"
+   "topic": "ga-verbal",
+   "sec": "Grammar, vocabulary"
   },
   {
    "q": "If 3x + 2 = 17, then the value of 2x − 1 is",
@@ -57,7 +59,8 @@
    "e": "Relation: object : uska kaam.\n| Pair | Relation |\n|---|---|\n| Pen : Write | pen se likhte hain |\n| Knife : **Cut** | knife se kaat-te hain |\nSharp (property), Kitchen (jagah), Steel (material) kaam nahi hain.",
    "marks": 1,
    "sub": "ga",
-   "topic": "ga-verbal"
+   "topic": "ga-verbal",
+   "sec": "Grammar, vocabulary"
   },
   {
    "q": "Find the next term: 3, 7, 15, 31, 63, ______ (NAT)",
@@ -65,7 +68,8 @@
    "e": "Rule: agla term = pichla × 2 + 1 (yaani 2ⁿ − 1).\n| n | Term | Check |\n|---|---|---|\n| 2 | 3 | 2² − 1 |\n| 3 | 7 | 3 × 2 + 1 |\n| 4 | 15 | 7 × 2 + 1 |\n| 5 | 31 | 15 × 2 + 1 |\n| 6 | 63 | 31 × 2 + 1 |\n| 7 | **127** | 63 × 2 + 1 |",
    "marks": 1,
    "sub": "ga",
-   "topic": "ga-quant"
+   "topic": "ga-quant",
+   "sec": "Series"
   },
   {
    "q": "A shopkeeper marks an article 40% above its cost price and then gives a discount of 20% on the marked price. His profit percentage is",
@@ -79,7 +83,8 @@
    "e": "| Step | Working | Value |\n|---|---|---|\n| Cost price | maan lo | 100 |\n| Marked price | 100 + 40% | 140 |\n| Selling price | 140 − 20% = 140 × 0.8 | 112 |\n| Profit | 112 − 100 | **12%** |",
    "marks": 2,
    "sub": "ga",
-   "topic": "ga-quant"
+   "topic": "ga-quant",
+   "sec": "Percentages, ratios"
   },
   {
    "q": "A can finish a job in 12 days and B in 18 days. Working together, they finish it in how many days?",
@@ -107,7 +112,8 @@
    "e": "| Outcome (die 1, die 2) | Sum |\n|---|---|\n| (2, 6) | 8 |\n| (3, 5) | 8 |\n| (4, 4) | 8 |\n| (5, 3) | 8 |\n| (6, 2) | 8 |\nFavourable 5, total 6 × 6 = 36 → P = **5/36**.",
    "marks": 2,
    "sub": "ga",
-   "topic": "ga-quant"
+   "topic": "ga-quant",
+   "sec": "Averages, probability, counting, geometry (GA numerical)"
   },
   {
    "q": "Statements:\n1. Some apples are bananas.\n2. No banana is a cherry.\nWhich conclusion definitely follows?",
@@ -121,7 +127,8 @@
    "e": "| Option | Pakka? | Kyun |\n|---|---|---|\n| Some apples are cherries | Nahi | kuch apples cherry ho sakte hain, zaroori nahi |\n| No apple is a cherry | Nahi | jo apples banana nahi, wo cherry ho sakte hain |\n| **Some apples are not cherries** | **Haan** | jo apples bananas hain, wo cherry nahi ho sakte |\n| All cherries are apples | Nahi | iska koi data nahi |",
    "marks": 2,
    "sub": "ga",
-   "topic": "ga-reason"
+   "topic": "ga-reason",
+   "sec": "Logical reasoning"
   },
   {
    "q": "A train 150 m long passes a pole in 10 seconds. How long (in seconds) will it take to cross a platform 300 m long?",
@@ -150,7 +157,8 @@
    "e": "| Property | Check | Result |\n|---|---|---|\n| Symmetric | (x, y) ∈ R par (y, x) ∉ R | Nahi |\n| Antisymmetric | (x, z) aur (z, x) dono ∈ R, par x ≠ z | Nahi |\nIsliye R **neither symmetric nor antisymmetric**.",
    "marks": 1,
    "sub": "dm",
-   "topic": "dm-sets"
+   "topic": "dm-sets",
+   "sec": "Relations and properties"
   },
   {
    "src": "GATE 2014",
@@ -159,7 +167,8 @@
    "e": "Bipartite graph: parts a aur b, a + b = 12. Max edges = a · b.\n| a | b | a · b |\n|---|---|---|\n| 3 | 9 | 27 |\n| 4 | 8 | 32 |\n| 5 | 7 | 35 |\n| 6 | 6 | **36** |\nProduct tab max hota hai jab a = b.",
    "marks": 1,
    "sub": "dm",
-   "topic": "dm-graph"
+   "topic": "dm-graph",
+   "sec": "Degree, handshaking"
   },
   {
    "src": "GATE 2015",
@@ -168,7 +177,8 @@
    "e": "| Step | Working |\n|---|---|\n| Trace | 4 + 1 = 5 |\n| Determinant | 4 × 1 − 5 × 2 = −6 |\n| Characteristic equation | λ² − 5λ − 6 = 0 |\n| Roots | (λ − 6)(λ + 1) = 0 → λ = 6, −1 |\nBada eigenvalue = **6**.",
    "marks": 1,
    "sub": "em",
-   "topic": "em-eig"
+   "topic": "em-eig",
+   "sec": "Eigenvalues, eigenvectors"
   },
   {
    "src": "GATE 2015",
@@ -183,7 +193,8 @@
    "e": "| Step | Working |\n|---|---|\n| y = x^(1/x) | ln y = (ln x) / x |\n| x → ∞ | (ln x) / x → 0 (log, x se dheere badhta hai) |\n| Isliye | y → e⁰ = **1** |",
    "marks": 1,
    "sub": "em",
-   "topic": "em-calc"
+   "topic": "em-calc",
+   "sec": "Limits"
   },
   {
    "src": "GATE 2014",
@@ -193,7 +204,8 @@
    "e": "Break point X ~ Uniform(0, 1).\n| X ka range | Shorter piece |\n|---|---|\n| 0 ≤ X ≤ ½ | X |\n| ½ ≤ X ≤ 1 | 1 − X |\nE[shorter] = 2 ∫₀^½ x dx = 2 × (1/8) = **0.25**",
    "marks": 1,
    "sub": "em",
-   "topic": "em-rv"
+   "topic": "em-rv",
+   "sec": "Expectation, variance"
   },
   {
    "src": "GATE 2016",
@@ -203,7 +215,8 @@
    "e": "m sirf j ki copy hai; p ke through i badalta hai.\n| Step | m | i (= *p) | j |\n|---|---|---|---|\n| f(&i, j) call | 10 | 5 | 10 |\n| m = m + 5 | 15 | 5 | 10 |\n| *p = *p + m | 15 | 20 | 10 |\n| printf(i + j) | – | 20 | 10 |\nOutput = 20 + 10 = **30** (gcc pe run karke confirm).",
    "marks": 1,
    "sub": "pds",
-   "topic": "pds-c"
+   "topic": "pds-c",
+   "sec": "Parameter passing"
   },
   {
    "src": "GATE 2015",
@@ -212,7 +225,8 @@
    "e": "Binary tree me: n₂ = n₀ − 1 (n₂ = 2 children wale nodes, n₀ = leaves).\n| Quantity | Value |\n|---|---|\n| Leaves n₀ | 200 |\n| 2 children wale n₂ = n₀ − 1 | **199** |",
    "marks": 1,
    "sub": "pds",
-   "topic": "pds-tree"
+   "topic": "pds-tree",
+   "sec": "Tree properties (nodes, height)"
   },
   {
    "src": "GATE 2014",
@@ -227,7 +241,8 @@
    "e": "| Key | 5 | 28 | 19 | 15 | 20 | 33 | 12 | 17 | 10 |\n|---|---|---|---|---|---|---|---|---|---|\n| k mod 9 | 5 | 1 | 1 | 6 | 2 | 6 | 3 | 8 | 1 |\n\n| Slot | Chain | Length |\n|---|---|---|\n| 0 | – | 0 |\n| 1 | 28 → 19 → 10 | 3 |\n| 2 | 20 | 1 |\n| 3 | 12 | 1 |\n| 4 | – | 0 |\n| 5 | 5 | 1 |\n| 6 | 15 → 33 | 2 |\n| 7 | – | 0 |\n| 8 | 17 | 1 |\nMax **3**, min **0**, average 9 / 9 = **1**.",
    "marks": 1,
    "sub": "pds",
-   "topic": "pds-graph"
+   "topic": "pds-graph",
+   "sec": "Hashing with chaining"
   },
   {
    "src": "GATE 2015",
@@ -242,7 +257,8 @@
    "e": "Insert = last me daalo, phir parent se bada ho toh upar swap (parent = (i − 1) / 2).\n| Step | 35 ka index | Parent | Action |\n|---|---|---|---|\n| 1 | 9 | index 4 = 15 | 35 > 15 → swap |\n| 2 | 4 | index 1 = 30 | 35 > 30 → swap |\n| 3 | 1 | index 0 = 40 | 35 < 40 → ruk jao |\n\n| Index | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |\n|---|---|---|---|---|---|---|---|---|---|---|\n| Final | 40 | 35 | 20 | 10 | 30 | 16 | 17 | 8 | 4 | 15 |",
    "marks": 1,
    "sub": "pds",
-   "topic": "pds-tree"
+   "topic": "pds-tree",
+   "sec": "Binary heap, build-heap"
   },
   {
    "src": "GATE 2014",
@@ -257,7 +273,8 @@
    "e": "| Representation | Ek vertex ke neighbours | Poora DFS |\n|---|---|---|\n| **Adjacency matrix** | poori row scan = n | n × n = **Θ(n²)** |\n| Adjacency list | deg(v) | Θ(n + m) |",
    "marks": 1,
    "sub": "alg",
-   "topic": "alg-greedy"
+   "topic": "alg-greedy",
+   "sec": "DFS, topological sort"
   },
   {
    "src": "GATE 2016",
@@ -272,7 +289,8 @@
    "e": "| Algorithm | Best | Average | Worst |\n|---|---|---|---|\n| Insertion sort | Θ(n) | Θ(n²) | **Θ(n²)** |\n| Merge sort | Θ(n log n) | Θ(n log n) | **Θ(n log n)** |\n| Quick sort | Θ(n log n) | Θ(n log n) | **Θ(n²)** (bura pivot) |",
    "marks": 1,
    "sub": "alg",
-   "topic": "alg-sort"
+   "topic": "alg-sort",
+   "sec": "Merge, quick, heap sort"
   },
   {
    "src": "GATE 2017",
@@ -287,7 +305,8 @@
    "e": "| Step | Working |\n|---|---|\n| Substitute n = 2^m | T(2^m) = 2T(2^(m/2)) + 1 |\n| S(m) = T(2^m) | S(m) = 2S(m/2) + 1 |\n| Master theorem (a = 2, b = 2, f = 1) | S(m) = Θ(m) |\n| Wapas m = log n | T(n) = **Θ(log n)** |",
    "marks": 1,
    "sub": "alg",
-   "topic": "alg-basics"
+   "topic": "alg-basics",
+   "sec": "Recurrences, master theorem"
   },
   {
    "src": "GATE PYQ",
@@ -297,7 +316,8 @@
    "e": "| | Non-pipelined | Pipelined |\n|---|---|---|\n| Clock | 2.5 GHz → 0.4 ns | 2 GHz → 0.5 ns |\n| CPI | 4 | 1 (no stalls) |\n| Time per instruction | 4 × 0.4 = 1.6 ns | 1 × 0.5 = 0.5 ns |\nSpeedup = 1.6 / 0.5 = **3.2**",
    "marks": 1,
    "sub": "coa",
-   "topic": "coa-pipe"
+   "topic": "coa-pipe",
+   "sec": "Speedup and throughput"
   },
   {
    "src": "GATE PYQ",
@@ -306,7 +326,8 @@
    "e": "| Field | Calculation | Bits |\n|---|---|---|\n| Physical address | 4 GB = 2³² | 32 |\n| Block offset | block = 8 words × 4 B = 32 B = 2⁵ | 5 |\n| Set index | 16 KB / 32 B = 512 blocks; 512 / 4 ways = 128 sets = 2⁷ | 7 |\n| **Tag** | 32 − 7 − 5 | **20** |",
    "marks": 1,
    "sub": "coa",
-   "topic": "coa-mem"
+   "topic": "coa-mem",
+   "sec": "Set and fully associative"
   },
   {
    "src": "GATE 2016",
@@ -315,7 +336,8 @@
    "e": "| Representation | 16-bit me distinct integers | Kyun |\n|---|---|---|\n| 2's complement (X) | 2¹⁶ = 65536 | har pattern alag number |\n| Sign magnitude (Y) | 2¹⁶ − 1 = 65535 | +0 aur −0 ek hi number |\nX − Y = **1**",
    "marks": 1,
    "sub": "dl",
-   "topic": "dl-num"
+   "topic": "dl-num",
+   "sec": "1's and 2's complement, overflow"
   },
   {
    "src": "GATE 2015",
@@ -330,7 +352,8 @@
    "e": "Ye truth table XOR (⊕) ki hai.\n| Property | Check | Result |\n|---|---|---|\n| Commutative | a ⊕ b = b ⊕ a | Haan |\n| Associative | (a ⊕ b) ⊕ c = a ⊕ (b ⊕ c) | Haan |\nIsliye **both commutative and associative**.",
    "marks": 1,
    "sub": "dl",
-   "topic": "dl-bool"
+   "topic": "dl-bool",
+   "sec": "Boolean algebra laws"
   },
   {
    "src": "GATE 2008",
@@ -346,7 +369,8 @@
    "e": "Har fork ke baad processes double hote hain.\n| After | Total processes |\n|---|---|\n| Start | 1 |\n| fork() #1 | 2 |\n| fork() #2 | 4 |\n| fork() #3 | 8 |\nChild processes = 8 − 1 (original) = **7**. Formula: 2ⁿ − 1.",
    "marks": 1,
    "sub": "os",
-   "topic": "os-proc"
+   "topic": "os-proc",
+   "sec": "fork() counting"
   },
   {
    "src": "GATE 2015",
@@ -355,7 +379,8 @@
    "e": "| Quantity | Calculation | Value |\n|---|---|---|\n| Logical address space | 2³² B | 4 GB |\n| Page size | 4 KB | 2¹² B |\n| Number of pages | 2³² / 2¹² | 2²⁰ |\n| **Page table size** | 2²⁰ × 4 B | **4 MB** |",
    "marks": 1,
    "sub": "os",
-   "topic": "os-mem"
+   "topic": "os-mem",
+   "sec": "Paging, page table size"
   },
   {
    "src": "GATE 2014",
@@ -370,7 +395,8 @@
    "e": "Rule: agar L aur L̄ dono r.e. hain, toh L recursive hai (dono TM parallel chalao, ek zaroor ruk jaayegi).\n| Option | Possible? | Kyun |\n|---|---|---|\n| Neither L nor L̄ r.e. | Haan | aisi languages exist karti hain |\n| Ek r.e. (not recursive), doosri not r.e. | Haan | jaise halting problem aur uska complement |\n| **Dono r.e. par recursive nahi** | **Nahi** | dono r.e. → recursive ban jaata |\n| Dono recursive | Haan | recursive complement me closed |",
    "marks": 1,
    "sub": "toc",
-   "topic": "toc-tm"
+   "topic": "toc-tm",
+   "sec": "Recursive vs RE"
   },
   {
    "src": "GATE 2016",
@@ -385,7 +411,8 @@
    "e": "| Phase | Kya use karta hai | Match |\n|---|---|---|\n| P. Lexical analysis | tokens regular expressions se | iii |\n| Q. Top down parsing | leftmost derivation | i |\n| R. Semantic analysis | type checking | ii |\n| S. Runtime environments | activation records | iv |\nAnswer: **P↔iii, Q↔i, R↔ii, S↔iv**",
    "marks": 1,
    "sub": "cd",
-   "topic": "cd-lex"
+   "topic": "cd-lex",
+   "sec": "Tokens and lexemes"
   },
   {
    "src": "GATE 2015",
@@ -400,7 +427,8 @@
    "e": "DEF: Viable prefix = right sentential form ka wo prefix jo handle ke right end se aage nahi jaata.\n| Option | Sahi? | Kyun |\n|---|---|---|\n| Sirf stack ke bottom pe | Nahi | poora stack content hi viable prefix hai |\n| Sirf top pe | Nahi | same reason |\n| **Stack me sirf viable prefixes** | **Haan** | shift-reduce parser ka stack hamesha viable prefix hota hai |\n| Kabhi viable prefix nahi | Nahi | ulta |",
    "marks": 1,
    "sub": "cd",
-   "topic": "cd-lr"
+   "topic": "cd-lr",
+   "sec": "LR(0) items"
   },
   {
    "src": "GATE 2015",
@@ -409,7 +437,8 @@
    "e": "| Relation | Attributes | Kyun |\n|---|---|---|\n| E1 | a11, a12 | entity |\n| E2 | a21, a22 | entity |\n| E3 | a31, a32, a11 | R13 (1 : n) ko n-side (E3) me merge, a11 foreign key |\n| R12 | a11, a21 | m : n ko alag relation chahiye |\nTotal = **4**",
    "marks": 1,
    "sub": "db",
-   "topic": "db-er"
+   "topic": "db-er",
+   "sec": "ER to relations"
   },
   {
    "src": "GATE 2015",
@@ -424,7 +453,8 @@
    "e": "| SQL | Relational algebra | Duplicates |\n|---|---|---|\n| SELECT clause (columns chunna) | Projection π | SQL rakhta hai (bag), RA hata deta (set) |\n| WHERE clause (rows chunna) | Selection σ | – |\nIsliye **projection, except that SELECT in SQL retains duplicates**.",
    "marks": 1,
    "sub": "db",
-   "topic": "db-sql"
+   "topic": "db-sql",
+   "sec": "SELECT and joins"
   },
   {
    "src": "GATE 2014",
@@ -439,7 +469,8 @@
    "e": "| Protocol | Type | Algorithm | Metric |\n|---|---|---|---|\n| RIP | Distance vector | Bellman-Ford | hop count |\n| OSPF | Link state | Dijkstra | cost |",
    "marks": 1,
    "sub": "cn",
-   "topic": "cn-route"
+   "topic": "cn-route",
+   "sec": "Distance vector"
   },
   {
    "src": "GATE 2016",
@@ -454,7 +485,8 @@
    "e": "Ethernet = CSMA/CD.\n| Option | Sahi? | Kyun |\n|---|---|---|\n| Transmit shuru karke sense band | Nahi | transmit karte hue bhi sense karte hain (collision detect) |\n| Jamming signal = padding | Nahi | jam signal sabko collision batata hai |\n| Collision ke baad bhi bhejta rahe | Nahi | collision pe turant rukta hai |\n| **Exponential backoff** | **Haan** | random wait se dobara collision ka chance kam |",
    "marks": 1,
    "sub": "cn",
-   "topic": "cn-dll"
+   "topic": "cn-dll",
+   "sec": "Ethernet"
   },
   {
    "src": "GATE 2014",
@@ -469,7 +501,8 @@
    "e": "Exactly two true: ya r true aur p, q me se exactly ek → ¬(p ↔ q) ∧ r; ya r false aur p, q dono → p ∧ q ∧ ¬r.\n| p | q | r | Exactly two? | Option B |\n|---|---|---|---|---|\n| 0 | 0 | 0 | No | 0 |\n| 0 | 0 | 1 | No | 0 |\n| 0 | 1 | 0 | No | 0 |\n| 0 | 1 | 1 | Yes | 1 |\n| 1 | 0 | 0 | No | 0 |\n| 1 | 0 | 1 | Yes | 1 |\n| 1 | 1 | 0 | Yes | 1 |\n| 1 | 1 | 1 | No | 0 |\nOption B har row me match. A aur C row (1, 1, 1) pe 1 dete hain (galat); D hamesha 0.",
    "marks": 2,
    "sub": "dm",
-   "topic": "dm-logic"
+   "topic": "dm-logic",
+   "sec": "Propositional logic, tautology"
   },
   {
    "src": "GATE 2022",
@@ -488,7 +521,8 @@
    "e": "| Option | True? | Reason |\n|---|---|---|\n| A. (xy)² = x²y² ∀x, y | True | xyxy = xxyy → left se x, right se y cancel → yx = xy |\n| B. x² = 1 ∀x | True | har element apna inverse → xy = (xy)⁻¹ = y⁻¹x⁻¹ = yx |\n| C. Order 2 | True | prime order → cyclic → abelian |\n| D. Abelian ka subgroup non-abelian ho sakta | False | abelian group ka har subgroup abelian |\nAnswer: **A, B, C**",
    "marks": 2,
    "sub": "dm",
-   "topic": "dm-grp"
+   "topic": "dm-grp",
+   "sec": "Groups, subgroups"
   },
   {
    "src": "GATE 2002",
@@ -503,7 +537,8 @@
    "e": "Even cycle → 2 colours, odd cycle → 3 colours. Formula n − 2⌊n/2⌋ + 2 check:\n| n | Cycle | Colours | n − 2⌊n/2⌋ + 2 |\n|---|---|---|---|\n| 4 | even | 2 | 4 − 4 + 2 = 2 |\n| 5 | odd | 3 | 5 − 4 + 2 = 3 |\n| 6 | even | 2 | 6 − 6 + 2 = 2 |\n| 7 | odd | 3 | 7 − 6 + 2 = 3 |",
    "marks": 2,
    "sub": "dm",
-   "topic": "dm-graph"
+   "topic": "dm-graph",
+   "sec": "Colouring"
   },
   {
    "src": "GATE 2017",
@@ -518,7 +553,8 @@
    "e": "Symmetric matrix: Σ Aᵢⱼ² = Σ λᵢ². Rank 2 → sirf do non-zero eigenvalues: λ₁² + λ₂² = 50.\n| Statement | Necessarily true? | Kyun |\n|---|---|---|\n| (I) ek λ ∈ [−5, 5] | Haan | dono ∣λ∣ > 5 hote toh λ₁² + λ₂² > 50 |\n| (II) sabse bada ∣λ∣ > 5 strictly | Nahi | λ₁ = λ₂ = 5 possible (25 + 25 = 50) |\nAnswer: **(I) only**",
    "marks": 2,
    "sub": "em",
-   "topic": "em-eig"
+   "topic": "em-eig",
+   "sec": "Eigenvalue properties"
   },
   {
    "src": "GATE 2017",
@@ -533,7 +569,8 @@
    "e": "| Step | Working |\n|---|---|\n| E[Y] = g′(1) | derivative of Σ pⱼ zʲ at z = 1 = Σ j pⱼ |\n| g′(z) | Nβ(1 − β + βz)^(N−1) |\n| z = 1 | Nβ(1)^(N−1) = **Nβ** |\nYe Binomial(N, β) ka generating function hai, mean Nβ.",
    "marks": 2,
    "sub": "em",
-   "topic": "em-rv"
+   "topic": "em-rv",
+   "sec": "Expectation, variance"
   },
   {
    "src": "GATE 2013",
@@ -548,7 +585,8 @@
    "e": "Preorder ka pehla = root 30. Usse chhote left, bade right.\n| Node | Left subtree | Right subtree | Is subtree ka postorder |\n|---|---|---|---|\n| 10 | – | 15 | 15, 10 |\n| 25 | 23 | – | 23, 25 |\n| 20 | 10, 15 | 25, 23 | 15, 10, 23, 25, 20 |\n| 39 | 35 | 42 | 35, 42, 39 |\n| 30 | 20 wala | 39 wala | 15, 10, 23, 25, 20, 35, 42, 39, 30 |\nAnswer: **15, 10, 23, 25, 20, 35, 42, 39, 30** (code se confirm).",
    "marks": 2,
    "sub": "pds",
-   "topic": "pds-tree"
+   "topic": "pds-tree",
+   "sec": "Binary tree traversals"
   },
   {
    "src": "GATE 2017",
@@ -564,7 +602,8 @@
    "e": "| Line | x kahan point karta hai | Block 1 | Block 2 |\n|---|---|---|---|\n| x = malloc(...) | block 1 | allocated | – |\n| x = assignval(x, 0) | block 1 (value 0) | allocated | – |\n| x = (int *) malloc(...) | block 2 | **koi pointer nahi** | allocated |\n| free(x) | block 2 | kabhi free nahi | freed |\nBlock 1 ka address kho gaya → **memory leak** (gcc -fsanitize=address ne 4 byte leak report kiya). malloc ka cast C me zaroori nahi, NULL == x valid hai.",
    "marks": 2,
    "sub": "pds",
-   "topic": "pds-c"
+   "topic": "pds-c",
+   "sec": "Strings, malloc, macros"
   },
   {
    "src": "GATE 2018",
@@ -580,7 +619,8 @@
    "e": "struct ke 3 char members lagaatar bytes me hain (char ka padding nahi).\n| Expression | Byte | Member | Value | %c print |\n|---|---|---|---|---|\n| *((char *)q + 1) | 1 | y | '0' | 0 |\n| *((char *)q + 2) | 2 | z | 'a' + 2 = 'c' | c |\n%c quotes print nahi karta → **0, c** (gcc se confirm).",
    "marks": 2,
    "sub": "pds",
-   "topic": "pds-c"
+   "topic": "pds-c",
+   "sec": "Pointer arithmetic"
   },
   {
    "src": "GATE 2014",
@@ -589,7 +629,8 @@
    "e": "Optimal merge = har baar do sabse chhote merge karo (Huffman jaisa). m + n merge me worst case m + n − 1 comparisons.\n| Step | Merge | New length | Comparisons |\n|---|---|---|---|\n| 1 | 20 + 24 | 44 | 43 |\n| 2 | 30 + 35 | 65 | 64 |\n| 3 | 44 + 50 | 94 | 93 |\n| 4 | 65 + 94 | 159 | 158 |\n| Total | | | **358** |",
    "marks": 2,
    "sub": "alg",
-   "topic": "alg-greedy"
+   "topic": "alg-greedy",
+   "sec": "Activity selection, Huffman"
   },
   {
    "src": "GATE 2016",
@@ -604,7 +645,8 @@
    "e": "| Statement | True? | Kyun |\n|---|---|---|\n| I | Nahi | e ek cycle me lightest par doosre cycle me heaviest ho sakta hai, tab MST me nahi aayega |\n| II | Haan | cycle property: cycle ka heaviest edge (distinct weights) kisi MST me nahi |\nAnswer: **II only**",
    "marks": 2,
    "sub": "alg",
-   "topic": "alg-mst"
+   "topic": "alg-mst",
+   "sec": "Kruskal"
   },
   {
    "src": "GATE 2014",
@@ -613,7 +655,8 @@
    "e": "| Quantity | Value |\n|---|---|\n| LCS length x | 4 |\n| Distinct LCS | qpqr, qprr, pqrr |\n| y | 3 |\n| x + 10y | 4 + 30 = **34** |\nProgram se saare common subsequences enumerate karke confirm.",
    "marks": 2,
    "sub": "alg",
-   "topic": "alg-dp"
+   "topic": "alg-dp",
+   "sec": "LCS"
   },
   {
    "src": "GATE 2016",
@@ -623,7 +666,8 @@
    "e": "Cycle time = sabse slow stage.\n| | Pehle | Baad me |\n|---|---|---|\n| Stage delays (ps) | 800, 500, 400, 300 | 600, 350, 500, 400, 300 |\n| Cycle time | 800 ps | 600 ps |\n| Throughput | 1/800 | 1/600 |\nIncrease = 800/600 − 1 = **33.33%**",
    "marks": 2,
    "sub": "coa",
-   "topic": "coa-pipe"
+   "topic": "coa-pipe",
+   "sec": "Speedup and throughput"
   },
   {
    "src": "GATE 2014",
@@ -632,7 +676,8 @@
    "e": "| Field | Kitne chahiye | Bits |\n|---|---|---|\n| Opcode | 45 instructions (≤ 64) | 6 |\n| Register 1 | 64 registers | 6 |\n| Register 2 | 64 registers | 6 |\n| Immediate | 32 − 18 | 14 |\nMax unsigned = 2¹⁴ − 1 = **16383**",
    "marks": 2,
    "sub": "coa",
-   "topic": "coa-isa"
+   "topic": "coa-isa",
+   "sec": "Instruction formats"
   },
   {
    "src": "GATE 2018",
@@ -647,7 +692,8 @@
    "e": "| Characteristic | RISC me? | Kyun |\n|---|---|---|\n| I. Register-to-register ALU | Haan | load-store architecture |\n| II. Fixed-length instructions | Haan | simple, fast decode, pipelining aasaan |\n| III. Hardwired control | Haan | simple instructions, microprogram ki zaroorat nahi |\nAnswer: **I, II and III**",
    "marks": 2,
    "sub": "coa",
-   "topic": "coa-isa"
+   "topic": "coa-isa",
+   "sec": "Instruction formats"
   },
   {
    "src": "GATE 2021",
@@ -666,7 +712,8 @@
    "e": "De Morgan: F̄ = X̄ȲZ̄ + XȲ + YZ̄ = XȲ + Z̄ (simplify).\n| X | Y | Z | F | F̄ | A | B | C | D |\n|---|---|---|---|---|---|---|---|---|\n| 0 | 0 | 0 | 0 | 1 | 1 | 1 | 1 | 1 |\n| 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |\n| 0 | 1 | 0 | 0 | 1 | 0 | 1 | 1 | 1 |\n| 0 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |\n| 1 | 0 | 0 | 0 | 1 | 1 | 1 | 1 | 1 |\n| 1 | 0 | 1 | 0 | 1 | 0 | 1 | 1 | 1 |\n| 1 | 1 | 0 | 0 | 1 | 1 | 1 | 1 | 1 |\n| 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |\nB, C, D har row me F̄ ke barabar. A sirf dual hai, complement nahi. Answer: **B, C, D**",
    "marks": 2,
    "sub": "dl",
-   "topic": "dl-bool"
+   "topic": "dl-bool",
+   "sec": "Boolean algebra laws"
   },
   {
    "src": "GATE 2017",
@@ -681,7 +728,8 @@
    "e": "| Field | Bits | Value |\n|---|---|---|\n| Sign (1 bit) | 0 | positive |\n| Exponent (8 bits) | 01111100 | 124 → 124 − 127 = −3 |\n| Mantissa (23 bits) | 1101101 000…0 | 1.1101101₂ = 1.8515625 |\n| Value | 1.8515625 × 2⁻³ | 0.2314 |\nClosest = **2.27 × 10⁻¹** (Python struct se 0.23145 mila).",
    "marks": 2,
    "sub": "dl",
-   "topic": "dl-num"
+   "topic": "dl-num",
+   "sec": "IEEE 754"
   },
   {
    "src": "GATE 2016",
@@ -691,7 +739,8 @@
    "e": "Gantt chart (har arrival pe remaining time compare):\n| Time | Running | Kyun |\n|---|---|---|\n| 0–3 | P1 | akela |\n| 3–7 | P2 | P2 = 6 < P1 remaining 7 |\n| 7–8 | P3 | P3 = 1 < P2 remaining 2 |\n| 8–10 | P2 | P2 = 2 < P4 = 3 < P1 = 7 |\n| 10–13 | P4 | P4 = 3 < P1 = 7 |\n| 13–20 | P1 | bacha hua |\n\n| Process | Arrival | Completion | TAT = C − A |\n|---|---|---|---|\n| P1 | 0 | 20 | 20 |\n| P2 | 3 | 10 | 7 |\n| P3 | 7 | 8 | 1 |\n| P4 | 8 | 13 | 5 |\nAverage TAT = 33 / 4 = **8.25 ms**",
    "marks": 2,
    "sub": "os",
-   "topic": "os-sched"
+   "topic": "os-sched",
+   "sec": "FCFS, SJF, SRTF"
   },
   {
    "src": "GATE 2022",
@@ -707,7 +756,8 @@
    "marks": 2,
    "sub": "os",
    "topic": "os-sync",
-   "code": "// Thread T1\nwhile (true) {\n    wait(S3);\n    print(\"C\");\n    signal(S2);\n}\n\n// Thread T2\nwhile (true) {\n    wait(S1);\n    print(\"B\");\n    signal(S3);\n}\n\n// Thread T3\nwhile (true) {\n    wait(S2);\n    print(\"A\");\n    signal(S1);\n}"
+   "code": "// Thread T1\nwhile (true) {\n    wait(S3);\n    print(\"C\");\n    signal(S2);\n}\n\n// Thread T2\nwhile (true) {\n    wait(S1);\n    print(\"B\");\n    signal(S3);\n}\n\n// Thread T3\nwhile (true) {\n    wait(S2);\n    print(\"A\");\n    signal(S1);\n}",
+   "sec": "Semaphores"
   },
   {
    "src": "GATE 2021",
@@ -725,7 +775,8 @@
    "e": "| Function | Hamesha system call? | Kyun |\n|---|---|---|\n| **exit** | **Haan** | end me _exit() system call |\n| malloc | Nahi | pehle se mili heap memory se de sakta hai; brk/mmap sirf zaroorat pe |\n| **sleep** | **Haan** | nanosleep() system call |\n| strlen | Nahi | pure user-space loop |\nAnswer: **exit, sleep**",
    "marks": 2,
    "sub": "os",
-   "topic": "os-proc"
+   "topic": "os-proc",
+   "sec": "System calls, modes"
   },
   {
    "src": "GATE 2016",
@@ -734,7 +785,8 @@
    "e": "C-LOOK: upar ki taraf saare serve, phir sabse chhote request pe jump (jump count hota hai), phir upar.\n| From | To | Movement |\n|---|---|---|\n| 63 | 87 | 24 |\n| 87 | 92 | 5 |\n| 92 | 121 | 29 |\n| 121 | 191 | 70 |\n| 191 | 10 | 181 (jump) |\n| 10 | 11 | 1 |\n| 11 | 38 | 27 |\n| 38 | 47 | 9 |\n| Total | | **346** |",
    "marks": 2,
    "sub": "os",
-   "topic": "os-disk"
+   "topic": "os-disk",
+   "sec": "LOOK, C-LOOK"
   },
   {
    "src": "GATE 2016",
@@ -749,7 +801,8 @@
    "e": "| Problem | Decidable? | Kyun |\n|---|---|---|\n| I. NFA intersection empty? | Decidable | regular ∩ regular = regular, emptiness check ho jaata |\n| II. CFG membership | Decidable | CYK algorithm |\n| III. CFG equivalence | **Undecidable** | CFL equality undecidable |\n| IV. TM emptiness | **Undecidable** | Rice's theorem |\nAnswer: **III and IV only**",
    "marks": 2,
    "sub": "toc",
-   "topic": "toc-tm"
+   "topic": "toc-tm",
+   "sec": "Decidability"
   },
   {
    "src": "GATE 2022",
@@ -768,7 +821,8 @@
    "e": "| Statement | True/False | Kyun |\n|---|---|---|\n| A. L1 not CFL; L2, L3 DCFL | True | ww CFL nahi; L2, L3 ek stack se deterministic |\n| B. Neither L1 nor L2 CFL | **False** | L2 CFL hai |\n| C. L2, L3, L2 ∩ L3 sab CFL | **False** | L2 ∩ L3 = aⁿbⁿcⁿ CFL nahi |\n| D. Neither L1 nor its complement CFL | **False** | ww ka complement CFL hai |\nFALSE wale: **B, C, D**",
    "marks": 2,
    "sub": "toc",
-   "topic": "toc-cfg"
+   "topic": "toc-cfg",
+   "sec": "CFL closure"
   },
   {
    "src": "GATE 2021",
@@ -787,7 +841,8 @@
    "e": "| Option | Undecidable? | Kyun |\n|---|---|---|\n| A. L(M1) = L(M2) | Haan | TM equivalence undecidable |\n| B. L(M) regular? | Haan | non-trivial property → Rice |\n| C. M sab strings accept kare? | Haan | non-trivial property → Rice |\n| D. Har string pe 1073 se zyada steps? | Nahi (decidable) | sirf length ≤ 1073 wali strings check karni, har ek ko 1074 steps simulate |\nAnswer: **A, B, C**",
    "marks": 2,
    "sub": "toc",
-   "topic": "toc-tm"
+   "topic": "toc-tm",
+   "sec": "Decidability"
   },
   {
    "src": "GATE 2015",
@@ -802,7 +857,8 @@
    "e": "Power: SLR ⊂ LALR ⊂ CLR.\n| Parser | Implement karna | Power |\n|---|---|---|\n| SLR | sabse aasaan (LR(0) items + FOLLOW) | sabse kam |\n| LALR | beech me | beech me |\n| Canonical LR (CLR) | sabse mushkil (sabse zyada states) | sabse zyada |\nAnswer: **SLR, canonical LR**",
    "marks": 2,
    "sub": "cd",
-   "topic": "cd-lr"
+   "topic": "cd-lr",
+   "sec": "CLR and LALR"
   },
   {
    "src": "GATE 2021",
@@ -821,7 +877,8 @@
    "e": "| FD | Closure check | Inferred? |\n|---|---|---|\n| A. PS → T | PS⁺ = {P, S, Q, R, T} | Haan |\n| B. R → T | R⁺ = {R} | Nahi |\n| C. P → R | P → QR se decomposition | Haan |\n| D. PS → Q | PS⁺ me Q hai | Haan |\nAnswer: **A, C, D**",
    "marks": 2,
    "sub": "db",
-   "topic": "db-nf"
+   "topic": "db-nf",
+   "sec": "FD closure"
   },
   {
    "src": "GATE 2016",
@@ -836,7 +893,8 @@
    "e": "| Property | Guaranteed? | Kyun |\n|---|---|---|\n| Serializability | Haan | saare locks pehle, unlock baad me → 2PL |\n| Deadlock-freedom | Haan | locks ek fixed order (address) me → circular wait impossible |\nAnswer: **guarantee serializability and deadlock-freedom**",
    "marks": 2,
    "sub": "db",
-   "topic": "db-tx"
+   "topic": "db-tx",
+   "sec": "2PL"
   },
   {
    "src": "GATE 2015",
@@ -845,7 +903,8 @@
    "e": "Non-leaf node: n block pointers + (n − 1) keys (record pointer sirf leaf me).\n| Step | Working |\n|---|---|\n| Condition | 8n + 12(n − 1) ≤ 1024 |\n| Simplify | 20n ≤ 1036 → n ≤ 51.8 |\n| Max order n | 51 |\n| Keys = n − 1 | **50** |",
    "marks": 2,
    "sub": "db",
-   "topic": "db-idx"
+   "topic": "db-idx",
+   "sec": "B+ tree numericals"
   },
   {
    "src": "GATE 2015",
@@ -860,7 +919,8 @@
    "e": "CSMA/CD condition: Tt (min frame) = 2 × Tp.\n| Step | Working | Value |\n|---|---|---|\n| Min frame | 1250 × 8 | 10000 bits |\n| Tt | 10000 / 10⁸ | 10⁻⁴ s |\n| Tp = Tt / 2 | | 5 × 10⁻⁵ s |\n| Speed = distance / Tp | 1 km / 5 × 10⁻⁵ s | **20000 km/s** |",
    "marks": 2,
    "sub": "cn",
-   "topic": "cn-dll"
+   "topic": "cn-dll",
+   "sec": "ALOHA, CSMA/CD"
   },
   {
    "src": "GATE 2021",
@@ -870,7 +930,8 @@
    "e": "| Step | Working | Value |\n|---|---|---|\n| Tt (data) | 2000 / 10⁶ | 2 ms |\n| Tt (ACK) | 10 / 10⁶ | 0.01 ms |\n| Cycle | 2 + 100 + 0.01 + 100 | 202.01 ms |\n| Utilization | W × 2 / 202.01 = 0.5 | W ≈ 50.5 |\nGATE key me 50 se 51 accept hota hai, isliye dono sahi maane gaye.",
    "marks": 2,
    "sub": "cn",
-   "topic": "cn-dll"
+   "topic": "cn-dll",
+   "sec": "Stop-and-wait, GBN, SR"
   },
   {
    "src": "GATE 2015",
@@ -879,7 +940,9 @@
    "e": "| Item | Working | Value |\n|---|---|---|\n| /27 block size | 2^(32 − 27) | 32 |\n| 144 kis block me | 144 / 32 → 4th block (128–159) | 128–159 |\n| Network address | | 200.20.11.128 |\n| Broadcast | | 200.20.11.159 |\n| Last usable host | broadcast − 1 | **158** |",
    "marks": 2,
    "sub": "cn",
-   "topic": "cn-ip"
+   "topic": "cn-ip",
+   "sec": "Subnetting, CIDR"
   }
- ]
+ ],
+ "v": 3
 }
