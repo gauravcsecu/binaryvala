@@ -364,7 +364,7 @@
    "lay": "mcq",
    "tag": "GATE 2014",
    "src": 1,
-   "q": "F: ∀x(∃y R(x, y)), domain non-empty. Which imply F?  I: ∃y(∃x R(x, y))  II: ∃y(∀x R(x, y))  III: ∀y(∃x R(x, y))  IV: ¬∃x(∀y ¬R(x, y))",
+   "q": "F: ∀x(∃y R(x, y)), domain non-empty. Which imply F?\nI: ∃y(∃x R(x, y))\nII: ∃y(∀x R(x, y))\nIII: ∀y(∃x R(x, y))\nIV: ¬∃x(∀y ¬R(x, y))",
    "o": [
     "IV only",
     "I and IV only",

@@ -87,7 +87,7 @@ add(scene='x1', sec=S, lay='mcq', tag='GATE 2015', src=1, q='Which one is **NOT*
     say="Now GATE questions. Pause and try. GATE 2015. Which of these is not equivalent to p if and only if q?")
 cont(ans=2, e='(¬p ∧ q) ∨ (p ∧ ¬q) is true exactly when p and q **differ**: that is XOR, the opposite of ↔. The others are forms of (p → q) ∧ (q → p).',
      say="Option C is true exactly when p and q differ. That is exclusive or, the opposite of if and only if. Options A and B are p implies q and q implies p written differently, and D is both true or both false. So the answer is C.")
-add(scene='x2', sec=S, lay='mcq', tag='GATE 2014', src=1, q='F: ∀x(∃y R(x, y)), domain non-empty. Which imply F?  I: ∃y(∃x R(x, y))  II: ∃y(∀x R(x, y))  III: ∀y(∃x R(x, y))  IV: ¬∃x(∀y ¬R(x, y))',
+add(scene='x2', sec=S, lay='mcq', tag='GATE 2014', src=1, q='F: ∀x(∃y R(x, y)), domain non-empty. Which imply F?\nI: ∃y(∃x R(x, y))\nII: ∃y(∀x R(x, y))\nIII: ∀y(∃x R(x, y))\nIV: ¬∃x(∀y ¬R(x, y))',
     o=['IV only', 'I and IV only', 'II only', 'II and IV only'],
     say="GATE 2014. F says: for every x there exists a y with R of x y. Which of the four statements imply F?")
 cont(ans=3, e='IV: ¬∃x∀y¬R ≡ ∀x∃y R = **F itself**. II: one y works for all x, so every x has some y → implies F. I and III do not.',

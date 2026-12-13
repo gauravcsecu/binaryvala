@@ -17,6 +17,10 @@ burned-in nothing; subtitles ship as a separate .srt.
 `{id, title, crumb, voice, speed, yt:{title, desc, tags[], keywords[]}, thumb:{kick,t1,t2,chips}, beats:[...]}`.
 A beat = one narration line (`say`) + the full screen state. Beats with the same `scene` animate only what changed
 (new elements fade in, changed values flash, new arrows draw). `cont: true` copies the previous beat and overrides fields.
+Gaurav's rules (13 Dec 2026):
+- **No concept may be missing.** Every concept, rule, formula and trap in that day's app material gets on screen, even if only one short line or one beat each. Before rendering, tick each bullet/DEF/formula/trap of the day's notes against the spec.
+- **Numbered statements go one per line.** Whenever a question, working or explanation has parts (I, II, III / 1, 2, 3 / S1, S2 / P, Q), put each on its own line using `\n` in the text (mcq `q`, `lines`, `items`, `e`); never run them together in one paragraph.
+
 Narration is written for the ear: say "star p plus plus", not "*p++"; numbers and symbols spelled out.
 
 ## Run
