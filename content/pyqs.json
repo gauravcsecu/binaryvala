@@ -1,0 +1,831 @@
+{
+ "v": 1,
+ "source": "Official GATE CSE papers (IIT). Topic list cross-checked with practicepaper.in topic-wise PYQs. Every C answer verified by compiling with gcc; logic answers verified by truth tables.",
+ "qs": [
+  {
+   "id": "c11a",
+   "topic": "pds-c",
+   "sec": "Pointer arithmetic",
+   "paper": "GATE CSE 2011",
+   "marks": 1,
+   "q": "What does the following fragment of C program print?",
+   "code": "char c[] = \"GATE2011\";\nchar *p = c;\nprintf(\"%s\", p + p[3] - p[1]);",
+   "o": [
+    "GATE2011",
+    "E2011",
+    "2011",
+    "011"
+   ],
+   "a": 2,
+   "e": "1. p[3] = 'E' (ASCII 69), p[1] = 'A' (ASCII 65).\n2. p + p[3] - p[1] = p + (69 - 65) = p + 4.\n3. p + 4 index 4 pe point karta hai, jahan se \"2011\" shuru hota hai.\n\n| Index | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |\n|---|---|---|---|---|---|---|---|---|\n| Char | G | A | T | E | 2 | 0 | 1 | 1 |\n\n%s index 4 se '\\0' tak print karega: **2011**.",
+   "sub": "pds",
+   "yr": 2011,
+   "src": "GATE CSE 2011"
+  },
+  {
+   "id": "c15s3",
+   "topic": "pds-c",
+   "sec": "Arrays vs pointers",
+   "paper": "GATE CSE 2015 Set 3",
+   "marks": 2,
+   "q": "Consider the following C program. The output of the program is ______.",
+   "code": "#include <stdio.h>\nint main() {\n    static int a[] = {10, 20, 30, 40, 50};\n    static int *p[] = {a, a+3, a+4, a+1, a+2};\n    int **ptr = p;\n    ptr++;\n    printf(\"%d%d\", ptr - p, **ptr);\n}",
+   "n": 140,
+   "e": "1. p ek array of pointers hai: p[0]=a, p[1]=a+3, p[2]=a+4 ...\n2. ptr = p, phir ptr++ → ptr ab p[1] pe hai.\n3. ptr - p = 1 (pointer subtraction elements ginta hai, bytes nahi).\n4. *ptr = p[1] = a+3, toh **ptr = a[3] = 40.\n\n| Expression | Value |\n|---|---|\n| ptr - p | 1 |\n| **ptr | 40 |\n\n\"%d%d\" dono ko bina space ke likhta hai: **140**.",
+   "sub": "pds",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 3"
+  },
+  {
+   "id": "c17s2a",
+   "topic": "pds-c",
+   "sec": "Operators, loops, switch",
+   "paper": "GATE CSE 2017 Set 2",
+   "marks": 2,
+   "q": "Consider the following C program. The output of the program is ______.",
+   "code": "#include <stdio.h>\nint main() {\n    int m = 10;\n    int n, n1;\n    n = ++m;\n    n1 = m++;\n    n--;\n    --n1;\n    n -= n1;\n    printf(\"%d\", n);\n    return 0;\n}",
+   "n": 0,
+   "e": "| Statement | m | n | n1 |\n|---|---|---|---|\n| n = ++m | 11 | 11 | - |\n| n1 = m++ | 12 | 11 | 11 |\n| n-- | 12 | 10 | 11 |\n| --n1 | 12 | 10 | 10 |\n| n -= n1 | 12 | 0 | 10 |\n\n1. ++m pehle badhata hai, phir value deta hai.\n2. m++ pehle purani value deta hai, phir badhata hai.\nOutput: **0**.",
+   "sub": "pds",
+   "yr": 2017,
+   "src": "GATE CSE 2017 Set 2"
+  },
+  {
+   "id": "c10a",
+   "topic": "pds-c",
+   "sec": "Pointers and dereferencing",
+   "paper": "GATE CSE 2010",
+   "marks": 1,
+   "q": "What does the following program print?",
+   "code": "#include <stdio.h>\nvoid f(int *p, int *q) {\n    p = q;\n    *p = 2;\n}\nint i = 0, j = 1;\nint main() {\n    f(&i, &j);\n    printf(\"%d %d\\n\", i, j);\n    return 0;\n}",
+   "o": [
+    "2 2",
+    "2 1",
+    "0 1",
+    "0 2"
+   ],
+   "a": 3,
+   "e": "1. Call ke time p = &i aur q = &j.\n2. p = q; ab p bhi j ko point karta hai. Ye sirf local copy badli, i ka address kahin aur nahi gaya.\n3. *p = 2; matlab j = 2.\n4. i ko kisi ne chhua hi nahi, wo 0 hi raha.\nOutput: **0 2**.\nTIP: pointer ko function ke andar reassign karna caller ko affect nahi karta; *pointer me likhna karta hai.",
+   "sub": "pds",
+   "yr": 2010,
+   "src": "GATE CSE 2010"
+  },
+  {
+   "id": "c10b",
+   "topic": "pds-c",
+   "sec": "Recursion tracing",
+   "paper": "GATE CSE 2010",
+   "marks": 2,
+   "q": "What is the value printed by the following C program?",
+   "code": "#include <stdio.h>\nint f(int *a, int n) {\n    if (n <= 0) return 0;\n    else if (*a % 2 == 0) return *a + f(a+1, n-1);\n    else return *a - f(a+1, n-1);\n}\nint main() {\n    int a[] = {12, 7, 13, 4, 11, 6};\n    printf(\"%d\", f(a, 6));\n    return 0;\n}",
+   "o": [
+    "-9",
+    "5",
+    "15",
+    "19"
+   ],
+   "a": 2,
+   "e": "Rule: even element → + f(baaki), odd element → − f(baaki). Neeche se upar solve karo:\n\n| Call | *a | Return |\n|---|---|---|\n| f(6 se, n=1) | 6 (even) | 6 + 0 = 6 |\n| f(11 se, n=2) | 11 (odd) | 11 − 6 = 5 |\n| f(4 se, n=3) | 4 (even) | 4 + 5 = 9 |\n| f(13 se, n=4) | 13 (odd) | 13 − 9 = 4 |\n| f(7 se, n=5) | 7 (odd) | 7 − 4 = 3 |\n| f(12 se, n=6) | 12 (even) | 12 + 3 = 15 |\n\nOutput: **15**.",
+   "sub": "pds",
+   "yr": 2010,
+   "src": "GATE CSE 2010"
+  },
+  {
+   "id": "c18a",
+   "topic": "pds-c",
+   "sec": "Pointers and dereferencing",
+   "paper": "GATE CSE 2018",
+   "marks": 1,
+   "q": "Consider the following C program. The output of this program is:",
+   "code": "#include <stdio.h>\nstruct Ournode {\n    char x, y, z;\n};\nint main() {\n    struct Ournode p = {'1', '0', 'a' + 2};\n    struct Ournode *q = &p;\n    printf(\"%c, %c\", *((char*)q + 1), *((char*)q + 2));\n    return 0;\n}",
+   "o": [
+    "0, c",
+    "0, a+2",
+    "'0', 'a+2'",
+    "'0', 'c'"
+   ],
+   "a": 0,
+   "e": "1. 'a' + 2 = 'c' (character arithmetic ASCII pe hota hai).\n2. Struct me teen char hain, x, y, z lagatar bytes me: '1', '0', 'c'.\n3. (char*)q + 1 → y = '0', (char*)q + 2 → z = 'c'.\n4. %c quotes print nahi karta.\nOutput: **0, c**.",
+   "sub": "pds",
+   "yr": 2018,
+   "src": "GATE CSE 2018"
+  },
+  {
+   "id": "c18b",
+   "topic": "pds-c",
+   "sec": "Parameter passing",
+   "paper": "GATE CSE 2018",
+   "marks": 2,
+   "q": "Consider the following C program. The output of the program above is",
+   "code": "#include <stdio.h>\nvoid fun1(char *s1, char *s2) {\n    char *tmp;\n    tmp = s1; s1 = s2; s2 = tmp;\n}\nvoid fun2(char **s1, char **s2) {\n    char *tmp;\n    tmp = *s1; *s1 = *s2; *s2 = tmp;\n}\nint main() {\n    char *str1 = \"Hi\", *str2 = \"Bye\";\n    fun1(str1, str2); printf(\"%s %s \", str1, str2);\n    fun2(&str1, &str2); printf(\"%s %s\", str1, str2);\n    return 0;\n}",
+   "o": [
+    "Hi Bye Bye Hi",
+    "Hi Bye Hi Bye",
+    "Bye Hi Hi Bye",
+    "Bye Hi Bye Hi"
+   ],
+   "a": 0,
+   "e": "| Function | Kya pass hua | Swap ka asar main pe |\n|---|---|---|\n| fun1(str1, str2) | pointers ki copy (call by value) | Nahi, sirf local copies swap hui |\n| fun2(&str1, &str2) | pointers ke address | Haan, asli str1 aur str2 swap |\n\n1. fun1 ke baad: \"Hi Bye\".\n2. fun2 ke baad: \"Bye Hi\".\nOutput: **Hi Bye Bye Hi**.",
+   "sub": "pds",
+   "yr": 2018,
+   "src": "GATE CSE 2018"
+  },
+  {
+   "id": "c18c",
+   "topic": "pds-c",
+   "sec": "Recursion tracing",
+   "paper": "GATE CSE 2018",
+   "marks": 1,
+   "q": "Consider the following C program. The output of this program is ______.",
+   "code": "#include <stdio.h>\nint counter = 0;\nint calc(int a, int b) {\n    int c;\n    counter++;\n    if (b == 3) return (a*a*a);\n    else {\n        c = calc(a, b/3);\n        return (c*c*c);\n    }\n}\nint main() {\n    calc(4, 81);\n    printf(\"%d\", counter);\n}",
+   "n": 4,
+   "e": "Har call pe counter ek badhta hai. b har baar 3 se divide hota hai:\n\n| Call | b | counter |\n|---|---|---|\n| 1 | 81 | 1 |\n| 2 | 27 | 2 |\n| 3 | 9 | 3 |\n| 4 | 3 (base case) | 4 |\n\nOutput: **4**. Return value (bahut bada number) print hi nahi hota, isliye uski chinta mat karo.",
+   "sub": "pds",
+   "yr": 2018,
+   "src": "GATE CSE 2018"
+  },
+  {
+   "id": "c18d",
+   "topic": "pds-c",
+   "sec": "Operators, loops, switch",
+   "paper": "GATE CSE 2018",
+   "marks": 2,
+   "q": "Consider the following C code. Assume that unsigned long int type length is 64 bits. The value returned when we call fun with the input 2^40 is",
+   "code": "unsigned long int fun(unsigned long int n) {\n    unsigned long int i, j = 0, sum = 0;\n    for (i = n; i > 1; i = i/2) j++;\n    for ( ; j > 1; j = j/2) sum++;\n    return (sum);\n}",
+   "o": [
+    "4",
+    "5",
+    "6",
+    "40"
+   ],
+   "a": 1,
+   "e": "1. Pehla loop: i = 2^40 se 1 tak har baar /2 → 40 baar chalta hai, toh j = 40 (log₂n).\n2. Dusra loop: j = 40 ko /2 karte jao jab tak j > 1:\n\n| j | sum |\n|---|---|\n| 40 | 1 |\n| 20 | 2 |\n| 10 | 3 |\n| 5 | 4 |\n| 2 | 5 |\n| 1 | loop band |\n\nAnswer: **5** (yani lagbhag log₂(log₂n)).",
+   "sub": "pds",
+   "yr": 2018,
+   "src": "GATE CSE 2018"
+  },
+  {
+   "id": "c19a",
+   "topic": "pds-c",
+   "sec": "Pointer arithmetic",
+   "paper": "GATE CSE 2019",
+   "marks": 2,
+   "q": "Consider the following C program. The output of the above C program is ______.",
+   "code": "#include <stdio.h>\nint main() {\n    int a[] = {2, 4, 6, 8, 10};\n    int i, sum = 0, *b = a + 4;\n    for (i = 0; i < 5; i++)\n        sum = sum + (*b - i) - *(b - i);\n    printf(\"%d\\n\", sum);\n    return 0;\n}",
+   "n": 10,
+   "e": "Dhyan do: (*b - i) matlab 10 - i, aur *(b - i) matlab a[4 - i].\n\n| i | *b − i | *(b − i) | add | sum |\n|---|---|---|---|---|\n| 0 | 10 | 10 | 0 | 0 |\n| 1 | 9 | 8 | 1 | 1 |\n| 2 | 8 | 6 | 2 | 3 |\n| 3 | 7 | 4 | 3 | 6 |\n| 4 | 6 | 2 | 4 | 10 |\n\nOutput: **10**.",
+   "sub": "pds",
+   "yr": 2019,
+   "src": "GATE CSE 2019"
+  },
+  {
+   "id": "c19b",
+   "topic": "pds-c",
+   "sec": "Arrays vs pointers",
+   "paper": "GATE CSE 2019",
+   "marks": 1,
+   "q": "Consider the following C program. The output of the above C program is ______.",
+   "code": "#include <stdio.h>\nint main() {\n    int arr[] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 5}, *ip = arr + 4;\n    printf(\"%d\\n\", ip[1]);\n    return 0;\n}",
+   "n": 6,
+   "e": "1. ip = arr + 4 → ip arr[4] pe point karta hai.\n2. ip[1] = *(ip + 1) = arr[5].\n3. arr[5] = 6.\nOutput: **6**.\nTIP: pointer pe bhi [ ] lagta hai: p[k] hamesha *(p + k) hota hai.",
+   "sub": "pds",
+   "yr": 2019,
+   "src": "GATE CSE 2019"
+  },
+  {
+   "id": "c17s2b",
+   "topic": "pds-c",
+   "sec": "Pointers and dereferencing",
+   "paper": "GATE CSE 2017 Set 2",
+   "marks": 2,
+   "q": "Consider the following function implemented in C. The output of invoking printxy(1, 1) is",
+   "code": "void printxy(int x, int y) {\n    int *ptr;\n    x = 0;\n    ptr = &x;\n    y = *ptr;\n    *ptr = 1;\n    printf(\"%d,%d\", x, y);\n}",
+   "o": [
+    "0,0",
+    "0,1",
+    "1,0",
+    "1,1"
+   ],
+   "a": 2,
+   "e": "| Statement | x | y |\n|---|---|---|\n| shuru | 1 | 1 |\n| x = 0 | 0 | 1 |\n| ptr = &x | 0 | 1 |\n| y = *ptr | 0 | 0 |\n| *ptr = 1 | 1 | 0 |\n\ny me value ki copy gayi thi, isliye baad me x badalne se y nahi badla.\nOutput: **1,0**.",
+   "sub": "pds",
+   "yr": 2017,
+   "src": "GATE CSE 2017 Set 2"
+  },
+  {
+   "id": "c17s2c",
+   "topic": "pds-c",
+   "sec": "Strings, malloc, macros",
+   "paper": "GATE CSE 2017 Set 2",
+   "marks": 2,
+   "q": "Consider the following C program. The output of the program is ______.",
+   "code": "#include <stdio.h>\n#include <string.h>\nint main() {\n    char *c = \"GATECSIT2017\";\n    char *p = c;\n    printf(\"%d\", (int)strlen(c + 2[p] - 6[p] - 1));\n    return 0;\n}",
+   "n": 2,
+   "e": "1. 2[p] = *(2 + p) = p[2] = 'T' (84). 6[p] = p[6] = 'I' (73).\n2. c + 84 − 73 − 1 = c + 10.\n\n| Index | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| Char | G | A | T | E | C | S | I | T | 2 | 0 | 1 | 7 |\n\n3. c + 10 se string \"17\" hai, strlen = **2**.",
+   "sub": "pds",
+   "yr": 2017,
+   "src": "GATE CSE 2017 Set 2"
+  },
+  {
+   "id": "c12",
+   "topic": "pds-c",
+   "sec": "Storage classes",
+   "paper": "GATE CSE 2012",
+   "marks": 2,
+   "q": "Consider the following C code segment. What output will be generated by the given code segment?",
+   "code": "int a, b, c = 0;\nvoid prtFun(void);\nmain() {\n    static int a = 1;   /* Line 1 */\n    prtFun();\n    a += 1;\n    prtFun();\n    printf(\"\\n %d %d\", a, b);\n}\nvoid prtFun(void) {\n    static int a = 2;   /* Line 2 */\n    int b = 1;\n    a += ++b;\n    printf(\"\\n %d %d\", a, b);\n}",
+   "o": [
+    "3 1 · 4 1 · 4 2",
+    "4 2 · 6 1 · 6 1",
+    "4 2 · 6 2 · 2 0",
+    "3 1 · 5 2 · 5 2"
+   ],
+   "a": 2,
+   "e": "Teen alag variables hain, naam same hone se confuse mat hona:\n\n| Variable | Kahan | Shuru | Kab tak zinda |\n|---|---|---|---|\n| a (Line 2) | prtFun ka static | 2 | poore program tak |\n| b | prtFun ka local | har call pe 1 | sirf us call tak |\n| a (Line 1) | main ka static | 1 | poore program tak |\n| b (global) | global | 0 | poore program tak |\n\n1. Pehli call: b = 2 (++b), a = 2 + 2 = 4 → \"4 2\".\n2. main ka a = 2 ho gaya (prtFun wala a alag hai).\n3. Dusri call: b fir 1 se → 2, a = 4 + 2 = 6 → \"6 2\".\n4. main print karta hai apna a = 2 aur global b = 0 → \"2 0\".",
+   "sub": "pds",
+   "yr": 2012,
+   "src": "GATE CSE 2012"
+  },
+  {
+   "id": "c15s1",
+   "topic": "pds-c",
+   "sec": "Arrays vs pointers",
+   "paper": "GATE CSE 2015 Set 1",
+   "marks": 2,
+   "q": "What is the output of the following C code? Assume that the address of x is 2000 (in decimal) and an integer requires four bytes of memory.",
+   "code": "int main() {\n    unsigned int x[4][3] = {{1,2,3},{4,5,6},{7,8,9},{10,11,12}};\n    printf(\"%u, %u, %u\", x+3, *(x+3), *(x+2)+3);\n}",
+   "o": [
+    "2036, 2036, 2036",
+    "2012, 4, 2204",
+    "2036, 10, 10",
+    "2012, 4, 6"
+   ],
+   "a": 0,
+   "e": "Ek row = 3 int = 12 bytes.\n\n| Expression | Type | Address |\n|---|---|---|\n| x + 3 | pointer to row | 2000 + 3×12 = 2036 |\n| *(x + 3) | row ka pehla element ka address | 2036 (same jagah) |\n| *(x + 2) + 3 | row 2 ke start se 3 int aage | 2000 + 24 + 12 = 2036 |\n\n1. *(x+3) value nahi deta, kyunki row khud ek array hai; wo address hi deta hai.\n2. *(x+2)+3 row 2 se nikal ke row 3 ke start pe pahunch jaata hai.\nAnswer: **2036, 2036, 2036**.",
+   "sub": "pds",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 1"
+  },
+  {
+   "id": "c07",
+   "topic": "pds-c",
+   "sec": "Storage classes",
+   "paper": "GATE CSE 2007",
+   "marks": 2,
+   "q": "Consider the following C function. What is the value of f(5)?",
+   "code": "int f(int n) {\n    static int r = 0;\n    if (n <= 0) return 1;\n    if (n > 3) {\n        r = n;\n        return f(n-2) + 2;\n    }\n    return f(n-1) + r;\n}",
+   "o": [
+    "5",
+    "7",
+    "9",
+    "18"
+   ],
+   "a": 3,
+   "e": "r static hai, saari calls ek hi r share karti hain.\n\n1. f(5): r = 5, return f(3) + 2.\n2. f(3): return f(2) + r.\n3. f(2): return f(1) + r.\n4. f(1): return f(0) + r.\n5. f(0) = 1.\n\n| Call | Return (r = 5) |\n|---|---|\n| f(0) | 1 |\n| f(1) | 1 + 5 = 6 |\n| f(2) | 6 + 5 = 11 |\n| f(3) | 11 + 5 = 16 |\n| f(5) | 16 + 2 = 18 |\n\nAnswer: **18**.",
+   "sub": "pds",
+   "yr": 2007,
+   "src": "GATE CSE 2007"
+  },
+  {
+   "id": "c17s1",
+   "topic": "pds-c",
+   "sec": "Strings, malloc, macros",
+   "paper": "GATE CSE 2017 Set 1",
+   "marks": 2,
+   "q": "Consider the following C program. The output of the program is ______.",
+   "code": "#include <stdio.h>\n#include <string.h>\nvoid printlength(char *s, char *t) {\n    unsigned int c = 0;\n    int len = ((strlen(s) - strlen(t)) > c) ? strlen(s) : strlen(t);\n    printf(\"%d\\n\", len);\n}\nvoid main() {\n    char *x = \"abc\";\n    char *y = \"defgh\";\n    printlength(x, y);\n}",
+   "n": 3,
+   "e": "1. strlen size_t (unsigned) return karta hai.\n2. 3 − 5 unsigned me −2 nahi banta; wrap ho ke bahut bada positive number ban jaata hai.\n3. Bada number > 0 → condition true → len = strlen(s) = 3.\nOutput: **3**.\nTIP: unsigned subtraction kabhi negative nahi hoti. GATE ka favourite trap.",
+   "sub": "pds",
+   "yr": 2017,
+   "src": "GATE CSE 2017 Set 1"
+  },
+  {
+   "id": "l04a",
+   "topic": "pds-lin",
+   "sec": "Stack, infix to postfix",
+   "paper": "GATE CSE 2004",
+   "marks": 1,
+   "q": "A single array A[1..MAXSIZE] is used to implement two stacks. The two stacks grow from opposite ends of the array. Variables top1 and top2 (top1 < top2) point to the location of the topmost element in each of the stacks. If the space is to be used efficiently, the condition for \"stack full\" is",
+   "o": [
+    "(top1 = MAXSIZE/2) and (top2 = MAXSIZE/2 + 1)",
+    "top1 + top2 = MAXSIZE",
+    "(top1 = MAXSIZE/2) or (top2 = MAXSIZE)",
+    "top1 = top2 − 1"
+   ],
+   "a": 3,
+   "e": "1. Stack 1 left se badhta hai, stack 2 right se.\n2. Space tabhi khatam jab dono tops bilkul bagal me aa jaayein, beech me ek bhi khaali cell na ho.\n3. Matlab top1 + 1 = top2, yani **top1 = top2 − 1**.\nOption A galat hai kyunki wo array ko aadha-aadha baant deta hai; ek stack khaali ho tab bhi dusra full maan liya jaayega.",
+   "sub": "pds",
+   "yr": 2004,
+   "src": "GATE CSE 2004"
+  },
+  {
+   "id": "l00",
+   "topic": "pds-lin",
+   "sec": "Array address calculation",
+   "paper": "GATE CSE 2000",
+   "marks": 1,
+   "q": "An n × n array v is defined as follows:\nv[i, j] = i − j for all i, j, 1 ≤ i ≤ n, 1 ≤ j ≤ n\nThe sum of the elements of the array v is",
+   "o": [
+    "0",
+    "n − 1",
+    "n² − 3n + 2",
+    "n²(n + 1)/2"
+   ],
+   "a": 0,
+   "e": "1. v[i, j] = i − j aur v[j, i] = j − i. Dono ka jod 0.\n2. Diagonal pe i = j, toh v[i, i] = 0.\n3. Har pair cancel ho jaata hai, total = **0**.\n\nExample n = 3:\n| | j=1 | j=2 | j=3 |\n|---|---|---|---|\n| i=1 | 0 | −1 | −2 |\n| i=2 | 1 | 0 | −1 |\n| i=3 | 2 | 1 | 0 |\nSum = 0.",
+   "sub": "pds",
+   "yr": 2000,
+   "src": "GATE CSE 2000"
+  },
+  {
+   "id": "l02",
+   "topic": "pds-lin",
+   "sec": "Stack, infix to postfix",
+   "paper": "GATE CSE 2002",
+   "marks": 1,
+   "q": "To evaluate an expression without any embedded function calls",
+   "o": [
+    "One stack is enough",
+    "Two stacks are needed",
+    "As many stacks as the height of the expression tree are needed",
+    "A Turing machine is needed in the general case"
+   ],
+   "a": 0,
+   "e": "1. Expression ko pehle postfix me badlo (operator stack), phir postfix evaluate karo (operand stack).\n2. Dono kaam ek ke baad ek hote hain, toh ek hi stack dobara use ho sakta hai.\n3. Function calls nahi hain, toh extra call stack ki zarurat nahi.\nAnswer: **One stack is enough**.",
+   "sub": "pds",
+   "yr": 2002,
+   "src": "GATE CSE 2002"
+  },
+  {
+   "id": "l97",
+   "topic": "pds-lin",
+   "sec": "Stack, infix to postfix",
+   "paper": "GATE CSE 1997",
+   "marks": 1,
+   "q": "Which of the following is essential for converting an infix expression to the postfix form efficiently?",
+   "o": [
+    "An operator stack",
+    "An operand stack",
+    "An operand stack and an operator stack",
+    "A parse tree"
+   ],
+   "a": 0,
+   "e": "1. Infix → postfix me operands seedhe output me jaate hain.\n2. Sirf operators ko precedence ke hisaab se rokna padta hai, wo stack me rakhe jaate hain.\n3. Operand stack sirf postfix ko evaluate karne me lagta hai, convert karne me nahi.\nAnswer: **An operator stack**.",
+   "sub": "pds",
+   "yr": 1997,
+   "src": "GATE CSE 1997"
+  },
+  {
+   "id": "l04b",
+   "topic": "pds-lin",
+   "sec": "Stack, infix to postfix",
+   "paper": "GATE CSE 2004",
+   "marks": 1,
+   "q": "The best data structure to check whether an arithmetic expression has balanced parentheses is a",
+   "o": [
+    "queue",
+    "stack",
+    "tree",
+    "list"
+   ],
+   "a": 1,
+   "e": "1. \"(\" milte hi push karo.\n2. \")\" milte hi pop karo; stack khaali ho toh unbalanced.\n3. End me stack khaali ho toh balanced.\nSabse aakhri khula bracket sabse pehle band hota hai (LIFO), isliye **stack**.",
+   "sub": "pds",
+   "yr": 2004,
+   "src": "GATE CSE 2004"
+  },
+  {
+   "id": "l16a",
+   "topic": "pds-lin",
+   "sec": "Queue, circular queue, deque",
+   "paper": "GATE CSE 2016 Set 1",
+   "marks": 1,
+   "q": "A queue is implemented using an array such that ENQUEUE and DEQUEUE operations are performed efficiently. Which one of the following statements is CORRECT (n refers to the number of items in the queue)?",
+   "o": [
+    "Both operations can be performed in O(1) time",
+    "At most one operation can be performed in O(1) time but the worst case time for the other operation will be Ω(n)",
+    "The worst case time complexity for both operations will be Ω(n)",
+    "Worst case time complexity for both operations will be Ω(log n)"
+   ],
+   "a": 0,
+   "e": "1. Circular array me front aur rear do index rakho.\n2. ENQUEUE: rear = (rear + 1) mod size, wahan likho → O(1).\n3. DEQUEUE: front = (front + 1) mod size → O(1).\nKuch shift nahi karna padta, isliye **dono O(1)**.",
+   "sub": "pds",
+   "yr": 2016,
+   "src": "GATE CSE 2016 Set 1"
+  },
+  {
+   "id": "l16b",
+   "topic": "pds-lin",
+   "sec": "Queue, circular queue, deque",
+   "paper": "GATE CSE 2016 Set 1",
+   "marks": 2,
+   "q": "Let Q denote a queue containing sixteen numbers and S be an empty stack. Head(Q) returns the element at the head of the queue Q without removing it from Q. Similarly Top(S) returns the element at the top of S without removing it from S. Consider the algorithm given below. The maximum possible number of iterations of the while loop in the algorithm is ______.",
+   "code": "while Q is not Empty do\n    if S is Empty OR Top(S) <= Head(Q) then\n        x := Dequeue(Q);\n        Push(S, x);\n    else\n        x := Pop(S);\n        Enqueue(Q, x);\n    end\nend",
+   "n": 256,
+   "e": "1. Ye algorithm stack me numbers ko sorted (neeche chhote, upar bade) rakhta hai.\n2. Sabse bura case: Q me numbers ghatte kram me hon (16, 15, ..., 1).\n3. Har naya chhota number aane pe pura stack wapas Q me bhejna padta hai.\n4. n numbers ke liye worst case iterations = n².\n\n| n | Worst iterations |\n|---|---|\n| 2 | 4 |\n| 3 | 9 |\n| 16 | 256 |\n\nAnswer: **256** (simulation se bhi yahi max aata hai).",
+   "sub": "pds",
+   "yr": 2016,
+   "src": "GATE CSE 2016 Set 1"
+  },
+  {
+   "id": "l15s3",
+   "topic": "pds-lin",
+   "sec": "Stack, infix to postfix",
+   "paper": "GATE CSE 2015 Set 3",
+   "marks": 1,
+   "q": "The result evaluating the postfix expression\n`10 5 + 60 6 / * 8 −`\nis",
+   "o": [
+    "284",
+    "213",
+    "142",
+    "71"
+   ],
+   "a": 2,
+   "e": "| Token | Kya hua | Stack (neeche → upar) |\n|---|---|---|\n| 10 | push | 10 |\n| 5 | push | 10 5 |\n| + | 10 + 5 | 15 |\n| 60 | push | 15 60 |\n| 6 | push | 15 60 6 |\n| / | 60 / 6 | 15 10 |\n| * | 15 × 10 | 150 |\n| 8 | push | 150 8 |\n| − | 150 − 8 | 142 |\n\nAnswer: **142**. Dhyan do: pop hone wala pehla element right operand hota hai.",
+   "sub": "pds",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 3"
+  },
+  {
+   "id": "l14s2",
+   "topic": "pds-lin",
+   "sec": "Stack, infix to postfix",
+   "paper": "GATE CSE 2014 Set 2",
+   "marks": 2,
+   "q": "Suppose a stack implementation supports an instruction REVERSE, which reverses the order of elements on the stack, in addition to the PUSH and POP instructions. Which one of the following statements is TRUE with respect to this modified stack?",
+   "o": [
+    "A queue cannot be implemented using this stack.",
+    "A queue can be implemented where ENQUEUE takes a single instruction and DEQUEUE takes a sequence of two instructions.",
+    "A queue can be implemented where ENQUEUE takes a sequence of three instructions and DEQUEUE takes a single instruction.",
+    "A queue can be implemented where both ENQUEUE and DEQUEUE take a single instruction each."
+   ],
+   "a": 2,
+   "e": "Stack ke top pe hamesha queue ka front rakho:\n1. ENQUEUE(x): REVERSE, PUSH(x), REVERSE → 3 instructions. Naya element neeche pahunch jaata hai.\n2. DEQUEUE: POP → 1 instruction, kyunki top pe sabse purana element hai.\n\n| Operation | Instructions |\n|---|---|\n| ENQUEUE | REVERSE, PUSH, REVERSE |\n| DEQUEUE | POP |\n\nAnswer: **ENQUEUE 3 instructions, DEQUEUE 1**.",
+   "sub": "pds",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 2"
+  },
+  {
+   "id": "l06",
+   "topic": "pds-lin",
+   "sec": "Queue, circular queue, deque",
+   "paper": "GATE CSE 2006",
+   "marks": 2,
+   "q": "An implementation of a queue Q, using two stacks S1 and S2, is given below. Let n insert and m (≤ n) delete operations be performed in an arbitrary order on an empty queue Q. Let x and y be the number of push and pop operations performed respectively in the process. Which one of the following is true for all m and n?",
+   "code": "void insert(Q, x) {\n    push(S1, x);\n}\nvoid delete(Q) {\n    if (stack-empty(S2)) then\n        if (stack-empty(S1)) then {\n            print(\"Q is empty\");\n            return;\n        }\n        else while (!(stack-empty(S1))) {\n            x = pop(S1);\n            push(S2, x);\n        }\n    x = pop(S2);\n}",
+   "o": [
+    "n + m ≤ x < 2n and 2m ≤ y ≤ n + m",
+    "n + m ≤ x < 2n and 2m ≤ y ≤ 2n",
+    "2m ≤ x < 2n and 2m ≤ y ≤ n + m",
+    "2m ≤ x < 2n and 2m ≤ y ≤ 2n"
+   ],
+   "a": 0,
+   "e": "Har element ke saath kya ho sakta hai:\n1. Insert: 1 push (S1 me).\n2. Agar wo delete hua: S1 → S2 shift (1 pop + 1 push), phir S2 se 1 pop.\n\n| | Kam se kam | Zyada se zyada |\n|---|---|---|\n| Push x | n + m (sirf delete hone wale m elements shift hue) | n + n (har element shift ho jaaye) |\n| Pop y | 2m (har delete = 1 shift pop + 1 final pop) | n + m (n shift pops tak + m final pops) |\n\nNote: strict bolein toh m = n hone pe x = 2n bhi ho sakta hai. Official answer A hi hai, aur options me wahi sabse sahi baithta hai.\nAnswer: **n + m ≤ x < 2n aur 2m ≤ y ≤ n + m**.",
+   "sub": "pds",
+   "yr": 2006,
+   "src": "GATE CSE 2006"
+  },
+  {
+   "id": "l12",
+   "topic": "pds-lin",
+   "sec": "Queue, circular queue, deque",
+   "paper": "GATE CSE 2012",
+   "marks": 2,
+   "q": "Suppose a circular queue of capacity (n − 1) elements is implemented with an array of n elements. Assume that the insertion and deletion operations are carried out using REAR and FRONT as array index variables, respectively. Initially, REAR = FRONT = 0. The conditions to detect queue full and queue empty are",
+   "o": [
+    "Full: (REAR+1) mod n == FRONT, empty: REAR == FRONT",
+    "Full: (REAR+1) mod n == FRONT, empty: (FRONT+1) mod n == REAR",
+    "Full: REAR == FRONT, empty: (REAR+1) mod n == FRONT",
+    "Full: (FRONT+1) mod n == REAR, empty: REAR == FRONT"
+   ],
+   "a": 0,
+   "e": "1. Capacity n − 1 hai, yani array ka ek cell jaan-boojh ke khaali rakha jaata hai.\n2. Shuru me REAR = FRONT = 0, aur queue khaali hai → **empty: REAR == FRONT**.\n3. Agar REAR aage badh ke FRONT ke theek peeche aa jaaye toh n − 1 elements bhar gaye → **full: (REAR + 1) mod n == FRONT**.\nEk cell khaali rakhne se full aur empty ki condition alag ho jaati hai.",
+   "sub": "pds",
+   "yr": 2012,
+   "src": "GATE CSE 2012"
+  },
+  {
+   "id": "l21s1",
+   "topic": "pds-lin",
+   "sec": "Queue, circular queue, deque",
+   "paper": "GATE CSE 2021 Set 1",
+   "marks": 2,
+   "q": "Consider the following sequence of operations on an empty stack.\n`push(54); push(52); pop(); push(55); push(62); s = pop();`\nConsider the following sequence of operations on an empty queue.\n`enqueue(21); enqueue(24); dequeue(); enqueue(28); enqueue(32); q = dequeue();`\nThe value of s + q is ______.",
+   "n": 86,
+   "e": "| Stack operation | Stack | | Queue operation | Queue |\n|---|---|---|---|---|\n| push 54 | 54 | | enqueue 21 | 21 |\n| push 52 | 54 52 | | enqueue 24 | 21 24 |\n| pop | 54 | | dequeue | 24 |\n| push 55 | 54 55 | | enqueue 28 | 24 28 |\n| push 62 | 54 55 62 | | enqueue 32 | 24 28 32 |\n| s = pop | s = 62 | | q = dequeue | q = 24 |\n\ns + q = 62 + 24 = **86**.",
+   "sub": "pds",
+   "yr": 2021,
+   "src": "GATE CSE 2021 Set 1"
+  },
+  {
+   "id": "l18",
+   "topic": "pds-lin",
+   "sec": "Linked lists (singly, doubly, circular)",
+   "paper": "GATE CSE 2018",
+   "marks": 1,
+   "q": "A queue is implemented using a non-circular singly linked list. The queue has a head pointer and a tail pointer. Let n denote the number of nodes in the queue. Let enqueue be implemented by inserting a new node at the head, and dequeue be implemented by deletion of a node from the tail. Which one of the following is the time complexity of the most time-efficient implementation of enqueue and dequeue, respectively, for this data structure?",
+   "o": [
+    "Θ(1), Θ(1)",
+    "Θ(1), Θ(n)",
+    "Θ(n), Θ(1)",
+    "Θ(n), Θ(n)"
+   ],
+   "a": 1,
+   "e": "1. Enqueue head pe: naya node banao, new->next = head, head = new → Θ(1).\n2. Dequeue tail se: tail ko hatane ke liye tail se pehle wala node chahiye.\n3. Singly list me peeche nahi ja sakte, toh head se chal ke n − 1 nodes paar karne padenge → Θ(n).\nAnswer: **Θ(1), Θ(n)**.\nTIP: singly list me delete hamesha head pe sasta hota hai, tail pe nahi.",
+   "sub": "pds",
+   "yr": 2018,
+   "src": "GATE CSE 2018"
+  },
+  {
+   "id": "l10",
+   "topic": "pds-lin",
+   "sec": "Linked lists (singly, doubly, circular)",
+   "paper": "GATE CSE 2010",
+   "marks": 2,
+   "q": "The following C function takes a simply-linked list as input argument. It modifies the list by moving the last element to the front of the list and returns the modified list. Some part of the code is left blank. Choose the correct alternative to replace the blank line.",
+   "code": "typedef struct node {\n    int value;\n    struct node *next;\n} Node;\n\nNode *move_to_front(Node *head) {\n    Node *p, *q;\n    if ((head == NULL) || (head->next == NULL)) return head;\n    q = NULL; p = head;\n    while (p->next != NULL) {\n        q = p;\n        p = p->next;\n    }\n    _______________________________\n    return head;\n}",
+   "o": [
+    "q = NULL; p->next = head; head = p;",
+    "q->next = NULL; head = p; p->next = head;",
+    "head = p; p->next = q; q->next = NULL;",
+    "q->next = NULL; p->next = head; head = p;"
+   ],
+   "a": 3,
+   "e": "Loop ke baad: p = last node, q = second last node.\n1. q->next = NULL; → second last ab naya last ban gaya.\n2. p->next = head; → last node purane head ke aage jud gaya.\n3. head = p; → head update.\n\nBaaki options me dikkat:\n1. A: q = NULL sirf local variable badalta hai, list me cycle ban jaata hai.\n2. B: head = p pehle kar diya, phir p->next = head khud pe point karega.\n3. C: p->next = q galat link hai, beech ki list kho jaati hai.\nAnswer: **q->next = NULL; p->next = head; head = p;**",
+   "sub": "pds",
+   "yr": 2010,
+   "src": "GATE CSE 2010"
+  },
+  {
+   "id": "l08",
+   "topic": "pds-lin",
+   "sec": "Linked lists (singly, doubly, circular)",
+   "paper": "GATE CSE 2008",
+   "marks": 2,
+   "q": "The following C function takes a single-linked list of integers as a parameter and rearranges the elements of the list. The function is called with the list containing the integers 1, 2, 3, 4, 5, 6, 7 in the given order. What will be the contents of the list after the function completes execution?",
+   "code": "struct node {\n    int value;\n    struct node *next;\n};\nvoid rearrange(struct node *list) {\n    struct node *p, *q;\n    int temp;\n    if (!list || !list->next) return;\n    p = list; q = list->next;\n    while (q) {\n        temp = p->value;\n        p->value = q->value;\n        q->value = temp;\n        p = q->next;\n        q = p ? p->next : 0;\n    }\n}",
+   "o": [
+    "1, 2, 3, 4, 5, 6, 7",
+    "2, 1, 4, 3, 6, 5, 7",
+    "1, 3, 2, 5, 4, 7, 6",
+    "2, 3, 4, 5, 6, 7, 1"
+   ],
+   "a": 1,
+   "e": "Function pairs me values swap karta hai: (1,2), (3,4), (5,6). 7 ka partner nahi, wo wahin rehta hai.\n\n| Iteration | p, q | List |\n|---|---|---|\n| 1 | 1, 2 | 2 1 3 4 5 6 7 |\n| 2 | 3, 4 | 2 1 4 3 5 6 7 |\n| 3 | 5, 6 | 2 1 4 3 6 5 7 |\n| 4 | p = 7, q = NULL | loop band |\n\nAnswer: **2, 1, 4, 3, 6, 5, 7**.",
+   "sub": "pds",
+   "yr": 2008,
+   "src": "GATE CSE 2008"
+  },
+  {
+   "id": "l04c",
+   "topic": "pds-lin",
+   "sec": "Stack, infix to postfix",
+   "paper": "GATE CSE 2004",
+   "marks": 2,
+   "q": "Assume that the operators +, −, × are left associative and ^ is right associative.\nThe order of precedence (from highest to lowest) is ^, ×, +, −.\nThe postfix expression corresponding to the infix expression a + b × c − d ^ e ^ f is",
+   "o": [
+    "abc×+def^^−",
+    "abc×+de^f^−",
+    "ab+c×d−e^f^",
+    "−+a×bc^^def"
+   ],
+   "a": 0,
+   "e": "Is question me precedence normal se alag hai: + ki precedence − se zyada hai.\n1. ^ sabse upar aur right associative: d ^ e ^ f = d ^ (e ^ f) → def^^.\n2. × agla: b × c → bc×.\n3. + agla: a + (b × c) → abc×+.\n4. − sabse neeche: (a + b×c) − (d^e^f).\n\n| Hissa | Postfix |\n|---|---|\n| d ^ (e ^ f) | def^^ |\n| a + (b × c) | abc×+ |\n| poora | abc×+def^^− |\n\nAnswer: **abc×+def^^−**. Option B me ^ ko left associative maan liya, wo galat hai.",
+   "sub": "pds",
+   "yr": 2004,
+   "src": "GATE CSE 2004"
+  },
+  {
+   "id": "g14s1",
+   "topic": "dm-logic",
+   "sec": "Propositional logic, tautology",
+   "paper": "GATE CSE 2014 Set 1",
+   "marks": 2,
+   "q": "Which one of the following propositional logic formulas is TRUE when exactly two of p, q, and r are TRUE?",
+   "o": [
+    "((p ↔ q) ∧ r) ∨ (p ∧ q ∧ ∼r)",
+    "(∼(p ↔ q) ∧ r) ∨ (p ∧ q ∧ ∼r)",
+    "((p → q) ∧ r) ∨ (p ∧ q ∧ ∼r)",
+    "(∼(p ↔ q) ∧ r) ∧ (p ∧ q ∧ ∼r)"
+   ],
+   "a": 1,
+   "e": "\"Exactly two true\" ke teen case hain:\n\n| p | q | r | Chahiye |\n|---|---|---|---|\n| T | T | F | T |\n| T | F | T | T |\n| F | T | T | T |\n| baaki sab | | | F |\n\n1. ∼(p ↔ q) ∧ r: p aur q me se theek ek true, aur r true → case 2 aur 3.\n2. p ∧ q ∧ ∼r → case 1.\n3. Dono ka OR → teeno case, aur kuch nahi.\nOption A me p = q = r = T pe bhi true aata hai, isliye galat.\nAnswer: **(∼(p ↔ q) ∧ r) ∨ (p ∧ q ∧ ∼r)**.",
+   "sub": "dm",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 1"
+  },
+  {
+   "id": "g14s3",
+   "topic": "dm-logic",
+   "sec": "First-order logic, quantifiers",
+   "paper": "GATE CSE 2014 Set 3",
+   "marks": 2,
+   "q": "The CORRECT formula for the sentence, \"not all rainy days are cold\" is",
+   "o": [
+    "∀d (Rainy(d) ∧ ∼Cold(d))",
+    "∀d (∼Rainy(d) → Cold(d))",
+    "∃d (∼Rainy(d) → Cold(d))",
+    "∃d (Rainy(d) ∧ ∼Cold(d))"
+   ],
+   "a": 3,
+   "e": "1. \"All rainy days are cold\" = ∀d (Rainy(d) → Cold(d)).\n2. \"Not all\" = ∼∀d (Rainy(d) → Cold(d)).\n3. ∼∀ = ∃∼ → ∃d ∼(Rainy(d) → Cold(d)).\n4. ∼(A → B) = A ∧ ∼B → ∃d (Rainy(d) ∧ ∼Cold(d)).\nMatlab: koi ek rainy din hai jo cold nahi hai.\nAnswer: **∃d (Rainy(d) ∧ ∼Cold(d))**.",
+   "sub": "dm",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 3"
+  },
+  {
+   "id": "g13",
+   "topic": "dm-logic",
+   "sec": "First-order logic, quantifiers",
+   "paper": "GATE CSE 2013",
+   "marks": 1,
+   "q": "What is the logical translation of the following statement?\n\"None of my friends are perfect.\"",
+   "o": [
+    "∃x (F(x) ∧ ¬P(x))",
+    "∃x (¬F(x) ∧ P(x))",
+    "∃x (¬F(x) ∧ ¬P(x))",
+    "¬∃x (F(x) ∧ P(x))"
+   ],
+   "a": 3,
+   "e": "1. \"None\" = aisa koi nahi hai jo...\n2. Aisa koi x nahi jo friend bhi ho aur perfect bhi: ¬∃x (F(x) ∧ P(x)).\n3. Equivalent form: ∀x (F(x) → ¬P(x)).\nOption A sirf kehta hai \"koi ek friend perfect nahi hai\", jo kamzor baat hai.\nAnswer: **¬∃x (F(x) ∧ P(x))**.",
+   "sub": "dm",
+   "yr": 2013,
+   "src": "GATE CSE 2013"
+  },
+  {
+   "id": "g14s2",
+   "topic": "dm-logic",
+   "sec": "Propositional logic, tautology",
+   "paper": "GATE CSE 2014 Set 2",
+   "marks": 2,
+   "q": "Which one of the following Boolean expressions is NOT a tautology?",
+   "o": [
+    "((a → b) ∧ (b → c)) → (a → c)",
+    "(a ↔ c) → (∼b → (a ∧ c))",
+    "(a ∧ b ∧ c) → (c ∨ a)",
+    "a → (b → a)"
+   ],
+   "a": 1,
+   "e": "Tautology ko galat sabit karne ke liye ek counter-example kaafi hai.\n\nOption B me a = F, b = F, c = F lo:\n| Hissa | Value |\n|---|---|\n| a ↔ c | T |\n| ∼b | T |\n| a ∧ c | F |\n| ∼b → (a ∧ c) | F |\n| poora | T → F = F |\n\nBaaki teen hamesha true hain:\n1. A: transitivity (hypothetical syllogism).\n2. C: a ∧ b ∧ c true ho toh c bhi true.\n3. D: a true ho toh b → a hamesha true.\nAnswer: **(a ↔ c) → (∼b → (a ∧ c))**.",
+   "sub": "dm",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 2"
+  },
+  {
+   "id": "g17s1a",
+   "topic": "dm-logic",
+   "sec": "First-order logic, quantifiers",
+   "paper": "GATE CSE 2017 Set 1",
+   "marks": 1,
+   "q": "Consider the first-order logic sentence F: ∀x (∃y R(x, y)). Assuming non-empty logical domains, which of the sentences below are implied by F?\nI. ∃y (∃x R(x, y))\nII. ∃y (∀x R(x, y))\nIII. ∀y (∃x R(x, y))\nIV. ¬∃x (∀y ¬R(x, y))",
+   "o": [
+    "IV only",
+    "I and IV only",
+    "II only",
+    "II and III only"
+   ],
+   "a": 1,
+   "e": "F ka matlab: har x ka koi na koi y hai jisse wo related hai.\n\n| Sentence | Matlab | F se nikalta hai? |\n|---|---|---|\n| I | kahin koi pair related hai | Haan, domain non-empty hai |\n| II | ek hi y sab x se related | Nahi, har x ka y alag ho sakta hai |\n| III | har y ka koi x | Nahi, kuch y bach sakte hain |\n| IV | aisa koi x nahi jo kisi se related na ho | Haan, ye F hi hai (¬∃¬ = ∀) |\n\nAnswer: **I and IV only**.",
+   "sub": "dm",
+   "yr": 2017,
+   "src": "GATE CSE 2017 Set 1"
+  },
+  {
+   "id": "g07",
+   "topic": "dm-logic",
+   "sec": "First-order logic, quantifiers",
+   "paper": "GATE CSE 2007",
+   "marks": 2,
+   "q": "Let Graph(x) be a predicate which denotes that x is a graph. Let Connected(x) be a predicate which denotes that x is connected. Which of the following first order logic sentences DOES NOT represent the statement: \"Not every graph is connected\"?",
+   "o": [
+    "¬∀x (Graph(x) ⇒ Connected(x))",
+    "∃x (Graph(x) ∧ ¬Connected(x))",
+    "¬∀x (¬Graph(x) ∨ Connected(x))",
+    "∀x (Graph(x) ⇒ ¬Connected(x))"
+   ],
+   "a": 3,
+   "e": "\"Not every graph is connected\" = koi ek graph aisa hai jo connected nahi.\n\n| Option | Kya kehta hai | Sahi translation? |\n|---|---|---|\n| A | har graph connected hai, ye galat hai | Haan |\n| B | ek graph hai jo connected nahi | Haan |\n| C | A hi hai, kyunki (G ⇒ C) = (¬G ∨ C) | Haan |\n| D | koi bhi graph connected nahi | Nahi, ye bahut zyada keh raha hai |\n\nAnswer: **∀x (Graph(x) ⇒ ¬Connected(x))**.",
+   "sub": "dm",
+   "yr": 2007,
+   "src": "GATE CSE 2007"
+  },
+  {
+   "id": "g06",
+   "topic": "dm-logic",
+   "sec": "First-order logic, quantifiers",
+   "paper": "GATE CSE 2006",
+   "marks": 2,
+   "q": "Consider the following first order logic formula in which R is a binary relation symbol:\n∀x ∀y (R(x, y) ⇒ R(y, x))\nThe formula is",
+   "o": [
+    "Satisfiable and valid",
+    "Satisfiable and so is its negation",
+    "Unsatisfiable but its negation is valid",
+    "Satisfiable but its negation is unsatisfiable"
+   ],
+   "a": 1,
+   "e": "Formula kehta hai: R symmetric hai.\n1. Satisfiable: R = \"equal to\" lo, ye symmetric hai, formula true.\n2. Valid nahi: R = \"less than\" lo, 1 < 2 hai par 2 < 1 nahi, formula false.\n3. Jab formula kisi model me false hai, uska negation us model me true hai, toh negation bhi satisfiable hai.\n\n| | Formula | Negation |\n|---|---|---|\n| R = \"=\" | T | F |\n| R = \"<\" | F | T |\n\nAnswer: **Satisfiable and so is its negation**.",
+   "sub": "dm",
+   "yr": 2006,
+   "src": "GATE CSE 2006"
+  },
+  {
+   "id": "g08",
+   "topic": "dm-logic",
+   "sec": "Logical equivalences",
+   "paper": "GATE CSE 2008",
+   "marks": 2,
+   "q": "Consider the following propositional statements:\nP1: ((A ∧ B) → C) ≡ ((A → C) ∧ (B → C))\nP2: ((A ∨ B) → C) ≡ ((A → C) ∧ (B → C))\nWhich one of the following is true?",
+   "o": [
+    "P1 is a tautology, but not P2",
+    "P2 is a tautology, but not P1",
+    "P1 and P2 are both tautologies",
+    "Both P1 and P2 are not tautologies"
+   ],
+   "a": 1,
+   "e": "1. (A ∨ B) → C = ∼(A ∨ B) ∨ C = (∼A ∧ ∼B) ∨ C = (∼A ∨ C) ∧ (∼B ∨ C) = (A → C) ∧ (B → C). Toh P2 tautology.\n2. (A ∧ B) → C = ∼A ∨ ∼B ∨ C = (A → C) ∨ (B → C). Isme ∨ hai, ∧ nahi.\n\nP1 ka counter-example:\n| A | B | C | (A ∧ B) → C | (A → C) ∧ (B → C) |\n|---|---|---|---|---|\n| T | F | F | T | F |\n\nAnswer: **P2 is a tautology, but not P1**.",
+   "sub": "dm",
+   "yr": 2008,
+   "src": "GATE CSE 2008"
+  },
+  {
+   "id": "g15s1",
+   "topic": "dm-logic",
+   "sec": "Logical equivalences",
+   "paper": "GATE CSE 2015 Set 1",
+   "marks": 1,
+   "q": "Which one of the following is NOT equivalent to p ↔ q?",
+   "o": [
+    "(¬p ∨ q) ∧ (p ∨ ¬q)",
+    "(¬p ∨ q) ∧ (q → p)",
+    "(¬p ∧ q) ∨ (p ∧ ¬q)",
+    "(¬p ∧ ¬q) ∨ (p ∧ q)"
+   ],
+   "a": 2,
+   "e": "p ↔ q tab true jab p aur q same hon.\n\n| Option | Matlab | p ↔ q? |\n|---|---|---|\n| A | (p → q) ∧ (q → p) | Haan |\n| B | (p → q) ∧ (q → p) | Haan |\n| C | p aur q alag hon (XOR) | Nahi, ye ulta hai |\n| D | dono F ya dono T | Haan |\n\nAnswer: **(¬p ∧ q) ∨ (p ∧ ¬q)**, jo p ⊕ q hai.",
+   "sub": "dm",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 1"
+  },
+  {
+   "id": "g21s2",
+   "topic": "dm-logic",
+   "sec": "Propositional logic, tautology",
+   "paper": "GATE CSE 2021 Set 2",
+   "marks": 1,
+   "q": "Choose the correct choice(s) regarding the following propositional logic assertion S:\nS: ((P ∧ Q) → R) → ((P ∧ Q) → (Q → R))",
+   "o": [
+    "S is neither a tautology nor a contradiction",
+    "S is a tautology",
+    "S is a contradiction",
+    "The antecedent of S is logically equivalent to the consequent of S"
+   ],
+   "a": [
+    1,
+    3
+   ],
+   "e": "1. Consequent: (P ∧ Q) → (Q → R) = ∼P ∨ ∼Q ∨ ∼Q ∨ R = ∼P ∨ ∼Q ∨ R.\n2. Antecedent: (P ∧ Q) → R = ∼P ∨ ∼Q ∨ R.\n3. Dono same hain, toh option D sahi.\n4. X → X hamesha true hota hai, toh S tautology, option B sahi.\n5. Tautology contradiction nahi ho sakti, isliye A aur C galat.\n\n| Option | Sahi? |\n|---|---|\n| A | Nahi |\n| B | Haan |\n| C | Nahi |\n| D | Haan |\n\nMSQ hai, dono sahi option chunne the: **B aur D**.",
+   "sub": "dm",
+   "yr": 2021,
+   "src": "GATE CSE 2021 Set 2"
+  },
+  {
+   "id": "g17s1b",
+   "topic": "dm-logic",
+   "sec": "Logical equivalences",
+   "paper": "GATE CSE 2017 Set 1",
+   "marks": 1,
+   "q": "The statement (¬p) ⇒ (¬q) is logically equivalent to which of the statements below?\nI. p ⇒ q\nII. q ⇒ p\nIII. (¬q) ∨ p\nIV. (¬p) ∨ q",
+   "o": [
+    "I only",
+    "I and IV only",
+    "II only",
+    "II and III only"
+   ],
+   "a": 3,
+   "e": "1. (¬p) ⇒ (¬q) = ¬(¬p) ∨ ¬q = p ∨ ¬q.\n2. III: (¬q) ∨ p = wahi. Sahi.\n3. II: q ⇒ p = ¬q ∨ p = wahi. Sahi (ye contrapositive hai).\n4. I aur IV dono p ⇒ q hain, jo converse hai, equivalent nahi.\n\n| Statement | Form | Equivalent? |\n|---|---|---|\n| I | ¬p ∨ q | Nahi |\n| II | ¬q ∨ p | Haan |\n| III | ¬q ∨ p | Haan |\n| IV | ¬p ∨ q | Nahi |\n\nAnswer: **II and III only**.",
+   "sub": "dm",
+   "yr": 2017,
+   "src": "GATE CSE 2017 Set 1"
+  },
+  {
+   "id": "g04",
+   "topic": "dm-logic",
+   "sec": "First-order logic, quantifiers",
+   "paper": "GATE CSE 2004",
+   "marks": 1,
+   "q": "Identify the correct translation into logical notation of the following assertion: \"Some boys in the class are taller than all the girls\". Note: taller(x, y) is true if x is taller than y.",
+   "o": [
+    "∃x (boy(x) → ∀y (girl(y) ∧ taller(x, y)))",
+    "∃x (boy(x) ∧ ∀y (girl(y) ∧ taller(x, y)))",
+    "∃x (boy(x) → ∀y (girl(y) → taller(x, y)))",
+    "∃x (boy(x) ∧ ∀y (girl(y) → taller(x, y)))"
+   ],
+   "a": 3,
+   "e": "Rule yaad rakho:\n1. ∃ ke saath ∧ lagta hai: \"koi x hai jo boy hai AUR ...\".\n2. ∀ ke saath → lagta hai: \"har y ke liye, AGAR wo girl hai TOH ...\".\n\n| Option | Dikkat |\n|---|---|\n| A | ∃ ke saath →, koi bhi non-boy x ise true bana dega |\n| B | ∀y (girl(y) ∧ ...) kehta hai sab log girls hain |\n| C | A wali hi galti |\n| D | Sahi |\n\nAnswer: **∃x (boy(x) ∧ ∀y (girl(y) → taller(x, y)))**.",
+   "sub": "dm",
+   "yr": 2004,
+   "src": "GATE CSE 2004"
+  }
+ ]
+}
