@@ -223,6 +223,17 @@ a.hero{color:inherit;flex-wrap:wrap;transition:transform .25s var(--e),box-shado
 .clink{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;padding:8px 10px 8px 12px;border-radius:12px;background:var(--accs)}.clink span{flex:1;font-size:13px}
 .hist{display:inline-flex;gap:4px;flex-wrap:wrap}.hist i{font-style:normal;font-size:11px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--soft);color:var(--mute)}.hist i.c{color:var(--good);background:var(--goods)}.hist i.w{color:var(--weak);background:var(--weaks)}
 #formulas,.note h2[id]{scroll-margin-top:90px}
+/* GATE-style virtual calculator */
+.calc{position:fixed;z-index:60;width:356px;max-width:calc(100vw - 16px);background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px -20px #0b0f1980;user-select:none;outline:none}
+.calc .ch{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);cursor:move;touch-action:none}
+.calc .ch b{flex:1;font-size:13px}.calc .ch button{border:0;background:var(--soft);border-radius:8px;min-width:30px;height:28px;font-weight:700}
+.calc .cd{margin:10px;padding:8px 10px;border-radius:10px;background:#10131b;color:#e6e8ee;font:500 14px/1.4 ui-monospace,Menlo,Consolas,monospace;min-height:62px;text-align:right;word-break:break-all}
+.calc .cd .ce{color:#9aa3b5;min-height:20px}.calc .cd .cr{font-size:22px;font-weight:700;color:#fff}.calc .cd .cr.err{color:#ff8fb1;font-size:15px}
+.calc .cm{display:flex;gap:6px;align-items:center;padding:0 10px 8px;font-size:12px;color:var(--mute)}.calc .cm label{display:flex;gap:4px;align-items:center}.calc .cm span{margin-left:auto}
+.calc .cg{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;padding:0 10px 10px}
+.calc .cg button{height:34px;border:1px solid var(--line);background:var(--card);border-radius:8px;font-size:12.5px;font-weight:600;padding:0;color:var(--ink)}
+.calc .cg button:active{transform:scale(.96)}.calc .cg .n{background:var(--soft);font-size:14px}.calc .cg .o{background:var(--accs);color:var(--tagy);font-size:14px}.calc .cg .eq{background:#F5B700;color:#10131b;border-color:#F5B700}.calc .cg .cl{color:var(--weak)}
+
 .soon{border:1px dashed var(--line);border-left:3px solid #F5B700;border-radius:12px;padding:12px 14px;margin:0 0 14px;background:var(--accs);font-size:14px}.soon b{display:block;color:var(--tagy);font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
 .hl{animation:hlf 2.6s ease}@keyframes hlf{0%,40%{background:#F5B70055;box-shadow:0 0 0 6px #F5B70055;border-radius:8px}100%{background:transparent;box-shadow:none}}
 .atts{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
@@ -393,6 +404,65 @@ async function pane(id){const el=$('pane');if(!el)return;const c=C.t[id];el.styl
  if(tab==='demo'){el.innerHTML='<div class="mute sm">Demo load ho raha hai…</div>';try{await dLoad(id)}catch(e){if(tab==='demo'&&cur==='t-'+id)el.innerHTML='<div class="empty">Demo load nahi hua. Ek baar internet ke saath ye tab kholo, phir offline bhi chalega.</div>';return}if(tab!=='demo'||cur!=='t-'+id)return;BVD.open(el,id)}
  const b=document.querySelector('#tabs button.on'),ink=$('ink');if(b&&ink){ink.style.left=b.offsetLeft+'px';ink.style.width=b.offsetWidth+'px'}}
 
+
+/* ---------- GATE-style virtual calculator (own parser, no eval) ---------- */
+const CB=[['mod','mod','f'],['sinh','sinh(','f'],['cosh','cosh(','f'],['tanh','tanh(','f'],['Exp','*10^(','f'],['(','(','f'],
+['sin','sin(','f'],['cos','cos(','f'],['tan','tan(','f'],['π','π','f'],['e','e','f'],[')',')','f'],
+['sin⁻¹','asin(','f'],['cos⁻¹','acos(','f'],['tan⁻¹','atan(','f'],['n!','!','f'],['|x|','abs(','f'],['1/x','^(-1)','f'],
+['x²','^2','f'],['x³','^3','f'],['xʸ','^','f'],['√','sqrt(','f'],['∛','cbrt(','f'],['ʸ√x','@root','f'],
+['ln','ln(','f'],['log','log(','f'],['logᵧx','@logb','f'],['eˣ','e^(','f'],['10ˣ','10^(','f'],['±','@neg','f'],
+['7','7','n'],['8','8','n'],['9','9','n'],['÷','/','o'],['←','@bs','cl'],['C','@clr','cl'],
+['4','4','n'],['5','5','n'],['6','6','n'],['×','*','o'],['%','/100','o'],['MC','@mc','f'],
+['1','1','n'],['2','2','n'],['3','3','n'],['−','-','o'],['MR','@mr','f'],['M+','@mp','f'],
+['0','0','n'],['.','.','n'],['=','@eq','eq'],['+','+','o'],['Ans','@ans','f'],['M−','@mm','f']];
+const K={ex:'',res:'',err:0,deg:1,mem:0,ans:0,x:null,y:null};
+function cEval(src,deg){const t=[];let i=0;src=src.replace(/\s+/g,'');
+ while(i<src.length){const c=src[i];let m;
+  if(m=src.slice(i).match(/^\d*\.?\d+(?:e[+-]?\d+)?|^\d+\./i)){t.push({n:parseFloat(m[0])});i+=m[0].length;continue}
+  if(m=src.slice(i).match(/^(asin|acos|atan|sinh|cosh|tanh|sin|cos|tan|sqrt|cbrt|abs|logb|log|ln|root|mod)/)){t.push({f:m[1]});i+=m[1].length;continue}
+  if(c==='π'){t.push({n:Math.PI});i++;continue}if(c==='e'){t.push({n:Math.E});i++;continue}
+  if('+-*/^()!,'.includes(c)){t.push({o:c});i++;continue}throw 'Galat input'}
+ let p=0;const pk=()=>t[p],eat=o=>{if(pk()&&pk().o===o){p++;return 1}return 0};
+ const rad=x=>deg?x*Math.PI/180:x,ang=x=>deg?x*180/Math.PI:x;
+ const fac=n=>{if(n<0||!Number.isInteger(n))throw 'n! sirf 0,1,2.. pe';if(n>170)return Infinity;let r=1;for(let k=2;k<=n;k++)r*=k;return r};
+ const F={sin:x=>Math.sin(rad(x)),cos:x=>Math.cos(rad(x)),tan:x=>Math.tan(rad(x)),asin:x=>ang(Math.asin(x)),acos:x=>ang(Math.acos(x)),atan:x=>ang(Math.atan(x)),
+  sinh:Math.sinh,cosh:Math.cosh,tanh:Math.tanh,sqrt:Math.sqrt,cbrt:Math.cbrt,abs:Math.abs,ln:Math.log,log:Math.log10};
+ const starts=()=>{const k=pk();return k&&(k.n!==undefined||k.f&&k.f!=='mod'||k.o==='(')};
+ function expr(){let v=term();for(;;){if(eat('+'))v+=term();else if(eat('-'))v-=term();else return v}}
+ function term(){let v=unary();for(;;){if(eat('*'))v*=unary();else if(eat('/'))v/=unary();else if(pk()&&pk().f==='mod'){p++;const b=unary();v=v-b*Math.floor(v/b)}else if(starts())v*=unary();else return v}}
+ function unary(){if(eat('-'))return -unary();if(eat('+'))return unary();return pow()}
+ function pow(){const b=post();if(eat('^'))return Math.pow(b,unary());return b}
+ function post(){let v=prim();while(eat('!'))v=fac(v);return v}
+ function args(){if(!eat('('))throw 'Bracket chahiye';const a=[expr()];while(eat(','))a.push(expr());eat(')');return a}
+ function prim(){const k=pk();if(!k)throw 'Adhoora';
+  if(k.n!==undefined){p++;return k.n}
+  if(k.f){p++;const a=args();if(k.f==='logb')return Math.log(a[1])/Math.log(a[0]);if(k.f==='root')return a[0]<0&&a[1]%2===1?-Math.pow(-a[0],1/a[1]):Math.pow(a[0],1/a[1]);return F[k.f](a[0])}
+  if(eat('(')){const v=expr();eat(')');return v}throw 'Galat input'}
+ const v=expr();if(p<t.length)throw 'Galat input';return v}
+const cFmt=v=>{if(!isFinite(v))return isNaN(v)?'Error':'∞';if(Math.abs(v)<1e-12)return '0';const a=Math.abs(v);return (a>=1e12||a<1e-6)?v.toExponential(8).replace(/\.?0+e/,'e'):String(+v.toPrecision(12))};
+function cDisp(){const el=$('calc');if(!el)return;el.querySelector('.ce').textContent=K.ex.replace(/\*/g,'×').replace(/\//g,'÷').replace(/asin/g,'sin⁻¹').replace(/acos/g,'cos⁻¹').replace(/atan/g,'tan⁻¹')||' ';
+ const r=el.querySelector('.cr');r.textContent=K.res||'0';r.classList.toggle('err',!!K.err);el.querySelector('.cmem').textContent=K.mem?'M = '+cFmt(K.mem):''}
+function cKey(v){K.err=0;if(K.done&&!/^@/.test(v)&&!'+-*/^!%'.includes(v[0])&&v!=='/100'&&v!=='mod'){K.ex=''}if(K.done&&('+-*/^!'.includes(v[0])||v==='/100'||v==='mod')&&K.ex)K.ex='Ans';K.done=0;
+ const cur=()=>{try{return cEval(K.ex.replace(/Ans/g,'('+K.ans+')'),K.deg)}catch(e){return NaN}};
+ if(v==='@clr'){K.ex='';K.res=''}else if(v==='@bs'){K.ex=K.ex.replace(/(asin\(|acos\(|atan\(|sinh\(|cosh\(|tanh\(|sin\(|cos\(|tan\(|sqrt\(|cbrt\(|abs\(|ln\(|log\(|logb\(|root\(|mod|Ans|\^\(-1\)|.)$/,'')}
+ else if(v==='@eq'){let x=K.ex;const o=(x.match(/\(/g)||[]).length-(x.match(/\)/g)||[]).length;x+=')'.repeat(Math.max(0,o));
+  try{const r=cEval(x.replace(/Ans/g,'('+K.ans+')'),K.deg);if(isNaN(r))throw 'Math error';K.ans=r;K.res=cFmt(r);K.done=1}catch(e){K.res=typeof e==='string'?e:'Error';K.err=1}}
+ else if(v==='@neg'){K.ex=K.ex?'-('+K.ex+')':'-'}else if(v==='@ans')K.ex+='Ans';
+ else if(v==='@root'){K.ex='root('+(K.ex||'0')+',';K.res='ab x likho, phir ) ya ='}else if(v==='@logb'){K.ex='logb('+(K.ex||'')+',';K.res='base likh diya, ab x likho'}
+ else if(v==='@mc')K.mem=0;else if(v==='@mr')K.ex+='('+K.mem+')';else if(v==='@mp'||v==='@mm'){const r=K.res&&!K.err&&K.done!==0?K.ans:cur();if(!isNaN(r))K.mem+=v==='@mp'?r:-r}
+ else K.ex+=v;cDisp()}
+function calcOpen(){let el=$('calc');if(el){el.remove();return}
+ el=document.createElement('div');el.id='calc';el.className='calc';el.tabIndex=0;
+ el.innerHTML=`<div class="ch"><b>Calculator</b><button data-cdeg title="Degree / Radian">${K.deg?'Deg':'Rad'}</button><button data-cx aria-label="Band karo">✕</button></div><div class="cd"><div class="ce"></div><div class="cr">0</div></div><div class="cm"><span class="cmem"></span></div><div class="cg">${CB.map(([l,v,c])=>`<button class="${c}" data-ck="${esc(v)}">${l}</button>`).join('')}</div>`;
+ document.body.appendChild(el);const w=Math.min(356,innerWidth-16);el.style.left=(K.x??Math.max(8,innerWidth-w-24))+'px';el.style.top=(K.y??Math.max(8,innerHeight-560))+'px';
+ el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();if('cx' in b.dataset){el.remove();return}if('cdeg' in b.dataset){K.deg=1-K.deg;b.textContent=K.deg?'Deg':'Rad';return}cKey(b.dataset.ck)});
+ el.addEventListener('keydown',e=>{const k=e.key,m={'Enter':'@eq','=':'@eq','Backspace':'@bs','Escape':'@clr','x':'*','X':'*'};if(/^[0-9.+\-*/()^!]$/.test(k)||m[k]){e.preventDefault();cKey(m[k]||k)}});
+ const hd=el.querySelector('.ch');hd.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const r=el.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;hd.setPointerCapture(e.pointerId);
+  const mv=ev=>{K.x=Math.min(innerWidth-60,Math.max(0,ev.clientX-dx));K.y=Math.min(innerHeight-40,Math.max(0,ev.clientY-dy));el.style.left=K.x+'px';el.style.top=K.y+'px'};
+  const up=()=>{hd.removeEventListener('pointermove',mv);hd.removeEventListener('pointerup',up)};hd.addEventListener('pointermove',mv);hd.addEventListener('pointerup',up)});
+ cDisp();el.focus()}
+const calcClose=()=>{const el=$('calc');if(el)el.remove()};
+
 let secRetry=null;
 function jumpSec(id,sx){secRetry=null;const el=$('sec-'+sx),ch=$('sub-'+sx),nm=TOP[id]?.subs.find(x=>slug(x)===sx)||(el?el.textContent:sx.replace(/-/g,' '));
  if(ch){ch.classList.add('hl');setTimeout(()=>ch.classList.remove('hl'),2600)}
@@ -460,7 +530,7 @@ const kTxt=q=>qType(q)==='nat'?String(q.n)+(q.tol?' (±'+q.tol+')':''):Array.isA
 const dur=s=>s>=3600?Math.floor(s/3600)+' h '+Math.round(s%3600/60)+' min':Math.max(1,Math.round(s/60))+' min';
 const fsExit=()=>{try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}};
 function xRules(id,T,A){return `<div class="crumb"><a href="#tests">Tests</a><span>/</span><span>${esc(T.title)}</span></div><h1>${esc(T.title)}</h1><p class="mute" style="margin:6px 0 18px">${T.questions.length} sawaal · ${T.minutes} minute · ${T.questions.reduce((x,q)=>x+(q.marks||1),0)} marks${A.length?' · ye Attempt '+(A.length+1)+' hoga':''}</p>
-  <div class="card"><b>Niyam (GATE jaisa)</b><ul style="margin:8px 0 0;padding-left:18px"><li>MCQ galat hone pe 1 mark wale me −1/3, 2 mark wale me −2/3.</li><li>MSQ aur NAT me negative marking nahi.</li><li>Test shuru hote hi full screen ho jaayega, side panel band rahega. Pause karoge toh timer rukega aur full screen se bahar aa jaoge; Resume se wahin se chalega.</li><li>Timer khatam hote hi test apne aap submit ho jaayega. Beech me band karoge toh wahin se resume hoga.</li>${A.length?'<li>Pichhle attempts ka poora record safe rahega, kuch nahi udega.</li>':''}<li>Virtual calculator ki aadat ke liye phone ka basic calculator hi use karo.</li></ul>
+  <div class="card"><b>Niyam (GATE jaisa)</b><ul style="margin:8px 0 0;padding-left:18px"><li>MCQ galat hone pe 1 mark wale me −1/3, 2 mark wale me −2/3.</li><li>MSQ aur NAT me negative marking nahi.</li><li>Test shuru hote hi full screen ho jaayega, side panel band rahega. Pause karoge toh timer rukega aur full screen se bahar aa jaoge; Resume se wahin se chalega.</li><li>Timer khatam hote hi test apne aap submit ho jaayega. Beech me band karoge toh wahin se resume hoga.</li>${A.length?'<li>Pichhle attempts ka poora record safe rahega, kuch nahi udega.</li>':''}<li>Header me Calculator button hai (GATE jaisa virtual calculator). Use kholne se timer nahi rukta.</li></ul>
   <div class="row" style="margin-top:14px"><button class="btn a" data-xstart="${id}">${A.length?'Attempt '+(A.length+1)+' shuru karo':'Test shuru karo'}</button>${A.length?`<button class="btn g" data-xback="${id}">Pichhla result dekho</button>`:''}</div></div>`}
 function xResult(id,T,A){const ai=Math.min(xv[id]??A.length-1,A.length-1),at=A[ai],ans=at.ans||{},res=xScore(T,ans);
  const st=T.questions.map((q,k)=>qSt(q,ans[k])),cnt={all:st.length,c:0,w:0,u:0};st.forEach(x=>cnt[x]++);
@@ -494,7 +564,7 @@ function pRun(id){const T=C.tests?.[id];if(!T)return '<div class="empty">Ye test
  const pal=T.questions.map((_,k)=>{const v=R.ans[k],an=!isUn(v);return `<button data-xgo="${k}" style="width:34px;height:34px;border-radius:8px;border:1px solid ${k===xi?'var(--ink)':'var(--line)'};background:${R.mk[k]?'var(--mk)':an?'var(--goods)':'var(--card)'};font-size:12px;font-weight:600">${k+1}</button>`}).join('');
  let body='';if(t==='nat')body=`<input class="form" id="xNat" inputmode="decimal" placeholder="Answer" value="${esc(a??'')}" style="width:220px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px">`;
  else body=q.o.map((o,k)=>`<button class="opt ${t==='msq'?(a||[]).includes(k)?'s':'':a===k?'s':''}" data-xo="${k}"><b>${'ABCD'[k]}</b>${esc(o)}</button>`).join('');
- return `<div class="row xh" style="justify-content:space-between;position:sticky;top:0;background:var(--card);padding:8px 0;z-index:5;gap:8px"><b style="flex:1;min-width:120px">${esc(T.title)}${A.length?' · Attempt '+(A.length+1):''}</b><span class="tag" id="xTimer" style="font-size:14px;background:var(--accs);color:var(--tagy)">--:--</span><button class="btn g s2" data-xpz title="Timer rokta hai aur full screen se bahar aata hai">Pause</button><button class="btn" data-xsub="${id}">Submit</button></div>
+ return `<div class="row xh" style="justify-content:space-between;position:sticky;top:0;background:var(--card);padding:8px 0;z-index:5;gap:8px"><b style="flex:1;min-width:120px">${esc(T.title)}${A.length?' · Attempt '+(A.length+1):''}</b><span class="tag" id="xTimer" style="font-size:14px;background:var(--accs);color:var(--tagy)">--:--</span><button class="btn g s2" data-xcalc title="Virtual calculator (timer chalta rahega)">Calculator</button><button class="btn g s2" data-xpz title="Timer rokta hai aur full screen se bahar aata hai">Pause</button><button class="btn" data-xsub="${id}">Submit</button></div>
  <div class="row sm mute" style="margin:10px 0 6px">Q ${xi+1}/${T.questions.length} · ${q.marks||1} mark · ${t.toUpperCase()}${t==='mcq'?' · negative '+((q.marks||1)===2?'−2/3':'−1/3'):' · no negative'}</div>
  <div class="xw"><div class="xq"><div class="qq">${qBody(q)}</div>${body}
  <div class="row" style="margin-top:14px"><button class="btn g" data-xnav="-1">Prev</button><button class="btn g" data-xmk>${R.mk[xi]?'Unmark':'Review ke liye mark'}</button><button class="btn g" data-xclr>Clear</button><button class="btn" data-xnav="1">Save & Next</button></div></div>
@@ -564,7 +634,7 @@ function route(){const hh=location.hash.slice(1)||'overview',[h,hs]=hh.split('/'
  $('view').innerHTML=`<div class="page">${html}</div>`;$('mtitle').textContent=title;side(cur,curSub);
  if(cur.startsWith('t-'))pane(cur.slice(2));if(cur.startsWith('x-')&&S.run?.[cur.slice(2)])xTick(cur.slice(2));if(cur==='library')pLibrary();
  document.body.classList.remove('dr');scrollTo({top:0});animate();
- const run=cur.startsWith('x-')&&!!S.run?.[cur.slice(2)]&&!S.run[cur.slice(2)].pz;document.body.classList.toggle('xfs',run);if(!run)fsExit();
+ const run=cur.startsWith('x-')&&!!S.run?.[cur.slice(2)]&&!S.run[cur.slice(2)].pz;document.body.classList.toggle('xfs',run);if(!run){fsExit();calcClose()}
  const bk=getBack();if(bk&&bk.h===cur){setBack(null);requestAnimationFrame(()=>scrollTo({top:bk.y||0}))}else if(bk&&!cur.startsWith('t-'))setBack(null);
  if(pendSec&&cur.startsWith('t-')){const sx=slug(pendSec),tid=cur.slice(2);pendSec=null;try{if(location.search)history.replaceState(null,'',location.pathname+location.hash)}catch(e){}setTimeout(()=>jumpSec(tid,sx),90)}else pendSec=null;
  if(hs==='f'&&cur.startsWith('t-'))setTimeout(()=>{const f=$('formulas');if(f)f.scrollIntoView({block:'start'})},80);
@@ -585,6 +655,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  if(d.xatt!==undefined){xv[cur.slice(2)]=+d.xatt;refreshKeep();return}
  if(d.xf){xf.r=d.xf;refreshKeep();const r=$('xrev');if(r&&r.getBoundingClientRect().top<0)r.scrollIntoView();return}
  if(d.xft!==undefined){xf={r:'all',t:d.xft};refreshKeep();if(d.xft){const r=$('xrev');if(r)r.scrollIntoView()}return}
+ if('xcalc' in d){calcOpen();return}
  if('xpz' in d){const id=cur.slice(2),R=S.run?.[id];if(!R)return;xSave();R.pz=Date.now();clearInterval(xt);save();fsExit();route();toast('Test pause ho gaya, timer ruka hai');return}
  if(d.xresume){const R=S.run?.[d.xresume];if(!R)return;if(R.pz){R.pms=(R.pms||0)+Date.now()-R.pz;delete R.pz}save();try{document.documentElement.requestFullscreen?.().catch(()=>{})}catch(x){}route();return}
  if(d.azf){azf=d.azf;refreshKeep();return}
