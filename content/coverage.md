@@ -35,6 +35,19 @@ PYQ count = questions jinke paas `src` hai ("GATE YYYY" ya "GATE PYQ").
 - Gap fill (13 Dec run): ga-verbal 13, ga-quant 17, ga-reason 15 → ab har content wale topic ka Demo tab hai
 - Rule (Gaurav, 13 Dec 2026): har naye topic ke saath demos bhi, jo bhi concept visualize ho sakta hai.
 
+## PYQs section (content/pyqs.json, app ka PYQs page)
+| Topic | Entries | Kab | Note |
+|---|---|---|---|
+| pds-c | 17 | 2026-12-13 | full list ke liye aur add karne hain (practicepaper ka C list ~60) |
+| pds-lin | 16 | 2026-12-13 | aur add karne hain |
+| dm-logic | 12 | 2026-12-13 | aur add karne hain |
+| pds-tree | 50 | 2026-12-14 | 19 topic-file PYQs + 31 naye (1996-2026). Repeated 2005/2014 heap-insert sawaal sirf 2014 Set 2 ke roop me. 2026 ke 2 sawaalon ka maths image se retype. ~30 aur purane (2003-2015) examside Trees chapter me baaki |
+| dm-sets | 61 | 2026-12-14 | 26 + 35 naye. Dono "GATE PYQ" ab dated (2021 Set 2, 2015 Set 3). s05d GATE IT 2005 hai (label wahi). s00b (2000) official key S = {∅} pe fail hota hai, solution me likha hai |
+| ga-spatial | 17 | 2026-12-14 | kuch common-GA items CE/EC/ME/DA/CH papers se (paper ka naam likha) |
+| ga-verbal | 24 | 2026-12-14 | CS 2021-2026 |
+| ga-quant | 23 | 2026-12-14 | CS 2019-2026; probability/counting/geometry "Percentages, ratios" sec me (SY me alag sec nahi). 2025 Set 1 trapezium sirf ga-spatial me |
+| ga-reason | 18 | 2026-12-14 | CS 2019-2026 |
+
 ## Build tools
 - tools/build_day_pdf.py <config.json> — ek topic ki ek din ki PDF (examples: tools/days/*.json; revisit din pe body_from/q_from se sirf naya hissa)
 - tools/shot.js <html> <png> — cheat sheet PNG (width 1080, scale 1.5)
@@ -42,3 +55,4 @@ PYQ count = questions jinke paas `src` hai ("GATE YYYY" ya "GATE PYQ").
 ## Run log
 - 2026-12-12 6 PM run (target 13 Dec, Day 2): Day 2 content pehle se tha. GA gap fill kiya: ga-verbal +9 PYQs, ga-quant +9, ga-reason +8 (sab GATE 2024-26, text official QP / GATE Overflow / examside se cross-check, answers khud verify). Agle run me: Day 3 (14 Dec: pds-tree, dm-sets, GA) + st01 (15 Dec).
 - 2026-12-13 6 PM run (target 14 Dec, Day 3): pds-tree, dm-sets, ga-spatial (notes + PYQs + demos + PDFs, 2 cheat sheets), st01 test + solutions, GA demos gap fill (45). PDF order lines ab app ke blocks se match: A Concept, B PYQs, C Maths, D GA. build.py: Day 3 se demo groups source ki pehli line (/* groups: [...] */) se. Agle run: Day 4 (15 Dec: pds-graph, dm-sets revisit, ga-verbal) — st01 isi din hai.
+- 2026-12-14 4 AM run (Day 3 = aaj): Day 3 ka notes/demos/PDF content 13 Dec raat ko hi push ho chuka tha. Is run me PYQs section gap fill: pds-tree 50, dm-sets 61, ga-spatial 17, ga-verbal 24, ga-quant 23, ga-reason 18 (193 naye, total 238), pyq version 2. Text examside.com se (gateoverflow.in yahan se 403), har answer simulation/brute force/arithmetic se verify. Agle run: Day 4 (15 Dec: pds-graph, dm-sets revisit, GAP(3) = ga-verbal) + pds-c/pds-lin/dm-logic ka PYQs section extend.

@@ -1,6 +1,6 @@
 {
- "v": 1,
- "source": "Official GATE CSE papers (IIT). Topic list cross-checked with practicepaper.in topic-wise PYQs. Every C answer verified by compiling with gcc; logic answers verified by truth tables.",
+ "v": 2,
+ "source": "Official GATE papers (IIT). Topic list cross-checked with practicepaper.in topic-wise PYQs; question text from official papers / examside.com / GATE Overflow. C answers compiled with gcc; logic by truth tables; trees/heaps/relations/functions verified by simulation or brute force in Python. GA: CS papers, plus a few common-GA spatial items from other papers (paper named).",
  "qs": [
   {
    "id": "c11a",
@@ -826,6 +826,3566 @@
    "sub": "dm",
    "yr": 2004,
    "src": "GATE CSE 2004"
+  },
+  {
+   "id": "t26s2b",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "BST insert, delete, search",
+   "paper": "GATE CSE 2026 Set 2",
+   "yr": 2026,
+   "src": "GATE CSE 2026 Set 2",
+   "marks": 2,
+   "q": "Consider a binary search tree (BST) with n leaf nodes (n > 0). Given any node V, the key present in the node is denoted as Val(V). All the keys present in the given BST are distinct. The keys belong to the set of real numbers.\nFor a node V, let Suc(V) denote the node that is its inorder successor. If a node V does not have an inorder successor, then Suc(V) is NULL. As there are no duplicates, if Suc(V) is not NULL, then Val(V) < Val(Suc(V)).\nCorresponding to every leaf node Lᵢ that has a non-NULL Suc(Lᵢ), a new key kᵢ with the following property is to be inserted into the BST.\nVal(Lᵢ) < kᵢ < Val(Suc(Lᵢ))\nLet K represent the list of all such new keys to be inserted into the BST.\nWhich of the following statements is/are true?",
+   "o": [
+    "K cannot have any duplicates",
+    "K will have at least one element",
+    "After inserting all keys from K, the height of the BST can increase at most by one",
+    "Number of nodes in the BST will double after inserting all keys from K"
+   ],
+   "a": [
+    0,
+    2
+   ],
+   "e": "1. Inorder successor ka matlab: sorted order me agla key. Isliye Val(Lᵢ) aur Val(Suc(Lᵢ)) ke beech BST ki koi key nahi hai, aur alag-alag leaves ke intervals (Val(Lᵢ), Val(Suc(Lᵢ))) aapas me overlap nahi karte.\n2. Leaf ka right subtree khaali hai, isliye uska successor ek ancestor hota hai. kᵢ ko insert karte waqt har ancestor pe wahi direction milti hai jo Lᵢ ke liye mili thi, aur Lᵢ pe pahunch ke kᵢ > Val(Lᵢ) → kᵢ banega **Lᵢ ka right child**.\n3. Ab har option check karo:\n\n| Option | Reasoning | Result |\n|---|---|---|\n| A | intervals disjoint hain, to do kᵢ barabar ho hi nahi sakte | TRUE |\n| B | sirf ek node wala BST: woh leaf hi maximum hai, Suc = NULL → K khaali | FALSE |\n| C | har kᵢ kisi purani leaf ka child banta hai → nayi depth ≤ purani height + 1 | TRUE |\n| D | K ke elements ≤ leaves ki sankhya, jo total nodes se kam hoti hai (jab internal nodes hon); ek node wale tree me K khaali | FALSE |\n\n**Answer: A and C**"
+  },
+  {
+   "id": "t26s1a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary heap, build-heap",
+   "paper": "GATE CSE 2026 Set 1",
+   "yr": 2026,
+   "src": "GATE CSE 2026 Set 1",
+   "marks": 1,
+   "q": "Let n be an odd number greater than 100. Consider a binary minheap with n elements stored in an array P whose index starts from 1. Which of the following indices of P do/does NOT correspond to any leaf node of the minheap?",
+   "o": [
+    "(n + 1)/2",
+    "(n − 1)/2",
+    "(n − 3)/2",
+    "n"
+   ],
+   "a": [
+    1,
+    2
+   ],
+   "e": "DEF: In a 1-indexed array heap, node i has children 2i and 2i + 1; node i is a leaf when 2i > n.\n1. Leaf condition: 2i > n → i ≥ ⌊n/2⌋ + 1.\n2. n odd hai, to ⌊n/2⌋ = (n − 1)/2. Leaves = index (n + 1)/2 se n tak; internal nodes = 1 se (n − 1)/2 tak.\n3. Example n = 101 lekar check karo:\n\n| Option | Index (n = 101) | Left child 2i | Leaf? |\n|---|---|---|---|\n| (n + 1)/2 | 51 | 102 > 101 | haan |\n| (n − 1)/2 | 50 | 100 ≤ 101 | nahi |\n| (n − 3)/2 | 49 | 98 ≤ 101 | nahi |\n| n | 101 | 202 > 101 | haan |\n\n**Answer: (n − 1)/2 and (n − 3)/2**"
+  },
+  {
+   "id": "t26s1b",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Tree properties (nodes, height)",
+   "paper": "GATE CSE 2026 Set 1",
+   "yr": 2026,
+   "src": "GATE CSE 2026 Set 1",
+   "marks": 1,
+   "q": "The height of a binary tree is the number of edges in the longest path from the root to a leaf in the tree. The maximum possible height of a full binary tree with 23 nodes is ____ . (answer in integer)",
+   "n": 11,
+   "e": "DEF: A full binary tree is a binary tree in which every node has either 0 or 2 children.\n1. Full binary tree me n = 2i + 1 (i = internal nodes). 23 = 2i + 1 → i = 11 internal nodes, 12 leaves.\n2. Height maximum tab hogi jab saare internal nodes ek hi chain me hon: har internal node ka ek child leaf, doosra child agla internal node.\n3. Tab har level pe ek internal node → 11 internal levels, aur sabse neeche wale internal node ke dono bachche leaf (level 11).\n4. Chhota check: n = 5 → i = 2 → height 2 (root, uska ek internal child, uske do leaves). Formula height = (n − 1)/2 sahi baithta hai.\n\n**Answer: 11**"
+  },
+  {
+   "id": "t26s1c",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "BST insert, delete, search",
+   "paper": "GATE CSE 2026 Set 1",
+   "yr": 2026,
+   "src": "GATE CSE 2026 Set 1",
+   "marks": 2,
+   "q": "Let P be the set of all integers from 1 to 15. Consider any order of insertion of the elements of P into a binary search tree that creates a complete binary tree. Which one of the following elements can NEVER be the third element that is inserted?",
+   "o": [
+    "4",
+    "2",
+    "10",
+    "5"
+   ],
+   "a": 3,
+   "e": "1. 15 = 2⁴ − 1, isliye complete binary tree yahan perfect tree hai (height 3), aur BST me iska shape fix hai: root 8; level 1: 4, 12; level 2: 2, 6, 10, 14; level 3: 1, 3, 5, ..., 15.\n2. BST me koi node tabhi apni jagah aata hai jab uska parent pehle insert ho chuka ho. To pehla insert = 8.\n3. Doosra insert 4 ya 12 hi ho sakta hai. Teesra wahi ho sakta hai jiska parent pehle do me hai:\n\n| Pehle do insert | Teesra kya ho sakta hai |\n|---|---|\n| 8, 4 | 12, 2, 6 |\n| 8, 12 | 4, 10, 14 |\n\n4. Options: 4 ✓ (8, 12, 4), 2 ✓ (8, 4, 2), 10 ✓ (8, 12, 10). 5 level 3 ka leaf hai, uske liye 8, 4, 6 pehle chahiye → kam se kam 4th position.\n\n**Answer: 5**"
+  },
+  {
+   "id": "t26s1d",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary tree traversals",
+   "paper": "GATE CSE 2026 Set 1",
+   "yr": 2026,
+   "src": "GATE CSE 2026 Set 1",
+   "marks": 2,
+   "q": "The following sequence corresponds to the preorder traversal of a binary search tree T:\n50, 25, 13, 40, 30, 47, 75, 60, 70, 80, 77\nThe position of the element 60 in the postorder traversal of T is ____ . (answer in integer)\nNote: The position begins with 1.",
+   "n": 7,
+   "e": "1. Preorder ka pehla = root 50. 50 se chhote {25, 13, 40, 30, 47} left subtree, bade {75, 60, 70, 80, 77} right subtree.\n2. Left: root 25 → left 13, right 40 (40 ke bachche 30, 47).\n3. Right: root 75 → left 60 (60 ka right child 70), right 80 (80 ka left child 77).\n4. Postorder (Left, Right, Root) banao:\n\n| Part | Postorder |\n|---|---|\n| Left subtree of 50 | 13, 30, 47, 40, 25 |\n| Right subtree of 50 | 70, 60, 77, 80, 75 |\n| Root | 50 |\n\n5. Poora: 13, 30, 47, 40, 25, 70, 60, 77, 80, 75, 50 → 60 seventh position pe.\n\n**Answer: 7**"
+  },
+  {
+   "id": "t25s2a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Tree properties (nodes, height)",
+   "paper": "GATE CSE 2025 Set 2",
+   "yr": 2025,
+   "src": "GATE CSE 2025 Set 2",
+   "marks": 1,
+   "q": "Consider a binary tree T in which every node has either zero or two children. Let n > 0 be the number of nodes in T.\nWhich ONE of the following is the number of nodes in T that have exactly two children?",
+   "o": [
+    "(n − 2)/2",
+    "(n − 1)/2",
+    "n/2",
+    "(n + 1)/2"
+   ],
+   "a": 1,
+   "e": "1. n₀ = leaves, n₂ = do bachche wale nodes. Is tree me n₁ = 0, to n = n₀ + n₂.\n2. Har binary tree me n₀ = n₂ + 1 (edges count karke: n − 1 = 2n₂).\n3. n = (n₂ + 1) + n₂ = 2n₂ + 1 → n₂ = (n − 1)/2.\n4. Chhote trees se check:\n\n| n | n₂ | (n − 1)/2 |\n|---|---|---|\n| 1 | 0 | 0 |\n| 3 | 1 | 1 |\n| 7 | 3 | 3 |\n\n**Answer: (n − 1)/2**"
+  },
+  {
+   "id": "t25s2b",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "BST insert, delete, search",
+   "paper": "GATE CSE 2025 Set 2",
+   "yr": 2025,
+   "src": "GATE CSE 2025 Set 2",
+   "marks": 1,
+   "q": "Suppose the values 10, −4, 15, 30, 20, 5, 60, 19 are inserted in that order into an initially empty binary search tree. Let T be the resulting binary search tree. The number of edges in the path from the node containing 19 to the root node of T is ________ (Answer in integer)",
+   "n": 4,
+   "e": "1. Har value ko root se compare karke neeche le jao:\n\n| Insert | Path | Jagah |\n|---|---|---|\n| 10 | – | root |\n| −4 | 10 → left | 10 ka left |\n| 15 | 10 → right | 10 ka right |\n| 30 | 10 → 15 → right | 15 ka right |\n| 20 | 10 → 15 → 30 → left | 30 ka left |\n| 5 | 10 → −4 → right | −4 ka right |\n| 60 | 10 → 15 → 30 → right | 30 ka right |\n| 19 | 10 → 15 → 30 → 20 → left | 20 ka left |\n\n2. Path 19 → 20 → 30 → 15 → 10 me 4 edges hain.\n\n**Answer: 4**"
+  },
+  {
+   "id": "t25s2c",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary heap, build-heap",
+   "paper": "GATE CSE 2025 Set 2",
+   "yr": 2025,
+   "src": "GATE CSE 2025 Set 2",
+   "marks": 2,
+   "q": "A meld operation on two instances of a data structure combines them into one single instance of the same data structure. Consider the following data structures:\nP: Unsorted doubly linked list with pointers to the head node and tail node of the list.\nQ: Min-heap implemented using an array.\nR: Binary Search Tree.\nWhich ONE of the following options gives the worst-case time complexities for meld operation on instances of size n of these data structures?",
+   "o": [
+    "P: Θ(1), Q: Θ(n), R: Θ(n)",
+    "P: Θ(1), Q: Θ(n log n), R: Θ(n)",
+    "P: Θ(n), Q: Θ(n log n), R: Θ(n²)",
+    "P: Θ(1), Q: Θ(n), R: Θ(n log n)"
+   ],
+   "a": 0,
+   "e": "1. P (unsorted DLL): pehli list ke tail ko doosri ke head se jodo, tail pointer update karo → Θ(1).\n2. Q (array min-heap): dono arrays ko ek 2n size array me copy karo aur bottom-up build-heap chalao → Θ(n). (n baar insert karna Θ(n log n) hota, woh best nahi.)\n3. R (BST): dono ka inorder nikaalo (do sorted lists, Θ(n)), merge karo (Θ(n)), sorted list se balanced BST banao (Θ(n)) → Θ(n). Output ke 2n nodes to banane hi padenge, isliye Θ(n) se kam nahi.\n\n| Structure | Meld method | Time |\n|---|---|---|\n| P | tail-head link | Θ(1) |\n| Q | concat + build-heap | Θ(n) |\n| R | inorder + merge + build | Θ(n) |\n\n**Answer: P: Θ(1), Q: Θ(n), R: Θ(n)**"
+  },
+  {
+   "id": "t25s1a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "BST insert, delete, search",
+   "paper": "GATE CSE 2025 Set 1",
+   "yr": 2025,
+   "src": "GATE CSE 2025 Set 1",
+   "marks": 1,
+   "q": "Which of the following statement(s) is/are TRUE for any binary search tree (BST) having n distinct integers?",
+   "o": [
+    "The maximum length of a path from the root node to any other node is (n − 1).",
+    "An inorder traversal will always produce a sorted sequence of elements.",
+    "Finding an element takes O(log₂ n) time in the worst case.",
+    "Every BST is also a Min-Heap."
+   ],
+   "a": [
+    0,
+    1
+   ],
+   "e": "1. Har statement ko ek-ek karke check karo:\n\n| Option | Reasoning | Result |\n|---|---|---|\n| A | n nodes me koi path n − 1 edges se lamba nahi; skewed BST me exactly n − 1 | TRUE |\n| B | BST property (left < root < right) se inorder hamesha sorted | TRUE |\n| C | skewed BST me search O(n) leta hai, O(log₂ n) nahi | FALSE |\n| D | BST me left child root se chhota hota hai; min-heap me root sabse chhota chahiye | FALSE |\n\n**Answer: A and B**"
+  },
+  {
+   "id": "t25s1b",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary heap, build-heap",
+   "paper": "GATE CSE 2025 Set 1",
+   "yr": 2025,
+   "src": "GATE CSE 2025 Set 1",
+   "marks": 1,
+   "q": "The height of any rooted tree is defined as the maximum number of edges in the path from the root node to any leaf node.\nSuppose a Min-Heap T stores 32 keys. The height of T is ________ (Answer in integer)",
+   "n": 5,
+   "e": "DEF: A binary heap is a complete binary tree, so a heap with n keys has height ⌊log₂ n⌋.\n1. Height h tak maximum nodes = 2^(h+1) − 1.\n\n| h | Max nodes |\n|---|---|\n| 3 | 15 |\n| 4 | 31 |\n| 5 | 63 |\n\n2. 32 > 31, isliye height 4 kaafi nahi. 32 wali key level 5 pe aati hai (level 5 pe sirf ek node).\n3. Formula se: ⌊log₂ 32⌋ = 5.\n\n**Answer: 5**"
+  },
+  {
+   "id": "t24s2a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "BST insert, delete, search",
+   "paper": "GATE CSE 2024 Set 2",
+   "yr": 2024,
+   "src": "GATE CSE 2024 Set 2",
+   "marks": 2,
+   "q": "You are given a set V of distinct integers. A binary search tree T is created by inserting all elements of V one by one, starting with an empty tree. The tree T follows the convention that, at each node, all values stored in the left subtree of the node are smaller than the value stored at the node. You are not aware of the sequence in which these values were inserted into T, and you do not have access to T.\nWhich one of the following statements is TRUE?",
+   "o": [
+    "Inorder traversal of T can be determined from V",
+    "Root node of T can be determined from V",
+    "Preorder traversal of T can be determined from V",
+    "Postorder traversal of T can be determined from V"
+   ],
+   "a": 0,
+   "e": "1. BST ka shape insertion order pe depend karta hai. Example V = {1, 2, 3}: order 2, 1, 3 → root 2; order 1, 2, 3 → root 1 (chain).\n2. Lekin inorder hamesha sorted aata hai, shape kuch bhi ho.\n\n| Traversal | Order 2, 1, 3 | Order 1, 2, 3 | V se pata chalega? |\n|---|---|---|---|\n| Inorder | 1 2 3 | 1 2 3 | haan |\n| Root | 2 | 1 | nahi |\n| Preorder | 2 1 3 | 1 2 3 | nahi |\n| Postorder | 1 3 2 | 3 2 1 | nahi |\n\n**Answer: Inorder traversal of T can be determined from V**"
+  },
+  {
+   "id": "t24s1a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary heap, build-heap",
+   "paper": "GATE CSE 2024 Set 1",
+   "yr": 2024,
+   "src": "GATE CSE 2024 Set 1",
+   "marks": 2,
+   "q": "Consider a binary min-heap containing 105 distinct elements. Let k be the index (in the underlying array) of the maximum element stored in the heap. The number of possible values of k is",
+   "o": [
+    "53",
+    "52",
+    "27",
+    "1"
+   ],
+   "a": 0,
+   "e": "1. Min-heap me har internal node apne child se chhota hota hai. Maximum element se bada koi nahi, isliye woh kisi ka parent nahi ho sakta → max hamesha **leaf** pe.\n2. Koi bhi leaf max ho sakti hai (us leaf me sabse badi value rakho, baaki heap valid rehta hai).\n3. 1-indexed array me leaves = ⌊n/2⌋ + 1 se n tak:\n\n| Quantity | Value |\n|---|---|\n| n | 105 |\n| Pehli leaf | ⌊105/2⌋ + 1 = 53 |\n| Aakhri leaf | 105 |\n| Leaves | 105 − 53 + 1 = 53 |\n\n**Answer: 53**"
+  },
+  {
+   "id": "t24s1b",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary heap, build-heap",
+   "paper": "GATE CSE 2024 Set 1",
+   "yr": 2024,
+   "src": "GATE CSE 2024 Set 1",
+   "marks": 2,
+   "q": "An array [82, 101, 90, 11, 111, 75, 33, 131, 44, 93] is heapified. Which one of the following options represents the first three elements in the heapified array?",
+   "o": [
+    "82, 90, 101",
+    "82, 11, 93",
+    "131, 11, 93",
+    "131, 111, 90"
+   ],
+   "a": 3,
+   "e": "1. Options me root 131 ya 82 hai. Min-heap ka root 11 (minimum) hota, jo kisi option me nahi; 82 na max hai na min. Isliye yahan max-heap banana hai.\n2. Bottom-up build-max-heap: i = ⌊10/2⌋ = 5 se 1 tak sift-down (index 1 se):\n\n| i | Node | Kya hua | Array |\n|---|---|---|---|\n| 5 | 111 | child 93 chhota, no swap | 82 101 90 11 111 75 33 131 44 93 |\n| 4 | 11 | 11 ↔ 131 | 82 101 90 131 111 75 33 11 44 93 |\n| 3 | 90 | children 75, 33 chhote | same |\n| 2 | 101 | 101 ↔ 131 | 82 131 90 101 111 75 33 11 44 93 |\n| 1 | 82 | 82 ↔ 131, 82 ↔ 111, 82 ↔ 93 | 131 111 90 101 93 75 33 11 44 82 |\n\n3. Pehle teen elements: 131, 111, 90.\n\n**Answer: 131, 111, 90**"
+  },
+  {
+   "id": "t23a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary heap, build-heap",
+   "paper": "GATE CSE 2023",
+   "yr": 2023,
+   "src": "GATE CSE 2023",
+   "marks": 1,
+   "q": "Which one of the following sequences when stored in an array at locations A[1], ..., A[10] forms a max-heap?",
+   "o": [
+    "23, 17, 10, 6, 13, 14, 1, 5, 7, 12",
+    "23, 17, 14, 7, 13, 10, 1, 5, 6, 12",
+    "23, 17, 14, 6, 13, 10, 1, 5, 7, 15",
+    "23, 14, 17, 1, 10, 13, 16, 12, 7, 5"
+   ],
+   "a": 1,
+   "e": "1. Max-heap condition: har i ke liye A[i] ≥ A[2i] aur A[i] ≥ A[2i + 1].\n2. Har option me pehla violation dhoondho:\n\n| Option | Check | Result |\n|---|---|---|\n| A | A[3] = 10 < A[6] = 14 | ✗ |\n| B | 23 ≥ 17, 14; 17 ≥ 7, 13; 14 ≥ 10, 1; 7 ≥ 5, 6; 13 ≥ 12 | ✓ |\n| C | A[5] = 13 < A[10] = 15 | ✗ |\n| D | A[3] = 17 ≥ 13, 16 theek, par A[4] = 1 < A[8] = 12 | ✗ |\n\n**Answer: 23, 17, 14, 7, 13, 10, 1, 5, 6, 12**"
+  },
+  {
+   "id": "t23b",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary heap, build-heap",
+   "paper": "GATE CSE 2023",
+   "yr": 2023,
+   "src": "GATE CSE 2023",
+   "marks": 2,
+   "q": "Let A be a priority queue for maintaining a set of elements. Suppose A is implemented using a max-heap data structure. The operation EXTRACT-MAX(A) extracts and deletes the maximum element from A. The operation INSERT(A, key) inserts a new element key in A. The properties of a max-heap are preserved at the end of each of these operations.\nWhen A contains n elements, which one of the following statements about the worst case running time of these two operations is TRUE?",
+   "o": [
+    "Both EXTRACT-MAX(A) and INSERT(A, key) run in O(1).",
+    "Both EXTRACT-MAX(A) and INSERT(A, key) run in O(log(n)).",
+    "EXTRACT-MAX(A) runs in O(1) whereas INSERT(A, key) runs in O(n).",
+    "EXTRACT-MAX(A) runs in O(1) whereas INSERT(A, key) runs in O(log(n))."
+   ],
+   "a": 1,
+   "e": "1. EXTRACT-MAX: root (max) nikaalo, last element root pe rakho, phir sift-down. Worst case me element leaf tak jaata hai → height = O(log n).\n2. INSERT: nayi key last position pe, phir sift-up. Worst case me root tak → O(log n).\n3. Max ko sirf dekhna (find-max) O(1) hai, par yahan delete bhi karna hai, isliye heap theek karne ka O(log n) lagta hai.\n\n| Operation | Kaam | Worst case |\n|---|---|---|\n| EXTRACT-MAX | sift-down | O(log n) |\n| INSERT | sift-up | O(log n) |\n\n**Answer: Both EXTRACT-MAX(A) and INSERT(A, key) run in O(log(n))**"
+  },
+  {
+   "id": "t22a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "BST insert, delete, search",
+   "paper": "GATE CSE 2022",
+   "yr": 2022,
+   "src": "GATE CSE 2022",
+   "marks": 1,
+   "q": "Suppose a binary search tree with 1000 distinct elements is also a complete binary tree. The tree is stored using the array representation of binary heap trees. Assuming that the array indices start with 0, the 3rd largest element of the tree is stored at index ___________.",
+   "n": 509,
+   "e": "DEF: With 0-based indexing, node i has children 2i + 1 and 2i + 2; valid indices are 0 to 999.\n1. Largest = sabse right wala node: right child 2i + 2 follow karo jab tak exist kare.\n\n| Index | Right child | Exist? |\n|---|---|---|\n| 0 | 2 | haan |\n| 2 → 6 → 14 → 30 → 62 → 126 → 254 | 510 | haan |\n| 510 | 1022 | nahi (left 1021 bhi nahi) |\n\n2. To largest = index 510 (leaf). 2nd largest = 510 ka inorder predecessor = uska parent 254 (510 ka left subtree nahi hai).\n3. 3rd largest = 254 ka predecessor = 254 ke left subtree (root index 509) ka maximum. 509 ke bachche 1019, 1020 exist nahi karte → 509 khud.\n4. Program se inorder nikaal ke bhi aakhri teen indices ... 509, 254, 510 aate hain.\n\n**Answer: 509**"
+  },
+  {
+   "id": "t21s2a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary tree traversals",
+   "paper": "GATE CSE 2021 Set 2",
+   "yr": 2021,
+   "src": "GATE CSE 2021 Set 2",
+   "marks": 1,
+   "q": "Consider a complete binary tree with 7 nodes. Let A denote the set of first 3 elements obtained by performing Breadth-First Search (BFS) starting from the root. Let B denote the set of first 3 elements obtained by performing Depth-First Search (DFS) starting from the root.\nThe value of |A − B| is _______",
+   "n": 1,
+   "e": "1. 7 nodes ka complete tree = perfect tree. Level order me naam do: 1 (root), 2, 3 (level 1), 4, 5, 6, 7 (level 2); node i ke bachche 2i, 2i + 1.\n2. BFS level-by-level chalta hai, DFS pehle ek branch me neeche jaata hai:\n\n| Traversal | Pehle 3 | Set |\n|---|---|---|\n| BFS | 1, 2, 3 | A = {1, 2, 3} |\n| DFS | 1, 2, 4 | B = {1, 2, 4} |\n\n3. A − B = {3} → size 1. (DFS kisi bhi child se shuru kare, teesra element hamesha level 2 ka hoga, isliye answer same.)\n\n**Answer: 1**"
+  },
+  {
+   "id": "t21s2b",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary heap, build-heap",
+   "paper": "GATE CSE 2021 Set 2",
+   "yr": 2021,
+   "src": "GATE CSE 2021 Set 2",
+   "marks": 1,
+   "q": "Let H be a binary min-heap consisting of n elements implemented as an array. What is the worst case time complexity of an optimal algorithm to find the maximum element in H?",
+   "o": [
+    "Θ(log n)",
+    "Θ(n)",
+    "Θ(1)",
+    "Θ(n log n)"
+   ],
+   "a": 1,
+   "e": "1. Min-heap me maximum hamesha kisi leaf pe hota hai (internal node ka child usse bada hota).\n2. Leaves = index ⌊n/2⌋ + 1 se n tak, yaani lagbhag n/2 elements. Inme koi order nahi hai.\n3. n/2 unordered elements ka max nikaalne ke liye har ek ko dekhna padega → n/2 − 1 comparisons = Θ(n).\n\n| Step | Cost |\n|---|---|\n| Leaves identify karna | O(1) (index range) |\n| ~n/2 leaves scan | Θ(n) |\n\n**Answer: Θ(n)**"
+  },
+  {
+   "id": "t20a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary tree traversals",
+   "paper": "GATE CSE 2020",
+   "yr": 2020,
+   "src": "GATE CSE 2020",
+   "marks": 1,
+   "q": "The preorder traversal of a binary search tree is 15, 10, 12, 11, 20, 18, 16, 19.\nWhich one of the following is the postorder traversal of the tree?",
+   "o": [
+    "20, 19, 18, 16, 15, 12, 11, 10",
+    "10, 11, 12, 15, 16, 18, 19, 20",
+    "11, 12, 10, 16, 19, 18, 20, 15",
+    "19, 16, 18, 20, 11, 12, 10, 15"
+   ],
+   "a": 2,
+   "e": "1. Root = 15. Chhote {10, 12, 11} left, bade {20, 18, 16, 19} right.\n2. Left: root 10 → right 12 → 12 ka left 11.\n3. Right: root 20 → left 18 → 18 ke bachche 16 (left), 19 (right).\n4. Postorder (Left, Right, Root):\n\n| Part | Postorder |\n|---|---|\n| Left subtree | 11, 12, 10 |\n| Right subtree | 16, 19, 18, 20 |\n| Root | 15 |\n\n5. Option B to inorder (sorted) hai, postorder nahi.\n\n**Answer: 11, 12, 10, 16, 19, 18, 20, 15**"
+  },
+  {
+   "id": "t20b",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "BST insert, delete, search",
+   "paper": "GATE CSE 2020",
+   "yr": 2020,
+   "src": "GATE CSE 2020",
+   "marks": 2,
+   "q": "In a balanced binary search tree with n elements, what is the worst case time complexity of reporting all elements in range [a, b]? Assume that the number of reported elements is k.",
+   "o": [
+    "Θ(log n)",
+    "Θ(log n + k)",
+    "Θ(k log n)",
+    "Θ(n log k)"
+   ],
+   "a": 1,
+   "e": "1. Pehle a ko search karo (ya a se bada pehla element): balanced BST me height O(log n) → O(log n).\n2. Wahan se inorder chalao jab tak value ≤ b. Range ke bahar wale subtrees skip ho jaate hain; sirf do boundary paths (O(log n) nodes) aur k reported nodes dekhe jaate hain.\n\n| Part | Cost |\n|---|---|\n| Start point tak pahunchna | Θ(log n) |\n| k elements report karna | Θ(k) |\n| Total | Θ(log n + k) |\n\n3. Θ(k log n) tab hota jab har element ko alag se search karte, jo zaroori nahi.\n\n**Answer: Θ(log n + k)**"
+  },
+  {
+   "id": "t20c",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary heap, build-heap",
+   "paper": "GATE CSE 2020",
+   "yr": 2020,
+   "src": "GATE CSE 2020",
+   "marks": 2,
+   "q": "Consider the array representation of a binary min-heap containing 1023 elements. The minimum number of comparisons required to find the maximum in the heap is _______.",
+   "n": 511,
+   "e": "1. Min-heap me maximum sirf leaves me ho sakta hai.\n2. 1023 = 2¹⁰ − 1 → perfect tree. Leaves = index 512 se 1023 tak:\n\n| Quantity | Value |\n|---|---|\n| n | 1023 |\n| Internal nodes | 1 – 511 |\n| Leaves | 512 – 1023 → 512 elements |\n\n3. 512 elements ka maximum nikaalne me minimum 512 − 1 comparisons (har comparison ek candidate ko bahar karta hai).\n\n**Answer: 511**"
+  },
+  {
+   "id": "t19a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Tree properties (nodes, height)",
+   "paper": "GATE CSE 2019",
+   "yr": 2019,
+   "src": "GATE CSE 2019",
+   "marks": 2,
+   "q": "Let T be a full binary tree with 8 leaves. (A full binary tree has every level full.) Suppose two leaves a and b of T are chosen uniformly and independently at random. The expected value of the distance between a and b in T (i.e., the number of edges in the unique path between a and b) is (rounded off to 2 decimal places) ______.",
+   "n": 4.25,
+   "tol": 0.01,
+   "e": "1. 8 leaves, har level full → height 3. Do leaves ki distance = 2 × (unki depth − LCA ki depth).\n2. a ko fix karo; b independent hai, isliye b = a bhi ho sakta hai. b ke 8 choices:\n\n| b kahan hai | Count | Distance |\n|---|---|---|\n| a khud | 1 | 0 |\n| a ka sibling | 1 | 2 |\n| same grandparent, doosra pair | 2 | 4 |\n| root ka doosra half | 4 | 6 |\n\n3. E = (1·0 + 1·2 + 2·4 + 4·6)/8 = 34/8 = 4.25.\n4. Saare 64 ordered pairs program se check karne pe bhi 272/64 = 4.25.\n\n**Answer: 4.25**"
+  },
+  {
+   "id": "t19b",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary heap, build-heap",
+   "paper": "GATE CSE 2019",
+   "yr": 2019,
+   "src": "GATE CSE 2019",
+   "marks": 2,
+   "q": "Consider the following statements:\nI. The smallest element in a max-heap is always at a leaf node\nII. The second largest element in a max-heap is always a child of the root node\nIII. A max-heap can be constructed from a binary search tree in Θ(n) time\nIV. A binary search tree can be constructed from a max-heap in Θ(n) time\nWhich of the above statements are TRUE?",
+   "o": [
+    "I, II and III",
+    "I, III and IV",
+    "I, II and IV",
+    "II, III and IV"
+   ],
+   "a": 0,
+   "e": "1. Har statement check karo:\n\n| Statement | Reasoning | Result |\n|---|---|---|\n| I | internal node ka child usse chhota hota hai; smallest ka koi child nahi ho sakta → leaf | TRUE |\n| II | 2nd largest ka parent usse bada hona chahiye → sirf max (root) hi ho sakta hai | TRUE |\n| III | BST ke elements array me daalo (traversal, Θ(n)) aur build-heap (Θ(n)) | TRUE |\n| IV | heap se BST Θ(n) me bana to inorder se Θ(n) me sort ho jaata; comparison sort ka lower bound Ω(n log n) hai | FALSE |\n\n**Answer: I, II and III**"
+  },
+  {
+   "id": "t18a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary tree traversals",
+   "paper": "GATE CSE 2018",
+   "yr": 2018,
+   "src": "GATE CSE 2018",
+   "marks": 1,
+   "q": "The postorder traversal of a binary tree is 8, 9, 6, 7, 4, 5, 2, 3, 1. The inorder traversal of the same tree is 8, 6, 9, 4, 7, 2, 5, 1, 3. The height of a tree is the length of the longest path from the root to any leaf. The height of the binary tree above is ______.",
+   "n": 4,
+   "e": "1. Postorder ka aakhri element root hota hai; inorder me root ke left wale left subtree, right wale right subtree.\n2. Recursively tree banao:\n\n| Step | Root (postorder ka last) | Inorder split (left ; right) | Result |\n|---|---|---|---|\n| 1 | 1 | {8 6 9 4 7 2 5} ; {3} | 1 ke bachche: left part, 3 |\n| 2 | 2 | {8 6 9 4 7} ; {5} | 2 ke bachche: left part, 5 |\n| 3 | 4 | {8 6 9} ; {7} | 4 ke bachche: left part, 7 |\n| 4 | 6 | {8} ; {9} | 6 ke bachche 8, 9 |\n\n3. Tree: 1 → (2, 3), 2 → (4, 5), 4 → (6, 7), 6 → (8, 9). Longest path 1 → 2 → 4 → 6 → 8 = 4 edges.\n\n**Answer: 4**"
+  },
+  {
+   "id": "t18b",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary heap, build-heap",
+   "paper": "GATE CSE 2018",
+   "yr": 2018,
+   "src": "GATE CSE 2018",
+   "marks": 2,
+   "q": "The number of possible min-heaps containing each value from {1, 2, 3, 4, 5, 6, 7} exactly once is _______.",
+   "n": 80,
+   "e": "1. 7 nodes ka heap = perfect tree: root, do 3-node subtrees.\n2. Root pe minimum 1 fix.\n3. Baaki 6 values me se kaunsi 3 left subtree me jaayengi: C(6, 3) = 20.\n4. Har 3-node subtree me sabse chhota uska root; baaki 2 uske bachche kisi bhi order me → 2 ways.\n\n| Choice | Ways |\n|---|---|\n| Root | 1 |\n| Left subtree ka set | C(6, 3) = 20 |\n| Left subtree arrangement | 2 |\n| Right subtree arrangement | 2 |\n| Total | 20 × 2 × 2 = 80 |\n\n5. Saare 5040 permutations program se check karne pe bhi 80 valid min-heaps.\n\n**Answer: 80**"
+  },
+  {
+   "id": "t17s2a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary tree traversals",
+   "paper": "GATE CSE 2017 Set 2",
+   "yr": 2017,
+   "src": "GATE CSE 2017 Set 2",
+   "marks": 2,
+   "q": "The pre-order traversal of a binary search tree is given by 12, 8, 6, 2, 7, 9, 10, 16, 15, 19, 17, 20. Then the post-order traversal of this tree is:",
+   "o": [
+    "2, 6, 7, 8, 9, 10, 12, 15, 16, 17, 19, 20",
+    "2, 7, 6, 10, 9, 8, 15, 17, 20, 19, 16, 12",
+    "7, 2, 6, 8, 9, 10, 20, 17, 19, 15, 16, 12",
+    "7, 6, 2, 10, 9, 8, 15, 16, 17, 20, 19, 12"
+   ],
+   "a": 1,
+   "e": "1. Root 12. Chhote {8, 6, 2, 7, 9, 10} left, bade {16, 15, 19, 17, 20} right.\n2. Left: root 8 → left 6 (bachche 2, 7), right 9 (right child 10).\n3. Right: root 16 → left 15, right 19 (bachche 17, 20).\n4. Postorder (Left, Right, Root):\n\n| Part | Postorder |\n|---|---|\n| Left of 12 | 2, 7, 6, 10, 9, 8 |\n| Right of 12 | 15, 17, 20, 19, 16 |\n| Root | 12 |\n\n5. Option A to inorder (sorted) hai.\n\n**Answer: 2, 7, 6, 10, 9, 8, 15, 17, 20, 19, 16, 12**"
+  },
+  {
+   "id": "t17s1a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Tree properties (nodes, height)",
+   "paper": "GATE CSE 2017 Set 1",
+   "yr": 2017,
+   "src": "GATE CSE 2017 Set 1",
+   "marks": 1,
+   "q": "Let T be a binary search tree with 15 nodes. The minimum and maximum possible heights of T are:\nNote: The height of a tree with a single node is 0.",
+   "o": [
+    "4 and 15 respectively",
+    "3 and 14 respectively",
+    "4 and 14 respectively",
+    "3 and 15 respectively"
+   ],
+   "a": 1,
+   "e": "1. Height h ke tree me max nodes = 2^(h+1) − 1.\n2. Minimum height: perfect tree. 2^(h+1) − 1 ≥ 15 → h ≥ 3, aur h = 3 pe exactly 15 nodes fit → min height 3.\n3. Maximum height: skewed chain (keys sorted order me insert): 15 nodes, 14 edges → max height 14.\n\n| Case | Shape | Height |\n|---|---|---|\n| Minimum | perfect tree, 4 levels | 3 |\n| Maximum | chain | 14 |\n\n**Answer: 3 and 14 respectively**"
+  },
+  {
+   "id": "t16s2a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary tree traversals",
+   "paper": "GATE CSE 2016 Set 2",
+   "yr": 2016,
+   "src": "GATE CSE 2016 Set 2",
+   "marks": 1,
+   "q": "Breadth First Search (BFS) is started on a binary tree beginning from the root vertex. There is a vertex t at a distance four from the root. If t is the n-th vertex in this BFS traversal, then the maximum possible value of n is ___________.",
+   "n": 31,
+   "e": "1. BFS level-by-level visit karta hai: depth 4 wala vertex t, depth 0–3 ke saare vertices ke baad aata hai.\n2. n maximum tab hoga jab har level full ho aur t depth 4 ka aakhri vertex ho.\n\n| Depth | Max vertices |\n|---|---|\n| 0 | 1 |\n| 1 | 2 |\n| 2 | 4 |\n| 3 | 8 |\n| 4 | 16 |\n| Total | 31 |\n\n**Answer: 31**"
+  },
+  {
+   "id": "t16s2b",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary tree traversals",
+   "paper": "GATE CSE 2016 Set 2",
+   "yr": 2016,
+   "src": "GATE CSE 2016 Set 2",
+   "marks": 2,
+   "q": "Consider the following New-order strategy for traversing a binary tree:\n• Visit the root;\n• Visit the right subtree using New-order;\n• Visit the left subtree using New-order;\nThe New-order traversal of the expression tree corresponding to the reverse polish expression `3 4 * 5 - 2 ^ 6 7 * 1 + -` is given by:",
+   "o": [
+    "+ - 1 6 7 * 2 ^ 5 - 3 4 *",
+    "- + 1 * 6 7 ^ 2 - 5 * 3 4",
+    "- + 1 * 7 6 ^ 2 - 5 * 4 3",
+    "1 7 6 * + 2 5 4 3 * - ^ -"
+   ],
+   "a": 2,
+   "e": "1. Postfix se tree banao (stack): 3 4 * → (3*4); − 5 → ((3*4) − 5); ^ 2 → (((3*4) − 5) ^ 2); 6 7 * → (6*7); + 1 → ((6*7) + 1); last − → root.\n2. Root −: left = ^ subtree, right = + subtree.\n3. New-order = Root, Right, Left (yaani preorder ka ulta-side version):\n\n| Subtree | New-order |\n|---|---|\n| root | − |\n| right: (6*7) + 1 | + 1 * 7 6 |\n| left: ((3*4) − 5) ^ 2 | ^ 2 − 5 * 4 3 |\n\n4. Jodo: − + 1 * 7 6 ^ 2 − 5 * 4 3 (program se bhi yahi).\n\n**Answer: - + 1 * 7 6 ^ 2 - 5 * 4 3**"
+  },
+  {
+   "id": "t16s2c",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "BST insert, delete, search",
+   "paper": "GATE CSE 2016 Set 2",
+   "yr": 2016,
+   "src": "GATE CSE 2016 Set 2",
+   "marks": 2,
+   "q": "The number of ways in which the numbers 1, 2, 3, 4, 5, 6, 7 can be inserted in an empty binary search tree, such that the resulting tree has height 6, is _______.\nNote: The height of a tree with a single node is 0.",
+   "n": 64,
+   "e": "1. 7 nodes, height 6 → har level pe exactly ek node (chain).\n2. Agar koi inserted key bache hue keys ka min ya max nahi hai, to uske dono taraf keys jaayengi aur woh 2 children wala node banega → chain tootegi.\n3. Isliye har step pe bache hue numbers ka min ya max hi insert ho sakta hai:\n\n| Insert number | Choices |\n|---|---|\n| 1st – 6th | 2 each |\n| 7th | 1 (jo bacha) |\n\n4. Total = 2⁶ = 64. Saare 5040 orders program se try karne pe bhi 64.\n\n**Answer: 64**"
+  },
+  {
+   "id": "t16s2d",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary heap, build-heap",
+   "paper": "GATE CSE 2016 Set 2",
+   "yr": 2016,
+   "src": "GATE CSE 2016 Set 2",
+   "marks": 2,
+   "q": "A complete binary min-heap is made by including each integer in [1, 1023] exactly once. The depth of a node in the heap is the length of the path from the root of the heap to that node. Thus, the root is at depth 0. The maximum depth at which integer 9 can appear is _______.",
+   "n": 8,
+   "e": "1. Min-heap me har ancestor apne descendant se chhota hota hai. 9 ke ancestors sirf {1, 2, ..., 8} me se ho sakte hain → max 8 ancestors → depth ≤ 8.\n2. Kya depth 8 possible hai? 1023 = 2¹⁰ − 1 → perfect tree, depths 0 se 9.\n\n| Depth | Value (ek path pe) |\n|---|---|\n| 0 – 7 | 1, 2, ..., 8 |\n| 8 | 9 |\n| baaki saari jagah | 10 – 1023 level order me |\n\n3. Ye valid min-heap hai, to depth 8 achieve hoti hai.\n\n**Answer: 8**"
+  },
+  {
+   "id": "t16s1a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary heap, build-heap",
+   "paper": "GATE CSE 2016 Set 1",
+   "yr": 2016,
+   "src": "GATE CSE 2016 Set 1",
+   "marks": 2,
+   "q": "An operator delete(i) for a binary heap data structure is to be designed to delete the item in the i-th node. Assume that the heap is implemented in an array and i refers to the i-th index of the array. If the heap tree has depth d (number of edges on the path from the root to the farthest leaf), then what is the time complexity to re-fix the heap efficiently after the removal of the element?",
+   "o": [
+    "O(1)",
+    "O(d) but not O(1)",
+    "O(2^d) but not O(d)",
+    "O(d·2^d) but not O(2^d)"
+   ],
+   "a": 1,
+   "e": "1. delete(i): last element ko index i pe rakho, size ek kam karo.\n2. Nayi value parent se badi/chhoti ho sakti hai, to ya to sift-up ya sift-down — dono me se ek hi chalega, aur ek root-to-leaf path pe hi chalega.\n3. Har step ek level move karta hai, total levels d → O(d).\n4. O(1) nahi: i = 1 (root) delete karo to naya element d levels tak neeche ja sakta hai.\n\n| Option | Sahi? |\n|---|---|\n| O(1) | nahi, worst case d steps |\n| O(d) but not O(1) | haan |\n| O(2^d) | zyada hai, sirf ek path chahiye |\n\n**Answer: O(d) but not O(1)**"
+  },
+  {
+   "id": "t15s3a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "BST insert, delete, search",
+   "paper": "GATE CSE 2015 Set 3",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 3",
+   "marks": 1,
+   "q": "While inserting the elements 71, 65, 84, 69, 67, 83 in an empty binary search tree (BST) in the sequence shown, the element in the lowest level is",
+   "o": [
+    "65",
+    "67",
+    "69",
+    "83"
+   ],
+   "a": 1,
+   "e": "1. Har element ka path aur level:\n\n| Insert | Path | Level |\n|---|---|---|\n| 71 | root | 0 |\n| 65 | 71 → left | 1 |\n| 84 | 71 → right | 1 |\n| 69 | 71 → 65 → right | 2 |\n| 67 | 71 → 65 → 69 → left | 3 |\n| 83 | 71 → 84 → left | 2 |\n\n2. Sabse neeche (level 3) 67 hai.\n\n**Answer: 67**"
+  },
+  {
+   "id": "t15s3b",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary heap, build-heap",
+   "paper": "GATE CSE 2015 Set 3",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 3",
+   "marks": 1,
+   "q": "Consider the following array of elements.\n〈89, 19, 50, 17, 12, 15, 2, 5, 7, 11, 6, 9, 100〉\nThe minimum number of interchanges needed to convert it into a max-heap is",
+   "o": [
+    "4",
+    "5",
+    "2",
+    "3"
+   ],
+   "a": 3,
+   "e": "1. 13 elements, internal nodes i = 6 se 1 tak sift-down (bottom-up build-heap):\n\n| i | Node | Children | Swap | Count |\n|---|---|---|---|---|\n| 6 | 15 | 9, 100 | 15 ↔ 100 | 1 |\n| 5 | 12 | 11, 6 | – | 1 |\n| 4 | 17 | 5, 7 | – | 1 |\n| 3 | 50 | 100, 2 | 50 ↔ 100 | 2 |\n| 2 | 19 | 17, 12 | – | 2 |\n| 1 | 89 | 19, 100 | 89 ↔ 100 | 3 |\n\n2. Result: 100, 19, 89, 17, 12, 50, 2, 5, 7, 11, 6, 9, 15 — valid max-heap.\n3. Kam nahi ho sakte: 100 ko index 13 se root tak aana hai (13 → 6 → 3 → 1), har level ek swap → kam se kam 3.\n\n**Answer: 3**"
+  },
+  {
+   "id": "t15s2a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary heap, build-heap",
+   "paper": "GATE CSE 2015 Set 2",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 2",
+   "marks": 1,
+   "q": "Consider a complete binary tree where the left and the right subtrees of the root are max-heaps. The lower bound for the number of operations to convert the tree to a heap is",
+   "o": [
+    "Ω(log n)",
+    "Ω(n)",
+    "Ω(n log n)",
+    "Ω(n²)"
+   ],
+   "a": 0,
+   "e": "1. Sirf root galat jagah ho sakta hai; dono subtrees pehle se heap hain.\n2. Root pe ek sift-down (max-heapify) kaafi hai: root ko bade child se swap karte jao.\n3. Worst case me root ki value leaf tak jaati hai → height = log n steps. Isse kam me guarantee nahi.\n\n| Kaam | Cost |\n|---|---|\n| Ek sift-down, root se leaf | Θ(log n) |\n| Poora build-heap (zaroori nahi) | Θ(n) |\n\n**Answer: Ω(log n)**"
+  },
+  {
+   "id": "t15s2b",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Tree properties (nodes, height)",
+   "paper": "GATE CSE 2015 Set 2",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 2",
+   "marks": 1,
+   "q": "A binary tree T has 20 leaves. The number of nodes in T having two children is _______.",
+   "n": 19,
+   "e": "1. n₀, n₁, n₂ = 0, 1, 2 children wale nodes. Total n = n₀ + n₁ + n₂.\n2. Edges = n − 1, aur children se gine to edges = n₁ + 2n₂.\n3. n₀ + n₁ + n₂ − 1 = n₁ + 2n₂ → **n₀ = n₂ + 1** (n₁ kuch bhi ho).\n\n| Quantity | Value |\n|---|---|\n| n₀ (leaves) | 20 |\n| n₂ = n₀ − 1 | 19 |\n\n**Answer: 19**"
+  },
+  {
+   "id": "t15s1a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Tree properties (nodes, height)",
+   "paper": "GATE CSE 2015 Set 1",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 1",
+   "marks": 1,
+   "q": "The height of a tree is the length of the longest root-to-leaf path in it. The maximum and minimum number of nodes in a binary tree of height 5 are",
+   "o": [
+    "63 and 6, respectively",
+    "64 and 5, respectively",
+    "32 and 6, respectively",
+    "31 and 5, respectively"
+   ],
+   "a": 0,
+   "e": "1. Height 5 → levels 0 se 5 tak (6 levels).\n2. Maximum: har level full → 1 + 2 + 4 + 8 + 16 + 32 = 2⁶ − 1 = 63.\n3. Minimum: chain, har level pe ek node → 6.\n\n| Case | Formula | Nodes |\n|---|---|---|\n| Max | 2^(h+1) − 1 | 63 |\n| Min | h + 1 | 6 |\n\n**Answer: 63 and 6, respectively**"
+  },
+  {
+   "id": "t15s1b",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary heap, build-heap",
+   "paper": "GATE CSE 2015 Set 1",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 1",
+   "marks": 2,
+   "q": "Consider a max heap, represented by the array: 40, 30, 20, 10, 15, 16, 17, 8, 4.\nArray Index: 1, 2, 3, 4, 5, 6, 7, 8, 9\nValue: 40, 30, 20, 10, 15, 16, 17, 8, 4\nNow consider that a value 35 is inserted into this heap. After insertion, the new heap is",
+   "o": [
+    "40, 30, 20, 10, 15, 16, 17, 8, 4, 35",
+    "40, 35, 20, 10, 30, 16, 17, 8, 4, 15",
+    "40, 30, 20, 10, 35, 16, 17, 8, 4, 15",
+    "40, 35, 20, 10, 15, 16, 17, 8, 4, 30"
+   ],
+   "a": 1,
+   "e": "1. 35 ko next free jagah index 10 pe rakho, phir sift-up (parent of i = ⌊i/2⌋):\n\n| Step | Index | Parent (value) | Action | Array |\n|---|---|---|---|---|\n| 1 | 10 | 5 (15) | 35 > 15, swap | 40 30 20 10 35 16 17 8 4 15 |\n| 2 | 5 | 2 (30) | 35 > 30, swap | 40 35 20 10 30 16 17 8 4 15 |\n| 3 | 2 | 1 (40) | 35 < 40, stop | same |\n\n**Answer: 40, 35, 20, 10, 30, 16, 17, 8, 4, 15**"
+  },
+  {
+   "id": "t14s2a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary heap, build-heap",
+   "paper": "GATE CSE 2014 Set 2",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 2",
+   "marks": 1,
+   "q": "A priority queue is implemented as a Max-Heap. Initially, it has 5 elements. The level-order traversal of the heap is: 10, 8, 5, 3, 2. Two new elements 1 and 7 are inserted into the heap in that order. The level-order traversal of the heap after the insertion of the elements is:",
+   "o": [
+    "10, 8, 7, 3, 2, 1, 5",
+    "10, 8, 7, 2, 3, 1, 5",
+    "10, 8, 7, 1, 2, 3, 5",
+    "10, 8, 7, 5, 3, 2, 1"
+   ],
+   "a": 0,
+   "e": "1. Heap array (index 1 se): 10, 8, 5, 3, 2. Insert = last me rakho + sift-up.\n\n| Insert | Index | Parent (value) | Action | Array |\n|---|---|---|---|---|\n| 1 | 6 | 3 (5) | 1 < 5, stop | 10 8 5 3 2 1 |\n| 7 | 7 | 3 (5) | 7 > 5, swap | 10 8 7 3 2 1 5 |\n| 7 | 3 | 1 (10) | 7 < 10, stop | 10 8 7 3 2 1 5 |\n\n**Answer: 10, 8, 7, 3, 2, 1, 5**"
+  },
+  {
+   "id": "t14s1a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary tree traversals",
+   "paper": "GATE CSE 2014 Set 1",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 1",
+   "marks": 1,
+   "q": "Consider a rooted n node binary tree represented using pointers. The best upper bound on the time required to determine the number of subtrees having exactly 4 nodes is O(n^a log^b n). Then the value of a + 10b is __________.",
+   "n": 1,
+   "e": "1. Ek postorder traversal karo: size(v) = 1 + size(left) + size(right) (NULL ka size 0).\n2. Jab bhi size(v) = 4 aaye, counter badhao.\n3. Har node ek baar, O(1) kaam → O(n). Har node dekhna padega, isliye isse better nahi.\n\n| Term | Value |\n|---|---|\n| Time | O(n) = O(n¹ log⁰ n) |\n| a | 1 |\n| b | 0 |\n| a + 10b | 1 |\n\n**Answer: 1**"
+  },
+  {
+   "id": "t13a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary tree traversals",
+   "paper": "GATE CSE 2013",
+   "yr": 2013,
+   "src": "GATE CSE 2013",
+   "marks": 2,
+   "q": "The preorder traversal sequence of a binary search tree is 30, 20, 10, 15, 25, 23, 39, 35, 42. Which one of the following is the postorder traversal sequence of the same tree?",
+   "o": [
+    "10, 20, 15, 23, 25, 35, 42, 39, 30",
+    "15, 10, 25, 23, 20, 42, 35, 39, 30",
+    "15, 20, 10, 23, 25, 42, 35, 39, 30",
+    "15, 10, 23, 25, 20, 35, 42, 39, 30"
+   ],
+   "a": 3,
+   "e": "1. Root 30. Chhote {20, 10, 15, 25, 23} left, bade {39, 35, 42} right.\n2. Left: root 20 → left 10 (10 ka right 15), right 25 (25 ka left 23).\n3. Right: root 39 → bachche 35, 42.\n4. Postorder (Left, Right, Root):\n\n| Part | Postorder |\n|---|---|\n| Left of 30 | 15, 10, 23, 25, 20 |\n| Right of 30 | 35, 42, 39 |\n| Root | 30 |\n\n**Answer: 15, 10, 23, 25, 20, 35, 42, 39, 30**"
+  },
+  {
+   "id": "t10a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Tree properties (nodes, height)",
+   "paper": "GATE CSE 2010",
+   "yr": 2010,
+   "src": "GATE CSE 2010",
+   "marks": 1,
+   "q": "In a binary tree with n nodes, every node has an odd number of descendants. Every node is considered to be its own descendant. What is the number of nodes in the tree that have exactly one child?",
+   "o": [
+    "0",
+    "1",
+    "(n − 1)/2",
+    "n − 1"
+   ],
+   "a": 0,
+   "e": "1. d(v) = descendants of v = 1 + children ke descendants ka sum.\n2. Cases dekho (har child ka d odd hai):\n\n| Node type | d(v) | Odd? |\n|---|---|---|\n| Leaf | 1 | haan |\n| 2 children | 1 + odd + odd = odd | haan |\n| Exactly 1 child | 1 + odd = even | nahi |\n\n3. Condition ke hisaab se exactly-one-child wala node ho hi nahi sakta.\n\n**Answer: 0**"
+  },
+  {
+   "id": "t09a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary heap, build-heap",
+   "paper": "GATE CSE 2009",
+   "yr": 2009,
+   "src": "GATE CSE 2009",
+   "marks": 2,
+   "q": "Consider a binary max-heap implemented using an array. The array that represents a binary max-heap among {25, 12, 16, 13, 10, 8, 14}, {25, 14, 13, 16, 10, 8, 12}, {25, 14, 16, 13, 10, 8, 12}, {25, 14, 12, 13, 10, 8, 16} is {25, 14, 16, 13, 10, 8, 12}. What is the content of the array after two delete operations on this max-heap?",
+   "o": [
+    "{14, 13, 12, 10, 8}",
+    "{14, 12, 13, 8, 10}",
+    "{14, 13, 8, 12, 10}",
+    "{14, 13, 12, 8, 10}"
+   ],
+   "a": 3,
+   "e": "1. Delete (max) = root hatao, last element root pe, phir bade child se swap karte jao.\n\n| Step | Action | Array |\n|---|---|---|\n| Start | – | 25 14 16 13 10 8 12 |\n| Delete 1 | 25 hatao, 12 root pe | 12 14 16 13 10 8 |\n| | 12 ↔ 16 (bada child) | 16 14 12 13 10 8 |\n| Delete 2 | 16 hatao, 8 root pe | 8 14 12 13 10 |\n| | 8 ↔ 14 | 14 8 12 13 10 |\n| | 8 ↔ 13 (children 13, 10) | 14 13 12 8 10 |\n\n2. GATE 2009 me ye linked pair ka doosra part tha; pehle part ka answer {25, 14, 16, 13, 10, 8, 12} tha.\n\n**Answer: {14, 13, 12, 8, 10}**"
+  },
+  {
+   "id": "t07a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary tree traversals",
+   "paper": "GATE CSE 2007",
+   "yr": 2007,
+   "src": "GATE CSE 2007",
+   "marks": 2,
+   "q": "The inorder and preorder traversal of a binary tree are d b e a f c g and a b d e c f g, respectively. The postorder traversal of the binary tree is:",
+   "o": [
+    "d e b f g c a",
+    "e d b g f c a",
+    "e d b f g c a",
+    "d e f g b c a"
+   ],
+   "a": 0,
+   "e": "1. Preorder ka pehla a = root. Inorder me a ke left {d b e}, right {f c g}.\n2. Left part ka preorder b d e → root b, bachche d (left), e (right).\n3. Right part ka preorder c f g → root c, bachche f (left), g (right).\n4. Postorder:\n\n| Part | Postorder |\n|---|---|\n| Left subtree (b) | d e b |\n| Right subtree (c) | f g c |\n| Root | a |\n\n**Answer: d e b f g c a**"
+  },
+  {
+   "id": "t06a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "BST insert, delete, search",
+   "paper": "GATE CSE 2006",
+   "yr": 2006,
+   "src": "GATE CSE 2006",
+   "marks": 2,
+   "q": "Suppose that we have numbers between 1 and 100 in a binary search tree and want to search for the number 55. Which of the following sequences CANNOT be the sequence of nodes examined?",
+   "o": [
+    "{10, 75, 64, 43, 60, 57, 55}",
+    "{90, 12, 68, 34, 62, 45, 55}",
+    "{9, 85, 47, 68, 43, 57, 55}",
+    "{79, 14, 72, 56, 16, 53, 55}"
+   ],
+   "a": 2,
+   "e": "1. Search karte waqt ek allowed interval (low, high) maintain karo: key < node → high = node; key > node → low = node. Har agla node is interval ke andar hona chahiye.\n2. Option C trace karo:\n\n| Node | Direction (55) | Interval ke baad |\n|---|---|---|\n| 9 | right | (9, ∞) |\n| 85 | left | (9, 85) |\n| 47 | right | (47, 85) |\n| 68 | left | (47, 68) |\n| 43 | ✗ 43 < 47, interval se bahar | – |\n\n3. Baaki options (A, B, D) me har node interval ke andar rehta hai (program se check kiya).\n\n**Answer: {9, 85, 47, 68, 43, 57, 55}**"
+  },
+  {
+   "id": "t05a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary tree traversals",
+   "paper": "GATE CSE 2005",
+   "yr": 2005,
+   "src": "GATE CSE 2005",
+   "marks": 2,
+   "q": "A binary search tree contains the numbers 1, 2, 3, 4, 5, 6, 7, 8. When the tree is traversed in pre-order and the values in each node printed out, the sequence of values obtained is 5, 3, 1, 2, 4, 6, 8, 7. If the tree is traversed in post-order, the sequence obtained would be",
+   "o": [
+    "8, 7, 6, 5, 4, 3, 2, 1",
+    "1, 2, 3, 4, 8, 7, 6, 5",
+    "2, 1, 4, 3, 6, 7, 8, 5",
+    "2, 1, 4, 3, 7, 8, 6, 5"
+   ],
+   "a": 3,
+   "e": "1. Root 5. Left {3, 1, 2, 4}: root 3 → left 1 (1 ka right 2), right 4.\n2. Right {6, 8, 7}: root 6 → right 8 → 8 ka left 7.\n3. Postorder:\n\n| Part | Postorder |\n|---|---|\n| Left of 5 | 2, 1, 4, 3 |\n| Right of 5 | 7, 8, 6 |\n| Root | 5 |\n\n**Answer: 2, 1, 4, 3, 7, 8, 6, 5**"
+  },
+  {
+   "id": "t04a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary tree traversals",
+   "paper": "GATE CSE 2004",
+   "yr": 2004,
+   "src": "GATE CSE 2004",
+   "marks": 2,
+   "q": "Consider the label sequences obtained by the following pairs of traversals on a labeled binary tree. Which of these pairs identify a tree uniquely?\ni) preorder and postorder\nii) inorder and postorder\niii) preorder and inorder\niv) level order and postorder",
+   "o": [
+    "(i) only",
+    "(ii), (iii)",
+    "(iii) only",
+    "(iv) only"
+   ],
+   "a": 1,
+   "e": "1. Inorder root ke left aur right ko alag karta hai; preorder/postorder root batata hai. Isliye inorder ke saath koi bhi ek ho to tree unique.\n2. Counter-example: T1 = a ka left child b, T2 = a ka right child b.\n\n| Traversal | T1 | T2 |\n|---|---|---|\n| Preorder | a b | a b |\n| Postorder | b a | b a |\n| Level order | a b | a b |\n| Inorder | b a | a b |\n\n3. Pair (i) aur (iv) dono trees me same aate hain → unique nahi. (ii), (iii) me inorder hai → unique.\n\n**Answer: (ii), (iii)**"
+  },
+  {
+   "id": "t03a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary heap, build-heap",
+   "paper": "GATE CSE 2003",
+   "yr": 2003,
+   "src": "GATE CSE 2003",
+   "marks": 1,
+   "q": "In a heap with n elements with the smallest element at the root, the 7th smallest element can be found in time",
+   "o": [
+    "Θ(n log n)",
+    "Θ(n)",
+    "Θ(log n)",
+    "Θ(1)"
+   ],
+   "a": 3,
+   "e": "1. Min-heap me kth smallest ke saare ancestors usse chhote hote hain → woh depth ≤ k − 1 pe hi ho sakta hai.\n2. 7th smallest depth 0 se 6 ke beech hai. In levels me max nodes = 1 + 2 + ... + 64 = 127 — constant, n pe depend nahi.\n3. Un 127 (constant) elements me 7th smallest nikaalna O(1).\n\n| Step | Cost |\n|---|---|\n| Top 7 levels ke ≤ 127 nodes lo | O(1) |\n| Unme 7th smallest | O(1) |\n\n**Answer: Θ(1)**"
+  },
+  {
+   "id": "t02a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Tree properties (nodes, height)",
+   "paper": "GATE CSE 2002",
+   "yr": 2002,
+   "src": "GATE CSE 2002",
+   "marks": 2,
+   "q": "The number of leaf nodes in a rooted tree of n nodes, with each node having 0 or 3 children is:",
+   "o": [
+    "n/2",
+    "(n − 1)/3",
+    "(n − 1)/2",
+    "(2n + 1)/3"
+   ],
+   "a": 3,
+   "e": "1. i = internal nodes (har ek ke 3 children), L = leaves, n = i + L.\n2. Root ke alawa har node kisi ka child hai: n − 1 = 3i → i = (n − 1)/3.\n3. L = n − i = n − (n − 1)/3 = (2n + 1)/3.\n\n| n | i | L = (2n + 1)/3 |\n|---|---|---|\n| 1 | 0 | 1 |\n| 4 | 1 | 3 |\n| 7 | 2 | 5 |\n\n**Answer: (2n + 1)/3**"
+  },
+  {
+   "id": "t96a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "BST insert, delete, search",
+   "paper": "GATE CSE 1996",
+   "yr": 1996,
+   "src": "GATE CSE 1996",
+   "marks": 2,
+   "q": "A binary search tree is used to locate the number 43. Which of the following probe sequences are not possible?",
+   "o": [
+    "61 52 14 17 40 43",
+    "2 3 50 40 60 43",
+    "10 65 31 48 37 43",
+    "17 77 27 66 18 43"
+   ],
+   "a": [
+    1,
+    3
+   ],
+   "e": "1. Har probe ke baad interval (low, high) update karo; agla probe interval ke andar hona chahiye.\n\n| Option | Trace | Possible? |\n|---|---|---|\n| A: 61 52 14 17 40 43 | (−∞,61) → (−∞,52) → (14,52) → (17,52) → (40,52) → 43 ✓ | haan |\n| B: 2 3 50 40 60 43 | (2,∞) → (3,∞) → (3,50) → (40,50) → 60 ✗ | nahi |\n| C: 10 65 31 48 37 43 | (10,∞) → (10,65) → (31,65) → (31,48) → (37,48) → 43 ✓ | haan |\n| D: 17 77 27 66 18 43 | (17,∞) → (17,77) → (27,77) → (27,66) → 18 ✗ | nahi |\n\n**Answer: B and D**"
+  },
+  {
+   "id": "s26a",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Relations and properties",
+   "paper": "GATE CSE 2026 Set 2",
+   "yr": 2026,
+   "src": "GATE CSE 2026 Set 2",
+   "marks": 1,
+   "q": "Let R be a binary relation on the set {1, 2, …, 10}, where (x, y) ∈ R if the product of x and y is a square of an integer. Which of the following properties is/are satisfied by R?",
+   "o": [
+    "Reflexive",
+    "Symmetric",
+    "Transitive",
+    "Antisymmetric"
+   ],
+   "a": [
+    0,
+    1,
+    2
+   ],
+   "e": "Idea: xy perfect square tabhi hota hai jab x aur y ka square-free part same ho (jaise 2 aur 8 dono ka square-free part 2 hai).\n\n1. Reflexive: x·x = x² hamesha square hai, toh har (x, x) ∈ R.\n2. Symmetric: xy = yx, toh (x, y) ∈ R ⇒ (y, x) ∈ R.\n3. Transitive: xy = a² aur yz = b² ⇒ xz·y² = (ab)² ⇒ xz = (ab/y)², jo integer ka square hai. Toh (x, z) ∈ R.\n4. Antisymmetric: (1, 4) aur (4, 1) dono R me hain par 1 ≠ 4, toh antisymmetric nahi.\n\n| Property | Result | Reason |\n|---|---|---|\n| Reflexive | Yes | x·x = x² |\n| Symmetric | Yes | xy = yx |\n| Transitive | Yes | same square-free part |\n| Antisymmetric | No | 1R4 aur 4R1 |\n\nClasses: {1, 4, 9}, {2, 8}, {3}, {5}, {6}, {7}, {10}. Ye equivalence relation hai (Python se saare 100 pairs check kiye).\n\n**Answer: Reflexive, Symmetric, Transitive (A, B, C)**"
+  },
+  {
+   "id": "s25a",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Functions",
+   "paper": "GATE CSE 2025 Set 1",
+   "yr": 2025,
+   "src": "GATE CSE 2025 Set 1",
+   "marks": 1,
+   "q": "g(.) is a function from A to B, f(.) is a function from B to C, and their composition defined as f(g(.)) is a mapping from A to C.\nIf f(.) and f(g(.)) are onto (surjective) functions, which ONE of the following is TRUE about the function g(.)?",
+   "o": [
+    "g(.) must be an onto (surjective) function.",
+    "g(.) must be a one-to-one (injective) function.",
+    "g(.) must be a bijective function, that is, both one-to-one and onto.",
+    "g(.) is not required to be a one-to-one or onto function."
+   ],
+   "a": 3,
+   "e": "Rule: f∘g onto ⇒ f onto. Par g ke baare me kuch pakka nahi milta.\n\n1. Counter-example 1 (g onto nahi): A = {1, 2}, B = {x, y, z}, C = {p, q}. g(1) = x, g(2) = y. f(x) = p, f(y) = f(z) = q.\n2. f onto hai (p, q dono aaye). f(g(1)) = p, f(g(2)) = q, toh f∘g bhi onto hai. Par z ka koi pre-image nahi, toh g onto nahi.\n3. Counter-example 2 (g one-one nahi): A = {1, 2}, B = {x}, C = {p}. g(1) = g(2) = x, f(x) = p. f aur f∘g onto, par g one-one nahi.\n\n| Option | Must be true? | Why |\n|---|---|---|\n| g onto | No | Example 1 |\n| g one-one | No | Example 2 |\n| g bijection | No | dono fail |\n| g pe koi shart nahi | Yes | upar ke examples |\n\n**Answer: g(.) is not required to be a one-to-one or onto function (D)**"
+  },
+  {
+   "id": "s24a",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Functions",
+   "paper": "GATE CSE 2024 Set 1",
+   "yr": 2024,
+   "src": "GATE CSE 2024 Set 1",
+   "marks": 1,
+   "q": "Let A and B be non-empty finite sets such that there exist one-to-one and onto functions (i) from A to B and (ii) from A × A to A ∪ B. The number of possible values of |A| is ______.",
+   "n": 2,
+   "e": "Bijection ka matlab dono sets ka size barabar.\n\n1. (i) se |A| = |B| = n.\n2. (ii) se |A × A| = n² = |A ∪ B|.\n3. |A ∪ B| hamesha n (A = B) aur 2n (A, B disjoint) ke beech hota hai: n ≤ n² ≤ 2n.\n4. n² ≤ 2n ⇒ n ≤ 2. Aur n ≥ 1 (non-empty).\n\n| n | n² | Possible range of |A ∪ B| | Valid? |\n|---|---|---|---|\n| 1 | 1 | 1 to 2 | Yes (A = B) |\n| 2 | 4 | 2 to 4 | Yes (A, B disjoint) |\n| 3 | 9 | 3 to 6 | No |\n\n**Answer: 2**"
+  },
+  {
+   "id": "s24b",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Functions",
+   "paper": "GATE CSE 2024 Set 1",
+   "yr": 2024,
+   "src": "GATE CSE 2024 Set 1",
+   "marks": 2,
+   "q": "Consider the operators ◊ and □ defined by a ◊ b = a + 2b, a □ b = ab, for positive integers a and b. Which of the following statements is/are TRUE?",
+   "o": [
+    "Operator ◊ obeys the associative law",
+    "Operator □ obeys the associative law",
+    "Operator ◊ over the operator □ obeys the distributive law",
+    "Operator □ over the operator ◊ obeys the distributive law"
+   ],
+   "a": [
+    1,
+    3
+   ],
+   "e": "Har law ko dono taraf expand karke compare karo.\n\n1. ◊ associative? (a ◊ b) ◊ c = (a + 2b) + 2c = a + 2b + 2c. a ◊ (b ◊ c) = a + 2(b + 2c) = a + 2b + 4c. Barabar nahi.\n2. □ associative? (ab)c = a(bc). Haan.\n3. ◊ over □: a ◊ (b □ c) = a + 2bc. (a ◊ b) □ (a ◊ c) = (a + 2b)(a + 2c). a = b = c = 1 pe 3 ≠ 9. Nahi.\n4. □ over ◊: a □ (b ◊ c) = a(b + 2c) = ab + 2ac. (a □ b) ◊ (a □ c) = ab + 2ac. Haan.\n\n| Statement | LHS | RHS | True? |\n|---|---|---|---|\n| ◊ associative | a + 2b + 2c | a + 2b + 4c | No |\n| □ associative | abc | abc | Yes |\n| ◊ over □ | a + 2bc | (a + 2b)(a + 2c) | No |\n| □ over ◊ | ab + 2ac | ab + 2ac | Yes |\n\n**Answer: B and D**"
+  },
+  {
+   "id": "s23a",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Equivalence relations",
+   "paper": "GATE CSE 2023",
+   "yr": 2023,
+   "src": "GATE CSE 2023",
+   "marks": 2,
+   "q": "Let f: A → B be an onto (or surjective) function, where A and B are nonempty sets. Define an equivalence relation ∼ on the set A as\na₁ ∼ a₂ if f(a₁) = f(a₂),\nwhere a₁, a₂ ∈ A. Let ε = {[x] : x ∈ A} be the set of all the equivalence classes under ∼. Define a new mapping F: ε → B as\nF([x]) = f(x), for all the equivalence classes [x] in ε.\nWhich of the following statements is/are TRUE?",
+   "o": [
+    "F is NOT well-defined.",
+    "F is an onto (or surjective) function.",
+    "F is a one-to-one (or injective) function.",
+    "F is a bijective function."
+   ],
+   "a": [
+    1,
+    2,
+    3
+   ],
+   "e": "Har class [x] = un sab elements ka group jinka f-value same hai (yaani ek pre-image f⁻¹(b)).\n\n1. Well-defined: agar [x] = [y] toh x ∼ y ⇒ f(x) = f(y). Toh F([x]) class ke representative pe depend nahi karta. A galat.\n2. Onto: b ∈ B lo. f onto hai, toh koi x hai jisme f(x) = b. Tab F([x]) = b. B sahi.\n3. One-one: F([x]) = F([y]) ⇒ f(x) = f(y) ⇒ x ∼ y ⇒ [x] = [y]. C sahi.\n4. One-one + onto ⇒ bijection. D sahi.\n\n| Option | True? | Reason |\n|---|---|---|\n| F not well-defined | No | same class ⇒ same f-value |\n| F onto | Yes | f onto hai |\n| F one-one | Yes | same F-value ⇒ same class |\n| F bijective | Yes | B + C |\n\n**Answer: B, C, D**"
+  },
+  {
+   "id": "s21a",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Sets",
+   "paper": "GATE CSE 2021 Set 2",
+   "yr": 2021,
+   "src": "GATE CSE 2021 Set 2",
+   "marks": 2,
+   "q": "Let S be a set consisting of 10 elements. The number of tuples of the form (A, B) such that A and B are subsets of S, and A ⊆ B is ______.",
+   "n": 59049,
+   "e": "Trick: har element ke options alag-alag gino.\n\n1. Har element x ∈ S ke liye A ⊆ B ke saath sirf 3 cases possible hain:\n\n| Case | x ∈ A? | x ∈ B? |\n|---|---|---|\n| 1 | No | No |\n| 2 | No | Yes |\n| 3 | Yes | Yes |\n\n(x ∈ A par x ∉ B allowed nahi.)\n2. 10 elements ke choices independent hain, toh total = 3¹⁰.\n3. 3¹⁰ = 59049. (Python se n = 1 to 5 pe 3ⁿ check kiya.)\n\n**Answer: 59049**"
+  },
+  {
+   "id": "s21b",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Functions",
+   "paper": "GATE CSE 2021 Set 2",
+   "yr": 2021,
+   "src": "GATE CSE 2021 Set 2",
+   "marks": 1,
+   "q": "Consider the following sets, where n ≥ 2:\nS1: Set of all n × n matrices with entries from the set {a, b, c}\nS2: Set of all functions from the set {0, 1, 2, …, n² − 1} to the set {0, 1, 2}\nWhich of the following choice(s) is/are correct?",
+   "o": [
+    "There does not exist an injection from S1 to S2",
+    "There exists a bijection from S1 to S2",
+    "There exists a surjection from S1 to S2",
+    "There does not exist a bijection from S1 to S2"
+   ],
+   "a": [
+    1,
+    2
+   ],
+   "e": "Finite sets ke beech bijection tabhi hai jab size barabar ho.\n\n1. |S1|: n² cells, har cell me 3 choices ⇒ 3^(n²).\n2. |S2|: domain me n² elements, har ek ke 3 possible images ⇒ 3^(n²).\n3. |S1| = |S2|, toh bijection exist karta hai. Bijection khud injection bhi hai aur surjection bhi.\n\n| Option | True? |\n|---|---|\n| No injection S1 → S2 | No |\n| Bijection exists | Yes |\n| Surjection exists | Yes |\n| No bijection | No |\n\n**Answer: B and C**"
+  },
+  {
+   "id": "s21c",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Equivalence relations",
+   "paper": "GATE CSE 2021 Set 1",
+   "yr": 2021,
+   "src": "GATE CSE 2021 Set 1",
+   "marks": 2,
+   "q": "A relation R is said to be circular if aRb and bRc together imply cRa. Which of the following options is/are correct?",
+   "o": [
+    "If a relation S is transitive and circular, then S is an equivalence relation.",
+    "If a relation S is reflexive and symmetric, then S is an equivalence relation.",
+    "If a relation S is reflexive and circular, then S is an equivalence relation.",
+    "If a relation S is circular and symmetric, then S is an equivalence relation."
+   ],
+   "a": [
+    2
+   ],
+   "e": "DEF: Circular: aRb and bRc ⇒ cRa. Equivalence = reflexive + symmetric + transitive.\n\n1. Reflexive + circular (C): aRb lo. bRb (reflexive) hai. aRb, bRb ⇒ bRa (circular). Toh symmetric.\n2. Ab aRb, bRc ⇒ cRa (circular) ⇒ aRc (symmetric). Toh transitive. C sahi.\n3. A aur D: empty relation transitive, symmetric aur circular teeno hai, par non-empty set pe reflexive nahi. Dono galat.\n4. B: {1,2,3} pe R = identity ∪ {(1,2),(2,1),(2,3),(3,2)} reflexive + symmetric hai, par (1,3) nahi, toh transitive nahi. B galat.\n\n| Option | Given | Equivalence guaranteed? | Counter-example |\n|---|---|---|---|\n| A | transitive + circular | No | empty relation |\n| B | reflexive + symmetric | No | 1~2, 2~3, 1≁3 |\n| C | reflexive + circular | Yes | proof upar |\n| D | circular + symmetric | No | empty relation |\n\nPython se {1,2,3} ki saari 512 relations pe check kiya.\n\n**Answer: C only**"
+  },
+  {
+   "id": "s20a",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Relations and properties",
+   "paper": "GATE CSE 2020",
+   "yr": 2020,
+   "src": "GATE CSE 2020",
+   "marks": 1,
+   "q": "Let R be the set of all binary relations on the set {1, 2, 3}. Suppose a relation is chosen from R at random. The probability that the chosen relation is reflexive (round off to 3 decimal places) is ______.",
+   "n": 0.125,
+   "tol": 0.001,
+   "e": "1. Total ordered pairs = 3 × 3 = 9 ⇒ total relations = 2⁹ = 512.\n2. Reflexive: 3 diagonal pairs (1,1), (2,2), (3,3) hone hi chahiye. Baaki 6 pairs free ⇒ 2⁶ = 64.\n3. Probability = 64 / 512 = 1/8.\n\n| Quantity | Value |\n|---|---|\n| Total relations | 2⁹ = 512 |\n| Reflexive relations | 2⁶ = 64 |\n| Probability | 0.125 |\n\n**Answer: 0.125**"
+  },
+  {
+   "id": "s19a",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Sets",
+   "paper": "GATE CSE 2019",
+   "yr": 2019,
+   "src": "GATE CSE 2019",
+   "marks": 1,
+   "q": "Let U = {1, 2, …, n}. Let A = {(x, X) | x ∈ X, X ⊆ U}. Consider the following two statements on |A|.\nI. |A| = n·2ⁿ⁻¹\nII. |A| = Σₖ₌₁ⁿ k·C(n, k)\nWhich of the above statements is/are TRUE?",
+   "o": [
+    "Only I",
+    "Only II",
+    "Both I and II",
+    "Neither I nor II"
+   ],
+   "a": 2,
+   "e": "Same cheez ko do tareeke se gino (double counting).\n\n1. Set-wise: size k wale C(n, k) subsets hain, har ek me x ke k choices ⇒ Σ k·C(n, k). Statement II.\n2. Element-wise: pehle x chuno (n tareeke). Baaki n − 1 elements X me ho ya na ho (2ⁿ⁻¹) ⇒ n·2ⁿ⁻¹. Statement I.\n3. Dono same set A ko ginte hain, toh dono sahi.\n\n| n | n·2ⁿ⁻¹ | Σ k·C(n,k) |\n|---|---|---|\n| 3 | 12 | 12 |\n| 4 | 32 | 32 |\n\n**Answer: Both I and II**"
+  },
+  {
+   "id": "s18a",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Sets",
+   "paper": "GATE CSE 2018",
+   "yr": 2018,
+   "src": "GATE CSE 2018",
+   "marks": 2,
+   "q": "Let N be the set of natural numbers. Consider the following sets.\nP: Set of Rational numbers (positive and negative)\nQ: Set of functions from {0, 1} to N\nR: Set of functions from N to {0, 1}\nS: Set of finite subsets of N\nWhich of the sets above are countable?",
+   "o": [
+    "Q and S only",
+    "P and S only",
+    "P and R only",
+    "P, Q and S only"
+   ],
+   "a": 3,
+   "e": "DEF: A set is countable if it is finite or there is a bijection between it and N.\n\n1. P: har rational = p/q, yaani (p, q) ka pair. Pairs list kiye ja sakte hain ⇒ countable.\n2. Q: function {0,1} → N = pair (f(0), f(1)) ∈ N × N ⇒ countable.\n3. R: function N → {0,1} = infinite binary sequence = subset of N. Ye P(N) jaisa hai ⇒ Cantor diagonal se uncountable.\n4. S: finite subsets ko pehle sum (ya max) ke hisaab se list karo; har level pe finite hain ⇒ countable.\n\n| Set | Same as | Countable? |\n|---|---|---|\n| P | N × N jaisa | Yes |\n| Q | N × N | Yes |\n| R | P(N) | No |\n| S | finite subsets | Yes |\n\n**Answer: P, Q and S only**"
+  },
+  {
+   "id": "s16a",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Relations and properties",
+   "paper": "GATE CSE 2016 Set 2",
+   "yr": 2016,
+   "src": "GATE CSE 2016 Set 2",
+   "marks": 2,
+   "q": "A binary relation R on N × N is defined as follows: (a, b) R (c, d) if a ≤ c or b ≤ d. Consider the following propositions:\nP: R is reflexive\nQ: R is transitive\nWhich one of the following statements is TRUE?",
+   "o": [
+    "Both P and Q are true",
+    "P is true and Q is false",
+    "P is false and Q is true",
+    "Both P and Q are false"
+   ],
+   "a": 1,
+   "e": "\"or\" wali condition transitivity aksar tod deti hai.\n\n1. Reflexive: (a, b) R (a, b) ke liye a ≤ a chahiye, jo hamesha true hai. P true.\n2. Transitive check: (3, 1) R (1, 2) kyunki 1 ≤ 2 (second coordinate). (1, 2) R (2, 0) kyunki 1 ≤ 2 (first coordinate).\n3. Par (3, 1) R (2, 0)? 3 ≤ 2 nahi, 1 ≤ 0 nahi. Toh transitive nahi. Q false.\n\n| Pair | a ≤ c? | b ≤ d? | In R? |\n|---|---|---|---|\n| (3,1), (1,2) | No | Yes | Yes |\n| (1,2), (2,0) | Yes | No | Yes |\n| (3,1), (2,0) | No | No | No |\n\n**Answer: P is true and Q is false**"
+  },
+  {
+   "id": "s16b",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Functions",
+   "paper": "GATE CSE 2016 Set 1",
+   "yr": 2016,
+   "src": "GATE CSE 2016 Set 1",
+   "marks": 2,
+   "q": "A function f: N⁺ → N⁺, defined on the set of positive integers N⁺, satisfies the following properties:\nf(n) = f(n/2) if n is even\nf(n) = f(n + 5) if n is odd\nLet R = {i | ∃j: f(j) = i} be the set of distinct values that f takes. The maximum possible size of R is ______.",
+   "n": 2,
+   "e": "Jo numbers ek doosre se rule se jude hain, unka f-value same hona chahiye. Toh groups gino.\n\n1. 5 ke non-multiples: 1 → 6 → 3 → 8 → 4 → 2 → 1, aur 7 → 12 → 6, 9 → 14 → 7, … Sab ek hi group me aa jaate hain.\n2. 5 ke multiples: 5 → 10 → 5, 15 → 20 → 10, 25 → 30 → 15, … Ye alag group hai.\n3. Dono steps (n/2 aur n + 5) 5 se divisibility preserve karte hain, toh dono groups kabhi nahi milte.\n4. Har group ko ek alag value de sakte hain ⇒ maximum 2 values.\n\n| Group | Example chain | f-value |\n|---|---|---|\n| 5 ∤ n | 1 → 6 → 3 → 8 → 4 → 2 → 1 | value 1 |\n| 5 ∣ n | 5 → 10 → 5 | value 2 |\n\nUnion-find program se 1 to 1000 pe exactly 2 groups mile.\n\n**Answer: 2**"
+  },
+  {
+   "id": "s15a",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Sets",
+   "paper": "GATE CSE 2015 Set 1",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 1",
+   "marks": 1,
+   "q": "For a set A, the power set of A is denoted by 2ᴬ. If A = {5, {6}, {7}}, which of the following options are TRUE?\nI. ∅ ∈ 2ᴬ\nII. ∅ ⊆ 2ᴬ\nIII. {5, {6}} ∈ 2ᴬ\nIV. {5, {6}} ⊆ 2ᴬ",
+   "o": [
+    "I and III only",
+    "II and III only",
+    "I, II and III only",
+    "I, II and IV only"
+   ],
+   "a": 2,
+   "e": "Rule: X ∈ 2ᴬ ⇔ X ⊆ A. Aur X ⊆ 2ᴬ ⇔ X ka har element A ka subset ho.\n\n1. I: ∅ ⊆ A, toh ∅ ∈ 2ᴬ. True.\n2. II: ∅ har set ka subset hai. True.\n3. III: 5 ∈ A aur {6} ∈ A, toh {5, {6}} ⊆ A ⇒ {5, {6}} ∈ 2ᴬ. True.\n4. IV: iske liye 5 ∈ 2ᴬ chahiye, yaani 5 ⊆ A. 5 koi set nahi hai. False.\n\n| Statement | Check | True? |\n|---|---|---|\n| I | ∅ ⊆ A | Yes |\n| II | ∅ ⊆ anything | Yes |\n| III | {5, {6}} ⊆ A | Yes |\n| IV | 5 ∈ 2ᴬ? | No |\n\n**Answer: I, II and III only**"
+  },
+  {
+   "id": "s15b",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Sets",
+   "paper": "GATE CSE 2015 Set 2",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 2",
+   "marks": 1,
+   "q": "The cardinality of the power set of {0, 1, 2, …, 10} is ______.",
+   "n": 2048,
+   "e": "1. {0, 1, …, 10} me elements = 11 (0 ko mat bhoolna).\n2. |P(A)| = 2^|A| = 2¹¹ = 2048.\n\nTrap: 10 elements maan ke 1024 likhna galat hai.\n\n**Answer: 2048**"
+  },
+  {
+   "id": "s15c",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Relations and properties",
+   "paper": "GATE CSE 2015 Set 2",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 2",
+   "marks": 1,
+   "q": "Let R be the relation on the set of positive integers such that aRb if and only if a and b are distinct and have a common divisor other than 1. Which one of the following statements about R is true?",
+   "o": [
+    "R is symmetric and reflexive but not transitive",
+    "R is reflexive but not symmetric and not transitive",
+    "R is transitive but not reflexive and not symmetric",
+    "R is symmetric but not reflexive and not transitive"
+   ],
+   "a": 3,
+   "e": "1. Reflexive: \"distinct\" condition ke kaaran aRa kabhi nahi. Not reflexive.\n2. Symmetric: gcd(a, b) = gcd(b, a), aur distinct bhi symmetric hai. Symmetric.\n3. Transitive: 2 R 6 (gcd 2), 6 R 3 (gcd 3), par gcd(2, 3) = 1, toh 2 R 3 nahi. Not transitive.\n\n| Property | Result | Witness |\n|---|---|---|\n| Reflexive | No | aRa never |\n| Symmetric | Yes | gcd symmetric |\n| Transitive | No | 2R6, 6R3, not 2R3 |\n\n**Answer: R is symmetric but not reflexive and not transitive**"
+  },
+  {
+   "id": "s15d",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Functions",
+   "paper": "GATE CSE 2015 Set 2",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 2",
+   "marks": 2,
+   "q": "The number of onto functions (surjective functions) from set X = {1, 2, 3, 4} to set Y = {a, b, c} is ______.",
+   "n": 36,
+   "e": "Formula (inclusion-exclusion): onto(m → n) = Σ (−1)ᵏ C(n, k) (n − k)ᵐ.\n\n1. Total functions = 3⁴ = 81.\n2. Kam se kam ek element chhoot jaaye: C(3,1)·2⁴ = 48.\n3. Do element chhoot jaayen: C(3,2)·1⁴ = 3 (wapas add).\n\n| Term | Value |\n|---|---|\n| 3⁴ | 81 |\n| − C(3,1)·2⁴ | − 48 |\n| + C(3,2)·1⁴ | + 3 |\n| Total | 36 |\n\nCheck: S(4,3)·3! = 6 × 6 = 36. Python brute force bhi 36.\n\n**Answer: 36**"
+  },
+  {
+   "id": "s15e",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Functions",
+   "paper": "GATE CSE 2015 Set 2",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 2",
+   "marks": 2,
+   "q": "Let X and Y denote the sets containing 2 and 20 distinct objects respectively and F denote the set of all possible functions defined from X to Y. Let f be randomly chosen from F. The probability of f being one-to-one is ______.",
+   "n": 0.95,
+   "tol": 0.001,
+   "e": "1. Total functions X → Y = 20² = 400.\n2. One-one: pehle element ke 20 choices, doosre ke 19 ⇒ 20 × 19 = 380.\n3. Probability = 380 / 400 = 0.95.\n\n| Count | Value |\n|---|---|\n| All functions | 400 |\n| One-one | 380 |\n| Probability | 0.95 |\n\n**Answer: 0.95**"
+  },
+  {
+   "id": "s15f",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Sets",
+   "paper": "GATE CSE 2015 Set 3",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 3",
+   "marks": 1,
+   "q": "Suppose U is the power set of the set S = {1, 2, 3, 4, 5, 6}. For any T ∈ U, let |T| denote the number of elements in T and T' denote the complement of T. For any T, R ∈ U, let T \\ R be the set of all elements in T which are not in R. Which one of the following is true?",
+   "o": [
+    "∀X ∈ U (|X| = |X'|)",
+    "∃X ∈ U ∃Y ∈ U (|X| = 5, |Y| = 5 and X ∩ Y = ∅)",
+    "∀X ∈ U ∀Y ∈ U (|X| = 2, |Y| = 3 and X \\ Y = ∅)",
+    "∀X ∈ U ∀Y ∈ U (X \\ Y = Y' \\ X')"
+   ],
+   "a": 3,
+   "e": "Key identity: T \\ R = T ∩ R'.\n\n1. D: X \\ Y = X ∩ Y'. Y' \\ X' = Y' ∩ (X')' = Y' ∩ X. Dono same, har X, Y ke liye. True.\n2. A: X = ∅ lo: |∅| = 0, |S| = 6. False.\n3. B: do disjoint 5-size sets ke liye 10 elements chahiye, S me sirf 6. False.\n4. C: \"∀X ∀Y (|X| = 2 …)\" — har subset ka size 2 nahi hota. False.\n\n| Option | Verdict | Reason |\n|---|---|---|\n| A | False | X = ∅ |\n| B | False | 5 + 5 > 6 |\n| C | False | ∀ claims fixed sizes |\n| D | True | dono = X ∩ Y' |\n\n**Answer: ∀X ∈ U ∀Y ∈ U (X \\ Y = Y' \\ X')**"
+  },
+  {
+   "id": "s15g",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Relations and properties",
+   "paper": "GATE CSE 2015 Set 3",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 3",
+   "marks": 2,
+   "q": "Let R be a relation on the set of ordered pairs of positive integers such that ((p, q), (r, s)) ∈ R if and only if p − s = q − r. Which one of the following is true about R?",
+   "o": [
+    "Both reflexive and symmetric",
+    "Reflexive but not symmetric",
+    "Not reflexive but symmetric",
+    "Neither reflexive nor symmetric"
+   ],
+   "a": 2,
+   "e": "1. Reflexive: ((p, q), (p, q)) ∈ R ke liye p − q = q − p ⇒ p = q. (1, 2) pe fail. Not reflexive.\n2. Symmetric: ((r, s), (p, q)) ∈ R ke liye r − q = s − p chahiye. Diya hai p − s = q − r. Rearrange: r − q = s − p. Same equation. Symmetric.\n\n| Property | Condition | Result |\n|---|---|---|\n| Reflexive | p − q = q − p | only when p = q ⇒ No |\n| Symmetric | p − s = q − r ⇔ r − q = s − p | Yes |\n\n(Python se 1..5 range ke saare pairs pe check kiya.)\n\n**Answer: Not reflexive but symmetric**"
+  },
+  {
+   "id": "s14a",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Functions",
+   "paper": "GATE CSE 2014 Set 3",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 3",
+   "marks": 1,
+   "q": "Let X and Y be finite sets and f: X → Y be a function. Which one of the following statements is TRUE?",
+   "o": [
+    "For any subsets A and B of X, |f(A ∪ B)| = |f(A)| + |f(B)|",
+    "For any subsets A and B of X, f(A ∩ B) = f(A) ∩ f(B)",
+    "For any subsets A and B of X, |f(A ∩ B)| = min{|f(A)|, |f(B)|}",
+    "For any subsets S and T of Y, f⁻¹(S ∩ T) = f⁻¹(S) ∩ f⁻¹(T)"
+   ],
+   "a": 3,
+   "e": "Rule: pre-image (f⁻¹) ∪ aur ∩ dono preserve karta hai. Image (f) sirf ∪ preserve karta hai.\n\n1. D: x ∈ f⁻¹(S ∩ T) ⇔ f(x) ∈ S aur f(x) ∈ T ⇔ x ∈ f⁻¹(S) ∩ f⁻¹(T). Hamesha true.\n2. Counter-example baaki ke liye: X = {1, 2}, Y = {y}, f(1) = f(2) = y. A = {1}, B = {2}.\n\n| Option | LHS | RHS | True? |\n|---|---|---|---|\n| A: |f(A ∪ B)| = |f(A)| + |f(B)| | 1 | 2 | No |\n| B: f(A ∩ B) = f(A) ∩ f(B) | ∅ | {y} | No |\n| C: |f(A ∩ B)| = min | 0 | 1 | No |\n| D: f⁻¹(S ∩ T) = f⁻¹(S) ∩ f⁻¹(T) | — | — | Yes |\n\n**Answer: D**"
+  },
+  {
+   "id": "s14b",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Functions",
+   "paper": "GATE CSE 2014 Set 3",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 3",
+   "marks": 2,
+   "q": "Consider the set of all functions f: {0, 1, …, 2014} → {0, 1, …, 2014} such that f(f(i)) = i, for all 0 ≤ i ≤ 2014. Consider the following statements:\nP. For each such function it must be the case that for every i, f(i) = i.\nQ. For each such function it must be the case that for some i, f(i) = i.\nR. Each such function must be onto.\nWhich one of the following is CORRECT?",
+   "o": [
+    "P, Q and R are true",
+    "Only Q and R are true",
+    "Only P and Q are true",
+    "Only R is true"
+   ],
+   "a": 1,
+   "e": "DEF: f(f(i)) = i wala function involution hai: har element ya toh khud pe jaata hai (fixed point) ya kisi doosre ke saath swap hota hai.\n\n1. R: har i ke liye f(f(i)) = i, toh i = f(something). Onto hai (aur one-one bhi). R true.\n2. Q: domain me 2015 elements (0 to 2014), jo odd hai. Swaps pairs me hote hain, toh kam se kam ek element akela bachega ⇒ f(i) = i. Q true.\n3. P: f(0) = 1, f(1) = 0, baaki f(i) = i bhi valid hai, par f(0) ≠ 0. P false.\n\n| Statement | Verdict | Reason |\n|---|---|---|\n| P | False | swap (0 1) allowed |\n| Q | True | 2015 odd ⇒ fixed point |\n| R | True | involution is bijection |\n\n(5 elements pe saare functions brute force karke check kiya.)\n\n**Answer: Only Q and R are true**"
+  },
+  {
+   "id": "s14c",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Relations and properties",
+   "paper": "GATE CSE 2014 Set 2",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 2",
+   "marks": 2,
+   "q": "Consider the following relation on subsets of the set S of integers between 1 and 2014. For two distinct subsets U and V of S we say U < V if the minimum element in the symmetric difference of the two sets is in U.\nConsider the following two statements:\nS1: There is a subset of S that is larger than every other subset.\nS2: There is a subset of S that is smaller than every other subset.\nWhich one of the following is CORRECT?",
+   "o": [
+    "Both S1 and S2 are true",
+    "S1 is true and S2 is false",
+    "S2 is true and S1 is false",
+    "Neither S1 nor S2 is true"
+   ],
+   "a": 0,
+   "e": "U < V ⇔ min(U Δ V) ∈ U.\n\n1. Largest candidate ∅: kisi bhi U ≠ ∅ ke liye U Δ ∅ = U, toh min(U Δ ∅) ∈ U ⇒ U < ∅. Toh ∅ sabse bada. S1 true.\n2. Smallest candidate S: kisi bhi V ≠ S ke liye S Δ V = S − V ⊆ S, toh min ∈ S ⇒ S < V. Toh S sabse chhota. S2 true.\n\n| Subset | Compared with any other W | Result |\n|---|---|---|\n| ∅ | W Δ ∅ = W, min ∈ W | W < ∅ (∅ largest) |\n| S | S Δ W ⊆ S, min ∈ S | S < W (S smallest) |\n\nPython se S = {1, 2, 3, 4} ke saare 16 subsets pe check: largest = ∅, smallest = S.\n\n**Answer: Both S1 and S2 are true**"
+  },
+  {
+   "id": "s14d",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Functions",
+   "paper": "GATE CSE 2014 Set 1",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 1",
+   "marks": 2,
+   "q": "Let S denote the set of all functions f: {0, 1}⁴ → {0, 1}. Denote by N the number of functions from S to the set {0, 1}. The value of log₂ log₂ N is ______.",
+   "n": 16,
+   "e": "Formula: |A → B| = |B|^|A|.\n\n1. |{0,1}⁴| = 2⁴ = 16.\n2. |S| = 2¹⁶ (16 inputs, har ek ka output 0/1).\n3. N = 2^|S| = 2^(2¹⁶).\n4. log₂ N = 2¹⁶, log₂ log₂ N = 16.\n\n| Step | Value |\n|---|---|\n| |{0,1}⁴| | 16 |\n| |S| | 2¹⁶ |\n| N | 2^(2¹⁶) |\n| log₂ log₂ N | 16 |\n\n**Answer: 16**"
+  },
+  {
+   "id": "s13a",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Functions",
+   "paper": "GATE CSE 2013",
+   "yr": 2013,
+   "src": "GATE CSE 2013",
+   "marks": 1,
+   "q": "A binary operation ⊕ on a set of integers is defined as x ⊕ y = x² + y². Which one of the following statements is TRUE about ⊕?",
+   "o": [
+    "Commutative but not associative",
+    "Both commutative and associative",
+    "Associative but not commutative",
+    "Neither commutative nor associative"
+   ],
+   "a": 0,
+   "e": "1. Commutative: x² + y² = y² + x². Haan.\n2. Associative: (x ⊕ y) ⊕ z = (x² + y²)² + z². x ⊕ (y ⊕ z) = x² + (y² + z²)².\n3. x = 1, y = 1, z = 2: LHS = (1 + 1)² + 4 = 8. RHS = 1 + (1 + 4)² = 26. Barabar nahi.\n\n| Law | Check | Holds? |\n|---|---|---|\n| Commutative | x² + y² = y² + x² | Yes |\n| Associative | 8 vs 26 for (1,1,2) | No |\n\n**Answer: Commutative but not associative**"
+  },
+  {
+   "id": "s12a",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Functions",
+   "paper": "GATE CSE 2012",
+   "yr": 2012,
+   "src": "GATE CSE 2012",
+   "marks": 2,
+   "q": "How many onto (or surjective) functions are there from an n-element (n ≥ 2) set to a 2-element set?",
+   "o": [
+    "2ⁿ",
+    "2ⁿ − 1",
+    "2ⁿ − 2",
+    "2(2ⁿ − 2)"
+   ],
+   "a": 2,
+   "e": "1. Total functions n-element set → 2-element set = 2ⁿ.\n2. Onto nahi hone wale sirf woh jo sab ko ek hi element pe bhejte hain: 2 constant functions.\n3. Onto = 2ⁿ − 2.\n\n| n | 2ⁿ | Onto (brute force) |\n|---|---|---|\n| 3 | 8 | 6 |\n| 4 | 16 | 14 |\n\n**Answer: 2ⁿ − 2**"
+  },
+  {
+   "id": "s10a",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Relations and properties",
+   "paper": "GATE CSE 2010",
+   "yr": 2010,
+   "src": "GATE CSE 2010",
+   "marks": 1,
+   "q": "What is the possible number of reflexive relations on a set of 5 elements?",
+   "o": [
+    "2¹⁰",
+    "2¹⁵",
+    "2²⁰",
+    "2²⁵"
+   ],
+   "a": 2,
+   "e": "Formula: reflexive relations on n elements = 2^(n² − n).\n\n1. Total ordered pairs = 5 × 5 = 25.\n2. 5 diagonal pairs (a, a) fix hain (hone hi chahiye).\n3. Baaki 25 − 5 = 20 pairs free ⇒ 2²⁰.\n\n| Pairs | Count | Choice |\n|---|---|---|\n| Diagonal | 5 | must include |\n| Off-diagonal | 20 | include or not |\n\n**Answer: 2²⁰**"
+  },
+  {
+   "id": "s09a",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Relations and properties",
+   "paper": "GATE CSE 2009",
+   "yr": 2009,
+   "src": "GATE CSE 2009",
+   "marks": 1,
+   "q": "Consider the binary relation R = {(x, y), (x, z), (z, x), (z, y)} on the set {x, y, z}. Which one of the following is TRUE?",
+   "o": [
+    "R is symmetric but NOT antisymmetric",
+    "R is NOT symmetric but antisymmetric",
+    "R is both symmetric and antisymmetric",
+    "R is neither symmetric nor antisymmetric"
+   ],
+   "a": 3,
+   "e": "DEF: Symmetric: (a, b) ∈ R ⇒ (b, a) ∈ R. Antisymmetric: (a, b) and (b, a) both in R ⇒ a = b.\n\n1. Symmetric? (x, y) ∈ R par (y, x) ∉ R. Not symmetric.\n2. Antisymmetric? (x, z) aur (z, x) dono R me, par x ≠ z. Not antisymmetric.\n\n| Pair | Reverse in R? |\n|---|---|\n| (x, y) | No |\n| (x, z) | Yes |\n| (z, x) | Yes |\n| (z, y) | No |\n\n**Answer: R is neither symmetric nor antisymmetric**"
+  },
+  {
+   "id": "s08a",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Sets",
+   "paper": "GATE CSE 2008",
+   "yr": 2008,
+   "src": "GATE CSE 2008",
+   "marks": 1,
+   "q": "If P, Q, R are subsets of the universal set U, then\n(P ∩ Q ∩ R) ∪ (Pᶜ ∩ Q ∩ R) ∪ Qᶜ ∪ Rᶜ is",
+   "o": [
+    "Qᶜ ∪ Rᶜ",
+    "P ∪ Qᶜ ∪ Rᶜ",
+    "Pᶜ ∪ Qᶜ ∪ Rᶜ",
+    "U"
+   ],
+   "a": 3,
+   "e": "1. (P ∩ Q ∩ R) ∪ (Pᶜ ∩ Q ∩ R) = (P ∪ Pᶜ) ∩ Q ∩ R = Q ∩ R.\n2. Ab expression = (Q ∩ R) ∪ Qᶜ ∪ Rᶜ.\n3. De Morgan: Qᶜ ∪ Rᶜ = (Q ∩ R)ᶜ.\n4. (Q ∩ R) ∪ (Q ∩ R)ᶜ = U.\n\n| Step | Expression |\n|---|---|\n| 1 | Q ∩ R ∪ Qᶜ ∪ Rᶜ |\n| 2 | (Q ∩ R) ∪ (Q ∩ R)ᶜ |\n| 3 | U |\n\n**Answer: U**"
+  },
+  {
+   "id": "s07a",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Equivalence relations",
+   "paper": "GATE CSE 2007",
+   "yr": 2007,
+   "src": "GATE CSE 2007",
+   "marks": 1,
+   "q": "Let S be a set of n elements. The number of ordered pairs in the largest and the smallest equivalence relations on S are:",
+   "o": [
+    "n and n",
+    "n² and n",
+    "n² and 0",
+    "n and 1"
+   ],
+   "a": 1,
+   "e": "1. Largest equivalence: S × S (sab ek class me) ⇒ n² pairs.\n2. Smallest equivalence: reflexive hona zaroori hai, toh kam se kam saare (a, a) ⇒ identity relation, n pairs.\n3. Empty relation (0 pairs) reflexive nahi hai, isliye 0 galat.\n\n| Relation | Classes | Pairs |\n|---|---|---|\n| Largest (S × S) | 1 | n² |\n| Smallest (identity) | n | n |\n\n**Answer: n² and n**"
+  },
+  {
+   "id": "s06a",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Relations and properties",
+   "paper": "GATE CSE 2006",
+   "yr": 2006,
+   "src": "GATE CSE 2006",
+   "marks": 1,
+   "q": "A relation R is defined on ordered pairs of integers as follows: (x, y) R (u, v) if x < u and y > v. Then R is:",
+   "o": [
+    "Neither a Partial Order nor an Equivalence Relation",
+    "A Partial Order but not a Total Order",
+    "A Total Order",
+    "An Equivalence Relation"
+   ],
+   "a": 0,
+   "e": "Partial order = reflexive + antisymmetric + transitive. Equivalence = reflexive + symmetric + transitive.\n\n1. Reflexive? (1, 1) R (1, 1) ke liye 1 < 1 chahiye. False. Not reflexive.\n2. Bina reflexive ke na partial order ho sakta hai, na equivalence.\n3. (Extra: ye irreflexive, antisymmetric aur transitive hai, yaani strict order.)\n\n| Property | Result |\n|---|---|\n| Reflexive | No |\n| Symmetric | No |\n| Antisymmetric | Yes |\n| Transitive | Yes |\n\n**Answer: Neither a Partial Order nor an Equivalence Relation**"
+  },
+  {
+   "id": "s06b",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Functions",
+   "paper": "GATE CSE 2006",
+   "yr": 2006,
+   "src": "GATE CSE 2006",
+   "marks": 1,
+   "q": "Let X, Y, Z be sets of sizes x, y and z respectively. Let W = X × Y and E be the set of all subsets of W. The number of functions from Z to E is:",
+   "o": [
+    "z^(2^(xy))",
+    "z × 2^(xy)",
+    "z^(2^(x+y))",
+    "2^(xyz)"
+   ],
+   "a": 3,
+   "e": "Formula: |A → B| = |B|^|A|.\n\n1. |W| = |X × Y| = xy.\n2. E = P(W) ⇒ |E| = 2^(xy).\n3. Functions Z → E = |E|^z = (2^(xy))^z = 2^(xyz).\n\n| Set | Size |\n|---|---|\n| W | xy |\n| E | 2^(xy) |\n| Z → E | 2^(xyz) |\n\n**Answer: 2^(xyz)**"
+  },
+  {
+   "id": "s06c",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Sets",
+   "paper": "GATE CSE 2006",
+   "yr": 2006,
+   "src": "GATE CSE 2006",
+   "marks": 2,
+   "q": "Let E, F and G be finite sets. Let\nX = (E ∩ F) − (F ∩ G) and\nY = (E − (E ∩ G)) − (E − F).\nWhich one of the following is true?",
+   "o": [
+    "X ⊂ Y",
+    "X ⊃ Y",
+    "X = Y",
+    "X − Y ≠ ∅ and Y − X ≠ ∅"
+   ],
+   "a": 2,
+   "e": "Har difference ko A − B = A ∩ B' me badlo.\n\n1. X = (E ∩ F) ∩ (F ∩ G)' = E ∩ F ∩ (F' ∪ G') = E ∩ F ∩ G'.\n2. E − (E ∩ G) = E ∩ G'. E − F = E ∩ F'.\n3. Y = (E ∩ G') ∩ (E ∩ F')' = E ∩ G' ∩ (E' ∪ F) = E ∩ G' ∩ F.\n4. X = Y = E ∩ F ∩ G'.\n\n| Set | Simplified |\n|---|---|\n| X | E ∩ F ∩ G' |\n| Y | E ∩ F ∩ G' |\n\n(Random sets pe Python se 3000 baar check kiya.)\n\n**Answer: X = Y**"
+  },
+  {
+   "id": "s06d",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Sets",
+   "paper": "GATE CSE 2006",
+   "yr": 2006,
+   "src": "GATE CSE 2006",
+   "marks": 2,
+   "q": "Let S = {1, 2, 3, …, m}, m > 3. Let X₁, …, Xₙ be subsets of S each of size 3. Define a function f from S to the set of natural numbers as, f(i) is the number of sets Xⱼ that contain the element i. That is f(i) = |{j | i ∈ Xⱼ}|. Then Σᵢ₌₁ᵐ f(i) is:",
+   "o": [
+    "3m",
+    "3n",
+    "2m + 1",
+    "2n + 1"
+   ],
+   "a": 1,
+   "e": "Double counting: pairs (i, j) gino jahan i ∈ Xⱼ.\n\n1. Element-wise: har i ke liye f(i) sets ⇒ total = Σ f(i).\n2. Set-wise: har Xⱼ me exactly 3 elements ⇒ total = 3n.\n3. Dono same pairs ginte hain ⇒ Σ f(i) = 3n.\n\n| Counting way | Total |\n|---|---|\n| By element | Σ f(i) |\n| By set | 3 × n |\n\n**Answer: 3n**"
+  },
+  {
+   "id": "s05a",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Sets",
+   "paper": "GATE CSE 2005",
+   "yr": 2005,
+   "src": "GATE CSE 2005",
+   "marks": 1,
+   "q": "Let A, B and C be non-empty sets and let X = (A − B) − C and Y = (A − C) − (B − C). Which one of the following is TRUE?",
+   "o": [
+    "X = Y",
+    "X ⊂ Y",
+    "Y ⊂ X",
+    "None of these"
+   ],
+   "a": 0,
+   "e": "A − B = A ∩ B' use karo.\n\n1. X = A ∩ B' ∩ C'.\n2. Y = (A ∩ C') ∩ (B ∩ C')' = (A ∩ C') ∩ (B' ∪ C).\n3. (A ∩ C') ∩ C = ∅, toh Y = A ∩ C' ∩ B'.\n4. X = Y.\n\n| Set | Simplified |\n|---|---|\n| X | A ∩ B' ∩ C' |\n| Y | A ∩ B' ∩ C' |\n\n(Python se random sets pe check kiya.)\n\n**Answer: X = Y**"
+  },
+  {
+   "id": "s05b",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Equivalence relations",
+   "paper": "GATE CSE 2005",
+   "yr": 2005,
+   "src": "GATE CSE 2005",
+   "marks": 2,
+   "q": "Let R and S be any two equivalence relations on a non-empty set A. Which one of the following statements is TRUE?",
+   "o": [
+    "R ∪ S, R ∩ S are both equivalence relations",
+    "R ∪ S is an equivalence relation",
+    "R ∩ S is an equivalence relation",
+    "Neither R ∪ S nor R ∩ S is an equivalence relation"
+   ],
+   "a": 2,
+   "e": "1. R ∩ S: reflexive (dono me diagonal), symmetric (dono symmetric), transitive ((a,b), (b,c) dono me ⇒ (a,c) dono me). Equivalence hai.\n2. R ∪ S: A = {1, 2, 3}, R me 1 ~ 2, S me 2 ~ 3. Union me (1,2), (2,3) hai par (1,3) nahi. Transitive fail.\n\n| Operation | Reflexive | Symmetric | Transitive |\n|---|---|---|---|\n| R ∩ S | Yes | Yes | Yes |\n| R ∪ S | Yes | Yes | Not always |\n\n({1,2,3} ki saari 5 equivalence relations ke pairs pe Python check.)\n\n**Answer: R ∩ S is an equivalence relation**"
+  },
+  {
+   "id": "s05c",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Functions",
+   "paper": "GATE CSE 2005",
+   "yr": 2005,
+   "src": "GATE CSE 2005",
+   "marks": 2,
+   "q": "Let f: B → C and g: A → B be two functions and let h = f o g. Given that h is an onto function. Which one of the following is TRUE?",
+   "o": [
+    "f and g should both be onto functions",
+    "f should be onto but g need not be onto",
+    "g should be onto but f need not be onto",
+    "both f and g need not be onto"
+   ],
+   "a": 1,
+   "e": "h(x) = f(g(x)).\n\n1. f onto: C ka har element h ki range me hai, aur h ki range ⊆ f ki range. Toh f onto hona hi chahiye.\n2. g onto zaroori nahi: A = {1}, B = {x, y}, C = {p}. g(1) = x, f(x) = f(y) = p. h onto hai, par y ka koi pre-image nahi, toh g onto nahi.\n\n| Function | Must be onto? |\n|---|---|\n| f | Yes |\n| g | No |\n\n**Answer: f should be onto but g need not be onto**"
+  },
+  {
+   "id": "s05d",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Sets",
+   "paper": "GATE IT 2005",
+   "yr": 2005,
+   "src": "GATE IT 2005",
+   "marks": 2,
+   "q": "Let A be a set with n elements. Let C be a collection of distinct subsets of A such that for any two subsets S1 and S2 in C, either S1 ⊂ S2 or S2 ⊂ S1. What is the maximum cardinality of C?",
+   "o": [
+    "n",
+    "n + 1",
+    "2ⁿ⁻¹ + 1",
+    "n!"
+   ],
+   "a": 1,
+   "e": "Aisa collection ek chain hai.\n\n1. Chain me har agla set pichhle se strictly bada hai, toh sizes strictly increasing hain.\n2. Sizes 0 se n tak hi ho sakte hain ⇒ maximum n + 1 sets.\n3. Example: ∅ ⊂ {a₁} ⊂ {a₁, a₂} ⊂ … ⊂ A.\n\n| Size | Example set |\n|---|---|\n| 0 | ∅ |\n| 1 | {a₁} |\n| … | … |\n| n | A |\n\n**Answer: n + 1**"
+  },
+  {
+   "id": "s04a",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Relations and properties",
+   "paper": "GATE CSE 2004",
+   "yr": 2004,
+   "src": "GATE CSE 2004",
+   "marks": 1,
+   "q": "The number of different n × n symmetric matrices with each element being either 0 or 1 is: (Note: power(2, x) is same as 2ˣ)",
+   "o": [
+    "power(2, n)",
+    "power(2, n²)",
+    "power(2, (n² + n)/2)",
+    "power(2, (n² − n)/2)"
+   ],
+   "a": 2,
+   "e": "Symmetric matrix poori tarah upper triangle + diagonal se tay ho jaati hai.\n\n1. Diagonal cells = n.\n2. Upper triangle cells = n(n − 1)/2.\n3. Free cells = n + n(n − 1)/2 = (n² + n)/2. Har cell 0/1 ⇒ 2^((n² + n)/2).\n4. Yahi n elements pe symmetric relations ka count bhi hai.\n\n| n | Free cells | Count |\n|---|---|---|\n| 2 | 3 | 8 |\n| 3 | 6 | 64 |\n\n**Answer: power(2, (n² + n)/2)**"
+  },
+  {
+   "id": "s04b",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Relations and properties",
+   "paper": "GATE CSE 2004",
+   "yr": 2004,
+   "src": "GATE CSE 2004",
+   "marks": 1,
+   "q": "Consider the binary relation:\nS = {(x, y) | y = x + 1 and x, y ∈ {0, 1, 2, …}}\nThe reflexive transitive closure of S is",
+   "o": [
+    "{(x, y) | y > x and x, y ∈ {0, 1, 2, …}}",
+    "{(x, y) | y ≥ x and x, y ∈ {0, 1, 2, …}}",
+    "{(x, y) | y < x and x, y ∈ {0, 1, 2, …}}",
+    "{(x, y) | y ≤ x and x, y ∈ {0, 1, 2, …}}"
+   ],
+   "a": 1,
+   "e": "DEF: Reflexive transitive closure S* = sabse chhoti relation jo S ko contain kare aur reflexive + transitive ho.\n\n1. Transitive closure: x → x + 1 → x + 2 → … ⇒ saare (x, y) with y > x.\n2. Reflexive add karo: saare (x, x).\n3. Union: y ≥ x.\n\n| Part | Pairs |\n|---|---|\n| S | y = x + 1 |\n| Transitive closure S⁺ | y > x |\n| Reflexive transitive closure S* | y ≥ x |\n\n**Answer: {(x, y) | y ≥ x and x, y ∈ {0, 1, 2, …}}**"
+  },
+  {
+   "id": "s03a",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Functions",
+   "paper": "GATE CSE 2003",
+   "yr": 2003,
+   "src": "GATE CSE 2003",
+   "marks": 2,
+   "q": "Let f: A → B be an injective (one-to-one) function. Define g: 2ᴬ → 2ᴮ as:\ng(C) = {f(x) | x ∈ C}, for all subsets C of A.\nDefine h: 2ᴮ → 2ᴬ as:\nh(D) = {x | x ∈ A, f(x) ∈ D}, for all subsets D of B.\nWhich of the following statements is always true?",
+   "o": [
+    "g(h(D)) ⊆ D",
+    "g(h(D)) ⊇ D",
+    "g(h(D)) ∩ D = ∅",
+    "g(h(D)) ∩ (B − D) ≠ ∅"
+   ],
+   "a": 0,
+   "e": "g = image, h = pre-image. g(h(D)) = f(f⁻¹(D)) = D ∩ (range of f).\n\n1. g(h(D)) ka har element kisi x ka f(x) hai jahan f(x) ∈ D. Toh g(h(D)) ⊆ D. A hamesha true.\n2. B (⊇) fail: agar D me koi element f ki range ke bahar hai (f onto nahi), toh woh g(h(D)) me nahi aayega.\n3. C fail: D = B lo, f(A) ≠ ∅ ⇒ intersection non-empty.\n4. D fail: g(h(D)) ⊆ D, toh (B − D) ke saath intersection hamesha ∅.\n\n| Option | Always true? |\n|---|---|\n| g(h(D)) ⊆ D | Yes |\n| g(h(D)) ⊇ D | No (f not onto) |\n| g(h(D)) ∩ D = ∅ | No |\n| g(h(D)) ∩ (B − D) ≠ ∅ | No (always ∅) |\n\n(|A| = 3, |B| = 5 ke saare injective f aur saare D pe Python check.)\n\n**Answer: g(h(D)) ⊆ D**"
+  },
+  {
+   "id": "s02a",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Relations and properties",
+   "paper": "GATE CSE 2002",
+   "yr": 2002,
+   "src": "GATE CSE 2002",
+   "marks": 2,
+   "q": "The binary relation S = ∅ (empty set) on set A = {1, 2, 3} is",
+   "o": [
+    "Neither reflexive nor symmetric",
+    "Symmetric and reflexive",
+    "Transitive and reflexive",
+    "Transitive and symmetric"
+   ],
+   "a": 3,
+   "e": "Empty relation me koi pair nahi, toh \"if … then\" wali properties vacuously true hoti hain.\n\n1. Reflexive: (1, 1) hona chahiye, nahi hai. Not reflexive.\n2. Symmetric: \"(a, b) ∈ S ⇒ (b, a) ∈ S\" — koi (a, b) hi nahi, toh true.\n3. Transitive: koi (a, b), (b, c) nahi, toh true.\n\n| Property | Result | Why |\n|---|---|---|\n| Reflexive | No | (1,1) missing |\n| Symmetric | Yes | vacuous |\n| Transitive | Yes | vacuous |\n\n**Answer: Transitive and symmetric**"
+  },
+  {
+   "id": "s01a",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Equivalence relations",
+   "paper": "GATE CSE 2001",
+   "yr": 2001,
+   "src": "GATE CSE 2001",
+   "marks": 1,
+   "q": "Consider the following relations:\nR1(a, b) iff (a + b) is even over the set of integers\nR2(a, b) iff (a + b) is odd over the set of integers\nR3(a, b) iff a·b > 0 over the set of non-zero rational numbers\nR4(a, b) iff |a − b| ≤ 2 over the set of natural numbers\nWhich of the following statements is correct?",
+   "o": [
+    "R1 and R2 are equivalence relations, R3 and R4 are not",
+    "R1 and R3 are equivalence relations, R2 and R4 are not",
+    "R1 and R4 are equivalence relations, R2 and R3 are not",
+    "R1, R2, R3 and R4 are all equivalence relations"
+   ],
+   "a": 1,
+   "e": "Har relation ke liye reflexive, symmetric, transitive check karo.\n\n1. R1: a + b even ⇔ same parity. Equivalence (classes: even, odd).\n2. R2: a + a = 2a even hai, toh (a, a) ∉ R2. Not reflexive.\n3. R3: ab > 0 ⇔ same sign. Equivalence (classes: positive, negative).\n4. R4: 1 R4 3, 3 R4 5, par |1 − 5| = 4. Not transitive.\n\n| Relation | Reflexive | Symmetric | Transitive | Equivalence? |\n|---|---|---|---|---|\n| R1 | Yes | Yes | Yes | Yes |\n| R2 | No | Yes | No | No |\n| R3 | Yes | Yes | Yes | Yes |\n| R4 | Yes | Yes | No | No |\n\n**Answer: R1 and R3 are equivalence relations, R2 and R4 are not**"
+  },
+  {
+   "id": "s01b",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Functions",
+   "paper": "GATE CSE 2001",
+   "yr": 2001,
+   "src": "GATE CSE 2001",
+   "marks": 2,
+   "q": "Let f: A → B be a function, and let E and F be subsets of A. Consider the following statements about images.\nS1: f(E ∪ F) = f(E) ∪ f(F)\nS2: f(E ∩ F) = f(E) ∩ f(F)\nWhich of the following is true about S1 and S2?",
+   "o": [
+    "Only S1 is correct",
+    "Only S2 is correct",
+    "Both S1 and S2 are correct",
+    "None of S1 and S2 is correct"
+   ],
+   "a": 0,
+   "e": "1. S1: y ∈ f(E ∪ F) ⇔ y = f(x) jahan x ∈ E ya x ∈ F ⇔ y ∈ f(E) ∪ f(F). Hamesha true.\n2. S2: sirf f(E ∩ F) ⊆ f(E) ∩ f(F) hamesha true hai. Counter-example: A = {1, 2}, f(1) = f(2) = b, E = {1}, F = {2}.\n3. f(E ∩ F) = f(∅) = ∅, par f(E) ∩ f(F) = {b}. S2 false.\n\n| Statement | Always true? | Note |\n|---|---|---|\n| S1 | Yes | image preserves ∪ |\n| S2 | No | fails when f not one-one |\n\n**Answer: Only S1 is correct**"
+  },
+  {
+   "id": "s01c",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Sets",
+   "paper": "GATE CSE 2001",
+   "yr": 2001,
+   "src": "GATE CSE 2001",
+   "marks": 2,
+   "q": "Consider the following statements:\nS1: There exist infinite sets A, B, C such that A ∩ (B ∪ C) is finite.\nS2: There exist two irrational numbers x and y such that (x + y) is rational.\nWhich of the following is true about S1 and S2?",
+   "o": [
+    "Only S1 is correct",
+    "Only S2 is correct",
+    "Both S1 and S2 are correct",
+    "None of S1 and S2 is correct"
+   ],
+   "a": 2,
+   "e": "\"There exist\" ke liye ek example kaafi hai.\n\n1. S1: A = even numbers, B = C = odd numbers. Teeno infinite. A ∩ (B ∪ C) = ∅, jo finite hai. True.\n2. S2: x = √2, y = −√2 (dono irrational). x + y = 0, jo rational hai. True.\n\n| Statement | Example | True? |\n|---|---|---|\n| S1 | A = evens, B = C = odds | Yes |\n| S2 | √2 + (−√2) = 0 | Yes |\n\n**Answer: Both S1 and S2 are correct**"
+  },
+  {
+   "id": "s00a",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Equivalence relations",
+   "paper": "GATE CSE 2000",
+   "yr": 2000,
+   "src": "GATE CSE 2000",
+   "marks": 2,
+   "q": "A relation R is defined on the set of integers as xRy iff (x + y) is even. Which of the following statements is true?",
+   "o": [
+    "R is not an equivalence relation",
+    "R is an equivalence relation having 1 equivalence class",
+    "R is an equivalence relation having 2 equivalence classes",
+    "R is an equivalence relation having 3 equivalence classes"
+   ],
+   "a": 2,
+   "e": "1. Reflexive: x + x = 2x even. Haan.\n2. Symmetric: x + y = y + x. Haan.\n3. Transitive: x + y even ⇒ same parity; y + z even ⇒ same parity ⇒ x, z same parity ⇒ x + z even. Haan.\n4. Classes: same parity wale ek class me ⇒ {even integers}, {odd integers}.\n\n| Class | Members |\n|---|---|\n| [0] | …, −2, 0, 2, 4, … |\n| [1] | …, −1, 1, 3, 5, … |\n\n**Answer: R is an equivalence relation having 2 equivalence classes**"
+  },
+  {
+   "id": "s00b",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Sets",
+   "paper": "GATE CSE 2000",
+   "yr": 2000,
+   "src": "GATE CSE 2000",
+   "marks": 2,
+   "q": "Let P(S) denote the power set of a set S. Which of the following is always true?",
+   "o": [
+    "P(P(S)) = P(S)",
+    "P(S) ∩ P(P(S)) = {∅}",
+    "P(S) ∩ S = P(S)",
+    "S ∉ P(S)"
+   ],
+   "a": 1,
+   "e": "1. A: S = ∅ lo: P(∅) = {∅}, P(P(∅)) = {∅, {∅}}. Barabar nahi. False.\n2. D: S ⊆ S, toh S ∈ P(S) hamesha. \"S ∉ P(S)\" false.\n3. C: P(S) ∩ S = P(S) ka matlab P(S) ⊆ S, jo general me galat (∅ ∈ P(S) par ∅ ∉ S usually).\n4. B: ∅ dono me hamesha hai (∅ ⊆ S, ∅ ⊆ P(S)). Normal sets (jinke elements khud sets nahi, jaise {1, 2}) ke liye P(S) ∩ P(P(S)) = {∅}. GATE key ka answer yahi hai.\n\n| Option | Verdict |\n|---|---|\n| A | False (S = ∅) |\n| B | Intended answer |\n| C | False |\n| D | False (S ∈ P(S)) |\n\nNote: strictly, S = {∅} jaise set pe B bhi fail hota hai ({∅} dono me aa jaata hai), par options me sirf B hi bachta hai.\n\n**Answer: P(S) ∩ P(P(S)) = {∅}**"
+  },
+  {
+   "id": "s99a",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Relations and properties",
+   "paper": "GATE CSE 1999",
+   "yr": 1999,
+   "src": "GATE CSE 1999",
+   "marks": 1,
+   "q": "The number of binary relations on a set with n elements is:",
+   "o": [
+    "n²",
+    "2ⁿ",
+    "2^(n²)",
+    "None of the above"
+   ],
+   "a": 2,
+   "e": "DEF: A binary relation on A is any subset of A × A.\n\n1. |A × A| = n².\n2. Har pair include ho ya na ho ⇒ 2^(n²).\n\n| n | |A × A| | Relations |\n|---|---|---|\n| 2 | 4 | 16 |\n| 3 | 9 | 512 |\n\n**Answer: 2^(n²)**"
+  },
+  {
+   "id": "s98a",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Equivalence relations",
+   "paper": "GATE CSE 1998",
+   "yr": 1998,
+   "src": "GATE CSE 1998",
+   "marks": 1,
+   "q": "Suppose A is a finite set with n elements. The number of elements in the largest equivalence relation of A is",
+   "o": [
+    "n",
+    "n²",
+    "1",
+    "n + 1"
+   ],
+   "a": 1,
+   "e": "1. Sabse badi relation A × A hai.\n2. A × A reflexive, symmetric aur transitive teeno hai (sab ek hi class me).\n3. |A × A| = n².\n\n| Relation | Classes | Size |\n|---|---|---|\n| Largest (A × A) | 1 | n² |\n| Smallest (identity) | n | n |\n\n**Answer: n²**"
+  },
+  {
+   "id": "s98b",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Equivalence relations",
+   "paper": "GATE CSE 1998",
+   "yr": 1998,
+   "src": "GATE CSE 1998",
+   "marks": 1,
+   "q": "Let R1 and R2 be two equivalence relations on a set. Consider the following assertions:\n(i) R1 ∪ R2 is an equivalence relation\n(ii) R1 ∩ R2 is an equivalence relation\nWhich of the following is correct?",
+   "o": [
+    "both assertions are true",
+    "assertion (i) is true but assertion (ii) is not true",
+    "assertion (ii) is true but assertion (i) is not true",
+    "neither (i) nor (ii) is true"
+   ],
+   "a": 2,
+   "e": "1. (ii): intersection reflexive, symmetric, transitive teeno preserve karta hai. True.\n2. (i): {1, 2, 3} pe R1 = {1,2 same class}, R2 = {2,3 same class}. Union me (1, 2), (2, 3) hain par (1, 3) nahi. Transitive fail. False.\n\n| Assertion | True? | Reason |\n|---|---|---|\n| (i) R1 ∪ R2 | No | transitivity breaks |\n| (ii) R1 ∩ R2 | Yes | all three preserved |\n\n**Answer: assertion (ii) is true but assertion (i) is not true**"
+  },
+  {
+   "id": "s98c",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Functions",
+   "paper": "GATE CSE 1998",
+   "yr": 1998,
+   "src": "GATE CSE 1998",
+   "marks": 1,
+   "q": "The number of functions from an m element set to an n element set is",
+   "o": [
+    "m + n",
+    "mⁿ",
+    "nᵐ",
+    "m × n"
+   ],
+   "a": 2,
+   "e": "1. Domain ke har element (m elements) ke liye codomain me n choices.\n2. Choices independent ⇒ n × n × … (m times) = nᵐ.\n\n| m | n | Functions |\n|---|---|---|\n| 2 | 3 | 9 = 3² |\n| 3 | 2 | 8 = 2³ |\n\n**Answer: nᵐ**"
+  },
+  {
+   "id": "s98d",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Relations and properties",
+   "paper": "GATE CSE 1998",
+   "yr": 1998,
+   "src": "GATE CSE 1998",
+   "marks": 2,
+   "q": "The binary relation R = {(1, 1), (2, 1), (2, 2), (2, 3), (2, 4), (3, 1), (3, 2), (3, 3), (3, 4)} on the set A = {1, 2, 3, 4} is",
+   "o": [
+    "Reflexive, symmetric and transitive",
+    "Neither reflexive, nor irreflexive but transitive",
+    "Irreflexive, symmetric and transitive",
+    "Irreflexive and antisymmetric"
+   ],
+   "a": 1,
+   "e": "Matrix banao (row a, column b, 1 agar (a, b) ∈ R):\n\n| R | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|\n| 1 | 1 | 0 | 0 | 0 |\n| 2 | 1 | 1 | 1 | 1 |\n| 3 | 1 | 1 | 1 | 1 |\n| 4 | 0 | 0 | 0 | 0 |\n\n1. Reflexive: (4, 4) ∉ R. Not reflexive.\n2. Irreflexive: (1, 1) ∈ R. Not irreflexive.\n3. Symmetric: (2, 1) ∈ R par (1, 2) ∉ R. Not symmetric. Antisymmetric bhi nahi: (2, 3) aur (3, 2) dono.\n4. Transitive: (a, b) ∈ R ho toh row b ⊆ row a chahiye. Row 1 = {1} ⊆ khud; rows 2, 3 full hain; row 4 empty. Transitive.\n\n**Answer: Neither reflexive, nor irreflexive but transitive**"
+  },
+  {
+   "id": "s97a",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Equivalence relations",
+   "paper": "GATE CSE 1997",
+   "yr": 1997,
+   "src": "GATE CSE 1997",
+   "marks": 1,
+   "q": "The number of equivalence relations on the set {1, 2, 3, 4} is",
+   "o": [
+    "15",
+    "16",
+    "24",
+    "4"
+   ],
+   "a": 0,
+   "e": "Rule: equivalence relations ↔ partitions. Count = Bell number Bₙ.\n\n1. Partitions ko number of classes ke hisaab se gino (Stirling numbers S(4, k)).\n\n| Classes k | S(4, k) | Example |\n|---|---|---|\n| 1 | 1 | {1234} |\n| 2 | 7 | {1}{234}, {12}{34}, … |\n| 3 | 6 | {12}{3}{4}, … |\n| 4 | 1 | {1}{2}{3}{4} |\n| Total | 15 | |\n\n2. B₄ = 1 + 7 + 6 + 1 = 15. (Python se saari 2¹⁶ relations check karke bhi 15.)\n\n**Answer: 15**"
+  },
+  {
+   "id": "s96a",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Sets",
+   "paper": "GATE CSE 1996",
+   "yr": 1996,
+   "src": "GATE CSE 1996",
+   "marks": 1,
+   "q": "Let A and B be sets and let Aᶜ and Bᶜ denote the complements of the sets A and B. The set (A − B) ∪ (B − A) ∪ (A ∩ B) is equal to",
+   "o": [
+    "A ∪ B",
+    "Aᶜ ∪ Bᶜ",
+    "A ∩ B",
+    "Aᶜ ∩ Bᶜ"
+   ],
+   "a": 0,
+   "e": "Venn diagram ke teen regions:\n\n| Part | Region |\n|---|---|\n| A − B | sirf A |\n| B − A | sirf B |\n| A ∩ B | dono |\n\n1. Teeno regions milkar poora A ∪ B bana dete hain.\n2. (A − B) ∪ (B − A) = A Δ B, aur A Δ B ∪ (A ∩ B) = A ∪ B.\n\n**Answer: A ∪ B**"
+  },
+  {
+   "id": "s96b",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Functions",
+   "paper": "GATE CSE 1996",
+   "yr": 1996,
+   "src": "GATE CSE 1996",
+   "marks": 1,
+   "q": "Suppose X and Y are sets and |X| and |Y| are their respective cardinalities. It is given that there are exactly 97 functions from X to Y. From this one can conclude that",
+   "o": [
+    "|X| = 1, |Y| = 97",
+    "|X| = 97, |Y| = 1",
+    "|X| = 97, |Y| = 97",
+    "None of the above"
+   ],
+   "a": 0,
+   "e": "Formula: functions X → Y = |Y|^|X|.\n\n1. |Y|^|X| = 97, aur 97 prime hai.\n2. Prime ko power ke roop me likhne ka ek hi tareeka: 97¹. Toh |Y| = 97, |X| = 1.\n\n| Option | Functions | = 97? |\n|---|---|---|\n| |X| = 1, |Y| = 97 | 97¹ = 97 | Yes |\n| |X| = 97, |Y| = 1 | 1⁹⁷ = 1 | No |\n| |X| = 97, |Y| = 97 | 97⁹⁷ | No |\n\n**Answer: |X| = 1, |Y| = 97**"
+  },
+  {
+   "id": "s96c",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Relations and properties",
+   "paper": "GATE CSE 1996",
+   "yr": 1996,
+   "src": "GATE CSE 1996",
+   "marks": 2,
+   "q": "Let R be a non-empty relation on a collection of sets defined by A R B if and only if A ∩ B = ∅. Then, (pick the true statement)",
+   "o": [
+    "R is reflexive and transitive",
+    "R is symmetric and not transitive",
+    "R is an equivalence relation",
+    "R is not reflexive and not symmetric"
+   ],
+   "a": 1,
+   "e": "1. Reflexive: A R A ⇔ A ∩ A = A = ∅. Non-empty set A ke liye false. Not reflexive.\n2. Symmetric: A ∩ B = B ∩ A. Symmetric.\n3. Transitive: A = {1}, B = {2}, C = {1}. A R B, B R C, par A ∩ C = {1} ≠ ∅. Not transitive.\n\n| Property | Result | Witness |\n|---|---|---|\n| Reflexive | No | {1} ∩ {1} ≠ ∅ |\n| Symmetric | Yes | ∩ commutative |\n| Transitive | No | {1}, {2}, {1} |\n\n**Answer: R is symmetric and not transitive**"
+  },
+  {
+   "id": "s96d",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Functions",
+   "paper": "GATE CSE 1996",
+   "yr": 1996,
+   "src": "GATE CSE 1996",
+   "marks": 2,
+   "q": "Let R denote the set of real numbers. Let f: R × R → R × R be a bijective function defined by f(x, y) = (x + y, x − y). The inverse function of f is given by",
+   "o": [
+    "f⁻¹(x, y) = (1/(x + y), 1/(x − y))",
+    "f⁻¹(x, y) = (x − y, x + y)",
+    "f⁻¹(x, y) = ((x + y)/2, (x − y)/2)",
+    "f⁻¹(x, y) = (2(x − y), 2(x + y))"
+   ],
+   "a": 2,
+   "e": "1. Maan lo f(x, y) = (u, v): u = x + y, v = x − y.\n2. Add: u + v = 2x ⇒ x = (u + v)/2. Subtract: u − v = 2y ⇒ y = (u − v)/2.\n3. Toh f⁻¹(u, v) = ((u + v)/2, (u − v)/2).\n4. Check: f((u + v)/2, (u − v)/2) = (u, v). Sahi.\n\n| Option | f(f⁻¹(1, 1)) | Correct? |\n|---|---|---|\n| (1/(x + y), 1/(x − y)) | undefined | No |\n| (x − y, x + y) | (2, −2) | No |\n| ((x + y)/2, (x − y)/2) | (1, 1) | Yes |\n| (2(x − y), 2(x + y)) | (4, −4) | No |\n\n**Answer: f⁻¹(x, y) = ((x + y)/2, (x − y)/2)**"
+  },
+  {
+   "id": "s95a",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Equivalence relations",
+   "paper": "GATE CSE 1995",
+   "yr": 1995,
+   "src": "GATE CSE 1995",
+   "marks": 1,
+   "q": "Let R be a symmetric and transitive relation on a set A. Then",
+   "o": [
+    "R is reflexive and hence an equivalence relation.",
+    "R is reflexive and hence partial order.",
+    "R is not reflexive and hence not an equivalence relation.",
+    "None of the above."
+   ],
+   "a": 3,
+   "e": "Classic trap: \"aRb ⇒ bRa ⇒ aRa\" tabhi chalta hai jab a kisi se related ho.\n\n1. A = {1, 2}, R = {(1, 1)}: symmetric aur transitive, par (2, 2) missing. Toh reflexive hona zaroori nahi. A, B galat.\n2. A = {1, 2}, R = A × A: symmetric, transitive aur reflexive bhi. Toh \"not reflexive\" bhi zaroori nahi. C galat.\n\n| Option | Always true? | Counter-example |\n|---|---|---|\n| Reflexive, equivalence | No | R = {(1,1)} on {1,2} |\n| Reflexive, partial order | No | same |\n| Not reflexive | No | R = A × A |\n| None of the above | Yes | |\n\n**Answer: None of the above**"
+  },
+  {
+   "id": "s95b",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Sets",
+   "paper": "GATE CSE 1995",
+   "yr": 1995,
+   "src": "GATE CSE 1995",
+   "marks": 1,
+   "q": "The number of elements in the power set P(S) of the set S = {{∅}, 1, {2, 3}} is",
+   "o": [
+    "2",
+    "4",
+    "8",
+    "None of the above"
+   ],
+   "a": 2,
+   "e": "1. S ke elements: {∅}, 1, {2, 3}. Total 3 (andar ke sets ko ek element hi gino).\n2. |P(S)| = 2³ = 8.\n\n| Element of S | Type |\n|---|---|\n| {∅} | set (1 element) |\n| 1 | number |\n| {2, 3} | set (1 element) |\n\n**Answer: 8**"
+  },
+  {
+   "id": "s93a",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Sets",
+   "paper": "GATE CSE 1993",
+   "yr": 1993,
+   "src": "GATE CSE 1993",
+   "marks": 1,
+   "q": "Let S be an infinite set and S₁, S₂, …, Sₙ be sets such that S₁ ∪ S₂ ∪ … ∪ Sₙ = S. Then",
+   "o": [
+    "At least one of the sets Sᵢ is a finite set.",
+    "Not more than one of the sets Sᵢ can be finite.",
+    "At least one of the sets Sᵢ is infinite.",
+    "Not more than one of the sets Sᵢ is an infinite set."
+   ],
+   "a": 2,
+   "e": "1. Agar saare Sᵢ finite hon, toh finite sets ka finite union bhi finite hota hai. Par S infinite hai. Toh kam se kam ek Sᵢ infinite hona chahiye.\n2. Baaki options: S₁ = S₂ = S (dono infinite) lo, toh A aur D fail. S₁ = S, S₂ = {1}, S₃ = {2} lo, toh B fail.\n\n| Option | Always true? |\n|---|---|\n| At least one finite | No |\n| Not more than one finite | No |\n| At least one infinite | Yes |\n| Not more than one infinite | No |\n\n**Answer: At least one of the sets Sᵢ is infinite**"
+  },
+  {
+   "id": "s93b",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Sets",
+   "paper": "GATE CSE 1993",
+   "yr": 1993,
+   "src": "GATE CSE 1993",
+   "marks": 1,
+   "q": "Let A be a finite set of size n. The number of elements in the power set of A × A is",
+   "o": [
+    "2^(2ⁿ)",
+    "2^(n²)",
+    "2ⁿ",
+    "n²"
+   ],
+   "a": 1,
+   "e": "1. |A × A| = n · n = n².\n2. |P(A × A)| = 2^(n²). (Yahi A pe binary relations ka count hai.)\n\n| Set | Size |\n|---|---|\n| A | n |\n| A × A | n² |\n| P(A × A) | 2^(n²) |\n\n**Answer: 2^(n²)**"
+  },
+  {
+   "id": "gs25s1q7",
+   "topic": "ga-spatial",
+   "sub": "ga",
+   "sec": "Patterns",
+   "paper": "GATE CSE 2025 Set 1",
+   "yr": 2025,
+   "src": "GATE CSE 2025 Set 1",
+   "marks": 2,
+   "q": "In the diagram, the lines QR and ST are parallel to each other (triangle PQR with S on PQ and T on PR). The shortest distance between these two lines is half the shortest distance between the point P and the line QR. What is the ratio of the area of the triangle PST to the area of the trapezium SQRT?",
+   "o": [
+    "1/3",
+    "1/4",
+    "2/5",
+    "1/2"
+   ],
+   "a": 0,
+   "e": "1. P se QR ki doori h. ST aur QR ke beech doori h/2 → P se ST bhi h/2.\n2. ST ∥ QR → triangle PST ~ triangle PQR, scale = 1/2.\n3. Area ka ratio = (1/2)² = 1/4 → PST = ¼ · PQR.\n4. Trapezium SQRT = 1 − 1/4 = 3/4 of PQR.\n5. Ratio = (1/4)/(3/4) = 1/3.\n\n**Answer: 1/3**"
+  },
+  {
+   "id": "gs25s2q9",
+   "topic": "ga-spatial",
+   "sub": "ga",
+   "sec": "Patterns",
+   "paper": "GATE CSE 2025 Set 2",
+   "yr": 2025,
+   "src": "GATE CSE 2025 Set 2",
+   "marks": 2,
+   "q": "PQRS is a square with side 2 cm. PLMN is a rectangle such that corner L lies on side QR and side MN passes through corner S of the square. The area of PLMN (in cm²) is",
+   "o": [
+    "2√2",
+    "2",
+    "8",
+    "4"
+   ],
+   "a": 3,
+   "e": "1. Triangle PLS socho. Base PS = 2, aur L side QR pe hai, toh L ki PS se doori = 2.\n2. Area(PLS) = ½ · 2 · 2 = 2.\n3. Rectangle PLMN me S side MN pe hai → triangle PLS ka base PL aur height = LM (rectangle ki width).\n4. Isliye Area(PLS) = ½ · PL · LM = ½ · Area(PLMN).\n5. Area(PLMN) = 2 × 2 = 4 cm².\n\n**Answer: 4**"
+  },
+  {
+   "id": "gs24daq10",
+   "topic": "ga-spatial",
+   "sub": "ga",
+   "sec": "Folding, rotation",
+   "paper": "GATE 2024 DA",
+   "yr": 2024,
+   "src": "GATE 2024 DA",
+   "marks": 2,
+   "q": "Visualize two identical right circular cones such that one is inverted over the other and they share a common circular base. If a cutting plane passes through the vertices of both the cones, the resulting cross section will be a",
+   "o": [
+    "Rhombus",
+    "Triangle",
+    "Ellipse",
+    "Hexagon"
+   ],
+   "a": 0,
+   "e": "1. Plane dono vertices se guzarta hai, isliye common axis bhi isi plane me hai.\n2. Har cone ka axial section ek isosceles triangle hai (base = common diameter).\n3. Dono triangles base pe jude → chaar barabar sides (slant heights) wala quadrilateral.\n4. Chaar barabar sides → rhombus.\n\n**Answer: Rhombus**"
+  },
+  {
+   "id": "gs24s1q7",
+   "topic": "ga-spatial",
+   "sub": "ga",
+   "sec": "Folding, rotation",
+   "paper": "GATE CSE 2024 Set 1",
+   "yr": 2024,
+   "src": "GATE CSE 2024 Set 1",
+   "marks": 2,
+   "q": "A rectangular paper sheet of dimensions 54 cm × 4 cm is taken. The two longer edges of the sheet are joined together to create a cylindrical tube. A cube has a surface area in cm² equal to the area of the sheet. The ratio of the volume of the cylindrical tube to the volume of the cube is",
+   "o": [
+    "1/π",
+    "2/π",
+    "3/π",
+    "4/π"
+   ],
+   "a": 0,
+   "e": "1. Longer edges (54 cm) jude → tube ki height h = 54, circumference = 4 → r = 2/π.\n2. V_cyl = πr²h = π · (4/π²) · 54 = 216/π.\n3. Cube ka surface area = sheet area = 54 × 4 = 216 → 6a² = 216 → a = 6 → V_cube = 216.\n4. Ratio = (216/π) / 216 = 1/π.\n\n**Answer: 1/π**"
+  },
+  {
+   "id": "gs24s1q9",
+   "topic": "ga-spatial",
+   "sub": "ga",
+   "sec": "Folding, rotation",
+   "paper": "GATE CSE 2024 Set 1",
+   "yr": 2024,
+   "src": "GATE CSE 2024 Set 1",
+   "marks": 2,
+   "q": "A rectangular paper of 20 cm × 8 cm is folded 3 times. Each fold is made along the line of symmetry, which is perpendicular to its long edge. The perimeter of the final folded sheet (in cm) is",
+   "o": [
+    "18",
+    "24",
+    "20",
+    "21"
+   ],
+   "a": 3,
+   "e": "1. Fold long edge (20 cm) ke perpendicular hai, isliye har fold sirf 20 wali side ko aadha karta hai.\n2. 20 → 10 → 5 → 2.5 (3 folds). Width 8 cm same rehti hai.\n3. Final sheet = 2.5 × 8.\n4. Perimeter = 2(2.5 + 8) = 21 cm.\n\n**Answer: 21**"
+  },
+  {
+   "id": "gs24s2q9",
+   "topic": "ga-spatial",
+   "sub": "ga",
+   "sec": "Folding, rotation",
+   "paper": "GATE CSE 2024 Set 2",
+   "yr": 2024,
+   "src": "GATE CSE 2024 Set 2",
+   "marks": 2,
+   "q": "A cube is to be cut into 8 pieces of equal size and shape. Here, each cut should be straight and it should not stop till it reaches the other end of the cube. The minimum number of such cuts required is",
+   "o": [
+    "3",
+    "4",
+    "7",
+    "8"
+   ],
+   "a": 0,
+   "e": "1. 8 = 2 × 2 × 2, yaani teen directions me har ek ko 2 hisson me baantna hai.\n2. Har direction me ek seedha cut (lambai, chaudai, unchai ke beech se) → 3 cuts.\n3. 2 cuts se zyada se zyada 4 pieces bante hain, isliye 3 se kam possible nahi.\n\n**Answer: 3**"
+  },
+  {
+   "id": "gs23chq10",
+   "topic": "ga-spatial",
+   "sub": "ga",
+   "sec": "Patterns",
+   "paper": "GATE 2023 CH",
+   "yr": 2023,
+   "src": "GATE 2023 CH",
+   "marks": 2,
+   "q": "Which one of the following shapes can be used to tile (completely cover by repeating) a flat plane, extending to infinity in all directions, without leaving any empty spaces in between them? The copies of the shape used to tile are identical and are not allowed to overlap.",
+   "o": [
+    "circle",
+    "regular octagon",
+    "regular pentagon",
+    "rhombus"
+   ],
+   "a": 3,
+   "e": "1. Kisi point pe tiles ke angles ka sum 360° hona chahiye.\n\n| Shape | Angle | 360 ko divide? |\n|---|---|---|\n| Circle | curved | gaps rehte hain |\n| Regular octagon | 135° | nahi |\n| Regular pentagon | 108° | nahi |\n| Rhombus | parallelogram | haan (rows khiska ke) |\n\n2. Rhombus ke opposite angles barabar aur adjacent ka sum 180°, isliye bina gap tile hota hai.\n\n**Answer: rhombus**"
+  },
+  {
+   "id": "gs23q5",
+   "topic": "ga-spatial",
+   "sub": "ga",
+   "sec": "Patterns",
+   "paper": "GATE CSE 2023",
+   "yr": 2023,
+   "src": "GATE CSE 2023",
+   "marks": 1,
+   "q": "Looking at the surface of a smooth 3-dimensional object from the outside, which one of the following options is TRUE?",
+   "o": [
+    "The surface of the object must be concave everywhere.",
+    "The surface of the object must be convex everywhere.",
+    "The surface of the object may be concave in some places and convex in other places.",
+    "The object can have edges, but no corners."
+   ],
+   "a": 2,
+   "e": "1. Smooth object (jaise peanut ya vase) kahin bahar ubhra (convex) aur kahin andar dhansa (concave) ho sakta hai.\n2. A aur B 'must ... everywhere' bolte hain → galat.\n3. D: smooth surface me edges hote hi nahi → galat.\n4. C hi hamesha sahi hai.\n\n**Answer: may be concave in some places and convex in other places**"
+  },
+  {
+   "id": "gs21ce1q3",
+   "topic": "ga-spatial",
+   "sub": "ga",
+   "sec": "Folding, rotation",
+   "paper": "GATE 2021 CE Set 1",
+   "yr": 2021,
+   "src": "GATE 2021 CE Set 1",
+   "marks": 2,
+   "q": "Consider two rectangular sheets, Sheet M and Sheet N, of dimensions 6 cm × 4 cm each. Folding operation 1: the sheet is folded into half by joining the short edges of the current shape. Folding operation 2: the sheet is folded into half by joining the long edges of the current shape. Folding operation 1 is applied to Sheet M three times and folding operation 2 is applied to Sheet N three times. The ratio of the perimeter of the final folded shape of Sheet N to the final folded shape of Sheet M is",
+   "o": [
+    "13 : 7",
+    "3 : 2",
+    "7 : 5",
+    "5 : 13"
+   ],
+   "a": 0,
+   "e": "1. M (short edges jodo → har baar current lambi side aadhi):\n\n| Step | Shape |\n|---|---|\n| Start | 6 × 4 |\n| 1 | 3 × 4 |\n| 2 | 3 × 2 |\n| 3 | 1.5 × 2 |\n\nPerimeter(M) = 2(1.5 + 2) = 7.\n2. N (long edges jodo → har baar chhoti side aadhi): 6 × 4 → 6 × 2 → 6 × 1 → 6 × 0.5. Perimeter(N) = 2(6 + 0.5) = 13.\n3. N : M = 13 : 7.\n\n**Answer: 13 : 7**"
+  },
+  {
+   "id": "gs21ecq10",
+   "topic": "ga-spatial",
+   "sub": "ga",
+   "sec": "Patterns",
+   "paper": "GATE 2021 EC",
+   "yr": 2021,
+   "src": "GATE 2021 EC",
+   "marks": 2,
+   "q": "Corners are cut from an equilateral triangle to produce a regular convex hexagon. The ratio of the area of the regular convex hexagon to the area of the original equilateral triangle is",
+   "o": [
+    "2 : 3",
+    "3 : 4",
+    "4 : 5",
+    "5 : 6"
+   ],
+   "a": 0,
+   "e": "1. Regular hexagon ke liye triangle ki har side ko 3 barabar hisson me kaato: triangle side 3a, hexagon side a.\n2. Har corner se side a ka chhota equilateral triangle hatta hai.\n3. Bada triangle = 9 chhote triangles (side a wale) ke barabar. 3 hate → 6 bache.\n4. Ratio = 6 : 9 = 2 : 3.\n\n**Answer: 2 : 3**"
+  },
+  {
+   "id": "gs21ecq8",
+   "topic": "ga-spatial",
+   "sub": "ga",
+   "sec": "Folding, rotation",
+   "paper": "GATE 2021 EC",
+   "yr": 2021,
+   "src": "GATE 2021 EC",
+   "marks": 2,
+   "q": "Consider a square sheet of side 1 unit. In the first step, it is cut along the main diagonal to get two triangles. In the next step, one of the cut triangles is revolved about its short edge to form a solid cone. The volume of the resulting cone, in cubic units, is",
+   "o": [
+    "π/3",
+    "2π/3",
+    "3π/2",
+    "3π"
+   ],
+   "a": 0,
+   "e": "1. Diagonal se kaatne pe right isosceles triangle milta hai, dono legs = 1.\n2. Ek leg (short edge) ke around ghumao → wahi leg height h = 1, doosra leg radius r = 1.\n3. V = ⅓πr²h = ⅓π · 1 · 1 = π/3.\n\n**Answer: π/3**"
+  },
+  {
+   "id": "gs21me2q9",
+   "topic": "ga-spatial",
+   "sub": "ga",
+   "sec": "Folding, rotation",
+   "paper": "GATE 2021 ME Set 2",
+   "yr": 2021,
+   "src": "GATE 2021 ME Set 2",
+   "marks": 2,
+   "q": "Consider a square sheet of side 1 unit. The sheet is first folded along the main diagonal. This is followed by a fold along its line of symmetry. The resulting folded shape is again folded along its line of symmetry. The area of each face of the final folded shape, in square units, is",
+   "o": [
+    "1/4",
+    "1/8",
+    "1/16",
+    "1/32"
+   ],
+   "a": 1,
+   "e": "1. Har fold me shape apne aap pe aadha mud jaata hai, toh har face ka area aadha ho jaata hai.\n2. Diagonal fold: 1 → 1/2 (triangle).\n3. Line of symmetry fold: 1/2 → 1/4.\n4. Phir se: 1/4 → 1/8.\n\n**Answer: 1/8**"
+  },
+  {
+   "id": "gs21s1q4",
+   "topic": "ga-spatial",
+   "sub": "ga",
+   "sec": "Folding, rotation",
+   "paper": "GATE CSE 2021 Set 1",
+   "yr": 2021,
+   "src": "GATE CSE 2021 Set 1",
+   "marks": 2,
+   "q": "We have 2 rectangular sheets of paper, M and N, of dimensions 6 cm × 1 cm each. Sheet M is rolled to form an open cylinder by bringing the short edges of the sheet together. Sheet N is cut into equal square patches and assembled to form the largest possible closed cube. Assuming the ends of the cylinder are closed, the ratio of the volume of the cylinder to that of the cube is _______.",
+   "o": [
+    "9/π",
+    "3π",
+    "π/2",
+    "3/π"
+   ],
+   "a": 0,
+   "e": "1. M: short edges (1 cm wale) jude → circumference = 6, height = 1.\n2. 2πr = 6 → r = 3/π.\n3. V_cyl = πr²h = π · 9/π² · 1 = 9/π.\n4. N: 6 × 1 sheet se 6 squares of 1 × 1 → cube side 1 → V_cube = 1.\n5. Ratio = 9/π.\n\n**Answer: 9/π**"
+  },
+  {
+   "id": "gs21s2q6",
+   "topic": "ga-spatial",
+   "sub": "ga",
+   "sec": "Patterns",
+   "paper": "GATE CSE 2021 Set 2",
+   "yr": 2021,
+   "src": "GATE CSE 2021 Set 2",
+   "marks": 1,
+   "q": "If θ is the angle, in degrees, between the longest diagonal of the cube and any one of the edges of the cube, then cos θ = _______",
+   "o": [
+    "1/√3",
+    "1/2",
+    "1/√2",
+    "√3/2"
+   ],
+   "a": 0,
+   "e": "1. Cube side a. Longest (body) diagonal = a√3.\n2. Diagonal ko vector (a, a, a) maano, edge = (a, 0, 0).\n3. cos θ = (a · a)/(a√3 · a) = 1/√3.\n\n**Answer: 1/√3**"
+  },
+  {
+   "id": "gs20q8",
+   "topic": "ga-spatial",
+   "sub": "ga",
+   "sec": "Patterns",
+   "paper": "GATE CSE 2020",
+   "yr": 2020,
+   "src": "GATE CSE 2020",
+   "marks": 2,
+   "q": "The figure below shows an annular ring with outer and inner radii as b and a, respectively. The annular space has been painted in the form of blue colour circles touching the outer and inner periphery of annular space. If maximum n number of circles can be painted, then the unpainted area available in annular space is _______.\n(Figure, text me: do concentric circles, radius a (andar) aur b (bahar). Unke beech ke ring me n barabar blue circles, har circle andar aur bahar dono circles ko chhoota hai, aapas me overlap nahi.)",
+   "o": [
+    "π[(b² − a²) − (n/4)(b − a)²]",
+    "π[(b² − a²) − n(b − a)²]",
+    "π[(b² − a²) + n(b − a)²]",
+    "π[(b² − a²) + (n/4)(b − a)²]"
+   ],
+   "a": 0,
+   "e": "1. Ring (annulus) ka area = πb² − πa² = π(b² − a²).\n2. Har blue circle dono peripheries ko chhoota hai → diameter = b − a → radius = (b − a)/2.\n3. Ek circle ka area = π(b − a)²/4; n circles = nπ(b − a)²/4.\n4. Unpainted = π[(b² − a²) − (n/4)(b − a)²].\n5. Painted area ghatana hai, isliye '+' wale C, D galat; B me 1/4 missing.\n\n**Answer: π[(b² − a²) − (n/4)(b − a)²]**"
+  },
+  {
+   "id": "gs16s1q5",
+   "topic": "ga-spatial",
+   "sub": "ga",
+   "sec": "Patterns",
+   "paper": "GATE CSE 2016 Set 1",
+   "yr": 2016,
+   "src": "GATE CSE 2016 Set 1",
+   "marks": 1,
+   "q": "A cube is built using 64 cubic blocks of side one unit. After it is built, one cubic block is removed from every corner of the cube. The resulting surface area of the body (in square units) after the removal is",
+   "o": [
+    "56",
+    "64",
+    "72",
+    "96"
+   ],
+   "a": 3,
+   "e": "1. 4 × 4 × 4 cube ka surface area = 6 × 16 = 96.\n2. Corner block hatao: uske 3 bahar wale faces chale gaye (−3).\n3. Par uske peeche ke 3 naye faces khul gaye (+3) → har corner pe net change 0.\n4. 8 corners hatane ke baad bhi area 96.\n\n**Answer: 96**"
+  },
+  {
+   "id": "gs15ec1q9",
+   "topic": "ga-spatial",
+   "sub": "ga",
+   "sec": "Patterns",
+   "paper": "GATE 2015 EC Set 1",
+   "yr": 2015,
+   "src": "GATE 2015 EC Set 1",
+   "marks": 2,
+   "q": "A cube of side 3 units is formed using a set of smaller cubes of side 1 unit. Find the proportion of the number of faces of the smaller cubes visible to those which are NOT visible.",
+   "o": [
+    "1 : 4",
+    "1 : 3",
+    "1 : 2",
+    "2 : 3"
+   ],
+   "a": 2,
+   "e": "1. 27 chhote cubes × 6 faces = 162 faces.\n2. Bahar dikhne wale: bade cube ke 6 faces × 9 = 54.\n3. Na dikhne wale = 162 − 54 = 108.\n4. 54 : 108 = 1 : 2.\n\n**Answer: 1 : 2**"
+  },
+  {
+   "id": "gv26s1q1",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2026 Set 1",
+   "yr": 2026,
+   "src": "GATE CSE 2026 Set 1",
+   "marks": 1,
+   "q": "The antonym of the word protagonist is ______.",
+   "o": [
+    "agnostic",
+    "antagonist",
+    "arsonist",
+    "anarchist"
+   ],
+   "a": 1,
+   "e": "1. Protagonist = kahani ka main character / kisi cause ka supporter.\n2. Uska opposite = antagonist (virodhi).\n3. Baaki sirf milte-julte lagte hain:\n\n| Word | Matlab |\n|---|---|\n| agnostic | God ke baare me pakka nahi |\n| arsonist | aag lagane wala |\n| anarchist | sarkar-virodhi |\n\n**Answer: antagonist**"
+  },
+  {
+   "id": "gv26s1q6",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Reading comprehension",
+   "paper": "GATE CSE 2026 Set 1",
+   "yr": 2026,
+   "src": "GATE CSE 2026 Set 1",
+   "marks": 2,
+   "q": "Combinatorics deals with problems involving counting. For example, \"How many distinct arrangements of N distinct objects in M spaces on a circle are possible?\" is a typical problem in combinatorics. This kind of counting is sometimes used in the modeling of several physical phenomena. Often, in such models, the different combinatorial possibilities are assigned probability values. Assigning probabilities enables the computation of the average values of physical quantities. Consider the following statements: P: Combinatorics is always invoked in the modeling of physical phenomena. Q: Modeling some physical phenomena involves assigning probabilities to combinatorial possibilities in order to compute average values of physical quantities. Based on the passage above, what can be inferred about statements P and Q?",
+   "o": [
+    "P is False and Q is False",
+    "P is False and Q is True",
+    "P is True and Q is False",
+    "P is True and Q is True"
+   ],
+   "a": 1,
+   "e": "1. Passage kehta hai counting 'sometimes' use hoti hai → P ka 'always' galat → P False.\n2. Passage ki last lines: probabilities assign karke average values nikalte hain → Q True.\n\n**Answer: P is False and Q is True**"
+  },
+  {
+   "id": "gv26s2q1",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2026 Set 2",
+   "yr": 2026,
+   "src": "GATE CSE 2026 Set 2",
+   "marks": 1,
+   "q": "Expedite, Hasten, Hurry, ______ Fill the blank by choosing a word with a meaning similar to that of the words given above.",
+   "o": [
+    "Accelerate",
+    "Retard",
+    "Provide",
+    "Disable"
+   ],
+   "a": 0,
+   "e": "1. Expedite, hasten, hurry — teeno ka matlab 'tez karna'.\n2. Accelerate = speed badhana → same meaning.\n3. Retard ulta (dheema karna); provide, disable ka koi rishta nahi.\n\n**Answer: Accelerate**"
+  },
+  {
+   "id": "gv26s2q6",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2026 Set 2",
+   "yr": 2026,
+   "src": "GATE CSE 2026 Set 2",
+   "marks": 2,
+   "q": "Water : P : Food : Q Choose the P and Q combination from the options below to form a meaningful analogy.",
+   "o": [
+    "P = Thirst; Q = Hunger",
+    "P = Drink; Q = Hunger",
+    "P = Thirst; Q = Satiated",
+    "P = Wet; Q = Critic"
+   ],
+   "a": 0,
+   "e": "1. Water se thirst bujhti hai, food se hunger mitti hai.\n2. Rishta: (cheez) : (jo zaroorat wo poori karti hai).\n3. Satiated = pet bhara hona (result hai, zaroorat nahi); Drink/Wet/Critic rishta todte hain.\n\n**Answer: P = Thirst; Q = Hunger**"
+  },
+  {
+   "id": "gv25s1q1",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2025 Set 1",
+   "yr": 2025,
+   "src": "GATE CSE 2025 Set 1",
+   "marks": 1,
+   "q": "Ravi had ______ younger brother who taught at ______ university. He was widely regarded as ______ honorable man. Select the option with the correct sequence of articles to fill in the blanks.",
+   "o": [
+    "a; a; an",
+    "the; an; a",
+    "a; an; a",
+    "an; an; a"
+   ],
+   "a": 0,
+   "e": "1. 'a younger brother' — y ki consonant sound.\n2. 'a university' — 'yoo' sound consonant hai.\n3. 'an honorable man' — h silent, 'o' vowel sound.\n\n**Answer: a; a; an**"
+  },
+  {
+   "id": "gv25s1q2",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2025 Set 1",
+   "yr": 2025,
+   "src": "GATE CSE 2025 Set 1",
+   "marks": 1,
+   "q": "The CEO's decision to downsize the workforce was considered myopic because it sacrificed long-term stability to accommodate short-term gains. Select the most appropriate option that can replace the word \"myopic\" without changing the meaning of the sentence.",
+   "o": [
+    "visionary",
+    "shortsighted",
+    "progressive",
+    "innovative"
+   ],
+   "a": 1,
+   "e": "1. Myopic = sirf paas ka dekhna → short-term soch.\n2. Sentence bhi yahi kehta hai: long-term chhod ke short-term fayda.\n3. Visionary, progressive, innovative — teeno aage ki soch wale, ulta matlab.\n\n**Answer: shortsighted**"
+  },
+  {
+   "id": "gv25s1q6",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Reading comprehension",
+   "paper": "GATE CSE 2025 Set 1",
+   "yr": 2025,
+   "src": "GATE CSE 2025 Set 1",
+   "marks": 2,
+   "q": "\"I put the brown paper in my pocket along with the chalks, and possibly other things. I suppose every one must have reflected how primeval and how poetical are the things that one carries in one's pocket: the pocket-knife, for instance the type of all human tools, the infant of the sword. Once I planned to write a book of poems entirely about the things in my pocket. But I found it would be too long: and the age of the great epics is past.\"\n(From G.K. Chesterton's \"A Piece of Chalk\")\nBased only on the information provided in the above passage, which one of the following statements is true?",
+   "o": [
+    "The author of the passage carries a mirror in his pocket to reflect upon things.",
+    "The author of the passage had decided to write a poem on epics.",
+    "The pocket-knife is described as the infant of the sword.",
+    "Epics are described as too inconvenient to write."
+   ],
+   "a": 2,
+   "e": "1. Har option ko passage se milao:\n\n| Option | Passage me? |\n|---|---|\n| A: mirror | mirror ka zikr nahi ('reflected' = socha) |\n| B: epics pe poem | poems pocket ki cheezon pe the, epics pe nahi |\n| C: pocket-knife = infant of the sword | seedha likha hai |\n| D: epics inconvenient | sirf 'age of epics is past' kaha |\n\n2. Sirf C passage se seedha support hota hai.\n\n**Answer: The pocket-knife is described as the infant of the sword.**"
+  },
+  {
+   "id": "gv25s2q1",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2025 Set 2",
+   "yr": 2025,
+   "src": "GATE CSE 2025 Set 2",
+   "marks": 1,
+   "q": "Despite his initial hesitation, Rehman's ______ to contribute to the success of the project never wavered.",
+   "o": [
+    "ambivalence",
+    "satisfaction",
+    "resolve",
+    "revolve"
+   ],
+   "a": 2,
+   "e": "1. 'Despite hesitation ... never wavered' → pakka irada chahiye.\n2. Resolve = dridh nishchay → fit.\n3. Ambivalence (dvidha) ulta hai; satisfaction fit nahi; revolve (ghoomna) galat word.\n\n**Answer: resolve**"
+  },
+  {
+   "id": "gv25s2q2",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2025 Set 2",
+   "yr": 2025,
+   "src": "GATE CSE 2025 Set 2",
+   "marks": 1,
+   "q": "Bird : Nest :: Bee : ______ Select the correct option to complete the analogy.",
+   "o": [
+    "Kennel",
+    "Hammock",
+    "Hive",
+    "Lair"
+   ],
+   "a": 2,
+   "e": "1. Bird nest me rehti hai → (jeev : uska ghar).\n2. Bee hive me rehti hai.\n3. Kennel = kutte ka ghar, lair = jungli jaanwar ki maand, hammock = jhoola.\n\n**Answer: Hive**"
+  },
+  {
+   "id": "gv24s1q3",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2024 Set 1",
+   "yr": 2024,
+   "src": "GATE CSE 2024 Set 1",
+   "marks": 1,
+   "q": "If '→' denotes increasing order of intensity, then the meaning of the words [dry → arid → parched] is analogous to [diet → fast → ______]. Which one of the given options is appropriate to fill the blank?",
+   "o": [
+    "starve",
+    "reject",
+    "feast",
+    "deny"
+   ],
+   "a": 0,
+   "e": "1. Dry → arid → parched: sukha → zyada sukha → bilkul sukha.\n2. Diet (kam khana) → fast (na khana, thodi der) → starve (bhookha marna).\n3. Feast ulta direction; reject, deny intensity scale pe nahi.\n\n**Answer: starve**"
+  },
+  {
+   "id": "gv24s1q6",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2024 Set 1",
+   "yr": 2024,
+   "src": "GATE CSE 2024 Set 1",
+   "marks": 2,
+   "q": "In the given text, the blanks are numbered (i)–(iv). Select the best match for all the blanks.\nSteve was advised to keep his head _____ (i) _____ before heading _____ (ii) _____ to bat; for, while he had a head _____ (iii) _____ batting, he could only do so with a cool head _____ (iv) _____ his shoulders.",
+   "o": [
+    "(i) down (ii) down (iii) on (iv) for",
+    "(i) on (ii) down (iii) for (iv) on",
+    "(i) down (ii) out (iii) for (iv) on",
+    "(i) on (ii) out (iii) on (iv) for"
+   ],
+   "a": 2,
+   "e": "1. (i) 'keep his head down' = chupchaap dhyaan lagana.\n2. (ii) 'heading out to bat' = batting karne bahar jaana.\n3. (iii) 'a head for (something)' = kisi cheez ki natural kabiliyat.\n4. (iv) 'a cool head on his shoulders' = shaant dimaag.\n5. down, out, for, on → option C.\n\n**Answer: (i) down (ii) out (iii) for (iv) on**"
+  },
+  {
+   "id": "gv24s2q1",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2024 Set 2",
+   "yr": 2024,
+   "src": "GATE CSE 2024 Set 2",
+   "marks": 1,
+   "q": "If '→' denotes increasing order of intensity, then the meaning of the words [walk → jog → sprint] is analogous to [bothered → _______ → daunted].\nWhich one of the given options is appropriate to fill the blank?",
+   "o": [
+    "phased",
+    "phrased",
+    "fazed",
+    "fused"
+   ],
+   "a": 2,
+   "e": "1. Walk → jog → sprint: dheere se tez, intensity badhti hai.\n2. Bothered (thoda pareshan) → fazed (ghabraya hua) → daunted (himmat toot gayi).\n3. Phased, phrased, fused sirf 'fazed' jaise sunai dete hain, matlab alag.\n\n**Answer: fazed**"
+  },
+  {
+   "id": "gv24s2q6",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Reading comprehension",
+   "paper": "GATE CSE 2024 Set 2",
+   "yr": 2024,
+   "src": "GATE CSE 2024 Set 2",
+   "marks": 2,
+   "q": "Sequence the following sentences in a coherent passage.\nP: This fortuitous geological event generated a colossal amount of energy and heat that resulted in the rocks rising to an average height of 4 km across the contact zone.\nQ: Thus, the geophysicists tend to think of the Himalayas as an active geological event rather than as a static geological feature.\nR: The natural process of the cooling of this massive edifice absorbed large quantities of atmospheric carbon dioxide, altering the earth's atmosphere and making it better suited for life.\nS: Many millennia ago, a breakaway chunk of bedrock from the Antarctic Plate collided with the massive Eurasian Plate.",
+   "o": [
+    "QPSR",
+    "QSPR",
+    "SPRQ",
+    "SRPQ"
+   ],
+   "a": 2,
+   "e": "1. S shuruaat hai: 'Many millennia ago' — kahani ka pehla event (plates ki takkar).\n2. P: 'This fortuitous geological event' → S wali takkar ko refer karta hai.\n3. R: 'this massive edifice' → P me bane unche rocks ko refer karta hai.\n4. Q: 'Thus' → conclusion, aakhir me.\n5. Order: S → P → R → Q.\n\n**Answer: SPRQ**"
+  },
+  {
+   "id": "gv23q1",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2023",
+   "yr": 2023,
+   "src": "GATE CSE 2023",
+   "marks": 1,
+   "q": "We reached the station late, and ___________ missed the train.",
+   "o": [
+    "near",
+    "nearly",
+    "utterly",
+    "mostly"
+   ],
+   "a": 1,
+   "e": "1. Verb 'missed' ko modify karne ke liye adverb chahiye → 'near' (adjective) galat.\n2. Nearly missed = train lagbhag chhoot gayi (par pakad li).\n3. Utterly/mostly 'missed the train' ke saath meaningful nahi (train ya toh chhooti ya nahi).\n\n**Answer: nearly**"
+  },
+  {
+   "id": "gv23q2",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2023",
+   "yr": 2023,
+   "src": "GATE CSE 2023",
+   "marks": 1,
+   "q": "Kind : ___________ : : Often : Frequently\n(By word meaning)",
+   "o": [
+    "Mean",
+    "Type",
+    "Cruel",
+    "Kindly"
+   ],
+   "a": 1,
+   "e": "1. Often aur frequently synonyms hain.\n2. Isliye 'Kind' ka synonym chahiye.\n3. Kind (noun) = type / prakaar. Mean aur cruel to kind (adjective, dayalu) ke ulte hain; kindly sirf form badalta hai.\n\n**Answer: Type**"
+  },
+  {
+   "id": "gv23q8",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Reading comprehension",
+   "paper": "GATE CSE 2023",
+   "yr": 2023,
+   "src": "GATE CSE 2023",
+   "marks": 2,
+   "q": "Which one of the following sentence sequences creates a coherent narrative?\n(i) Once on the terrace, on her way to her small room in the corner, she notices the man right away.\n(ii) She begins to pant by the time she has climbed all the stairs.\n(iii) Mina has bought vegetables and rice at the market, so her bags are heavy.\n(iv) He was leaning against the parapet, watching the traffic below.",
+   "o": [
+    "(i), (ii), (iv), (iii)",
+    "(ii), (iii), (i), (iv)",
+    "(iv), (ii), (i), (iii)",
+    "(iii), (ii), (i), (iv)"
+   ],
+   "a": 3,
+   "e": "1. (iii) me 'Mina' ka naam aata hai → shuruaat yahin se (baaki me sirf 'she').\n2. (ii) Bhaari bags ke saath seedhiyan chadh ke saans phoolna.\n3. (i) Terrace pe pahunch ke 'the man' ko dekhna.\n4. (iv) 'He' = wahi aadmi, parapet pe jhuka hua.\n\n**Answer: (iii), (ii), (i), (iv)**"
+  },
+  {
+   "id": "gv22q1",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2022",
+   "yr": 2022,
+   "src": "GATE CSE 2022",
+   "marks": 1,
+   "q": "The ___________ is too high for it to be considered __________.",
+   "o": [
+    "fair / fare",
+    "faer / fair",
+    "fare / fare",
+    "fare / fair"
+   ],
+   "a": 3,
+   "e": "1. 'too high' → kisi amount ki baat → fare (kiraya).\n2. 'considered ___' → uchit/nyay-sangat → fair.\n3. 'faer' koi word hi nahi.\n\n**Answer: fare / fair**"
+  },
+  {
+   "id": "gv22q6",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Reading comprehension",
+   "paper": "GATE CSE 2022",
+   "yr": 2022,
+   "src": "GATE CSE 2022",
+   "marks": 2,
+   "q": "Some people believe that \"what gets measured, improves\". Some other believe that \"what gets measured, gets gamed\". One possible reason for the difference in the beliefs is the work culture in organizations. In organizations with good work culture, metrics help improve outcomes. However, the same metrics are counterproductive in organizations with poor work culture.\nWhich one of the following is the CORRECT logical inference based on the information in the above passage?",
+   "o": [
+    "Metrics are useful in organizations with poor work culture.",
+    "Metrics are useful in organizations with good work culture.",
+    "Metrics are always counterproductive in organizations with good work culture.",
+    "Metrics are never useful in organizations with good work culture."
+   ],
+   "a": 1,
+   "e": "1. Passage: good work culture → metrics outcomes improve karte hain.\n2. Poor work culture → metrics counterproductive.\n\n| Option | Check |\n|---|---|\n| A | poor culture me useful — ulta |\n| B | good culture me useful — seedha passage |\n| C | 'always counterproductive' good me — ulta |\n| D | 'never useful' good me — ulta |\n\n**Answer: Metrics are useful in organizations with good work culture.**"
+  },
+  {
+   "id": "gv21s1q5",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2021 Set 1",
+   "yr": 2021,
+   "src": "GATE CSE 2021 Set 1",
+   "marks": 1,
+   "q": "Consider the following sentences :\n(i) Everybody in the class is prepared for the exam.\n(ii) Babu invited Danish to his home because he enjoys playing chess.\nWhich of the following is the CORRECT observation about the above two sentences?",
+   "o": [
+    "(i) is grammatically incorrect and (ii) is unambiguous",
+    "(i) is grammatically correct and (ii) is ambiguous",
+    "(i) is grammatically incorrect and (ii) is ambiguous",
+    "(i) is grammatically correct and (ii) is unambiguous"
+   ],
+   "a": 1,
+   "e": "1. (i) 'Everybody' singular hai → singular verb 'is' sahi → grammatically correct.\n2. (ii) 'he' kaun — Babu ya Danish? Saaf nahi → ambiguous.\n\n**Answer: (i) is grammatically correct and (ii) is ambiguous**"
+  },
+  {
+   "id": "gv21s1q6",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Reading comprehension",
+   "paper": "GATE CSE 2021 Set 1",
+   "yr": 2021,
+   "src": "GATE CSE 2021 Set 1",
+   "marks": 2,
+   "q": "Some people suggest anti-obesity measures (AOM) such as displaying calorie information in restaurant menus. Such measures sidestep addressing the core problems that cause obesity: poverty and income inequality.\nWhich one of the following statements summarizes the passage?",
+   "o": [
+    "The proposed AOM addresses the core problems that cause obesity.",
+    "If obesity reduces, poverty will naturally reduce, since obesity causes poverty.",
+    "AOM are addressing the problem superficially.",
+    "AOM are addressing the core problems and are likely to succeed."
+   ],
+   "a": 2,
+   "e": "1. 'Sidestep the core problems' = asli wajah (poverty, inequality) ko chhod ke upar-upar ka ilaaj.\n2. A aur D ulta kehte hain (core problem address ho raha).\n3. B me cause-effect ulta hai (passage me poverty → obesity).\n4. C = superficial (upar-upar) → saar.\n\n**Answer: AOM are addressing the problem superficially.**"
+  },
+  {
+   "id": "gv21s1q7",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2021 Set 1",
+   "yr": 2021,
+   "src": "GATE CSE 2021 Set 1",
+   "marks": 1,
+   "q": "________ is to surgery as writer is to ________\nWhich one of the following options maintains a similar logical relation in the above sentence?",
+   "o": [
+    "Plan, outline",
+    "Hospital, library",
+    "Doctor, book",
+    "Medicine, grammar"
+   ],
+   "a": 2,
+   "e": "1. Rishta: (karne wala) : (uska kaam/output).\n2. Doctor surgery karta hai; writer book likhta hai.\n3. Hospital/library jagah hain, plan/outline aur medicine/grammar is rishte ko nahi banate.\n\n**Answer: Doctor, book**"
+  },
+  {
+   "id": "gv21s2q2",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Reading comprehension",
+   "paper": "GATE CSE 2021 Set 2",
+   "yr": 2021,
+   "src": "GATE CSE 2021 Set 2",
+   "marks": 2,
+   "q": "Listening to music during exercise improves exercise performance and reduces discomfort. Scientists researched whether listening to music while studying can help students learn better and the results were inconclusive. Students who needed external stimulation for studying fared worse while students who did not need any external stimulation benefited from music.\nWhich one of the following statements is the CORRECT inference of the above passage?",
+   "o": [
+    "Listening to music has a clear positive effect on learning in all students. Music has a positive effect only in some students who exercise.",
+    "Listening to music has a clear positive effect on physical exercise. Music has a positive effect on learning only in some students.",
+    "Listening to music has a clear positive effect on physical exercise and on learning.",
+    "Listening to music has no effect on learning and a positive effect on physical exercise."
+   ],
+   "a": 1,
+   "e": "1. Exercise pe: performance improve, discomfort kam → clear positive.\n2. Learning pe: results inconclusive — kuch students ko fayda, kuch ko nuksaan.\n3. A, C learning pe 'clear positive' bolte hain → galat. D 'no effect' bolta hai → galat (kuch ko fayda hua).\n\n**Answer: B (clear positive on exercise; positive on learning only in some students)**"
+  },
+  {
+   "id": "gv21s2q3",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2021 Set 2",
+   "yr": 2021,
+   "src": "GATE CSE 2021 Set 2",
+   "marks": 1,
+   "q": "Pen : Write :: Knife : ______\nWhich one of the following options maintains a similar logical relation in the above?",
+   "o": [
+    "Sharp",
+    "Cut",
+    "Vegatables",
+    "Blunt"
+   ],
+   "a": 1,
+   "e": "1. Rishta: (tool) : (uska kaam).\n2. Pen se likhte hain, knife se kaat-te hain → Cut.\n3. Sharp/blunt gun hain, vegetables object hai — kaam nahi.\n\n**Answer: Cut**"
+  },
+  {
+   "id": "gv21s2q4",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2021 Set 2",
+   "yr": 2021,
+   "src": "GATE CSE 2021 Set 2",
+   "marks": 1,
+   "q": "Gauri said that she can play keyboard _______ her sister.",
+   "o": [
+    "as worse as",
+    "as better as",
+    "as well as",
+    "as nicest as"
+   ],
+   "a": 2,
+   "e": "1. 'as ... as' comparison me positive degree aata hai: as good as / as well as.\n2. Verb 'play' ko modify karna hai → adverb 'well'.\n3. worse, better (comparative) aur nicest (superlative) 'as ... as' me galat.\n\n**Answer: as well as**"
+  },
+  {
+   "id": "gq26s1q10",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2026 Set 1",
+   "yr": 2026,
+   "src": "GATE CSE 2026 Set 1",
+   "marks": 2,
+   "q": "An unbiased six-faced dice whose faces are marked with numbers 1, 2, 3, 4, 5, and 6 is rolled twice in succession and the number on the top face is recorded each time. The probability that the number appearing in the second roll is an integer multiple of the number appearing in the first roll is ______",
+   "o": [
+    "1/6",
+    "5/18",
+    "7/18",
+    "5/6"
+   ],
+   "a": 2,
+   "e": "1. Total outcomes = 6 × 6 = 36.\n2. First roll ke hisaab se favourable:\n\n| First | Multiples (1–6) | Count |\n|---|---|---|\n| 1 | 1,2,3,4,5,6 | 6 |\n| 2 | 2,4,6 | 3 |\n| 3 | 3,6 | 2 |\n| 4 | 4 | 1 |\n| 5 | 5 | 1 |\n| 6 | 6 | 1 |\n\n3. Total = 14 → P = 14/36 = 7/18.\n\n**Answer: 7/18**"
+  },
+  {
+   "id": "gq26s1q3",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2026 Set 1",
+   "yr": 2026,
+   "src": "GATE CSE 2026 Set 1",
+   "marks": 1,
+   "q": "Consider a knock-out women's badminton singles tournament where there are no ties. The loser in each game is eliminated from the tournament. Every player plays until she is defeated or remains the last undefeated player. The last undefeated player is declared the winner of the tournament. If there are 64 players in the beginning of the tournament, how many games should be played in total to declare the winner of the tournament?",
+   "o": [
+    "127",
+    "64",
+    "63",
+    "32"
+   ],
+   "a": 2,
+   "e": "1. Har game me exactly ek player bahar hoti hai.\n2. Winner ke alawa 63 players bahar honi chahiye → 63 games.\n3. Round-wise check: 32 + 16 + 8 + 4 + 2 + 1 = 63.\n\n**Answer: 63**"
+  },
+  {
+   "id": "gq26s1q8",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Data interpretation",
+   "paper": "GATE CSE 2026 Set 1",
+   "yr": 2026,
+   "src": "GATE CSE 2026 Set 1",
+   "marks": 2,
+   "q": "For positive real numbers S and K, H_K(S) = max(S − K, 0). The graph below shows the plot of a function N(S) versus S. N(S) can be expressed as ______ (Graph, text me: N(S) = 0 for S ≤ 10; S = 10 se S = 20 tak seedhi line 0 se 10 tak badhti hai; S ≥ 20 par N(S) = 10 constant.)",
+   "o": [
+    "H_10(S) − H_20(S)",
+    "H_10(S) − 2H_20(S)",
+    "−H_10(S) + H_20(S)",
+    "H_15(S) − H_20(S)"
+   ],
+   "a": 0,
+   "e": "1. Option A, H_10(S) − H_20(S) ko teen hisson me check karo:\n\n| Range | H_10 | H_20 | Difference |\n|---|---|---|---|\n| S ≤ 10 | 0 | 0 | 0 |\n| 10 ≤ S ≤ 20 | S − 10 | 0 | S − 10 (0 se 10) |\n| S ≥ 20 | S − 10 | S − 20 | 10 (flat) |\n\n2. Ye bilkul graph hai.\n3. B me S > 20 pe value girti hai, C negative hai, D 15 se shuru hota hai.\n\n**Answer: H_10(S) − H_20(S)**"
+  },
+  {
+   "id": "gq26s2q10",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2026 Set 2",
+   "yr": 2026,
+   "src": "GATE CSE 2026 Set 2",
+   "marks": 2,
+   "q": "An unbiased six-faced dice whose faces are marked with numbers 1, 2, 3, 4, 5, and 6 is rolled twice in succession and the number on the top face is recorded each time. The probability that the sum of the two recorded numbers is a prime number is ____ .",
+   "o": [
+    "3/36",
+    "13/36",
+    "15/36",
+    "19/36"
+   ],
+   "a": 2,
+   "e": "1. Total outcomes = 36. Sum 2 se 12 tak; primes: 2, 3, 5, 7, 11.\n\n| Sum | Pairs | Count |\n|---|---|---|\n| 2 | (1,1) | 1 |\n| 3 | (1,2),(2,1) | 2 |\n| 5 | (1,4),(2,3),(3,2),(4,1) | 4 |\n| 7 | (1,6),(2,5),(3,4),(4,3),(5,2),(6,1) | 6 |\n| 11 | (5,6),(6,5) | 2 |\n\n2. Favourable = 15 → P = 15/36.\n\n**Answer: 15/36**"
+  },
+  {
+   "id": "gq26s2q3",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2026 Set 2",
+   "yr": 2026,
+   "src": "GATE CSE 2026 Set 2",
+   "marks": 1,
+   "q": "A day can only be cloudy or sunny. The probability of a day being cloudy is 0.5, independent of the condition on other days. What is the probability that in any given four days, there will be three cloudy days and one sunny day?",
+   "o": [
+    "1/4",
+    "3/4",
+    "2/3",
+    "3/8"
+   ],
+   "a": 0,
+   "e": "1. Sunny din 4 me se koi bhi ek ho sakta hai → 4C3 = 4 tarike.\n2. Har pattern ki probability = (0.5)³ · (0.5) = 1/16.\n3. P = 4 × 1/16 = 1/4.\n\n**Answer: 1/4**"
+  },
+  {
+   "id": "gq26s2q4",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2026 Set 2",
+   "yr": 2026,
+   "src": "GATE CSE 2026 Set 2",
+   "marks": 1,
+   "q": "The values of Stock A and Stock B on a particular day are Rs. 50 and Rs. 80, respectively. An investor invests Rs. 100 in Stock A and Rs. 80 in Stock B. He sells all the stocks the next day when the value of Stock A is Rs. 55 and Stock B is Rs. 70. The profit made by the investor is Rs. ______",
+   "o": [
+    "0",
+    "5",
+    "10",
+    "20"
+   ],
+   "a": 0,
+   "e": "1. Shares count karo aur bechne pe value:\n\n| Stock | Invest | Shares | Sell value | P/L |\n|---|---|---|---|---|\n| A | 100 | 100/50 = 2 | 2 × 55 = 110 | +10 |\n| B | 80 | 80/80 = 1 | 70 | −10 |\n\n2. Total invest 180, total mila 180 → profit 0.\n\n**Answer: 0**"
+  },
+  {
+   "id": "gq25s1q10",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2025 Set 1",
+   "yr": 2025,
+   "src": "GATE CSE 2025 Set 1",
+   "marks": 2,
+   "q": "A shop has 4 distinct flavors of ice-cream. One can purchase any number of scoops of any flavor. The order in which the scoops are purchased is inconsequential. If one wants to purchase 3 scoops of ice-cream, in how many ways can one make that purchase?",
+   "o": [
+    "4",
+    "20",
+    "24",
+    "48"
+   ],
+   "a": 1,
+   "e": "1. Repetition allowed, order matter nahi → C(n + r − 1, r) = C(6, 3) = 20.\n2. Case check:\n\n| Case | Ways |\n|---|---|\n| Teeno same | 4 |\n| Do same + ek alag | 4 × 3 = 12 |\n| Teeno alag | C(4,3) = 4 |\n| Total | 20 |\n\n**Answer: 20**"
+  },
+  {
+   "id": "gq25s1q3",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2025 Set 1",
+   "yr": 2025,
+   "src": "GATE CSE 2025 Set 1",
+   "marks": 1,
+   "q": "The average marks obtained by a class in an examination were calculated as 30.8. However, while checking the marks entered, the teacher found that the marks of one student were entered incorrectly as 24 instead of 42. After correcting the marks, the average becomes 31.4. How many students does the class have?",
+   "o": [
+    "25",
+    "28",
+    "30",
+    "32"
+   ],
+   "a": 2,
+   "e": "1. Sahi karne pe total = 42 − 24 = 18 badha.\n2. Average 31.4 − 30.8 = 0.6 badha.\n3. n = 18 / 0.6 = 30.\n\n**Answer: 30**"
+  },
+  {
+   "id": "gq25s1q8",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2025 Set 1",
+   "yr": 2025,
+   "src": "GATE CSE 2025 Set 1",
+   "marks": 2,
+   "q": "A fair six-faced dice, with the faces labelled '1', '2', '3', '4', '5', and '6', is rolled thrice. What is the probability of rolling '6' exactly once?",
+   "o": [
+    "75/216",
+    "1/6",
+    "1/18",
+    "25/216"
+   ],
+   "a": 0,
+   "e": "1. Ek roll me '6' = 1/6, na aana = 5/6.\n2. '6' teen me se kisi ek position pe → 3C1 = 3.\n3. P = 3 · (1/6) · (5/6)² = 75/216.\n4. 25/216 me 3 positions ka factor chhoot gaya.\n\n**Answer: 75/216**"
+  },
+  {
+   "id": "gq25s2q8",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Series",
+   "paper": "GATE CSE 2025 Set 2",
+   "yr": 2025,
+   "src": "GATE CSE 2025 Set 2",
+   "marks": 2,
+   "q": "Which one of the following options is correct for the given data in the table?\n\n| Iteration (i) | 0 | 1 | 2 | 3 |\n|---|---|---|---|---|\n| Input (I) | 20 | −4 | 10 | 15 |\n| Output (X) | 20 | 16 | 26 | 41 |\n| Output (Y) | 20 | −80 | −800 | −12000 |",
+   "o": [
+    "X(i) = X(i−1) + I(i); Y(i) = Y(i−1) I(i); i > 0",
+    "X(i) = X(i−1) I(i); Y(i) = Y(i−1) + I(i); i > 0",
+    "X(i) = X(i−1) I(i); Y(i) = Y(i−1) I(i); i > 0",
+    "X(i) = X(i−1) + I(i); Y(i) = Y(i−1) I(i−1); i > 0"
+   ],
+   "a": 0,
+   "e": "1. X dekho: 20 + (−4) = 16, 16 + 10 = 26, 26 + 15 = 41 → X(i) = X(i−1) + I(i). B, C (multiply) out.\n2. Y dekho: 20 × (−4) = −80, −80 × 10 = −800, −800 × 15 = −12000 → Y(i) = Y(i−1) · I(i).\n3. D me I(i−1): Y(1) = 20 × 20 = 400 ≠ −80 → out.\n\n**Answer: X(i) = X(i−1) + I(i); Y(i) = Y(i−1) I(i)**"
+  },
+  {
+   "id": "gq24s1q1",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Data interpretation",
+   "paper": "GATE CSE 2024 Set 1",
+   "yr": 2024,
+   "src": "GATE CSE 2024 Set 1",
+   "marks": 1,
+   "q": "Consider the following sample of numbers:\n9, 18, 11, 14, 15, 17, 10, 69, 11, 13\nThe median of the sample is",
+   "o": [
+    "13.5",
+    "14",
+    "11",
+    "18.7"
+   ],
+   "a": 0,
+   "e": "1. Sort karo: 9, 10, 11, 11, 13, 14, 15, 17, 18, 69.\n2. 10 numbers (even) → median = 5th aur 6th ka average.\n3. (13 + 14)/2 = 13.5.\n4. 18.7 mean hai (outlier 69 ki wajah se bada) — median nahi.\n\n**Answer: 13.5**"
+  },
+  {
+   "id": "gq24s1q2",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2024 Set 1",
+   "yr": 2024,
+   "src": "GATE CSE 2024 Set 1",
+   "marks": 1,
+   "q": "The number of coins of ₹1, ₹5, and ₹10 denominations that a person has are in the ratio 5:3:13. Of the total amount, the percentage of money in ₹5 coins is",
+   "o": [
+    "21%",
+    "14 2/7%",
+    "10%",
+    "30%"
+   ],
+   "a": 2,
+   "e": "1. Coins: 5x, 3x, 13x.\n\n| Coin | Count | Value |\n|---|---|---|\n| ₹1 | 5x | 5x |\n| ₹5 | 3x | 15x |\n| ₹10 | 13x | 130x |\n| Total | | 150x |\n\n2. ₹5 ka share = 15x/150x × 100 = 10%.\n3. 14 2/7% (= 3/21) coins ki ginti ka % hai, paise ka nahi.\n\n**Answer: 10%**"
+  },
+  {
+   "id": "gq24s2q3",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2024 Set 2",
+   "yr": 2024,
+   "src": "GATE CSE 2024 Set 2",
+   "marks": 1,
+   "q": "In an engineering college of 10,000 students, 1,500 like neither their core branches nor other branches. The number of students who like their core branches is 1/4th of the number of students who like other branches. The number of students who like both their core and other branches is 500.\nThe number of students who like their core branches is",
+   "o": [
+    "1,800",
+    "3,500",
+    "1,600",
+    "1,500"
+   ],
+   "a": 0,
+   "e": "1. Kam se kam ek pasand = 10000 − 1500 = 8500.\n2. |C ∪ O| = |C| + |O| − |C ∩ O| → 8500 = |C| + |O| − 500 → |C| + |O| = 9000.\n3. |C| = |O|/4 → |O|/4 + |O| = 9000 → |O| = 7200.\n4. |C| = 1800.\n\n**Answer: 1,800**"
+  },
+  {
+   "id": "gq24s2q5",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Series",
+   "paper": "GATE CSE 2024 Set 2",
+   "yr": 2024,
+   "src": "GATE CSE 2024 Set 2",
+   "marks": 1,
+   "q": "In the sequence 6, 9, 14, x, 30, 41, a possible value of x is",
+   "o": [
+    "25",
+    "21",
+    "18",
+    "20"
+   ],
+   "a": 1,
+   "e": "1. Differences: 9 − 6 = 3, 14 − 9 = 5 → odd numbers badh rahe (3, 5, 7, 9, 11).\n2. x = 14 + 7 = 21.\n3. Check: 30 − 21 = 9, 41 − 30 = 11 ✓.\n\n**Answer: 21**"
+  },
+  {
+   "id": "gq24s2q7",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2024 Set 2",
+   "yr": 2024,
+   "src": "GATE CSE 2024 Set 2",
+   "marks": 2,
+   "q": "A person sold two different items at the same price. He made 10% profit in one item, and 10% loss in the other item. In selling these two items, the person made a total of",
+   "o": [
+    "1% profit",
+    "2% profit",
+    "1% loss",
+    "2% loss"
+   ],
+   "a": 2,
+   "e": "1. Dono ka SP = 99 maano (calculation aasaan).\n\n| Item | SP | CP |\n|---|---|---|\n| 10% profit | 99 | 99/1.1 = 90 |\n| 10% loss | 99 | 99/0.9 = 110 |\n| Total | 198 | 200 |\n\n2. Loss = 2 on 200 → 1% loss.\n3. Shortcut: same SP pe x% profit aur x% loss → hamesha loss = x²/100 % = 1%.\n\n**Answer: 1% loss**"
+  },
+  {
+   "id": "gq23q3",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Series",
+   "paper": "GATE CSE 2023",
+   "yr": 2023,
+   "src": "GATE CSE 2023",
+   "marks": 1,
+   "q": "A series of natural numbers F1, F2, F3, F4, F5, F6, F7, ..... obeys F(n+1) = F(n) + F(n−1) for all integers n ≥ 2.\nIf F6 = 37, and F7 = 60, then what is F1 ?",
+   "o": [
+    "4",
+    "5",
+    "8",
+    "9"
+   ],
+   "a": 0,
+   "e": "1. Ulta chalo: F(n−1) = F(n+1) − F(n).\n\n| Term | Value |\n|---|---|\n| F7 | 60 |\n| F6 | 37 |\n| F5 | 60 − 37 = 23 |\n| F4 | 37 − 23 = 14 |\n| F3 | 23 − 14 = 9 |\n| F2 | 14 − 9 = 5 |\n| F1 | 9 − 5 = 4 |\n\n**Answer: 4**"
+  },
+  {
+   "id": "gq21s1q10",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2021 Set 1",
+   "yr": 2021,
+   "src": "GATE CSE 2021 Set 1",
+   "marks": 1,
+   "q": "The ratio of boys to girls in a class is 7 to 3.\nAmong the options below, an acceptable value for the total number of students in the class is :",
+   "o": [
+    "37",
+    "50",
+    "21",
+    "73"
+   ],
+   "a": 1,
+   "e": "1. Boys = 7k, girls = 3k → total = 10k, yaani 10 ka multiple.\n2. Options me sirf 50 (k = 5: 35 boys, 15 girls).\n\n**Answer: 50**"
+  },
+  {
+   "id": "gq21s1q9",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Data interpretation",
+   "paper": "GATE CSE 2021 Set 1",
+   "yr": 2021,
+   "src": "GATE CSE 2021 Set 1",
+   "marks": 2,
+   "q": "| Items | Cost | Profit% | Marked price |\n|---|---|---|---|\n| P | 5400 | - | 5860 |\n| Q | - | 25 | 10000 |\n\nDetails of prices of two items P and Q are presented in the above table. The ratio of cost of item P to cost of item Q is 3 : 4. Discount is calculated as the difference between the marked price and the selling price. The profit percentage is calculated as the ratio of the difference between selling price and cost, to the cost\n(Profit% = (Selling price − Cost)/Cost × 100).\nThe discount on item Q, as a percentage of its marked price, is ________.",
+   "o": [
+    "25",
+    "10",
+    "5",
+    "12.5"
+   ],
+   "a": 1,
+   "e": "1. Cost P : Cost Q = 3 : 4 → Cost Q = 5400 × 4/3 = 7200.\n2. Profit 25% → SP(Q) = 7200 × 1.25 = 9000.\n3. Discount = MP − SP = 10000 − 9000 = 1000.\n4. Discount % of MP = 1000/10000 × 100 = 10.\n\n**Answer: 10**"
+  },
+  {
+   "id": "gq21s2q8",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2021 Set 2",
+   "yr": 2021,
+   "src": "GATE CSE 2021 Set 2",
+   "marks": 2,
+   "q": "The number of student in three classes is in the ratio 3 : 13 : 6. If 18 students are added to each class, the ratio changes to 15 : 35 : 21.\nThe total number of students in all the three classes in the beginning was :",
+   "o": [
+    "88",
+    "110",
+    "66",
+    "22"
+   ],
+   "a": 0,
+   "e": "1. Classes = 3x, 13x, 6x.\n2. (3x + 18)/15 = (13x + 18)/35 → 105x + 630 = 195x + 270 → 90x = 360 → x = 4.\n3. Classes = 12, 52, 24 → total 88.\n4. Check: 30 : 70 : 42 = 15 : 35 : 21 ✓.\n\n**Answer: 88**"
+  },
+  {
+   "id": "gq20q10",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Data interpretation",
+   "paper": "GATE CSE 2020",
+   "yr": 2020,
+   "src": "GATE CSE 2020",
+   "marks": 2,
+   "q": "The total revenue of a company during 2014-2018 is shown in the bar graph. If the total expenditure of the company in each year is 500 million rupees, then the aggregate profit or loss (in percentage) on the total expenditure of the company during 2014-2018 is ______.\n(Bar graph, table me — revenue in million rupees:)\n\n| Year | 2014 | 2015 | 2016 | 2017 | 2018 |\n|---|---|---|---|---|---|\n| Revenue | 500 | 700 | 800 | 600 | 400 |",
+   "o": [
+    "16.67% profit",
+    "20% profit",
+    "16.67% loss",
+    "20% loss"
+   ],
+   "a": 1,
+   "e": "1. Total revenue = 500 + 700 + 800 + 600 + 400 = 3000.\n2. Total expenditure = 5 × 500 = 2500.\n3. Profit = 500 → % on expenditure = 500/2500 × 100 = 20% profit.\n4. 16.67% = 500/3000 → galat base (revenue) le liya.\n\n**Answer: 20% profit**"
+  },
+  {
+   "id": "gq20q7",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Series",
+   "paper": "GATE CSE 2020",
+   "yr": 2020,
+   "src": "GATE CSE 2020",
+   "marks": 2,
+   "q": "If P = 3, R = 27, T = 243, then Q + S = ______.",
+   "o": [
+    "110",
+    "40",
+    "80",
+    "90"
+   ],
+   "a": 3,
+   "e": "1. Letters P, Q, R, S, T ek series hain: P = 3¹, R = 3³, T = 3⁵.\n2. Toh Q = 3² = 9, S = 3⁴ = 81 (har step ×3).\n3. Q + S = 9 + 81 = 90.\n\n**Answer: 90**"
+  },
+  {
+   "id": "gq19q2",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2019",
+   "yr": 2019,
+   "src": "GATE CSE 2019",
+   "marks": 1,
+   "q": "Ten friends planned to share equally the cost of buying a gift for their teacher. When two of them decided not to contribute, each of the other friends had to pay Rs 150 more. The cost of the gift was Rs. ___________.",
+   "o": [
+    "666",
+    "12000",
+    "6000",
+    "3000"
+   ],
+   "a": 2,
+   "e": "1. Cost = C. Pehle har ek C/10, ab C/8.\n2. C/8 − C/10 = 150 → C/40 = 150 → C = 6000.\n3. Check: 600 → 750, farq 150 ✓.\n\n**Answer: 6000**"
+  },
+  {
+   "id": "gq19q6",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2019",
+   "yr": 2019,
+   "src": "GATE CSE 2019",
+   "marks": 2,
+   "q": "In a college, there are three student clubs. Sixty students are only in the Drama club, 80 students are only in the Dance club, 30 students are only in the Maths club, 40 students are in both Drama and Dance clubs, 12 students are in both Dance and Maths clubs, 7 students are in both Drama and Maths club, and 2 students are in all the clubs. If 75% of the students in the college are not in any of these clubs, then the total number of students in the college is _____.",
+   "o": [
+    "900",
+    "975",
+    "1000",
+    "225"
+   ],
+   "a": 0,
+   "e": "1. 'Both' wale counts (40, 12, 7) me 'all three' wale 2 bhi shaamil hain, isliye unhe ek-ek baar extra gine gaye.\n2. Kam se kam ek club = 60 + 80 + 30 + 40 + 12 + 7 − 2 × 2 = 225.\n3. Ye 25% hai (75% kisi club me nahi) → total = 225/0.25 = 900.\n\n**Answer: 900**"
+  },
+  {
+   "id": "gr26s1q4",
+   "topic": "ga-reason",
+   "sub": "ga",
+   "sec": "Puzzles",
+   "paper": "GATE CSE 2026 Set 1",
+   "yr": 2026,
+   "src": "GATE CSE 2026 Set 1",
+   "marks": 1,
+   "q": "A student needs to enroll for a minimum of 60 credits. A student cannot enroll for more than 70 credits. The credits are divided amongst project and three distinct sets of courses namely, core courses, specialization courses, and elective courses. It is compulsory for a student to enroll for exactly 15 credits of core courses and exactly 20 credits of project. In addition, a student has to enroll for a minimum of 10 credits of specialization courses. The maximum credits of elective courses that a student can enroll for is ______",
+   "o": [
+    "10",
+    "15",
+    "20",
+    "25"
+   ],
+   "a": 3,
+   "e": "1. Elective maximize karna hai → total max 70 lo, baaki minimum pe.\n2. Core 15 + Project 20 + Specialization 10 = 45.\n3. Elective = 70 − 45 = 25.\n\n**Answer: 25**"
+  },
+  {
+   "id": "gr26s1q5",
+   "topic": "ga-reason",
+   "sub": "ga",
+   "sec": "Logical reasoning",
+   "paper": "GATE CSE 2026 Set 1",
+   "yr": 2026,
+   "src": "GATE CSE 2026 Set 1",
+   "marks": 1,
+   "q": "\"When the teacher is in the room, all students stand silently.\" If the above statement is true, which one of the following statements is not necessarily true?",
+   "o": [
+    "If any student is not standing silently, then the teacher is not in the room.",
+    "When the teacher is in the room, all students are silent.",
+    "If all students are standing, then the teacher is in the room.",
+    "When the teacher is in the room, all students are standing."
+   ],
+   "a": 2,
+   "e": "1. Statement: T → (standing ∧ silent).\n\n| Option | Form | Necessarily true? |\n|---|---|---|\n| A | contrapositive | haan |\n| B | conclusion ka hissa | haan |\n| C | converse (standing → T) | nahi |\n| D | conclusion ka hissa | haan |\n\n2. Teacher ke bina bhi students khade ho sakte hain.\n\n**Answer: If all students are standing, then the teacher is in the room.**"
+  },
+  {
+   "id": "gr26s1q9",
+   "topic": "ga-reason",
+   "sub": "ga",
+   "sec": "Puzzles",
+   "paper": "GATE CSE 2026 Set 1",
+   "yr": 2026,
+   "src": "GATE CSE 2026 Set 1",
+   "marks": 2,
+   "q": "In the 2020 summer Olympics' Javelin throw finals, Neeraj Chopra exhibited a spectacular performance to win the gold medal. The silver medal was won by Jakub Vadlejch and the bronze medal was won by Vitezlav Vesely. There were six rounds of throws with each athlete having one throw per round. The best of all the throws of each athlete is considered for the medal. Following were the observations about the throws: i. The first and second rounds were dominated by Neeraj Chopra with a gold medal performance in his second throw, while the other two athletes did not have any medal winning throws in these rounds. ii. The throws in the last round by both Jakub Vadlejch and Vitezlav Vesely were fouls and were not considered for scoring. iii. After four rounds, Vitezlav Vesely was in the second position and could not improve upon his best throw in the succeeding rounds. iv. In the fourth round, the throw by Jakub Vadlejch was the best in that round. In which round did Vitezlav Vesely have his best throw?",
+   "o": [
+    "Third",
+    "Fourth",
+    "Fifth",
+    "Sixth"
+   ],
+   "a": 0,
+   "e": "1. (i): Rounds 1–2 me Vesely ka medal-winning throw nahi.\n2. (ii), (iii): Round 5–6 me improve nahi kiya (6 foul).\n3. Bacha round 3 ya 4. Agar best round 4 me hota, toh (iv) se Jakub ka round-4 throw usse bada hota → 4 rounds baad Jakub aage hota, par (iii) kehta hai Vesely 2nd tha.\n4. Isliye best throw round 3 me.\n\n**Answer: Third**"
+  },
+  {
+   "id": "gr26s2q5",
+   "topic": "ga-reason",
+   "sub": "ga",
+   "sec": "Logical reasoning",
+   "paper": "GATE CSE 2026 Set 2",
+   "yr": 2026,
+   "src": "GATE CSE 2026 Set 2",
+   "marks": 1,
+   "q": "\"When it is raining, peacocks dance.\" Based only on this sentence, which one of the following options is necessarily true?",
+   "o": [
+    "Peacocks dance only when it is raining.",
+    "When peacocks dance, it is raining.",
+    "When peacocks are not dancing, it is not raining.",
+    "When it is not raining, peacocks do not dance."
+   ],
+   "a": 2,
+   "e": "1. Rain → Dance.\n2. Contrapositive (hamesha sach): ¬Dance → ¬Rain = option C.\n3. A, B converse (Dance → Rain) hain; D inverse (¬Rain → ¬Dance) hai — dono pakke nahi.\n\n**Answer: When peacocks are not dancing, it is not raining.**"
+  },
+  {
+   "id": "gr25s1q4",
+   "topic": "ga-reason",
+   "sub": "ga",
+   "sec": "Puzzles",
+   "paper": "GATE CSE 2025 Set 1",
+   "yr": 2025,
+   "src": "GATE CSE 2025 Set 1",
+   "marks": 1,
+   "q": "Consider the relationships among P, Q, R, S, and T: • P is the brother of Q. • S is the daughter of Q. • T is the sister of S. • R is the mother of Q. The following statements are made based on the relationships given above. (1) R is the grandmother of S. (2) P is the uncle of S and T. (3) R has only one son. (4) Q has only one daughter. Which one of the following options is correct?",
+   "o": [
+    "Both (1) and (2) are true.",
+    "Both (1) and (3) are true.",
+    "Only (3) is true.",
+    "Only (4) is true."
+   ],
+   "a": 0,
+   "e": "1. R → Q ki maa; P, Q ka bhai → P bhi R ka beta. S, T dono Q ki betiyan.\n\n| Statement | Check |\n|---|---|\n| (1) R grandmother of S | sach |\n| (2) P uncle of S, T | sach (P male, Q ka bhai) |\n| (3) R ka ek hi beta | pakka nahi (Q ka gender pata nahi) |\n| (4) Q ki ek hi beti | galat (S aur T) |\n\n**Answer: Both (1) and (2) are true.**"
+  },
+  {
+   "id": "gr25s2q5",
+   "topic": "ga-reason",
+   "sub": "ga",
+   "sec": "Logical reasoning",
+   "paper": "GATE CSE 2025 Set 2",
+   "yr": 2025,
+   "src": "GATE CSE 2025 Set 2",
+   "marks": 1,
+   "q": "Let p1 and p2 denote two arbitrary prime numbers. Which one of the following statements is correct for all values of p1 and p2?",
+   "o": [
+    "p1 + p2 is not a prime number.",
+    "p1p2 is not a prime number.",
+    "p1 + p2 + 1 is a prime number.",
+    "p1p2 + 1 is a prime number."
+   ],
+   "a": 1,
+   "e": "1. Har option pe counter-example dhoondo:\n\n| Option | Counter-example | Result |\n|---|---|---|\n| A: p1 + p2 not prime | 2 + 3 = 5 | galat |\n| B: p1p2 not prime | factors 1, p1, p2/p1p2 | hamesha sach |\n| C: p1 + p2 + 1 prime | 2 + 3 + 1 = 6 | galat |\n| D: p1p2 + 1 prime | 2·7 + 1 = 15 | galat |\n\n**Answer: p1p2 is not a prime number.**"
+  },
+  {
+   "id": "gr25s2q6",
+   "topic": "ga-reason",
+   "sub": "ga",
+   "sec": "Logical reasoning",
+   "paper": "GATE CSE 2025 Set 2",
+   "yr": 2025,
+   "src": "GATE CSE 2025 Set 2",
+   "marks": 2,
+   "q": "Based only on the conversation below, identify the logically correct inference: \"Even if I had known that you were in the hospital, I would not have gone there to see you\", Ramya told Josephine.",
+   "o": [
+    "Ramya knew that Josephine was in the hospital.",
+    "Ramya did not know that Josephine was in the hospital.",
+    "Ramya and Josephine were once close friends; but now, they are not.",
+    "Josephine was in the hospital due to an injury to her leg."
+   ],
+   "a": 1,
+   "e": "1. 'Even if I had known' = past ki imaginary condition → asal me pata nahi tha.\n2. Isliye B sahi.\n3. C (dosti) aur D (pair ki chot) ka sentence me koi aadhar nahi.\n\n**Answer: Ramya did not know that Josephine was in the hospital.**"
+  },
+  {
+   "id": "gr25s2q7",
+   "topic": "ga-reason",
+   "sub": "ga",
+   "sec": "Puzzles",
+   "paper": "GATE CSE 2025 Set 2",
+   "yr": 2025,
+   "src": "GATE CSE 2025 Set 2",
+   "marks": 2,
+   "q": "If IMAGE and FIELD are coded as FHBNJ and EMFJG respectively then, which one among the given options is the most appropriate code for BEACH?",
+   "o": [
+    "CEADP",
+    "IDBFC",
+    "JGIBC",
+    "IBCEC"
+   ],
+   "a": 1,
+   "e": "1. Rule: word ulta karo, phir har letter +1.\n\n| Word | Ulta | +1 |\n|---|---|---|\n| IMAGE | EGAMI | FHBNJ ✓ |\n| FIELD | DLEIF | EMFJG ✓ |\n| BEACH | HCAEB | IDBFC |\n\n**Answer: IDBFC**"
+  },
+  {
+   "id": "gr24s2q2",
+   "topic": "ga-reason",
+   "sub": "ga",
+   "sec": "Puzzles",
+   "paper": "GATE CSE 2024 Set 2",
+   "yr": 2024,
+   "src": "GATE CSE 2024 Set 2",
+   "marks": 1,
+   "q": "Two wizards try to create a spell using all the four elements, water, air, fire, and earth. For this, they decide to mix all these elements in all possible orders. They also decide to work independently. After trying all possible combinations of elements, they conclude that the spell does not work.\nHow many attempts does each wizard make before coming to this conclusion, independently?",
+   "o": [
+    "24",
+    "48",
+    "16",
+    "12"
+   ],
+   "a": 0,
+   "e": "1. Chaaron elements ka har possible order = 4! = 24.\n2. Dono independently kaam karte hain → har wizard khud 24 try karta hai.\n3. 48 dono ka total hai, ek ka nahi.\n\n**Answer: 24**"
+  },
+  {
+   "id": "gr23q4",
+   "topic": "ga-reason",
+   "sub": "ga",
+   "sec": "Logical reasoning",
+   "paper": "GATE CSE 2023",
+   "yr": 2023,
+   "src": "GATE CSE 2023",
+   "marks": 1,
+   "q": "A survey for a certain year found that 90% of pregnant women received medical care at least once before giving birth. Of these women, 60% received medical care from doctors, while 40% received medical care from other healthcare providers.\nGiven this information, which one of the following statements can be inferred with certainty?",
+   "o": [
+    "More than half of the pregnant women received medical care at least once from a doctor.",
+    "Less than half of the pregnant women received medical care at least once from a doctor.",
+    "More than half of the pregnant women received medical care at most once from a doctor.",
+    "Less than half of the pregnant women received medical care at most once from a doctor."
+   ],
+   "a": 0,
+   "e": "1. 100 women maano → 90 ko care mili.\n2. Unme 60% doctor se → 0.6 × 90 = 54 women.\n3. 54 > 50 → aadhe se zyada ko kam se kam ek baar doctor se care mili (A).\n4. 'At most once' (C, D) ke baare me kitni baar mili, data kuch nahi batata.\n\n**Answer: More than half ... at least once from a doctor.**"
+  },
+  {
+   "id": "gr23q6",
+   "topic": "ga-reason",
+   "sub": "ga",
+   "sec": "Logical reasoning",
+   "paper": "GATE CSE 2023",
+   "yr": 2023,
+   "src": "GATE CSE 2023",
+   "marks": 2,
+   "q": "The country of Zombieland is in distress since more than 75% of its working population is suffering from serious health issues. Studies conducted by competent health experts concluded that a complete lack of physical exercise among its working population was one of the leading causes of their health issues. As one of the measures to address the problem, the Government of Zombieland has decided to provide monetary incentives to those who ride bicycles to work.\nBased only on the information provided above, which one of the following statements can be logically inferred with certainty?",
+   "o": [
+    "All the working population of Zombieland will henceforth ride bicycles to work.",
+    "Riding bicycles will ensure that all of the working population of Zombieland is free of health issues.",
+    "The health experts suggested to the Government of Zombieland to declare riding bicycles as mandatory.",
+    "The Government of Zombieland believes that riding bicycles is a form of physical exercise."
+   ],
+   "a": 3,
+   "e": "1. Problem = exercise ki kami. Government ka ilaaj = cycle chalane pe incentive.\n2. Isliye government maanti hai ki cycling ek exercise hai → D (implicit assumption).\n\n| Option | Kyon galat |\n|---|---|\n| A | 'All' — incentive se sab cycle chalayenge, pakka nahi |\n| B | 'ensure ... free' — bahut strong claim |\n| C | experts ne 'mandatory' kaha, ye kahin nahi likha |\n\n**Answer: The Government of Zombieland believes that riding bicycles is a form of physical exercise.**"
+  },
+  {
+   "id": "gr23q7",
+   "topic": "ga-reason",
+   "sub": "ga",
+   "sec": "Logical reasoning",
+   "paper": "GATE CSE 2023",
+   "yr": 2023,
+   "src": "GATE CSE 2023",
+   "marks": 2,
+   "q": "Consider two functions of time (t),\nf(t) = 0.01t²\ng(t) = 4t\nwhere 0 < t < ∞.\nNow consider the following two statements :\n(i) For some t > 0, g(t) > f(t).\n(ii) There exists a T, such that f(t) > g(t) for all t > T.\nWhich one of the following options is TRUE?",
+   "o": [
+    "only (i) is correct",
+    "only (ii) is correct",
+    "both (i) and (ii) are correct",
+    "neither (i) nor (ii) is correct"
+   ],
+   "a": 2,
+   "e": "1. f(t) = g(t) → 0.01t² = 4t → t = 400.\n\n| t | f(t) | g(t) | Bada |\n|---|---|---|---|\n| 100 | 100 | 400 | g |\n| 400 | 1600 | 1600 | barabar |\n| 500 | 2500 | 2000 | f |\n\n2. (i): 0 < t < 400 pe g > f → sach.\n3. (ii): T = 400 lo, t > 400 pe f > g → sach.\n\n**Answer: both (i) and (ii) are correct**"
+  },
+  {
+   "id": "gr23q9",
+   "topic": "ga-reason",
+   "sub": "ga",
+   "sec": "Logical reasoning",
+   "paper": "GATE CSE 2023",
+   "yr": 2023,
+   "src": "GATE CSE 2023",
+   "marks": 2,
+   "q": "f(x) and g(y) are functions of x and y, respectively, and f(x) = g(y) for all real values of x and y. Which one of the following options is necessarily TRUE for all x and y?",
+   "o": [
+    "f(x) = 0 and g(y) = 0",
+    "f(x) = g(y) = constant",
+    "f(x) ≠ constant and g(y) ≠ constant",
+    "f(x) + g(y) = f(x) − g(y)"
+   ],
+   "a": 1,
+   "e": "1. y fix karo aur x badlo: f(x) = g(y) hamesha same → f ki value x pe depend nahi karti → f constant.\n2. Isi tarah g bhi constant, aur dono barabar.\n3. A (dono 0) sirf ek special case hai, zaroori nahi. D ka matlab g(y) = 0, wo bhi zaroori nahi. C ulta hai.\n\n**Answer: f(x) = g(y) = constant**"
+  },
+  {
+   "id": "gr22q4",
+   "topic": "ga-reason",
+   "sub": "ga",
+   "sec": "Logical reasoning",
+   "paper": "GATE CSE 2022",
+   "yr": 2022,
+   "src": "GATE CSE 2022",
+   "marks": 1,
+   "q": "Given below are four statements :\nStatement 1 : All students are inquisitive.\nStatement 2 : Some students are inquisitive.\nStatement 3 : No student is inquisitive.\nStatement 4 : Some students are not inquisitive.\nFrom the given four statements, find the two statements that CANNOT BE TRUE simultaneously, assuming that there is at least one student in the class.",
+   "o": [
+    "Statement 1 and Statement 3",
+    "Statement 1 and Statement 2",
+    "Statement 2 and Statement 4",
+    "Statement 3 and Statement 4"
+   ],
+   "a": 0,
+   "e": "1. Kam se kam ek student hai, toh 'All' aur 'No' ek saath sach nahi ho sakte.\n\n| Pair | Ek saath sach? |\n|---|---|\n| 1 & 3 | nahi (contrary) |\n| 1 & 2 | haan (All → Some) |\n| 2 & 4 | haan (kuch hain, kuch nahi) |\n| 3 & 4 | haan (No → Some not) |\n\n**Answer: Statement 1 and Statement 3**"
+  },
+  {
+   "id": "gr22q7",
+   "topic": "ga-reason",
+   "sub": "ga",
+   "sec": "Logical reasoning",
+   "paper": "GATE CSE 2022",
+   "yr": 2022,
+   "src": "GATE CSE 2022",
+   "marks": 2,
+   "q": "In a recently conducted national entrance test, boys constituted 65% of those who appeared for the test. Girls constituted the remaining candidates and they accounted for 60% of the qualified candidates.\nWhich one of the following is the correct logical inference based on the information provided in the above passage?",
+   "o": [
+    "Equal number of boys and girls qualified",
+    "Equal number of boys and girls appeared for the test",
+    "The number of boys who appeared for the test is less than the number of girls who appeared",
+    "The number of boys who qualified the test is less than the number of girls who qualified"
+   ],
+   "a": 3,
+   "e": "1. Appeared: boys 65%, girls 35% → boys zyada appear hue (B, C galat).\n2. Qualified: girls 60%, boys 40% → qualified boys kam (A galat, D sahi).\n\n**Answer: The number of boys who qualified the test is less than the number of girls who qualified**"
+  },
+  {
+   "id": "gr22q9",
+   "topic": "ga-reason",
+   "sub": "ga",
+   "sec": "Puzzles",
+   "paper": "GATE CSE 2022",
+   "yr": 2022,
+   "src": "GATE CSE 2022",
+   "marks": 2,
+   "q": "The corners and mid-points of the sides of a triangle are named using the distinct letters P, Q, R, S, T and U, but not necessarily in the same order. Consider the following statements :\n• The line joining P and R is parallel to the line joining Q and S.\n• P is placed on the side opposite to the corner T.\n• S and U cannot be placed on the same side.\nWhich one of the following statements is correct based on the above information?",
+   "o": [
+    "P cannot be placed at a corner",
+    "S cannot be placed at a corner",
+    "U cannot be placed at a mid-point",
+    "R cannot be placed at a corner"
+   ],
+   "a": 1,
+   "e": "1. Triangle ABC, midpoints D (AB), E (BC), F (CA). Parallel lines sirf aise bante hain: ek midline (do midpoints) ∥ teesri side (us side ke koi do points).\n2. Maan lo S corner hai, jaise S = A. Tab U ko A ke saath kisi side pe nahi hona → U = E (BC ka midpoint), kyunki A wali sides (AB, CA) pe baaki sab points hain.\n3. QS line A se guzarti hai, toh wo side AB ya CA pe hogi (median kisi line ke parallel nahi). Iske parallel midline = EF ya DE — dono me E hai, aur E pe U pehle se hai. PR ko E chahiye → contradiction.\n4. Isliye S corner nahi ho sakta.\n5. Baaki options ke liye valid examples milte hain, jaise P = A, T = B, Q = D, R = C, S = E, U = F (P corner, R corner, U midpoint sab possible).\n\n**Answer: S cannot be placed at a corner**"
+  },
+  {
+   "id": "gr21s2q7",
+   "topic": "ga-reason",
+   "sub": "ga",
+   "sec": "Puzzles",
+   "paper": "GATE CSE 2021 Set 2",
+   "yr": 2021,
+   "src": "GATE CSE 2021 Set 2",
+   "marks": 2,
+   "q": "Six students P, Q, R, S, T and U, with distinct heights, compare their heights and make the following observations:\nObservation I : S is taller than R.\nObservation II : Q is the shortest of all.\nObservation III : U is taller than only one student.\nObservation IV : T is taller than S but is not the tallest.\nThe number of students that are taller than R is the same as the number of students shorter than ________.",
+   "o": [
+    "R",
+    "P",
+    "S",
+    "T"
+   ],
+   "a": 2,
+   "e": "1. Q sabse chhota; U sirf ek se lamba → U second-last.\n2. T > S > R, aur T tallest nahi → P tallest.\n3. Order: P > T > S > R > U > Q.\n\n| Student | Shorter than him/her |\n|---|---|\n| P | 5 |\n| T | 4 |\n| S | 3 |\n| R | 2 |\n\n4. R se lambe = P, T, S = 3 → S se chhote bhi 3.\n\n**Answer: S**"
+  },
+  {
+   "id": "gr19q7",
+   "topic": "ga-reason",
+   "sub": "ga",
+   "sec": "Puzzles",
+   "paper": "GATE CSE 2019",
+   "yr": 2019,
+   "src": "GATE CSE 2019",
+   "marks": 2,
+   "q": "The police arrested four criminals - P, Q, R and S. The criminals knew each other. They made the following statements:\nP says \"Q committed the crime.\"\nQ says \"S committed the crime.\"\nR says \"I did not do it.\"\nS says \"What Q said about me is false.\"\nAssume only one of the arrested four committed the crime and only one of the statements made above is true. Who committed the crime?",
+   "o": [
+    "P",
+    "R",
+    "S",
+    "Q"
+   ],
+   "a": 1,
+   "e": "1. Q aur S ke statements ulte hain → inme se exactly ek sach. Isliye P aur R dono jhoothe.\n2. R jhootha → R ne hi kiya. P jhootha → Q ne nahi kiya ✓.\n3. Check har criminal:\n\n| Culprit | P | Q | R | S | True count |\n|---|---|---|---|---|---|\n| P | F | F | T | T | 2 |\n| Q | T | F | T | T | 3 |\n| R | F | F | F | T | 1 ✓ |\n| S | F | T | T | F | 2 |\n\n**Answer: R**"
   }
  ]
 }
