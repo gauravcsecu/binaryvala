@@ -1,4 +1,4 @@
-/* Day 1 demos for dm-logic */
+/* demos for dm-logic */
 (function({S,B,A,L,G,K,P,X,row,TT,VALID,tf}){
 /* Day 1 · Propositional logic demos */
 const DL=[];

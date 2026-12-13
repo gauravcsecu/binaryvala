@@ -24,6 +24,11 @@ PYQ count = questions jinke paas `src` hai ("GATE YYYY" ya "GATE PYQ").
 - Day 2: day02-pds-lin.pdf, day02-dm-logic.pdf (sirf Day 2 ka naya hissa), day02-ga-reason.pdf (8 PYQs), day02-ga-quant.pdf (patterns + DI + numerical PYQs), day02-ga-verbal.pdf (gap fill: patterns + 9 PYQs), pds-lin-cheatsheet.png
 - Tests: fm1-solutions.pdf (kisi topic me attach nahi; app me submit ke baad Review me bhi solutions hain)
 
+## Demos (app ka Demo tab)
+- pds-c: 24, dm-logic: 18 (Day 1)
+- pds-lin: 19 (13 Dec ko joda: array address, linked list insert/delete/reverse/doubly/circular/middle, PYQ 2008 + 2010 trace, stack, infix→postfix, postfix eval, PYQ 2007, stack permutation, circular queue, queue via 2 stacks, GATE 2021)
+- Rule (Gaurav, 13 Dec 2026): har naye topic ke saath demos bhi, jo bhi concept visualize ho sakta hai.
+
 ## Build tools
 - tools/build_day_pdf.py <config.json> — ek topic ki ek din ki PDF (examples: tools/days/*.json; revisit din pe body_from/q_from se sirf naya hissa)
 - tools/shot.js <html> <png> — cheat sheet PNG (width 1080, scale 1.5)

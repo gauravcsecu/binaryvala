@@ -79,8 +79,9 @@ bundle = ("/* Binary Vala demo engine + player. Loaded only when a Demo tab open
 topics = {
  'pds-c': ('demos-c.js','DC',[['Pointers & arrays',0,15],['Recursion, storage, passing',15,23],['PYQ',23,24]]),
  'dm-logic': ('demos-logic.js','DL',[['Truth tables & equivalences',0,9],['Fast method',9,10],['Inference',10,17],['English → logic',17,18]]),
+ 'pds-lin': ('demos-lin.js','DLN',[['Array address',0,3],['Linked lists',3,11],['Stack',11,16],['Queue',16,19]]),
 }
 for tid,(f,var,groups) in topics.items():
     src = (SRC/f).read_text()
-    (OUT/f'{tid}.js').write_text(f"/* Day 1 demos for {tid} */\n(function({{S,B,A,L,G,K,P,X,row,TT,VALID,tf}}){{\n{src}\nBVD.add({json.dumps(tid)},{json.dumps(groups, ensure_ascii=False)},{var});\n}})(BVD.h);\n")
+    (OUT/f'{tid}.js').write_text(f"/* demos for {tid} */\n(function({{S,B,A,L,G,K,P,X,row,TT,VALID,tf}}){{\n{src}\nBVD.add({json.dumps(tid)},{json.dumps(groups, ensure_ascii=False)},{var});\n}})(BVD.h);\n")
 print('built')

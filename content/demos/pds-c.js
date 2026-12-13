@@ -1,4 +1,4 @@
-/* Day 1 demos for pds-c */
+/* demos for pds-c */
 (function({S,B,A,L,G,K,P,X,row,TT,VALID,tf}){
 /* Day 1 · C programming demos */
 const DC=[];
