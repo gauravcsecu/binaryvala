@@ -12,7 +12,7 @@
     "Eternal"
    ],
    "a": 1,
-   "e": "Ephemeral = bahut kam der tikne wala = transient. Ethereal (halka, divya) sound me milta hai par meaning alag — trap.",
+   "e": "Ephemeral ka matlab hai bahut kam der tikne wala.\n| Option | Meaning | Ephemeral jaisa? |\n|---|---|---|\n| Permanent | hamesha rehne wala | Nahi, ulta |\n| **Transient** | thodi der ka | **Haan** |\n| Ethereal | halka, divya | Nahi (sound milta hai, meaning nahi: trap) |\n| Eternal | kabhi khatam na ho | Nahi, ulta |",
    "marks": 1,
    "sub": "ga",
    "topic": "ga-verbal"
@@ -26,7 +26,7 @@
     "has been"
    ],
    "a": 1,
-   "e": "'who' ka antecedent 'people' (plural) hai, 'one' nahi. Isliye 'are'.",
+   "e": "'who' kis noun ke liye hai, wahi verb decide karta hai.\n| Part | Kiske liye | Number | Verb |\n|---|---|---|---|\n| one of those **people** who ___ | who → people | Plural | **are** |\n| one | sentence ka subject, 'who' ka nahi | Singular | (is → 'one' ke saath) |\nIsliye blank me **are**.",
    "marks": 1,
    "sub": "ga",
    "topic": "ga-verbal"
@@ -40,7 +40,7 @@
     "13"
    ],
    "a": 1,
-   "e": "3x = 15 → x = 5. 2x − 1 = 9.",
+   "e": "| Step | Working | Result |\n|---|---|---|\n| 1 | 3x + 2 = 17 → 3x = 15 | x = 5 |\n| 2 | 2x − 1 = 2(5) − 1 | **9** |",
    "marks": 1,
    "sub": "ga",
    "topic": "ga-quant"
@@ -54,7 +54,7 @@
     "Steel"
    ],
    "a": 2,
-   "e": "Object : uska kaam. Pen se likhte hain, knife se kaat-te hain.",
+   "e": "Relation: object : uska kaam.\n| Pair | Relation |\n|---|---|\n| Pen : Write | pen se likhte hain |\n| Knife : **Cut** | knife se kaat-te hain |\nSharp (property), Kitchen (jagah), Steel (material) kaam nahi hain.",
    "marks": 1,
    "sub": "ga",
    "topic": "ga-verbal"
@@ -62,7 +62,7 @@
   {
    "q": "Find the next term: 3, 7, 15, 31, 63, ______ (NAT)",
    "n": 127,
-   "e": "Har term = pichla × 2 + 1 (ya 2^n − 1). 63 × 2 + 1 = 127.",
+   "e": "Rule: agla term = pichla × 2 + 1 (yaani 2ⁿ − 1).\n| n | Term | Check |\n|---|---|---|\n| 2 | 3 | 2² − 1 |\n| 3 | 7 | 3 × 2 + 1 |\n| 4 | 15 | 7 × 2 + 1 |\n| 5 | 31 | 15 × 2 + 1 |\n| 6 | 63 | 31 × 2 + 1 |\n| 7 | **127** | 63 × 2 + 1 |",
    "marks": 1,
    "sub": "ga",
    "topic": "ga-quant"
@@ -76,7 +76,7 @@
     "8%"
    ],
    "a": 1,
-   "e": "CP 100 → MP 140 → SP 140 × 0.8 = 112. Profit 12%.",
+   "e": "| Step | Working | Value |\n|---|---|---|\n| Cost price | maan lo | 100 |\n| Marked price | 100 + 40% | 140 |\n| Selling price | 140 − 20% = 140 × 0.8 | 112 |\n| Profit | 112 − 100 | **12%** |",
    "marks": 2,
    "sub": "ga",
    "topic": "ga-quant"
@@ -90,7 +90,7 @@
     "15"
    ],
    "a": 0,
-   "e": "1/12 + 1/18 = 3/36 + 2/36 = 5/36 per day → 36/5 = 7.2 din.",
+   "e": "| Worker | Ek din ka kaam |\n|---|---|\n| A | 1/12 = 3/36 |\n| B | 1/18 = 2/36 |\n| A + B | 5/36 |\nPoora kaam = 36/5 = **7.2 din**.",
    "marks": 2,
    "sub": "ga",
    "topic": "ga-quant"
@@ -104,13 +104,13 @@
     "7/36"
    ],
    "a": 1,
-   "e": "(2,6),(3,5),(4,4),(5,3),(6,2) = 5 outcomes / 36.",
+   "e": "| Outcome (die 1, die 2) | Sum |\n|---|---|\n| (2, 6) | 8 |\n| (3, 5) | 8 |\n| (4, 4) | 8 |\n| (5, 3) | 8 |\n| (6, 2) | 8 |\nFavourable 5, total 6 × 6 = 36 → P = **5/36**.",
    "marks": 2,
    "sub": "ga",
    "topic": "ga-quant"
   },
   {
-   "q": "Statements: Some apples are bananas. No banana is a cherry. Which conclusion definitely follows?",
+   "q": "Statements:\n1. Some apples are bananas.\n2. No banana is a cherry.\nWhich conclusion definitely follows?",
    "o": [
     "Some apples are cherries",
     "No apple is a cherry",
@@ -118,7 +118,7 @@
     "All cherries are apples"
    ],
    "a": 2,
-   "e": "Jo apples bananas hain, wo cherry nahi ho sakte (No banana is cherry). Isliye kuch apples cherry nahi hain. Baaki pakka nahi.",
+   "e": "| Option | Pakka? | Kyun |\n|---|---|---|\n| Some apples are cherries | Nahi | kuch apples cherry ho sakte hain, zaroori nahi |\n| No apple is a cherry | Nahi | jo apples banana nahi, wo cherry ho sakte hain |\n| **Some apples are not cherries** | **Haan** | jo apples bananas hain, wo cherry nahi ho sakte |\n| All cherries are apples | Nahi | iska koi data nahi |",
    "marks": 2,
    "sub": "ga",
    "topic": "ga-reason"
@@ -132,14 +132,14 @@
     "45"
    ],
    "a": 2,
-   "e": "Speed = 150/10 = 15 m/s. Platform cross: (150 + 300)/15 = 30 s.",
+   "e": "| Step | Working | Result |\n|---|---|---|\n| Speed | 150 m / 10 s | 15 m/s |\n| Platform cross karne ki doori | train + platform = 150 + 300 | 450 m |\n| Time | 450 / 15 | **30 s** |",
    "marks": 2,
    "sub": "ga",
    "topic": "ga-quant"
   },
   {
    "src": "GATE 2015",
-   "q": "Consider the binary relation R = {(x, y), (x, z), (z, x), (z, y)} on the set {x, y, z}. Which one of the following is TRUE?",
+   "q": "Consider the binary relation on the set {x, y, z}:\nR = {(x, y), (x, z), (z, x), (z, y)}\nWhich one of the following is TRUE?",
    "o": [
     "R is symmetric but NOT antisymmetric",
     "R is NOT symmetric but antisymmetric",
@@ -147,7 +147,7 @@
     "R is neither symmetric nor antisymmetric"
    ],
    "a": 3,
-   "e": "(x,y) hai par (y,x) nahi → symmetric nahi. (x,z) aur (z,x) dono hain, x ≠ z → antisymmetric nahi.",
+   "e": "| Property | Check | Result |\n|---|---|---|\n| Symmetric | (x, y) ∈ R par (y, x) ∉ R | Nahi |\n| Antisymmetric | (x, z) aur (z, x) dono ∈ R, par x ≠ z | Nahi |\nIsliye R **neither symmetric nor antisymmetric**.",
    "marks": 1,
    "sub": "dm",
    "topic": "dm-sets"
@@ -156,16 +156,16 @@
    "src": "GATE 2014",
    "q": "The maximum number of edges in a bipartite graph on 12 vertices is ______ (NAT)",
    "n": 36,
-   "e": "Parts a + b = 12, edges ≤ a·b, max at 6 × 6 = 36.",
+   "e": "Bipartite graph: parts a aur b, a + b = 12. Max edges = a · b.\n| a | b | a · b |\n|---|---|---|\n| 3 | 9 | 27 |\n| 4 | 8 | 32 |\n| 5 | 7 | 35 |\n| 6 | 6 | **36** |\nProduct tab max hota hai jab a = b.",
    "marks": 1,
    "sub": "dm",
    "topic": "dm-graph"
   },
   {
    "src": "GATE 2015",
-   "q": "The larger of the two eigenvalues of the matrix [[4, 5], [2, 1]] is ______ (NAT)",
+   "q": "The larger of the two eigenvalues of the matrix A is ______ (NAT)\nA =\n| 4 | 5 |\n| 2 | 1 |",
    "n": 6,
-   "e": "λ² − 5λ + (4 − 10) = 0 → λ² − 5λ − 6 = 0 → λ = 6, −1. Bada = 6.",
+   "e": "| Step | Working |\n|---|---|\n| Trace | 4 + 1 = 5 |\n| Determinant | 4 × 1 − 5 × 2 = −6 |\n| Characteristic equation | λ² − 5λ − 6 = 0 |\n| Roots | (λ − 6)(λ + 1) = 0 → λ = 6, −1 |\nBada eigenvalue = **6**.",
    "marks": 1,
    "sub": "em",
    "topic": "em-eig"
@@ -180,17 +180,17 @@
     "Not defined"
    ],
    "a": 2,
-   "e": "y = x^(1/x) → ln y = (ln x)/x → 0 (x → ∞). Isliye y → e⁰ = 1.",
+   "e": "| Step | Working |\n|---|---|\n| y = x^(1/x) | ln y = (ln x) / x |\n| x → ∞ | (ln x) / x → 0 (log, x se dheere badhta hai) |\n| Isliye | y → e⁰ = **1** |",
    "marks": 1,
    "sub": "em",
    "topic": "em-calc"
   },
   {
    "src": "GATE 2014",
-   "q": "Suppose you break a stick of unit length at a point chosen uniformly at random. Then the expected length of the shorter stick is ______ (NAT)",
+   "q": "Suppose you break a stick of unit length at a point chosen uniformly at random.\nThen the expected length of the shorter stick is ______ (NAT)",
    "n": 0.25,
    "tol": 0.01,
-   "e": "X ~ U(0,1), shorter = min(X, 1−X). E = 2∫₀^½ x dx = 1/4 = 0.25.",
+   "e": "Break point X ~ Uniform(0, 1).\n| X ka range | Shorter piece |\n|---|---|\n| 0 ≤ X ≤ ½ | X |\n| ½ ≤ X ≤ 1 | 1 − X |\nE[shorter] = 2 ∫₀^½ x dx = 2 × (1/8) = **0.25**",
    "marks": 1,
    "sub": "em",
    "topic": "em-rv"
@@ -200,7 +200,7 @@
    "q": "Consider the following C program. The output is ______ (NAT)",
    "code": "void f(int *, int);\nvoid f(int *p, int m) {\n  m = m + 5;\n  *p = *p + m;\n  return;\n}\nint main() {\n  int i = 5, j = 10;\n  f(&i, j);\n  printf(\"%d\", i + j);\n}",
    "n": 30,
-   "e": "m = 10 + 5 = 15 (sirf copy). *p = i = 5 + 15 = 20. j wahi 10. 20 + 10 = 30 (gcc pe run karke confirm).",
+   "e": "m sirf j ki copy hai; p ke through i badalta hai.\n| Step | m | i (= *p) | j |\n|---|---|---|---|\n| f(&i, j) call | 10 | 5 | 10 |\n| m = m + 5 | 15 | 5 | 10 |\n| *p = *p + m | 15 | 20 | 10 |\n| printf(i + j) | – | 20 | 10 |\nOutput = 20 + 10 = **30** (gcc pe run karke confirm).",
    "marks": 1,
    "sub": "pds",
    "topic": "pds-c"
@@ -209,14 +209,14 @@
    "src": "GATE 2015",
    "q": "Consider a binary tree T that has 200 leaf nodes. Then the number of nodes in T that have exactly two children are ______ (NAT)",
    "n": 199,
-   "e": "Binary tree me n₂ = n₀ − 1 → 200 − 1 = 199.",
+   "e": "Binary tree me: n₂ = n₀ − 1 (n₂ = 2 children wale nodes, n₀ = leaves).\n| Quantity | Value |\n|---|---|\n| Leaves n₀ | 200 |\n| 2 children wale n₂ = n₀ − 1 | **199** |",
    "marks": 1,
    "sub": "pds",
    "topic": "pds-tree"
   },
   {
    "src": "GATE 2014",
-   "q": "Consider a hash table with 9 slots. The hash function is h(k) = k mod 9. The collisions are resolved by chaining. The following 9 keys are inserted in the order: 5, 28, 19, 15, 20, 33, 12, 17, 10. The maximum, minimum, and average chain lengths in the hash table, respectively, are",
+   "q": "Consider a hash table with 9 slots. The hash function is h(k) = k mod 9. Collisions are resolved by chaining.\nThe following 9 keys are inserted in this order: 5, 28, 19, 15, 20, 33, 12, 17, 10.\nThe maximum, minimum, and average chain lengths in the hash table, respectively, are",
    "o": [
     "3, 0, and 1",
     "3, 3, and 3",
@@ -224,14 +224,14 @@
     "3, 0, and 2"
    ],
    "a": 0,
-   "e": "mod 9: 5,1,1,6,2,6,3,8,1 → slot 1 me 3 (28,19,10). Slots 0,4,7 khaali → min 0. Avg 9/9 = 1.",
+   "e": "| Key | 5 | 28 | 19 | 15 | 20 | 33 | 12 | 17 | 10 |\n|---|---|---|---|---|---|---|---|---|---|\n| k mod 9 | 5 | 1 | 1 | 6 | 2 | 6 | 3 | 8 | 1 |\n\n| Slot | Chain | Length |\n|---|---|---|\n| 0 | – | 0 |\n| 1 | 28 → 19 → 10 | 3 |\n| 2 | 20 | 1 |\n| 3 | 12 | 1 |\n| 4 | – | 0 |\n| 5 | 5 | 1 |\n| 6 | 15 → 33 | 2 |\n| 7 | – | 0 |\n| 8 | 17 | 1 |\nMax **3**, min **0**, average 9 / 9 = **1**.",
    "marks": 1,
    "sub": "pds",
    "topic": "pds-graph"
   },
   {
    "src": "GATE 2015",
-   "q": "Consider a max heap, represented by the array: 40, 30, 20, 10, 15, 16, 17, 8, 4. Now consider that a value 35 is inserted into this heap. After insertion, the new heap is",
+   "q": "Consider a max heap, represented by the array:\n| Index | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |\n|---|---|---|---|---|---|---|---|---|---|\n| Value | 40 | 30 | 20 | 10 | 15 | 16 | 17 | 8 | 4 |\nNow a value 35 is inserted into this heap. After insertion, the new heap is",
    "o": [
     "40, 30, 20, 10, 15, 16, 17, 8, 4, 35",
     "40, 35, 20, 10, 30, 16, 17, 8, 4, 15",
@@ -239,7 +239,7 @@
     "40, 35, 20, 10, 15, 16, 17, 8, 4, 30"
    ],
    "a": 1,
-   "e": "35 index 9 pe; parent index 4 (15) → swap; parent index 1 (30) → swap; parent 40 bada → ruk. Result 40,35,20,10,30,16,17,8,4,15.",
+   "e": "Insert = last me daalo, phir parent se bada ho toh upar swap (parent = (i − 1) / 2).\n| Step | 35 ka index | Parent | Action |\n|---|---|---|---|\n| 1 | 9 | index 4 = 15 | 35 > 15 → swap |\n| 2 | 4 | index 1 = 30 | 35 > 30 → swap |\n| 3 | 1 | index 0 = 40 | 35 < 40 → ruk jao |\n\n| Index | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |\n|---|---|---|---|---|---|---|---|---|---|---|\n| Final | 40 | 35 | 20 | 10 | 30 | 16 | 17 | 8 | 4 | 15 |",
    "marks": 1,
    "sub": "pds",
    "topic": "pds-tree"
@@ -254,7 +254,7 @@
     "Θ(m²)"
    ],
    "a": 2,
-   "e": "Har vertex ke neighbours dhoondhne ke liye poori row (n entries) scan → n × n = Θ(n²).",
+   "e": "| Representation | Ek vertex ke neighbours | Poora DFS |\n|---|---|---|\n| **Adjacency matrix** | poori row scan = n | n × n = **Θ(n²)** |\n| Adjacency list | deg(v) | Θ(n + m) |",
    "marks": 1,
    "sub": "alg",
    "topic": "alg-greedy"
@@ -269,14 +269,14 @@
     "Θ(n²), Θ(n log n), and Θ(n²)"
    ],
    "a": 3,
-   "e": "Insertion worst Θ(n²), merge hamesha Θ(n log n), quick worst (bad pivot) Θ(n²).",
+   "e": "| Algorithm | Best | Average | Worst |\n|---|---|---|---|\n| Insertion sort | Θ(n) | Θ(n²) | **Θ(n²)** |\n| Merge sort | Θ(n log n) | Θ(n log n) | **Θ(n log n)** |\n| Quick sort | Θ(n log n) | Θ(n log n) | **Θ(n²)** (bura pivot) |",
    "marks": 1,
    "sub": "alg",
    "topic": "alg-sort"
   },
   {
    "src": "GATE 2017",
-   "q": "Consider the recurrence function T(n) = 2T(√n) + 1 for n > 2, and T(n) = 2 for 0 < n ≤ 2. Then T(n) in terms of Θ notation is",
+   "q": "Consider the recurrence function\nT(n) = 2T(√n) + 1, for n > 2\nT(n) = 2, for 0 < n ≤ 2\nThen T(n) in terms of Θ notation is",
    "o": [
     "Θ(log log n)",
     "Θ(log n)",
@@ -284,7 +284,7 @@
     "Θ(n)"
    ],
    "a": 1,
-   "e": "n = 2^m, S(m) = T(2^m) → S(m) = 2S(m/2) + 1 → Θ(m) = Θ(log n).",
+   "e": "| Step | Working |\n|---|---|\n| Substitute n = 2^m | T(2^m) = 2T(2^(m/2)) + 1 |\n| S(m) = T(2^m) | S(m) = 2S(m/2) + 1 |\n| Master theorem (a = 2, b = 2, f = 1) | S(m) = Θ(m) |\n| Wapas m = log n | T(n) = **Θ(log n)** |",
    "marks": 1,
    "sub": "alg",
    "topic": "alg-basics"
@@ -294,16 +294,16 @@
    "q": "Consider a non-pipelined processor with a clock rate of 2.5 gigahertz and average cycles per instruction of four. The same processor is upgraded to a pipelined processor with five stages; but due to the internal pipeline delay, the clock speed is reduced to 2 gigahertz. Assume that there are no stalls in the pipeline. The speed up achieved in this pipelined processor is ______ (NAT)",
    "n": 3.2,
    "tol": 0.01,
-   "e": "Pehle: 4 cycles × 0.4 ns = 1.6 ns/instruction. Pipeline (CPI 1): 0.5 ns. Speedup 1.6/0.5 = 3.2.",
+   "e": "| | Non-pipelined | Pipelined |\n|---|---|---|\n| Clock | 2.5 GHz → 0.4 ns | 2 GHz → 0.5 ns |\n| CPI | 4 | 1 (no stalls) |\n| Time per instruction | 4 × 0.4 = 1.6 ns | 1 × 0.5 = 0.5 ns |\nSpeedup = 1.6 / 0.5 = **3.2**",
    "marks": 1,
    "sub": "coa",
    "topic": "coa-pipe"
   },
   {
    "src": "GATE PYQ",
-   "q": "A 4-way set-associative cache memory unit with a capacity of 16 KB is built using a block size of 8 words. The word length is 32 bits. The size of the physical address space is 4 GB. The number of bits for the TAG field is ______ (NAT)",
+   "q": "A 4-way set-associative cache memory unit with a capacity of 16 KB is built using a block size of 8 words.\nThe word length is 32 bits.\nThe size of the physical address space is 4 GB.\nThe number of bits for the TAG field is ______ (NAT)",
    "n": 20,
-   "e": "Block = 8 × 4 = 32 B → offset 5 bits. Blocks = 16 KB/32 = 512, sets = 512/4 = 128 → 7 bits. Address 32 bits → tag = 32 − 7 − 5 = 20.",
+   "e": "| Field | Calculation | Bits |\n|---|---|---|\n| Physical address | 4 GB = 2³² | 32 |\n| Block offset | block = 8 words × 4 B = 32 B = 2⁵ | 5 |\n| Set index | 16 KB / 32 B = 512 blocks; 512 / 4 ways = 128 sets = 2⁷ | 7 |\n| **Tag** | 32 − 7 − 5 | **20** |",
    "marks": 1,
    "sub": "coa",
    "topic": "coa-mem"
@@ -312,14 +312,14 @@
    "src": "GATE 2016",
    "q": "Let X be the number of distinct 16-bit integers in 2's complement representation. Let Y be the number of distinct 16-bit integers in sign magnitude representation. Then X − Y is ______ (NAT)",
    "n": 1,
-   "e": "2's complement: 2¹⁶ distinct values. Sign-magnitude me +0 aur −0 do patterns ek hi number → 2¹⁶ − 1. Difference 1.",
+   "e": "| Representation | 16-bit me distinct integers | Kyun |\n|---|---|---|\n| 2's complement (X) | 2¹⁶ = 65536 | har pattern alag number |\n| Sign magnitude (Y) | 2¹⁶ − 1 = 65535 | +0 aur −0 ek hi number |\nX − Y = **1**",
    "marks": 1,
    "sub": "dl",
    "topic": "dl-num"
   },
   {
    "src": "GATE 2015",
-   "q": "The binary operator ≠ is defined by the truth table: 0≠0 = 0, 0≠1 = 1, 1≠0 = 1, 1≠1 = 0. Which one of the following is true about the binary operator ≠?",
+   "q": "The binary operator ≠ is defined by the following truth table:\n| p | q | p ≠ q |\n|---|---|---|\n| 0 | 0 | 0 |\n| 0 | 1 | 1 |\n| 1 | 0 | 1 |\n| 1 | 1 | 0 |\nWhich one of the following is true about the binary operator ≠?",
    "o": [
     "Both commutative and associative",
     "Commutative but not associative",
@@ -327,7 +327,7 @@
     "Neither commutative nor associative"
    ],
    "a": 0,
-   "e": "Ye XOR hai. XOR commutative (a⊕b = b⊕a) aur associative ((a⊕b)⊕c = a⊕(b⊕c)) dono hai.",
+   "e": "Ye truth table XOR (⊕) ki hai.\n| Property | Check | Result |\n|---|---|---|\n| Commutative | a ⊕ b = b ⊕ a | Haan |\n| Associative | (a ⊕ b) ⊕ c = a ⊕ (b ⊕ c) | Haan |\nIsliye **both commutative and associative**.",
    "marks": 1,
    "sub": "dl",
    "topic": "dl-bool"
@@ -343,16 +343,16 @@
     "8"
    ],
    "a": 2,
-   "e": "3 fork → 2³ = 8 processes, inme 1 original. Child = 8 − 1 = 7.",
+   "e": "Har fork ke baad processes double hote hain.\n| After | Total processes |\n|---|---|\n| Start | 1 |\n| fork() #1 | 2 |\n| fork() #2 | 4 |\n| fork() #3 | 8 |\nChild processes = 8 − 1 (original) = **7**. Formula: 2ⁿ − 1.",
    "marks": 1,
    "sub": "os",
    "topic": "os-proc"
   },
   {
    "src": "GATE 2015",
-   "q": "Consider a system with byte-addressable memory, 32-bit logical addresses, 4 kilobyte page size and page table entries of 4 bytes each. The size of the page table in the system in megabytes is ______ (NAT)",
+   "q": "Consider a system with:\n1. byte-addressable memory\n2. 32-bit logical addresses\n3. 4 kilobyte page size\n4. page table entries of 4 bytes each\nThe size of the page table in the system in megabytes is ______ (NAT)",
    "n": 4,
-   "e": "Pages = 2³²/2¹² = 2²⁰. Size = 2²⁰ × 4 B = 4 MB.",
+   "e": "| Quantity | Calculation | Value |\n|---|---|---|\n| Logical address space | 2³² B | 4 GB |\n| Page size | 4 KB | 2¹² B |\n| Number of pages | 2³² / 2¹² | 2²⁰ |\n| **Page table size** | 2²⁰ × 4 B | **4 MB** |",
    "marks": 1,
    "sub": "os",
    "topic": "os-mem"
@@ -367,14 +367,14 @@
     "Both L and L̄ are recursive"
    ],
    "a": 2,
-   "e": "Agar L aur L̄ dono r.e. hain toh L recursive ho jaata hai (dono TM parallel chalao). Isliye 'dono r.e. par recursive nahi' impossible.",
+   "e": "Rule: agar L aur L̄ dono r.e. hain, toh L recursive hai (dono TM parallel chalao, ek zaroor ruk jaayegi).\n| Option | Possible? | Kyun |\n|---|---|---|\n| Neither L nor L̄ r.e. | Haan | aisi languages exist karti hain |\n| Ek r.e. (not recursive), doosri not r.e. | Haan | jaise halting problem aur uska complement |\n| **Dono r.e. par recursive nahi** | **Nahi** | dono r.e. → recursive ban jaata |\n| Dono recursive | Haan | recursive complement me closed |",
    "marks": 1,
    "sub": "toc",
    "topic": "toc-tm"
   },
   {
    "src": "GATE 2016",
-   "q": "Match the following: (P) Lexical analysis (Q) Top down parsing (R) Semantic analysis (S) Runtime environments with (i) Leftmost derivation (ii) Type checking (iii) Regular expressions (iv) Activation records",
+   "q": "Match List-I with List-II:\n| List-I | List-II |\n|---|---|\n| P. Lexical analysis | i. Leftmost derivation |\n| Q. Top down parsing | ii. Type checking |\n| R. Semantic analysis | iii. Regular expressions |\n| S. Runtime environments | iv. Activation records |",
    "o": [
     "P↔ii, Q↔iii, R↔iv, S↔i",
     "P↔iii, Q↔i, R↔ii, S↔iv",
@@ -382,7 +382,7 @@
     "P↔iv, Q↔i, R↔ii, S↔iii"
    ],
    "a": 1,
-   "e": "Lexer tokens regular expressions se, top-down leftmost derivation, semantic = type checking, runtime = activation records.",
+   "e": "| Phase | Kya use karta hai | Match |\n|---|---|---|\n| P. Lexical analysis | tokens regular expressions se | iii |\n| Q. Top down parsing | leftmost derivation | i |\n| R. Semantic analysis | type checking | ii |\n| S. Runtime environments | activation records | iv |\nAnswer: **P↔iii, Q↔i, R↔ii, S↔iv**",
    "marks": 1,
    "sub": "cd",
    "topic": "cd-lex"
@@ -397,16 +397,16 @@
     "The stack never contains viable prefixes"
    ],
    "a": 2,
-   "e": "Shift-reduce parser ka stack content hamesha ek viable prefix hota hai (right sentential form ka wo prefix jo handle ke aage nahi jaata).",
+   "e": "DEF: Viable prefix = right sentential form ka wo prefix jo handle ke right end se aage nahi jaata.\n| Option | Sahi? | Kyun |\n|---|---|---|\n| Sirf stack ke bottom pe | Nahi | poora stack content hi viable prefix hai |\n| Sirf top pe | Nahi | same reason |\n| **Stack me sirf viable prefixes** | **Haan** | shift-reduce parser ka stack hamesha viable prefix hota hai |\n| Kabhi viable prefix nahi | Nahi | ulta |",
    "marks": 1,
    "sub": "cd",
    "topic": "cd-lr"
   },
   {
    "src": "GATE 2015",
-   "q": "Consider an ER model in which entity sets E1 and E2 are connected by an m:n relationship R12. E1 and E3 are connected by a 1:n (1 on the side of E1 and n on the side of E3) relationship R13. E1 has two single-valued attributes a11 and a12 of which a11 is the key attribute. E2 has two single-valued attributes a21 and a22 of which a21 is the key attribute. E3 has two single-valued attributes a31 and a32 of which a31 is the key attribute. The relationships do not have any attributes. If a relational model is derived from the above ER model, then the minimum number of relations that would be generated if all the relations are in 3NF is ______ (NAT)",
+   "q": "Consider an ER model with the following entity sets and relationships.\n| Entity set | Attributes (all single-valued) | Key |\n|---|---|---|\n| E1 | a11, a12 | a11 |\n| E2 | a21, a22 | a21 |\n| E3 | a31, a32 | a31 |\n\n| Relationship | Between | Cardinality |\n|---|---|---|\n| R12 | E1, E2 | m : n |\n| R13 | E1, E3 | 1 : n (1 on the side of E1, n on the side of E3) |\nThe relationships do not have any attributes.\nIf a relational model is derived from this ER model, the minimum number of relations that would be generated if all the relations are in 3NF is ______ (NAT)",
    "n": 4,
-   "e": "E1, E2, E3 teen relations. R13 (1:n) E3 me foreign key a11 daal ke merge. R12 (m:n) ke liye alag relation (a11, a21). Total 4.",
+   "e": "| Relation | Attributes | Kyun |\n|---|---|---|\n| E1 | a11, a12 | entity |\n| E2 | a21, a22 | entity |\n| E3 | a31, a32, a11 | R13 (1 : n) ko n-side (E3) me merge, a11 foreign key |\n| R12 | a11, a21 | m : n ko alag relation chahiye |\nTotal = **4**",
    "marks": 1,
    "sub": "db",
    "topic": "db-er"
@@ -421,7 +421,7 @@
     "the projection operation in relational algebra, except that SELECT in SQL retains duplicates"
    ],
    "a": 3,
-   "e": "SELECT clause columns chunta hai = projection (π). RA set-based hai (duplicate hata deta), SQL bag-based (DISTINCT na ho toh duplicates rehte hain).",
+   "e": "| SQL | Relational algebra | Duplicates |\n|---|---|---|\n| SELECT clause (columns chunna) | Projection π | SQL rakhta hai (bag), RA hata deta (set) |\n| WHERE clause (rows chunna) | Selection σ | – |\nIsliye **projection, except that SELECT in SQL retains duplicates**.",
    "marks": 1,
    "sub": "db",
    "topic": "db-sql"
@@ -436,7 +436,7 @@
     "Both RIP and OSPF use distance vector routing"
    ],
    "a": 0,
-   "e": "RIP = distance vector (hop count, Bellman-Ford). OSPF = link state (Dijkstra).",
+   "e": "| Protocol | Type | Algorithm | Metric |\n|---|---|---|---|\n| RIP | Distance vector | Bellman-Ford | hop count |\n| OSPF | Link state | Dijkstra | cost |",
    "marks": 1,
    "sub": "cn",
    "topic": "cn-route"
@@ -451,7 +451,7 @@
     "The exponential backoff mechanism reduces the probability of collision on retransmissions"
    ],
    "a": 3,
-   "e": "CSMA/CD me transmit karte hue bhi sense karte hain, collision pe ruk ke jam signal bhejte hain (padding ke liye nahi). Binary exponential backoff dobara collision ka chance kam karta hai.",
+   "e": "Ethernet = CSMA/CD.\n| Option | Sahi? | Kyun |\n|---|---|---|\n| Transmit shuru karke sense band | Nahi | transmit karte hue bhi sense karte hain (collision detect) |\n| Jamming signal = padding | Nahi | jam signal sabko collision batata hai |\n| Collision ke baad bhi bhejta rahe | Nahi | collision pe turant rukta hai |\n| **Exponential backoff** | **Haan** | random wait se dobara collision ka chance kam |",
    "marks": 1,
    "sub": "cn",
    "topic": "cn-dll"
@@ -466,7 +466,7 @@
     "(¬(p ↔ q) ∧ r) ∧ (p ∧ q ∧ ¬r)"
    ],
    "a": 1,
-   "e": "Exactly two: ya r true aur p, q me se exactly ek (¬(p↔q) ∧ r), ya r false aur p, q dono (p ∧ q ∧ ¬r). 8 rows ka truth table se confirm.",
+   "e": "Exactly two true: ya r true aur p, q me se exactly ek → ¬(p ↔ q) ∧ r; ya r false aur p, q dono → p ∧ q ∧ ¬r.\n| p | q | r | Exactly two? | Option B |\n|---|---|---|---|---|\n| 0 | 0 | 0 | No | 0 |\n| 0 | 0 | 1 | No | 0 |\n| 0 | 1 | 0 | No | 0 |\n| 0 | 1 | 1 | Yes | 1 |\n| 1 | 0 | 0 | No | 0 |\n| 1 | 0 | 1 | Yes | 1 |\n| 1 | 1 | 0 | Yes | 1 |\n| 1 | 1 | 1 | No | 0 |\nOption B har row me match. A aur C row (1, 1, 1) pe 1 dete hain (galat); D hamesha 0.",
    "marks": 2,
    "sub": "dm",
    "topic": "dm-logic"
@@ -485,7 +485,7 @@
     1,
     2
    ],
-   "e": "A: xyxy = xxyy → cancel → yx = xy. B: har element apna inverse → xy = (xy)⁻¹ = y⁻¹x⁻¹ = yx. C: order 2 (prime) → cyclic → abelian. D galat: abelian group ka har subgroup abelian.",
+   "e": "| Option | True? | Reason |\n|---|---|---|\n| A. (xy)² = x²y² ∀x, y | True | xyxy = xxyy → left se x, right se y cancel → yx = xy |\n| B. x² = 1 ∀x | True | har element apna inverse → xy = (xy)⁻¹ = y⁻¹x⁻¹ = yx |\n| C. Order 2 | True | prime order → cyclic → abelian |\n| D. Abelian ka subgroup non-abelian ho sakta | False | abelian group ka har subgroup abelian |\nAnswer: **A, B, C**",
    "marks": 2,
    "sub": "dm",
    "topic": "dm-grp"
@@ -500,14 +500,14 @@
     "n − 2⌊n/2⌋ + 2"
    ],
    "a": 3,
-   "e": "Even cycle → 2 colours, odd cycle → 3. Formula: n even → n − n + 2 = 2; n odd → n − (n−1) + 2 = 3.",
+   "e": "Even cycle → 2 colours, odd cycle → 3 colours. Formula n − 2⌊n/2⌋ + 2 check:\n| n | Cycle | Colours | n − 2⌊n/2⌋ + 2 |\n|---|---|---|---|\n| 4 | even | 2 | 4 − 4 + 2 = 2 |\n| 5 | odd | 3 | 5 − 4 + 2 = 3 |\n| 6 | even | 2 | 6 − 6 + 2 = 2 |\n| 7 | odd | 3 | 7 − 6 + 2 = 3 |",
    "marks": 2,
    "sub": "dm",
    "topic": "dm-graph"
   },
   {
    "src": "GATE 2017",
-   "q": "Let A be an n × n real valued square symmetric matrix of rank 2 with Σᵢ Σⱼ Aᵢⱼ² = 50. Consider: (I) One eigenvalue must be in [−5, 5]. (II) The eigenvalue with the largest magnitude must be strictly greater than 5. Which of the above statements about eigenvalues of A is/are necessarily CORRECT?",
+   "q": "Let A be an n × n real valued square symmetric matrix of rank 2 with Σᵢ Σⱼ Aᵢⱼ² = 50.\nConsider the following statements:\n(I) One eigenvalue must be in [−5, 5].\n(II) The eigenvalue with the largest magnitude must be strictly greater than 5.\nWhich of the above statements about eigenvalues of A is/are necessarily CORRECT?",
    "o": [
     "Both (I) and (II)",
     "(I) only",
@@ -515,14 +515,14 @@
     "Neither (I) nor (II)"
    ],
    "a": 1,
-   "e": "Symmetric matrix: Σ Aᵢⱼ² = Σ λᵢ². Rank 2 → do non-zero λ, λ₁² + λ₂² = 50. Dono |λ| > 5 nahi ho sakte → (I) sahi. λ₁ = λ₂ = 5 possible → (II) 'strictly greater' galat.",
+   "e": "Symmetric matrix: Σ Aᵢⱼ² = Σ λᵢ². Rank 2 → sirf do non-zero eigenvalues: λ₁² + λ₂² = 50.\n| Statement | Necessarily true? | Kyun |\n|---|---|---|\n| (I) ek λ ∈ [−5, 5] | Haan | dono ∣λ∣ > 5 hote toh λ₁² + λ₂² > 50 |\n| (II) sabse bada ∣λ∣ > 5 strictly | Nahi | λ₁ = λ₂ = 5 possible (25 + 25 = 50) |\nAnswer: **(I) only**",
    "marks": 2,
    "sub": "em",
    "topic": "em-eig"
   },
   {
    "src": "GATE 2017",
-   "q": "For any discrete random variable X, with probability mass function P(X = j) = pⱼ, pⱼ ≥ 0, j ∈ {0, ..., N}, and Σ pⱼ = 1, define the polynomial function g_X(z) = Σ pⱼ zʲ. For a certain discrete random variable Y, there exists a scalar β ∈ [0, 1] such that g_Y(z) = (1 − β + βz)^N. The expectation of Y is",
+   "q": "For any discrete random variable X with probability mass function P(X = j) = pⱼ, where pⱼ ≥ 0, j ∈ {0, ..., N} and Σ pⱼ = 1, define the polynomial function\ng_X(z) = Σ pⱼ zʲ\nFor a certain discrete random variable Y, there exists a scalar β ∈ [0, 1] such that\ng_Y(z) = (1 − β + βz)^N\nThe expectation of Y is",
    "o": [
     "Nβ(1 − β)",
     "Nβ",
@@ -530,7 +530,7 @@
     "Not expressible in terms of N and β alone"
    ],
    "a": 1,
-   "e": "E[Y] = g′(1) = Nβ(1 − β + β)^(N−1) = Nβ. (Ye Binomial(N, β) ka generating function hai.)",
+   "e": "| Step | Working |\n|---|---|\n| E[Y] = g′(1) | derivative of Σ pⱼ zʲ at z = 1 = Σ j pⱼ |\n| g′(z) | Nβ(1 − β + βz)^(N−1) |\n| z = 1 | Nβ(1)^(N−1) = **Nβ** |\nYe Binomial(N, β) ka generating function hai, mean Nβ.",
    "marks": 2,
    "sub": "em",
    "topic": "em-rv"
@@ -545,7 +545,7 @@
     "15, 10, 23, 25, 20, 35, 42, 39, 30"
    ],
    "a": 3,
-   "e": "Root 30; left {20,10,15,25,23}, right {39,35,42}. Left: 20 → (10 → right 15), (25 → left 23). Postorder: 15 10 23 25 20 | 35 42 39 | 30 (code se confirm).",
+   "e": "Preorder ka pehla = root 30. Usse chhote left, bade right.\n| Node | Left subtree | Right subtree | Is subtree ka postorder |\n|---|---|---|---|\n| 10 | – | 15 | 15, 10 |\n| 25 | 23 | – | 23, 25 |\n| 20 | 10, 15 | 25, 23 | 15, 10, 23, 25, 20 |\n| 39 | 35 | 42 | 35, 42, 39 |\n| 30 | 20 wala | 39 wala | 15, 10, 23, 25, 20, 35, 42, 39, 30 |\nAnswer: **15, 10, 23, 25, 20, 35, 42, 39, 30** (code se confirm).",
    "marks": 2,
    "sub": "pds",
    "topic": "pds-tree"
@@ -561,7 +561,7 @@
     "compiles successfully but execution may result in memory leak"
    ],
    "a": 3,
-   "e": "Pehla malloc wala block ka address x me tha; doosre malloc ne x overwrite kar diya → pehla block kabhi free nahi hua = memory leak. gcc -fsanitize=address ne 4 byte leak report kiya.",
+   "e": "| Line | x kahan point karta hai | Block 1 | Block 2 |\n|---|---|---|---|\n| x = malloc(...) | block 1 | allocated | – |\n| x = assignval(x, 0) | block 1 (value 0) | allocated | – |\n| x = (int *) malloc(...) | block 2 | **koi pointer nahi** | allocated |\n| free(x) | block 2 | kabhi free nahi | freed |\nBlock 1 ka address kho gaya → **memory leak** (gcc -fsanitize=address ne 4 byte leak report kiya). malloc ka cast C me zaroori nahi, NULL == x valid hai.",
    "marks": 2,
    "sub": "pds",
    "topic": "pds-c"
@@ -577,23 +577,23 @@
     "'0', 'c'"
    ],
    "a": 0,
-   "e": "char pointer se byte 1 = y = '0', byte 2 = z = 'a' + 2 = 'c'. %c quotes print nahi karta → 0, c (gcc se confirm).",
+   "e": "struct ke 3 char members lagaatar bytes me hain (char ka padding nahi).\n| Expression | Byte | Member | Value | %c print |\n|---|---|---|---|---|\n| *((char *)q + 1) | 1 | y | '0' | 0 |\n| *((char *)q + 2) | 2 | z | 'a' + 2 = 'c' | c |\n%c quotes print nahi karta → **0, c** (gcc se confirm).",
    "marks": 2,
    "sub": "pds",
    "topic": "pds-c"
   },
   {
    "src": "GATE 2014",
-   "q": "Suppose P, Q, R, S, T are sorted sequences having lengths 20, 24, 30, 35, 50 respectively. They are to be merged into a single sequence by merging together two sequences at a time. The number of comparisons that will be needed in the worst case by the optimal algorithm for doing this is ______ (NAT)",
+   "q": "P, Q, R, S, T are sorted sequences with the following lengths:\n| Sequence | P | Q | R | S | T |\n|---|---|---|---|---|---|\n| Length | 20 | 24 | 30 | 35 | 50 |\nThey are to be merged into a single sequence by merging together two sequences at a time.\nThe number of comparisons that will be needed in the worst case by the optimal algorithm for doing this is ______ (NAT)",
    "n": 358,
-   "e": "Optimal merge (Huffman jaisa, sabse chhote do pehle). m + n ko merge = m + n − 1 comparisons. 20+24 → 43; 30+35 → 64; 44+50 → 93; 65+94 → 158. Total 358.",
+   "e": "Optimal merge = har baar do sabse chhote merge karo (Huffman jaisa). m + n merge me worst case m + n − 1 comparisons.\n| Step | Merge | New length | Comparisons |\n|---|---|---|---|\n| 1 | 20 + 24 | 44 | 43 |\n| 2 | 30 + 35 | 65 | 64 |\n| 3 | 44 + 50 | 94 | 93 |\n| 4 | 65 + 94 | 159 | 158 |\n| Total | | | **358** |",
    "marks": 2,
    "sub": "alg",
    "topic": "alg-greedy"
   },
   {
    "src": "GATE 2016",
-   "q": "G = (V, E) is an undirected simple graph in which each edge has a distinct weight, and e is a particular edge of G. Which of the following statements about the minimum spanning trees (MSTs) of G is/are TRUE? I. If e is the lightest edge of some cycle in G, then every MST of G includes e. II. If e is the heaviest edge of some cycle in G, then every MST of G excludes e.",
+   "q": "G = (V, E) is an undirected simple graph in which each edge has a distinct weight, and e is a particular edge of G.\nWhich of the following statements about the minimum spanning trees (MSTs) of G is/are TRUE?\nI. If e is the lightest edge of some cycle in G, then every MST of G includes e.\nII. If e is the heaviest edge of some cycle in G, then every MST of G excludes e.",
    "o": [
     "I only",
     "II only",
@@ -601,42 +601,42 @@
     "Neither I nor II"
    ],
    "a": 1,
-   "e": "II = cycle property, sahi. I galat: e kisi cycle me lightest ho sakta hai par doosre cycle me heaviest — tab MST me nahi aayega.",
+   "e": "| Statement | True? | Kyun |\n|---|---|---|\n| I | Nahi | e ek cycle me lightest par doosre cycle me heaviest ho sakta hai, tab MST me nahi aayega |\n| II | Haan | cycle property: cycle ka heaviest edge (distinct weights) kisi MST me nahi |\nAnswer: **II only**",
    "marks": 2,
    "sub": "alg",
    "topic": "alg-mst"
   },
   {
    "src": "GATE 2014",
-   "q": "Consider two strings A = \"qpqrr\" and B = \"pqprqrp\". Let x be the length of the longest common subsequence (not necessarily contiguous) between A and B and let y be the number of such longest common subsequences between A and B. Then x + 10y = ______ (NAT)",
+   "q": "Consider two strings A = \"qpqrr\" and B = \"pqprqrp\".\nLet x be the length of the longest common subsequence (not necessarily contiguous) between A and B.\nLet y be the number of such longest common subsequences between A and B.\nThen x + 10y = ______ (NAT)",
    "n": 34,
-   "e": "LCS length 4; distinct LCS: qpqr, qprr, pqrr → y = 3. x + 10y = 4 + 30 = 34 (program se enumerate karke confirm).",
+   "e": "| Quantity | Value |\n|---|---|\n| LCS length x | 4 |\n| Distinct LCS | qpqr, qprr, pqrr |\n| y | 3 |\n| x + 10y | 4 + 30 = **34** |\nProgram se saare common subsequences enumerate karke confirm.",
    "marks": 2,
    "sub": "alg",
    "topic": "alg-dp"
   },
   {
    "src": "GATE 2016",
-   "q": "The stage delays in a 4-stage pipeline are 800, 500, 400 and 300 picoseconds. The first stage (with delay 800 picoseconds) is replaced with a functionally equivalent design involving two stages with respective delays 600 and 350 picoseconds. The throughput increase of the pipeline is ______ percent. (NAT)",
+   "q": "The stage delays in a 4-stage pipeline are:\n| Stage | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|\n| Delay (ps) | 800 | 500 | 400 | 300 |\nThe first stage (delay 800 ps) is replaced with a functionally equivalent design of two stages with delays 600 ps and 350 ps.\nThe throughput increase of the pipeline is ______ percent. (NAT)",
    "n": 33.33,
    "tol": 0.5,
-   "e": "Cycle time max stage delay: pehle 800, ab 600. Throughput 1/800 → 1/600. Increase = 800/600 − 1 = 33.33%.",
+   "e": "Cycle time = sabse slow stage.\n| | Pehle | Baad me |\n|---|---|---|\n| Stage delays (ps) | 800, 500, 400, 300 | 600, 350, 500, 400, 300 |\n| Cycle time | 800 ps | 600 ps |\n| Throughput | 1/800 | 1/600 |\nIncrease = 800/600 − 1 = **33.33%**",
    "marks": 2,
    "sub": "coa",
    "topic": "coa-pipe"
   },
   {
    "src": "GATE 2014",
-   "q": "A machine has a 32-bit architecture, with 1-word long instructions. It has 64 registers, each of which is 32 bits long. It needs to support 45 instructions, which have an immediate operand in addition to two register operands. Assuming that the immediate operand is an unsigned integer, the maximum value of the immediate operand is ______ (NAT)",
+   "q": "A machine has a 32-bit architecture, with 1-word long instructions.\nIt has 64 registers, each of which is 32 bits long.\nIt needs to support 45 instructions, which have an immediate operand in addition to two register operands.\nAssuming that the immediate operand is an unsigned integer, the maximum value of the immediate operand is ______ (NAT)",
    "n": 16383,
-   "e": "45 instructions → opcode 6 bits. Do registers → 6 + 6. Immediate = 32 − 18 = 14 bits → max 2¹⁴ − 1 = 16383.",
+   "e": "| Field | Kitne chahiye | Bits |\n|---|---|---|\n| Opcode | 45 instructions (≤ 64) | 6 |\n| Register 1 | 64 registers | 6 |\n| Register 2 | 64 registers | 6 |\n| Immediate | 32 − 18 | 14 |\nMax unsigned = 2¹⁴ − 1 = **16383**",
    "marks": 2,
    "sub": "coa",
    "topic": "coa-isa"
   },
   {
    "src": "GATE 2018",
-   "q": "Consider the following processor design characteristics. I. Register-to-register arithmetic operations only II. Fixed-length instruction format III. Hardwired control unit. Which of the characteristics above are used in the design of a RISC processor?",
+   "q": "Consider the following processor design characteristics:\nI. Register-to-register arithmetic operations only\nII. Fixed-length instruction format\nIII. Hardwired control unit\nWhich of the characteristics above are used in the design of a RISC processor?",
    "o": [
     "I and II only",
     "II and III only",
@@ -644,14 +644,14 @@
     "I, II and III"
    ],
    "a": 3,
-   "e": "RISC: load-store (ALU sirf registers pe), fixed length instructions, hardwired control — teeno.",
+   "e": "| Characteristic | RISC me? | Kyun |\n|---|---|---|\n| I. Register-to-register ALU | Haan | load-store architecture |\n| II. Fixed-length instructions | Haan | simple, fast decode, pipelining aasaan |\n| III. Hardwired control | Haan | simple instructions, microprogram ki zaroorat nahi |\nAnswer: **I, II and III**",
    "marks": 2,
    "sub": "coa",
    "topic": "coa-isa"
   },
   {
    "src": "GATE 2021",
-   "q": "Consider the Boolean expression F = (X + Y + Z)(X̄ + Y)(Ȳ + Z). Which of the following Boolean expressions is/are equivalent to F̄ (complement of F)? (MSQ)",
+   "q": "Consider the Boolean expression\nF = (X + Y + Z)(X̄ + Y)(Ȳ + Z)\nWhich of the following Boolean expressions is/are equivalent to F̄ (complement of F)? (MSQ)",
    "o": [
     "(X̄ + Ȳ + Z̄)(X + Ȳ)(Y + Z̄)",
     "XȲ + Z̄",
@@ -663,14 +663,14 @@
     2,
     3
    ],
-   "e": "F̄ = X̄ȲZ̄ + XȲ + YZ̄ (De Morgan). Simplify: XȲ + Z̄. B, C, D teeno isi ke equal; A sirf dual hai, complement nahi. 8 rows se verify.",
+   "e": "De Morgan: F̄ = X̄ȲZ̄ + XȲ + YZ̄ = XȲ + Z̄ (simplify).\n| X | Y | Z | F | F̄ | A | B | C | D |\n|---|---|---|---|---|---|---|---|---|\n| 0 | 0 | 0 | 0 | 1 | 1 | 1 | 1 | 1 |\n| 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |\n| 0 | 1 | 0 | 0 | 1 | 0 | 1 | 1 | 1 |\n| 0 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |\n| 1 | 0 | 0 | 0 | 1 | 1 | 1 | 1 | 1 |\n| 1 | 0 | 1 | 0 | 1 | 0 | 1 | 1 | 1 |\n| 1 | 1 | 0 | 0 | 1 | 1 | 1 | 1 | 1 |\n| 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |\nB, C, D har row me F̄ ke barabar. A sirf dual hai, complement nahi. Answer: **B, C, D**",
    "marks": 2,
    "sub": "dl",
    "topic": "dl-bool"
   },
   {
    "src": "GATE 2017",
-   "q": "Given the following binary number in 32-bit (single precision) IEEE-754 format: 00111110011011010000000000000000. The decimal value closest to this floating-point number is",
+   "q": "Given the following binary number in 32-bit (single precision) IEEE-754 format:\n00111110011011010000000000000000\nThe decimal value closest to this floating-point number is",
    "o": [
     "1.45 × 10¹",
     "1.45 × 10⁻¹",
@@ -678,24 +678,24 @@
     "2.27 × 10¹"
    ],
    "a": 2,
-   "e": "Sign 0, exponent 01111100 = 124 → 2^(124−127) = 2⁻³. Mantissa 1.1101101 = 1.8516. Value = 1.8516/8 ≈ 0.2314 ≈ 2.27 × 10⁻¹ (closest). Python struct se 0.23145 mila.",
+   "e": "| Field | Bits | Value |\n|---|---|---|\n| Sign (1 bit) | 0 | positive |\n| Exponent (8 bits) | 01111100 | 124 → 124 − 127 = −3 |\n| Mantissa (23 bits) | 1101101 000…0 | 1.1101101₂ = 1.8515625 |\n| Value | 1.8515625 × 2⁻³ | 0.2314 |\nClosest = **2.27 × 10⁻¹** (Python struct se 0.23145 mila).",
    "marks": 2,
    "sub": "dl",
    "topic": "dl-num"
   },
   {
    "src": "GATE 2016",
-   "q": "Consider the following processes, with the arrival time and the length of the CPU burst given in milliseconds. The scheduling algorithm used is preemptive shortest remaining-time first. P1: arrival 0, burst 10; P2: arrival 3, burst 6; P3: arrival 7, burst 1; P4: arrival 8, burst 3. The average turn around time of these processes is ______ milliseconds. (NAT)",
+   "q": "Consider the following processes, with the arrival time and the length of the CPU burst given in milliseconds.\n| Process | Arrival time | Burst time |\n|---|---|---|\n| P1 | 0 | 10 |\n| P2 | 3 | 6 |\n| P3 | 7 | 1 |\n| P4 | 8 | 3 |\nThe scheduling algorithm used is preemptive shortest remaining-time first (SRTF).\nThe average turn around time of these processes is ______ milliseconds. (NAT)",
    "n": 8.25,
    "tol": 0.01,
-   "e": "0–3 P1, 3–7 P2 (6 < 7), 7–8 P3 (1 < 2), 8–10 P2 done, 10–13 P4, 13–20 P1. TAT: P1 20, P2 7, P3 1, P4 5 → 33/4 = 8.25.",
+   "e": "Gantt chart (har arrival pe remaining time compare):\n| Time | Running | Kyun |\n|---|---|---|\n| 0–3 | P1 | akela |\n| 3–7 | P2 | P2 = 6 < P1 remaining 7 |\n| 7–8 | P3 | P3 = 1 < P2 remaining 2 |\n| 8–10 | P2 | P2 = 2 < P4 = 3 < P1 = 7 |\n| 10–13 | P4 | P4 = 3 < P1 = 7 |\n| 13–20 | P1 | bacha hua |\n\n| Process | Arrival | Completion | TAT = C − A |\n|---|---|---|---|\n| P1 | 0 | 20 | 20 |\n| P2 | 3 | 10 | 7 |\n| P3 | 7 | 8 | 1 |\n| P4 | 8 | 13 | 5 |\nAverage TAT = 33 / 4 = **8.25 ms**",
    "marks": 2,
    "sub": "os",
    "topic": "os-sched"
   },
   {
    "src": "GATE 2022",
-   "q": "Threads T1, T2, T3 run on a single processor, synchronized with binary semaphores S1, S2, S3 (standard wait/signal). T1: while(true){ wait(S3); print(\"C\"); signal(S2); }  T2: while(true){ wait(S1); print(\"B\"); signal(S3); }  T3: while(true){ wait(S2); print(\"A\"); signal(S1); }. Which initialization of the semaphores would print the sequence BCABCABCA...?",
+   "q": "Threads T1, T2 and T3 run on a single processor and are synchronized using three binary semaphores S1, S2 and S3, operated upon using standard wait() and signal(). The code of the threads is given below.\nWhich initialization of the semaphores would print the sequence BCABCABCA...?",
    "o": [
     "S1 = 1; S2 = 1; S3 = 1",
     "S1 = 1; S2 = 1; S3 = 0",
@@ -703,10 +703,11 @@
     "S1 = 0; S2 = 1; S3 = 1"
    ],
    "a": 2,
-   "e": "Pehle B chahiye → sirf T2 chal sake: S1 = 1, baaki 0. B → signal(S3) → C → signal(S2) → A → signal(S1) → B ... chain.",
+   "e": "Pehle B chahiye → sirf T2 chal sake: S1 = 1, S2 = 0, S3 = 0.\n| Step | Chalta hai | Print | S1 | S2 | S3 |\n|---|---|---|---|---|---|\n| Start | – | – | 1 | 0 | 0 |\n| 1 | T2: wait(S1) … signal(S3) | B | 0 | 0 | 1 |\n| 2 | T1: wait(S3) … signal(S2) | C | 0 | 1 | 0 |\n| 3 | T3: wait(S2) … signal(S1) | A | 1 | 0 | 0 |\n| 4 | T2 phir | B | 0 | 0 | 1 |\n\n| Option | Problem |\n|---|---|\n| S1 = 1, S2 = 1, S3 = 1 | A, B, C koi bhi pehle aa sakta |\n| S1 = 1, S2 = 1, S3 = 0 | A bhi pehle aa sakta |\n| **S1 = 1, S2 = 0, S3 = 0** | **sirf B pehle → BCA chain** |\n| S1 = 0, S2 = 1, S3 = 1 | B pehle aa hi nahi sakta |",
    "marks": 2,
    "sub": "os",
-   "topic": "os-sync"
+   "topic": "os-sync",
+   "code": "// Thread T1\nwhile (true) {\n    wait(S3);\n    print(\"C\");\n    signal(S2);\n}\n\n// Thread T2\nwhile (true) {\n    wait(S1);\n    print(\"B\");\n    signal(S3);\n}\n\n// Thread T3\nwhile (true) {\n    wait(S2);\n    print(\"A\");\n    signal(S1);\n}"
   },
   {
    "src": "GATE 2021",
@@ -721,23 +722,23 @@
     0,
     2
    ],
-   "e": "exit → _exit system call, sleep → nanosleep. malloc pehle se mili heap memory se de sakta hai (har baar brk/mmap nahi). strlen pure user-space.",
+   "e": "| Function | Hamesha system call? | Kyun |\n|---|---|---|\n| **exit** | **Haan** | end me _exit() system call |\n| malloc | Nahi | pehle se mili heap memory se de sakta hai; brk/mmap sirf zaroorat pe |\n| **sleep** | **Haan** | nanosleep() system call |\n| strlen | Nahi | pure user-space loop |\nAnswer: **exit, sleep**",
    "marks": 2,
    "sub": "os",
    "topic": "os-proc"
   },
   {
    "src": "GATE 2016",
-   "q": "Consider a disk queue with requests for I/O to blocks on cylinders 47, 38, 121, 191, 87, 11, 92, 10. The C-LOOK scheduling algorithm is used. The head is initially at cylinder number 63, moving towards larger cylinder numbers on its servicing pass. The cylinders are numbered from 0 to 199. The total head movement (in number of cylinders) incurred while servicing these requests is ______ (NAT)",
+   "q": "Consider a disk queue with requests for I/O to blocks on cylinders:\n47, 38, 121, 191, 87, 11, 92, 10\nThe C-LOOK scheduling algorithm is used.\nThe head is initially at cylinder 63, moving towards larger cylinder numbers on its servicing pass.\nThe cylinders are numbered from 0 to 199.\nThe total head movement (in number of cylinders) incurred while servicing these requests is ______ (NAT)",
    "n": 346,
-   "e": "63 → 87 → 92 → 121 → 191 = 128. Jump 191 → 10 = 181 (C-LOOK me ye count hota hai). 10 → 11 → 38 → 47 = 37. Total 346.",
+   "e": "C-LOOK: upar ki taraf saare serve, phir sabse chhote request pe jump (jump count hota hai), phir upar.\n| From | To | Movement |\n|---|---|---|\n| 63 | 87 | 24 |\n| 87 | 92 | 5 |\n| 92 | 121 | 29 |\n| 121 | 191 | 70 |\n| 191 | 10 | 181 (jump) |\n| 10 | 11 | 1 |\n| 11 | 38 | 27 |\n| 38 | 47 | 9 |\n| Total | | **346** |",
    "marks": 2,
    "sub": "os",
    "topic": "os-disk"
   },
   {
    "src": "GATE 2016",
-   "q": "Which of the following decision problems are undecidable? I. Given NFAs N1 and N2, is L(N1) ∩ L(N2) = Φ? II. Given a CFG G = (N, Σ, P, S) and a string x ∈ Σ*, does x ∈ L(G)? III. Given CFGs G1 and G2, is L(G1) = L(G2)? IV. Given a TM M, is L(M) = Φ?",
+   "q": "Which of the following decision problems are undecidable?\nI. Given NFAs N1 and N2, is L(N1) ∩ L(N2) = Φ?\nII. Given a CFG G = (N, Σ, P, S) and a string x ∈ Σ*, does x ∈ L(G)?\nIII. Given CFGs G1 and G2, is L(G1) = L(G2)?\nIV. Given a TM M, is L(M) = Φ?",
    "o": [
     "I and IV only",
     "II and III only",
@@ -745,14 +746,14 @@
     "II and IV only"
    ],
    "a": 2,
-   "e": "I: regular ka intersection regular, emptiness decidable. II: CFG membership decidable (CYK). III: CFG equivalence undecidable. IV: TM emptiness undecidable (Rice).",
+   "e": "| Problem | Decidable? | Kyun |\n|---|---|---|\n| I. NFA intersection empty? | Decidable | regular ∩ regular = regular, emptiness check ho jaata |\n| II. CFG membership | Decidable | CYK algorithm |\n| III. CFG equivalence | **Undecidable** | CFL equality undecidable |\n| IV. TM emptiness | **Undecidable** | Rice's theorem |\nAnswer: **III and IV only**",
    "marks": 2,
    "sub": "toc",
    "topic": "toc-tm"
   },
   {
    "src": "GATE 2022",
-   "q": "Consider the languages L1 = {ww | w ∈ {a, b}*}, L2 = {aⁿbⁿcᵐ | m, n ≥ 0}, L3 = {aᵐbⁿcⁿ | m, n ≥ 0}. Which of the following statements is/are FALSE? (MSQ)",
+   "q": "Consider the following languages:\nL1 = {ww | w ∈ {a, b}*}\nL2 = {aⁿbⁿcᵐ | m, n ≥ 0}\nL3 = {aᵐbⁿcⁿ | m, n ≥ 0}\nWhich of the following statements is/are FALSE? (MSQ)",
    "o": [
     "L1 is not context-free but L2 and L3 are deterministic context-free",
     "Neither L1 nor L2 is context-free",
@@ -764,7 +765,7 @@
     2,
     3
    ],
-   "e": "A sahi (L2, L3 DCFL). B galat (L2 CFL hai). C galat: L2 ∩ L3 = aⁿbⁿcⁿ CFL nahi. D galat: ww ka complement CFL hai. FALSE = B, C, D.",
+   "e": "| Statement | True/False | Kyun |\n|---|---|---|\n| A. L1 not CFL; L2, L3 DCFL | True | ww CFL nahi; L2, L3 ek stack se deterministic |\n| B. Neither L1 nor L2 CFL | **False** | L2 CFL hai |\n| C. L2, L3, L2 ∩ L3 sab CFL | **False** | L2 ∩ L3 = aⁿbⁿcⁿ CFL nahi |\n| D. Neither L1 nor its complement CFL | **False** | ww ka complement CFL hai |\nFALSE wale: **B, C, D**",
    "marks": 2,
    "sub": "toc",
    "topic": "toc-cfg"
@@ -783,7 +784,7 @@
     1,
     2
    ],
-   "e": "A, B, C non-trivial semantic properties → Rice theorem → undecidable. D: sirf 1073 steps tak simulate karna hai, aur length ≤ 1073 ki strings hi mayne rakhti hain → decidable.",
+   "e": "| Option | Undecidable? | Kyun |\n|---|---|---|\n| A. L(M1) = L(M2) | Haan | TM equivalence undecidable |\n| B. L(M) regular? | Haan | non-trivial property → Rice |\n| C. M sab strings accept kare? | Haan | non-trivial property → Rice |\n| D. Har string pe 1073 se zyada steps? | Nahi (decidable) | sirf length ≤ 1073 wali strings check karni, har ek ko 1074 steps simulate |\nAnswer: **A, B, C**",
    "marks": 2,
    "sub": "toc",
    "topic": "toc-tm"
@@ -798,14 +799,14 @@
     "LALR, canonical LR"
    ],
    "a": 2,
-   "e": "Power: SLR ⊂ LALR ⊂ CLR. Sabse aasaan SLR (LR(0) items + FOLLOW), sabse powerful canonical LR(1).",
+   "e": "Power: SLR ⊂ LALR ⊂ CLR.\n| Parser | Implement karna | Power |\n|---|---|---|\n| SLR | sabse aasaan (LR(0) items + FOLLOW) | sabse kam |\n| LALR | beech me | beech me |\n| Canonical LR (CLR) | sabse mushkil (sabse zyada states) | sabse zyada |\nAnswer: **SLR, canonical LR**",
    "marks": 2,
    "sub": "cd",
    "topic": "cd-lr"
   },
   {
    "src": "GATE 2021",
-   "q": "Suppose the following functional dependencies hold on a relation U with attributes P, Q, R, S, and T: P → QR, RS → T. Which of the following functional dependencies can be inferred from the above functional dependencies? (MSQ)",
+   "q": "Suppose the following functional dependencies hold on a relation U with attributes P, Q, R, S and T:\nP → QR\nRS → T\nWhich of the following functional dependencies can be inferred from the above functional dependencies? (MSQ)",
    "o": [
     "PS → T",
     "R → T",
@@ -817,14 +818,14 @@
     2,
     3
    ],
-   "e": "P → QR se P → R, P → Q. PS⁺ = {P, S, Q, R, T} → PS → T aur PS → Q. R⁺ = {R} → R → T nahi.",
+   "e": "| FD | Closure check | Inferred? |\n|---|---|---|\n| A. PS → T | PS⁺ = {P, S, Q, R, T} | Haan |\n| B. R → T | R⁺ = {R} | Nahi |\n| C. P → R | P → QR se decomposition | Haan |\n| D. PS → Q | PS⁺ me Q hai | Haan |\nAnswer: **A, C, D**",
    "marks": 2,
    "sub": "db",
    "topic": "db-nf"
   },
   {
    "src": "GATE 2016",
-   "q": "Consider the following two phase locking protocol. Suppose a transaction T accesses (for read or write operations), a certain set of objects {O1, ..., Ok}. This is done in the following manner: Step 1. T acquires exclusive locks to O1, ..., Ok in increasing order of their addresses. Step 2. The required operations are performed. Step 3. All locks are released. This protocol will",
+   "q": "Consider the following two phase locking protocol. Suppose a transaction T accesses (for read or write operations) a certain set of objects {O1, ..., Ok}. This is done in the following manner:\nStep 1. T acquires exclusive locks to O1, ..., Ok in increasing order of their addresses.\nStep 2. The required operations are performed.\nStep 3. All locks are released.\nThis protocol will",
    "o": [
     "guarantee serializability and deadlock-freedom",
     "guarantee neither serializability nor deadlock-freedom",
@@ -832,23 +833,23 @@
     "guarantee deadlock-freedom but not serializability"
    ],
    "a": 0,
-   "e": "Saare locks pehle, unlock baad me → 2PL (conservative/strict jaisa) → serializable. Locks fixed order me → circular wait impossible → deadlock-free.",
+   "e": "| Property | Guaranteed? | Kyun |\n|---|---|---|\n| Serializability | Haan | saare locks pehle, unlock baad me → 2PL |\n| Deadlock-freedom | Haan | locks ek fixed order (address) me → circular wait impossible |\nAnswer: **guarantee serializability and deadlock-freedom**",
    "marks": 2,
    "sub": "db",
    "topic": "db-tx"
   },
   {
    "src": "GATE 2015",
-   "q": "Consider a B+ tree in which the search key is 12 bytes long, block size is 1024 bytes, record pointer is 10 bytes long and block pointer is 8 bytes long. The maximum number of keys that can be accommodated in each non-leaf node of the tree is ______ (NAT)",
+   "q": "Consider a B+ tree with:\n| Item | Size |\n|---|---|\n| Search key | 12 bytes |\n| Block size | 1024 bytes |\n| Record pointer | 10 bytes |\n| Block pointer | 8 bytes |\nThe maximum number of keys that can be accommodated in each non-leaf node of the tree is ______ (NAT)",
    "n": 50,
-   "e": "Non-leaf: n block pointers + (n − 1) keys: 8n + 12(n − 1) ≤ 1024 → 20n ≤ 1036 → n = 51 → keys = 50.",
+   "e": "Non-leaf node: n block pointers + (n − 1) keys (record pointer sirf leaf me).\n| Step | Working |\n|---|---|\n| Condition | 8n + 12(n − 1) ≤ 1024 |\n| Simplify | 20n ≤ 1036 → n ≤ 51.8 |\n| Max order n | 51 |\n| Keys = n − 1 | **50** |",
    "marks": 2,
    "sub": "db",
    "topic": "db-idx"
   },
   {
    "src": "GATE 2015",
-   "q": "Consider a CSMA/CD network that transmits data at a rate of 100 Mbps (10⁸ bits per second) over a 1 km (kilometer) cable with no repeaters. If the minimum frame size required for this network is 1250 bytes, what is the signal speed (km/sec) in the cable?",
+   "q": "Consider a CSMA/CD network that transmits data at a rate of 100 Mbps (10⁸ bits per second) over a 1 km cable with no repeaters.\nIf the minimum frame size required for this network is 1250 bytes, what is the signal speed (km/sec) in the cable?",
    "o": [
     "8000",
     "10000",
@@ -856,17 +857,17 @@
     "20000"
    ],
    "a": 3,
-   "e": "Tt = 10000 bits / 10⁸ = 10⁻⁴ s = 2·Tp → Tp = 5 × 10⁻⁵ s. Speed = 1 km / 5 × 10⁻⁵ s = 20000 km/s.",
+   "e": "CSMA/CD condition: Tt (min frame) = 2 × Tp.\n| Step | Working | Value |\n|---|---|---|\n| Min frame | 1250 × 8 | 10000 bits |\n| Tt | 10000 / 10⁸ | 10⁻⁴ s |\n| Tp = Tt / 2 | | 5 × 10⁻⁵ s |\n| Speed = distance / Tp | 1 km / 5 × 10⁻⁵ s | **20000 km/s** |",
    "marks": 2,
    "sub": "cn",
    "topic": "cn-dll"
   },
   {
    "src": "GATE 2021",
-   "q": "Sliding window flow control over a full-duplex error-free link. Data frame = 2000 bits, ACK frame = 10 bits, link rate 1 Mbps each direction, one-way propagation delay 100 ms, processing negligible, sender has infinite frames. The minimum value of the sender's window size in terms of the number of frames (rounded to the nearest integer) needed to achieve a link utilization of 50% is ______ (NAT)",
+   "q": "Consider sliding window flow control over a full-duplex error-free link:\n| Item | Value |\n|---|---|\n| Data frame | 2000 bits |\n| ACK frame | 10 bits |\n| Link rate (each direction) | 1 Mbps |\n| One-way propagation delay | 100 ms |\n| Processing delay | negligible |\nThe sender has infinite frames to send.\nThe minimum value of the sender's window size in terms of the number of frames (rounded to the nearest integer) needed to achieve a link utilization of 50% is ______ (NAT)",
    "n": 50.5,
    "tol": 0.6,
-   "e": "Tt = 2 ms, Tack = 0.01 ms. Cycle = 2 + 100 + 0.01 + 100 = 202.01 ms. W × 2 / 202.01 = 0.5 → W ≈ 50.5. Key me 50 se 51 accept hota hai, isliye dono sahi maane gaye.",
+   "e": "| Step | Working | Value |\n|---|---|---|\n| Tt (data) | 2000 / 10⁶ | 2 ms |\n| Tt (ACK) | 10 / 10⁶ | 0.01 ms |\n| Cycle | 2 + 100 + 0.01 + 100 | 202.01 ms |\n| Utilization | W × 2 / 202.01 = 0.5 | W ≈ 50.5 |\nGATE key me 50 se 51 accept hota hai, isliye dono sahi maane gaye.",
    "marks": 2,
    "sub": "cn",
    "topic": "cn-dll"
@@ -875,7 +876,7 @@
    "src": "GATE 2015",
    "q": "In the network 200.20.11.144/27, the fourth octet (in decimal) of the last IP address of the network which can be assigned to a host is ______ (NAT)",
    "n": 158,
-   "e": "/27 → block 32. 144 wale block ka range 128–159. Broadcast 159, last host 158.",
+   "e": "| Item | Working | Value |\n|---|---|---|\n| /27 block size | 2^(32 − 27) | 32 |\n| 144 kis block me | 144 / 32 → 4th block (128–159) | 128–159 |\n| Network address | | 200.20.11.128 |\n| Broadcast | | 200.20.11.159 |\n| Last usable host | broadcast − 1 | **158** |",
    "marks": 2,
    "sub": "cn",
    "topic": "cn-ip"
