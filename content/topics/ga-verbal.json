@@ -1,18 +1,28 @@
 {
  "topic": "ga-verbal",
- "v": 3,
+ "v": 4,
  "title": "Verbal ability",
- "body": "## GATE me baar-baar aane wale patterns\n- **Synonym / antonym / word-fill**: ek word ka similar ya opposite (protagonist ↔ antagonist, myopic = shortsighted, \"Expedite, Hasten, Hurry, ___\"). Har saal 1-2 sawaal.\n- **Analogy**: A : B :: C : ? (Bird : Nest :: Bee : Hive), kabhi \"intensity order\" wala (dry → arid → parched :: diet → fast → starve).\n- **Grammar blanks**: articles (a / an / the), prepositions, tense, subject-verb agreement; aksar 2-3 blanks ek saath.\n- **Sentence completion**: context se word (Rehman's *resolve*).\n- **Passage inference**: \"Based only on the passage\" — P aur Q statements True/False, ya \"which can be inferred\".\n\n## Grammar, vocabulary\n- **Subject-verb agreement**: \"either ... or\" / \"neither ... nor\" me verb paas wale subject se match karta hai: \"Neither the teacher nor the students *were* present.\"\n- \"Senior / junior / superior / prior\" ke saath **to** aata hai, \"than\" nahi.\n- \"One of the + plural noun\" ke saath verb singular: \"One of the boys *is* absent.\"\nDEF: The indefinite article is chosen by the first sound of the next word: \"a\" before a consonant sound, \"an\" before a vowel sound.\n- **a / an sound se, spelling se nahi**: *a* university, *a* European, *a* one-way road (yoo / wun sound); *an* honorable man, *an* hour, *an* MBA (silent h / \"em\" sound).\n- **the**: pehle se pata / ek hi cheez (the sun, the best, the Ganga). Pehli baar kisi cheez ka zikr → a/an.\n- **Analogy kaise solve karo**: pehle A-B ka rishta ek sentence me bolo (\"bird *lives in* nest\"), phir wahi sentence C-D pe lagao (\"bee lives in hive\"). Water : Thirst :: Food : Hunger = \"X ki kami se Y hota hai / X se Y bujhti hai\".\n- **Intensity chain**: dry → arid → parched (halka → zyada). diet → fast → starve. Option me ulta direction (feast) ya alag meaning (reject) mat lo.\n- **Antonym trap**: \"antagonist\" (opponent) protagonist ka antonym hai; \"agnostic/anarchist\" sirf milte-julte lagte hain.\n- **Vocabulary roots**: bene- (good), mal- (bad), chron- (time), -phobia (fear), myopic (short-sighted) ↔ visionary.\nTIP: Word-fill me blank ke aas-paas ke words ka \"tone\" dekho: \"Despite his initial hesitation ... never wavered\" → positive, firm word chahiye (resolve).\n\n## Reading comprehension\n- Pehle question padho, phir passage. Answer passage se support hona chahiye, apni knowledge se nahi.\n- \"Can be inferred\" wale me sirf wahi option jo passage se zaroor follow ho.\nDEF: An inference is a statement that must be true if the passage is true; it need not be stated directly.\n- **Extreme words**: \"always\", \"never\", \"all\", \"only\" wale statements aksar passage se zyada claim karte hain → usually False (GATE 2026: \"Combinatorics is *always* invoked\" = False, kyunki passage me \"sometimes\" tha).\n- **P / Q format**: har statement ko passage ki ek line se match karo. Line mili aur meaning same → True; zyada claim → False.\n- Author ka tone (critical, neutral, appreciative) poochha jaaye toh adjectives dekho.\nTIP: \"sometimes / often / some\" passage me ho aur option me \"always / all\" ho → wo option galat.",
+ "body": "## GATE me baar-baar aane wale patterns\n- **Synonym / antonym / word-fill**: ek word ka similar ya opposite (protagonist ↔ antagonist, myopic = shortsighted, \"Expedite, Hasten, Hurry, ___\"). Har saal 1-2 sawaal.\n- **Analogy**: A : B :: C : ? (Bird : Nest :: Bee : Hive), kabhi \"intensity order\" wala (dry → arid → parched :: diet → fast → starve).\n- **Grammar blanks**: articles (a / an / the), prepositions, tense, subject-verb agreement; aksar 2-3 blanks ek saath.\n- **Sentence completion**: context se word (Rehman's *resolve*).\n- **Passage inference**: \"Based only on the passage\" — P aur Q statements True/False, ya \"which can be inferred\".\n\n## Grammar, vocabulary\n- **Subject-verb agreement**: \"either ... or\" / \"neither ... nor\" me verb paas wale subject se match karta hai: \"Neither the teacher nor the students *were* present.\"\n- \"Senior / junior / superior / prior\" ke saath **to** aata hai, \"than\" nahi.\n- \"One of the + plural noun\" ke saath verb singular: \"One of the boys *is* absent.\"\nDEF: The indefinite article is chosen by the first sound of the next word: \"a\" before a consonant sound, \"an\" before a vowel sound.\n- **a / an sound se, spelling se nahi**: *a* university, *a* European, *a* one-way road (yoo / wun sound); *an* honorable man, *an* hour, *an* MBA (silent h / \"em\" sound).\n- **the**: pehle se pata / ek hi cheez (the sun, the best, the Ganga). Pehli baar kisi cheez ka zikr → a/an.\n- **Analogy kaise solve karo**: pehle A-B ka rishta ek sentence me bolo (\"bird *lives in* nest\"), phir wahi sentence C-D pe lagao (\"bee lives in hive\"). Water : Thirst :: Food : Hunger = \"X ki kami se Y hota hai / X se Y bujhti hai\".\n- **Intensity chain**: dry → arid → parched (halka → zyada). diet → fast → starve. Option me ulta direction (feast) ya alag meaning (reject) mat lo.\n- **Antonym trap**: \"antagonist\" (opponent) protagonist ka antonym hai; \"agnostic/anarchist\" sirf milte-julte lagte hain.\n- **Vocabulary roots**: bene- (good), mal- (bad), chron- (time), -phobia (fear), myopic (short-sighted) ↔ visionary.\nTIP: Word-fill me blank ke aas-paas ke words ka \"tone\" dekho: \"Despite his initial hesitation ... never wavered\" → positive, firm word chahiye (resolve).\n\n## Reading comprehension\n- Pehle question padho, phir passage. Answer passage se support hona chahiye, apni knowledge se nahi.\n- \"Can be inferred\" wale me sirf wahi option jo passage se zaroor follow ho.\nDEF: An inference is a statement that must be true if the passage is true; it need not be stated directly.\n- **Extreme words**: \"always\", \"never\", \"all\", \"only\" wale statements aksar passage se zyada claim karte hain → usually False (GATE 2026: \"Combinatorics is *always* invoked\" = False, kyunki passage me \"sometimes\" tha).\n- **P / Q format**: har statement ko passage ki ek line se match karo. Line mili aur meaning same → True; zyada claim → False.\n- Author ka tone (critical, neutral, appreciative) poochha jaaye toh adjectives dekho.\nTIP: \"sometimes / often / some\" passage me ho aur option me \"always / all\" ho → wo option galat.\n\n## Day 4 revisit\nGATE GA verbal ke 5 sawaal-types jo 2014-2020 me baar-baar aaye (55 PYQs dekhe): **prepositions/tense blank**, **articles**, **phrasal verb / idiom ka meaning**, **odd one / synonym pair / analogy**, aur **passage se inference / assumption**. Neeche har type ka rule + tareeka.\n\n## Tense, prepositions, modals (Day 4)\nDEF: A tense shows the time of an action; the sequence of tenses requires the later of two past actions to take the simple past and the earlier one the past perfect.\n- **Do past actions**: pehle wala = past perfect (had + V3), baad wala = simple past. \"After he **returned**, he **wished** to visit\" (GATE 2017).\n- **for / since / within**: for + duration (for three weeks), since + point of time (since 2019), within + limit (within six months) (GATE 2020).\n- **Conditionals**: Type 1 `If + present, will + V1`; Type 2 `If + past, would + V1`; Type 3 (past ki unreal baat) `If + had + V3, would/could have + V3` (GATE 2014: \"If she had known ..., she could have done\").\n- **until / unless ke baad negative mat lagao**: \"I will not leave until he **meets** me\" (until + does not = double negative) (GATE 2016).\n- **Modal ke baad base form**: would not **have** been (had been nahi); \"should have told\" = karna chahiye tha, kiya nahi.\n- **besides** (ke alawa) vs **beside** (bagal me); **enough** adjective ke baad (bright enough), noun ke pehle (enough money).\n- **Embedded question**: \"Who **did you say** was coming?\" (beech wala clause inverted).\nTIP: Blank wale sawaal me pehle time-words dhoondho (last week, since, for, after, by the time) — wahi tense decide karte hain.\n\n## Agreement, articles, confusable words (Day 4)\nDEF: Subject-verb agreement means a singular subject takes a singular verb and a plural subject takes a plural verb, whatever words come in between.\n- Beech ke words ignore karo: \"The quality of the mangoes **was** poor\" (subject = quality).\n- Singular hamesha: each, every, everybody, either, neither, one of the + plural noun, the number of.\n- Plural: a number of, both, few, many; \"personnel\" (karmchari) plural verb leta hai.\n- Uncountable: information, advice, furniture, paper (kaagaz) → \"a few information\" ✗, \"there **was** no information\" ✓, \"any paper\" ✓.\n- **Article**: kai me se ek → a/an; khaas jagah/cheez → the. \"**a** security guard at **the** university\" (GATE 2016).\n- **Confusable pairs**: personal / personnel, adapt / adopt / adept, their / there / they're, affect / effect, principal / principle, stationary / stationery, complement / compliment.\n\n## Phrasal verbs, idioms, vocabulary (Day 4)\nDEF: A phrasal verb is a verb plus a particle whose combined meaning differs from the verb alone (put up with = tolerate).\n- GATE favourites: cope with = **put up with** / **adapt to**; break down (hisson me batna); take to one's heels = bhaag jaana; the buck stops here = antim zimmedari meri; rest on one's laurels = purani safalta pe santusht rehna.\n- Odd one out: teen words ek meaning, ek ulta (mock, deride, jeer vs **praise**).\n- \"Not synonyms\" pair: har pair ko 'same / opposite' tag karo (yielding ↔ resistant opposite).\n- **Analogy ke rishte**: worker : workplace (judge : court :: teacher : school), doctor : patients ka group (pediatrician : children :: gynaecologist : females), action : doer (cook : cook :: fly : flyer), tool : kaam (pen : write :: knife : cut), intensity chain.\n- Word-meaning: paraphrase (apne shabdon me), paradox (virodhabhaas), figurative (alankaarik, shabdashah nahi), mediocre (ausat), extraneous (asambaddh), apparel (kapde), coherent ↔ rambling.\nTIP: Analogy me pehle A-B ka rishta ek sentence me bolo; agar do options fit hon toh rishta aur specific karo (organ ka doctor vs logon ke group ka doctor).\n\n## Sentence ordering (para-jumble)\nDEF: A coherent paragraph has an opening sentence that introduces the topic and later sentences that are linked to earlier ones by pronouns, connectors and repeated ideas.\n- **Opening sentence**: naam ya topic pehli baar aata hai; isme he/she/this/such/however nahi hota.\n- **Pronoun / 'this' rule**: jisme \"this event / he / it\" hai, uska noun pehle aa chuka hona chahiye.\n- **Connectors**: however, therefore, as a result, then → pichhle sentence se juda.\n- **Mandatory pair**: do sentences jo hamesha saath aayenge (cause → effect) dhoondho, phir options me sirf wo jinke andar ye pair ho.\nTIP: Pehle options ko eliminate karo: opening sentence galat ho toh option out. Aksar 2 checks me answer mil jaata hai (GATE 2024 Set 2, 2023 me isi tarah).\n\n## Critical reasoning: inference, assumption, conclusion\nDEF: An inference must be true if the passage is true; an assumption is an unstated premise the argument needs; a conclusion is the claim the argument tries to establish.\n- **Inference** test: \"Kya passage se ye **zaroor** sach hai?\" Haan → sahi. Sirf ho sakta hai → galat.\n- **Assumption** test (negation test): option ko ulta karo; agar argument toot jaata hai → wahi assumption (GATE 2014: \"illnesses have a genetic basis\").\n- **Over-claim words**: only, all, always, never, exactly, guarantee → aksar galat (GATE 2016: \"at least seventeen\" vs \"exactly seventeen\").\n- **Outside knowledge** wala option (sach ho par passage me nahi) → galat (Kaliningrad, Alexander).\n- **(i)/(ii) format**: har statement ko alag True / False, phir option dhoondho. \"Neither\" answer bhi aksar sahi hota hai (GATE 2016 Set 2 dono).\n- **Author's opinion word**: jo word author ki apni raay dikhaye (seemingly, merely, so-called).\nTIP: Inference me \"since / because\" ka matlab cause hai: \"X since Y\" se \"Y na hota toh X na hota\" nikal sakta hai (GATE 2015 Alexander).\n\n## Exam tareeka (verbal, 2-3 minute per sawaal)\n- 1. Question type pehchano: blank / meaning / analogy / passage.\n- 2. Blank: clue words (but, despite, since, time-words) underline karo → tone/tense decide.\n- 3. Options ko table ki tarah ek-ek karke kaato; do bache toh grammar rule se decide.\n- 4. Passage: pehle question padho, phir passage; har option ke liye passage ki line dhoondho.\n- 5. Verbal me guess bhi chalega par GA MCQ me negative marking hai (1 mark: −1/3).\n",
  "formulas": [
   "a/an: next word ki pehli SOUND se (an honest, a university)",
   "Analogy: A-B ka rishta ek sentence me bolo, wahi C-D pe lagao",
-  "Intensity: mild → strong (dry → arid → parched)"
+  "Intensity: mild → strong (dry → arid → parched)",
+  "Do past actions: pehle wala had + V3, baad wala V2",
+  "for + duration, since + point of time, within + limit",
+  "Third conditional: If + had + V3, would/could have + V3",
+  "Assumption = negation test: ulta karo, argument toote toh wahi",
+  "Analogy: rishta ek sentence me bolo (worker : workplace, doctor : patient-group)"
  ],
  "traps": [
   "Neither/nor me verb paas wale subject se",
   "senior to, not senior than",
   "\"a university\" (yoo sound), \"an honorable\" (silent h)",
-  "Passage me \"sometimes\" aur option me \"always\" → False"
+  "Passage me \"sometimes\" aur option me \"always\" → False",
+  "until/unless ke baad not mat lagao (double negative)",
+  "\"The quality of the mangoes\" → singular verb (subject quality)",
+  "personnel (staff) ≠ personal; adapt ≠ adopt ≠ adept",
+  "Inference me \"only / exactly / always\" wala option aksar galat",
+  "Passage me na likha sach fact bhi inference nahi hai"
  ],
  "mcqs": [
   {
@@ -180,6 +190,219 @@
     1
    ],
    "e": "Candid = khul ke, seedha sach bolne wala → frank, outspoken. Secretive aur guarded ulte hain."
+  },
+  {
+   "q": "Raman is confident of speaking English _____ six months as he has been practising regularly _____ the last three weeks.\n(Underlined part ko yahan bold me dikhaya hai.)",
+   "o": [
+    "during, for",
+    "for, since",
+    "for, in",
+    "within, for"
+   ],
+   "a": 3,
+   "e": "1. Pehla blank future ki time-limit: 'six months ke andar' → **within** (during = poore period ke beech, yahan nahi).\n2. Doosra blank: present perfect continuous ('has been practising') + duration 'the last three weeks' → **for** (since point of time ke saath: since Monday).\n\n| Option | Blank 1 | Blank 2 | Sahi? |\n|---|---|---|---|\n| during, for | during six months ✗ | for ✓ | ✗ |\n| for, since | for six months (future limit nahi) | since + duration ✗ | ✗ |\n| for, in | ✗ | in the last three weeks (practising ke saath awkward) | ✗ |\n| within, for | ✓ | ✓ | ✓ |\n\n**Answer: (D) within, for**",
+   "src": "GATE 2020"
+  },
+  {
+   "q": "After Rajendra Chola returned from his voyage to Indonesia, he ______ to visit the temple in Thanjavur.",
+   "o": [
+    "was wishing",
+    "is wishing",
+    "wished",
+    "had wished"
+   ],
+   "a": 2,
+   "e": "1. Dono kaam past me, ek ke baad ek: pehle return kiya, **phir** temple jaane ki ichha hui.\n2. Baad wala past event = simple past **wished**.\n3. 'had wished' (past perfect) ka matlab ichha return se **pehle** thi — 'After he returned' ke saath sequence ulta.\n4. 'is wishing' present (tense mismatch), 'was wishing' continuous ki zarurat nahi.\n\n**Answer: (C) wished**",
+   "src": "GATE 2017 Set 1"
+  },
+  {
+   "q": "The man who is now Municipal Commissioner worked as ____________________.\n(Underlined part ko yahan bold me dikhaya hai.)",
+   "o": [
+    "the security guard at a university",
+    "a security guard at the university",
+    "a security guard at university",
+    "the security guard at the university"
+   ],
+   "a": 1,
+   "e": "1. Wo kai guards me se ek tha → **a** security guard.\n2. University ek khaas jagah (jahan wo kaam karta tha) → **the** university.\n3. 'the security guard' ka matlab akela guard (A, D ✗); 'at university' bina article ✗.\n\n**Answer: (B) a security guard at the university**",
+   "src": "GATE 2016 Set 2"
+  },
+  {
+   "q": "If she _______________ how to calibrate the instrument, she _______________ done the experiment.",
+   "o": [
+    "knows, will have",
+    "knew, had",
+    "had known, could have",
+    "should have known, would have"
+   ],
+   "a": 2,
+   "e": "1. Past ki unreal condition (use nahi pata tha, experiment nahi hua) → **third conditional**.\n2. Structure: `If + had + V3, ... could/would have + V3`.\n3. 'If she had known ..., she could have done the experiment.'\n\n**Answer: (C) had known, could have**",
+   "src": "GATE 2014 Set 3"
+  },
+  {
+   "q": "Out of the following four sentences, select the most suitable sentence with respect to grammar and usage.",
+   "o": [
+    "I will not leave the place until the minister does not meet me.",
+    "I will not leave the place until the minister doesn’t meet me.",
+    "I will not leave the place until the minister meet me.",
+    "I will not leave the place until the minister meets me."
+   ],
+   "a": 3,
+   "e": "1. 'until' khud negative ki boundary batata hai: 'I will not leave until he meets me' = jab tak nahi milte, nahi jaunga.\n2. 'until ... does not meet' = double negative, meaning ulta (A, B ✗).\n3. Subject 'the minister' singular → **meets** (C ✗).\n\n**Answer: (D)**",
+   "src": "GATE 2016 Set 1"
+  },
+  {
+   "q": "Nobody knows how the Indian cricket team is going to **cope with** the difficult and seamer-friendly wickets in Australia.\nChoose the option which is closest in meaning to the underlined phrase in the above sentence.\n(Underlined part ko yahan bold me dikhaya hai.)",
+   "o": [
+    "put up with",
+    "put in with",
+    "put down to",
+    "put up against"
+   ],
+   "a": 0,
+   "e": "| Phrase | Meaning |\n|---|---|\n| cope with | mushkil ko jhelna / sambhalna |\n| put up with | bardaasht karna ✓ |\n| put in with | koi standard idiom nahi |\n| put down to | kisi kaaran ko dena (attribute) |\n| put up against | muqable me khada karna |\n\n**Answer: (A) put up with**",
+   "src": "GATE 2016 Set 2"
+  },
+  {
+   "q": "Find the odd one in the following group of words \nmock, deride, praise, jeer",
+   "o": [
+    "mock",
+    "deride",
+    "praise",
+    "jeer"
+   ],
+   "a": 2,
+   "e": "1. mock, deride, jeer = mazaak udaana (ridicule).\n2. praise = taareef → ulta meaning.\n\n**Answer: (C) praise**",
+   "src": "GATE 2016 Set 2"
+  },
+  {
+   "q": "Select the pair that best expresses a relationship similar to that expressed in the pair:\nChildren : Pediatrician",
+   "o": [
+    "Adult : Orthopaedist",
+    "Females : Gynaecologist",
+    "Kidney : Nephrologist",
+    "Skin : Dermatologist"
+   ],
+   "a": 1,
+   "e": "1. Rishta: Pediatrician = **logon ke ek group (children)** ka doctor.\n2. Gynaecologist = **females** ka doctor → same rishta.\n3. Orthopaedist haddi ka, nephrologist kidney ka, dermatologist skin ka (organ, group nahi).\n\n**Answer: (B) Females : Gynaecologist**",
+   "src": "GATE 2015 Set 3"
+  },
+  {
+   "q": "Geneticists say that they are very close to confirming the genetic roots of psychiatric illnesses such as depression and schizophrenia, and consequently, that doctors will be able to eradicate these diseases through early identification and gene therapy.\nOn which of the following assumptions does the statement above rely?",
+   "o": [
+    "Strategies are now available for eliminating psychiatric illnesses",
+    "Certain psychiatric illnesses have a genetic basis",
+    "All human diseases can be traced back to genes and how they are expressed",
+    "In the future, genetics will become the only relevant field for identifying psychiatric illnesses"
+   ],
+   "a": 1,
+   "e": "1. **Assumption** = bina kahe maani hui baat jiske bina conclusion tik nahi sakta.\n2. 'Genetic identification + gene therapy se bimari mitegi' tabhi jab bimari ka **genetic basis** ho → B.\n3. A: abhi strategies available (passage future ki baat karta hai) ✗. C 'all diseases', D 'only field' — over-claim ✗.\n\n**Answer: (B)**",
+   "src": "GATE 2014 Set 1"
+  },
+  {
+   "q": "The old city of Koenigsberg, which had a German majority population before World War 2, is now called Kaliningrad. After the events of the war, Kaliningrad is now a Russian territory and has a predominantly Russian population. It is bordered by the Baltic Sea on the north and the countries of Poland to the south and west and Lithuania to the east respectively. Which of the statements below can be inferred from this passage?",
+   "o": [
+    "Kaliningrad was historically Russian in its ethnic make up",
+    "Kaliningrad is a part of Russia despite it not being contiguous with the rest of Russia",
+    "Koenigsberg was renamed Kaliningrad, as that was its original Russian name",
+    "Poland and Lithuania are on the route from Kaliningrad to the rest of Russia"
+   ],
+   "a": 1,
+   "e": "1. Kaliningrad Russian territory hai, par uski seemayein: north me Baltic Sea, south-west me Poland, east me Lithuania → Russia ke baaki hisse se **juda nahi** → B ✓.\n2. A: pehle German majority thi ✗. C: 'original Russian name' kahin nahi ✗. D: route ki baat passage me nahi (sea route bhi ho sakta) ✗.\n\n**Answer: (B)**",
+   "src": "GATE 2014 Set 2"
+  },
+  {
+   "q": "Most experts feel that in spite of possessing all the technical skills required to be a batsman of the highest order, he is unlikely to be so due to lack of requisite temperament. He was guilty of throwing away his wicket several times after working hard to lay a strong foundation. His critics pointed out that until he addressed this problem, success at the highest level will continue to elude him.\nWhich of the statement(s) below is/are logically valid and can be inferred from the above passage?\n(i) He was already a successful batsman at the highest level.\n(ii) He has to improve his temperament in order to become a great batsman.\n(iii) He failed to make many of his good starts count.\n(iv) Improving his technical skills will guarantee success.",
+   "o": [
+    "(iii) and (iv)",
+    "(ii) and (iii)",
+    "(i), (ii) and (iii)",
+    "(ii) only"
+   ],
+   "a": 1,
+   "e": "| Statement | Passage | Verdict |\n|---|---|---|\n| (i) already successful at highest level | 'success ... will continue to elude him' | ✗ |\n| (ii) temperament sudharna hoga | 'lack of requisite temperament' | ✓ |\n| (iii) good starts count nahi kiye | 'throwing away his wicket after ... strong foundation' | ✓ |\n| (iv) technical skill sudharne se success guaranteed | skills pehle se hain, kami temperament ki | ✗ |\n\n**Answer: (B) (ii) and (iii)**",
+   "src": "GATE 2015 Set 3"
+  },
+  {
+   "q": "\"We lived in a culture that denied any merit to literary works, considering them important only when they were handmaidens to something seemingly more urgent – namely ideology. This was a country where all gestures, even the most private, were interpreted in political terms.\"\nThe author's belief that ideology is not as important as literature is revealed by the word:",
+   "o": [
+    "'culture'",
+    "'seemingly'",
+    "'urgent'",
+    "'political'"
+   ],
+   "a": 1,
+   "e": "1. Author kehta hai ideology '**seemingly** more urgent' thi — yaani sirf zyada zaroori **lagti** thi, thi nahi.\n2. Yahi ek word author ki apni raay dikhata hai (literature ideology se kam nahi).\n3. culture, urgent, political sirf society ki soch describe karte hain.\n\n**Answer: (B) 'seemingly'**",
+   "src": "GATE 2017 Set 2"
+  },
+  {
+   "q": "Arrange the sentences into a coherent paragraph.\nP: This discovery forced scientists to rethink how the disease spreads.\nQ: In 2019, researchers found the virus in a species of bat that lives far from any city.\nR: As a result, the old idea that the disease came only from urban rats was dropped.\nS: Such bats had never been studied for this virus before.",
+   "o": [
+    "QSPR",
+    "PQRS",
+    "SQPR",
+    "QPSR"
+   ],
+   "a": 0,
+   "e": "1. Opening: Q (naya topic 'In 2019, researchers found ...'; koi pronoun nahi). P aur S me 'This discovery' / 'Such bats' hain → opening nahi.\n2. S 'Such bats' → Q ke 'a species of bat' ke turant baad.\n3. P 'This discovery' → discovery (Q + S) ke baad.\n4. R 'As a result' → P ka natija.\n\n| Check | QSPR | PQRS | SQPR | QPSR |\n|---|---|---|---|---|\n| Opening Q | ✓ | ✗ | ✗ | ✓ |\n| S right after Q | ✓ | - | - | ✗ |\n\n**Answer: (A) QSPR**"
+  },
+  {
+   "q": "The quality of the mangoes supplied by the two vendors ______ not up to the mark.",
+   "o": [
+    "were",
+    "are",
+    "was",
+    "have been"
+   ],
+   "a": 2,
+   "e": "1. Asli subject = **quality** (singular); 'of the mangoes supplied by the two vendors' beech ka phrase hai.\n2. Singular subject → was.\n3. were / are / have been plural → ✗.\n\n**Answer: (C) was**"
+  },
+  {
+   "q": "You ______ have told me about the meeting earlier; I would have prepared the slides.",
+   "o": [
+    "must",
+    "should",
+    "will",
+    "can"
+   ],
+   "a": 1,
+   "e": "1. 'should have + V3' = karna chahiye tha, par kiya nahi (regret / criticism).\n2. 'must have' = pakka anumaan (he must have left), yahan sense nahi.\n3. 'will have' future, 'can have' standard nahi.\n\n**Answer: (B) should**"
+  },
+  {
+   "q": "\"Every city that banned single-use plastic saw a fall in drain blockages. Therefore, Pune should ban single-use plastic to reduce its drain blockages.\"\nWhich of the following are assumptions the argument depends on? (MSQ)",
+   "o": [
+    "Single-use plastic is one of the causes of drain blockages in Pune",
+    "Pune has more drain blockages than any other city",
+    "What worked in the other cities can work in Pune as well",
+    "Plastic is the only cause of drain blockages"
+   ],
+   "a": [
+    0,
+    2
+   ],
+   "e": "Negation test (option ko ulta karke dekho argument tikta hai ya nahi):\n\n| Option | Ulta karo | Argument? | Assumption? |\n|---|---|---|---|\n| A | Pune me plastic blockage ka kaaran nahi | ban se faayda nahi → toot gaya | ✓ |\n| B | Pune me sabse zyada nahi | farq nahi padta | ✗ |\n| C | Pune alag hai, wahan kaam nahi karega | toot gaya | ✓ |\n| D | plastic ke alawa bhi kaaran hain | 'reduce' phir bhi ho sakta hai | ✗ (over-claim) |\n\n**Answer: (A) and (C)**"
+  },
+  {
+   "q": "Instead of beating around the bush, the manager told the team that the project had been cancelled.\nThe phrase \"beating around the bush\" means:",
+   "o": [
+    "working very hard",
+    "avoiding the main point",
+    "searching carefully",
+    "taking a short cut"
+   ],
+   "a": 1,
+   "e": "1. 'Instead of ... told the team that ...' → seedhi baat kehne ka ulta.\n2. Beat around the bush = asli baat se bachna, ghuma-phira ke bolna.\n\n**Answer: (B) avoiding the main point**"
+  },
+  {
+   "q": "Select the pair that has the same relationship as Pilot : Cockpit.",
+   "o": [
+    "Chef : Kitchen",
+    "Teacher : Student",
+    "Doctor : Medicine",
+    "Painter : Brush"
+   ],
+   "a": 0,
+   "e": "1. Rishta: pilot **cockpit me kaam karta hai** (worker : workplace).\n2. Chef kitchen me kaam karta hai ✓.\n3. Teacher : student (jise padhata), doctor : medicine (jo deta), painter : brush (tool) — alag rishte.\n\n**Answer: (A) Chef : Kitchen**"
   }
  ],
  "files": [
@@ -191,6 +414,11 @@
   {
    "name": "Day 2 · Verbal GATE patterns + 9 PYQs (PDF)",
    "path": "files/day02-ga-verbal.pdf",
+   "kind": "pdf"
+  },
+  {
+   "name": "Day 4 · Verbal revisit + PYQs (PDF)",
+   "path": "files/day04-ga-verbal.pdf",
    "kind": "pdf"
   }
  ]

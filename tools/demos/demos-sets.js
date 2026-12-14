@@ -1,4 +1,4 @@
-/* groups: [["Sets",0,7],["Relations",7,14],["Equivalence relations",14,18],["Functions",18,25]] */
+/* groups: [["Sets",0,7],["Relations",7,14],["Equivalence relations",14,18],["Functions",18,25],["Day 4 revisit",25,38]] */
 /* Day 3 · Sets, relations, functions demos */
 const DST=[];
 const sb=(k,x,y,v,o)=>B(k,x,y,v,Object.assign({w:44,h:36},o||{}));
@@ -200,3 +200,103 @@ DST.push({title:'GATE 2024: bijections A→B and A×A → A∪B',H:210,code:['A�
  S(1,[P('t',{s:'n ≤ |A ∪ B| ≤ 2n'})]),
  S(2,[P('t',{s:'need n² ≤ 2n'})]),
  S(3,[...r(0,1,1),...r(1,2,1),...r(2,3,0),P('q2',{m:'x'}),P('q0',{m:'ok'}),P('q1',{m:'ok'})],'2 values')]})}
+
+/* ===== Day 4 revisit ===== */
+/* 26 */{const all=[];for(let i=1;i<=3;i++)for(let j=1;j<=3;j++)all.push([i,j]);
+const g=f=>all.map(([i,j])=>P('m'+i+j,f(i,j)));
+DST.push({title:'Day 4: mixed property counting (n = 3)',H:220,code:['diagonal ke 3 cells + 3 off-diagonal pairs {i,j} alag gino','reflexive + antisymmetric: diagonal 1, pair 3 options → 3³ = 27','symmetric + antisymmetric: diagonal 2, pair sirf (0,0) → 2³ = 8','asymmetric: diagonal 0, pair 3 options → 3³ = 27'],steps:[
+ S(0,[...MX('m',60,50,3,[]),...all.map(([i,j])=>P('m'+i+j,{v:'',t:i===j?'hi':''})),L('o',250,80,'diagonal = 3 cells',{an:'start',fs:15,t:'b'}),L('o2',250,110,'pairs {i,j} = 3',{an:'start',fs:15})]),
+ S(1,[g((i,j)=>i===j?{v:1,t:'ok'}:i<j?{v:'3',t:'hi'}:{v:'',t:'gh'}),P('o',{s:'refl + antisym'}),P('o2',{s:'1 × 3³ = 27'})],'27'),
+ S(2,[g((i,j)=>i===j?{v:'2',t:'hi'}:{v:0,t:'gh'}),P('o',{s:'sym + antisym'}),P('o2',{s:'2³ × 1 = 8'})],'8'),
+ S(3,[g((i,j)=>i===j?{v:0,t:'gh'}:i<j?{v:'3',t:'hi'}:{v:'',t:'gh'}),P('o',{s:'asymmetric'}),P('o2',{s:'1 × 3³ = 27'})],'27')]})}
+
+/* 27 */{const t=(k,x,y,v,tt)=>B(k,x,y,v,{w:150,h:38,t:tt||''});
+DST.push({title:'Day 4: reflexive OR symmetric (n = 3) = 120',H:230,code:['|Refl| = 2^(n²−n) = 2⁶ = 64','|Sym| = 2^(n(n+1)/2) = 2⁶ = 64','|Refl ∩ Sym| = 2^(n(n−1)/2) = 2³ = 8','|Refl ∪ Sym| = 64 + 64 − 8 = 120'],steps:[
+ S(0,[G('gr',20,40,250,120,'reflexive',{lt:1}),G('gs',250,40,250,120,'symmetric',{lt:1})]),
+ S(0,[t('r',40,90,'64','hi'),L('p1',115,186,'+ 64',{t:'ok',fs:16})]),
+ S(1,[t('s',330,90,'64','hi'),L('p2',405,186,'+ 64',{t:'ok',fs:16})]),
+ S(2,[B('b',220,90,'8',{w:80,h:38,t:'bad'}),L('p3',260,186,'− 8',{t:'bad',fs:16})]),
+ S(3,[L('ans',260,216,'= 120',{fs:20,t:'b'})],'120')]})}
+
+/* 28 */{const R=[[1,2],[2,3],[3,1]];
+DST.push({title:'Day 4: R∘R by Boolean matrix product',H:230,code:['R = {(1,2),(2,3),(3,1)}','(R²)[i][k] = OR over j of (M[i][j] AND M[j][k])','row 1 of M: only j = 2;  row 2 of M: only (2,3) → (1,3)','R² = {(1,3), (2,1), (3,2)}'],steps:[
+ S(0,[...MX('a',40,50,3,R,{w:36,h:32,g:42}),...MX('b',210,50,3,R,{w:36,h:32,g:42}),...MX('c',380,50,3,[],{w:36,h:32,g:42}),L('x1',180,110,'⊙',{fs:20,t:'b'}),L('x2',350,110,'=',{fs:20,t:'b'})]),
+ S(1,[P('a11',{t:'hi'}),P('a12',{t:'hi'}),P('a13',{t:'hi'}),P('b13',{t:'hi'}),P('b23',{t:'hi'}),P('b33',{t:'hi'})]),
+ S(2,[P('a12',{t:'ok'}),P('b23',{t:'ok'}),P('c13',{v:1,t:'ok'})],'(1,3)'),
+ S(3,[P('a11',{t:''}),P('a12',{t:''}),P('a13',{t:''}),P('b13',{t:''}),P('b23',{t:''}),P('b33',{t:''}),P('c13',{t:''}),P('c21',{v:1,t:'ok'}),P('c32',{v:1,t:'ok'})],'R² = {(1,3),(2,1),(3,2)}')]})}
+
+/* 29 */{const R=[[1,2],[2,3],[3,1]];
+DST.push({title:'Day 4: cycle 1→2→3→1, closure = all 9 pairs',H:230,code:['R⁺ = R ∪ R² ∪ R³','R:  1→2, 2→3, 3→1','R²: (1,3), (2,1), (3,2)','R³: (1,1), (2,2), (3,3)  (ghoom ke wapas)','total 3 + 3 + 3 = 9'],steps:[
+ S(0,[...MX('m',70,50,3,R),L('o',290,90,'|R⁺| = 3',{an:'start',fs:16,t:'b'})]),
+ S(1,[P('m12',{t:'ok'}),P('m23',{t:'ok'}),P('m31',{t:'ok'})]),
+ S(2,[P('m13',{v:1,t:'hi'}),P('m21',{v:1,t:'hi'}),P('m32',{v:1,t:'hi'}),P('o',{s:'|R⁺| = 6'})]),
+ S(3,[P('m11',{v:1,t:'fr'}),P('m22',{v:1,t:'fr'}),P('m33',{v:1,t:'fr'}),P('o',{s:'|R⁺| = 6 + 3'})]),
+ S(4,[P('o',{s:'|R⁺| = 9'})],'9')]})}
+
+/* 30 */{const col=(pre,x,vals,dy)=>vals.map((v,i)=>sb(pre+v,x,30+i*(dy||52),v));
+DST.push({title:'GATE 2004: R₁R₂ from A to C',H:280,code:['R₁: x ∈ A → y ∈ B if 3 | (x + y)','R₂: y ∈ B → z ∈ C if y + z even and 3 ∤ (y + z)','R₁R₂: x → y → z','= {(1,2), (3,2), (3,4), (5,4), (7,2)}'],steps:[
+ S(0,[...col('A',40,[1,3,5,7]),...col('B',238,[2,4,6,8]),...col('C',436,[1,2,3,4]),L('la',62,250,'A'),L('lb',260,250,'B'),L('lc',458,250,'C')]),
+ S(0,[mp('r12','A1','B2'),mp('r18','A1','B8'),mp('r36','A3','B6'),mp('r54','A5','B4'),mp('r72','A7','B2'),mp('r78','A7','B8')]),
+ S(1,[mp('s22','B2','C2',{c:'y'}),mp('s44','B4','C4',{c:'y'}),mp('s62','B6','C2',{c:'y'}),mp('s64','B6','C4',{c:'y'}),mp('s82','B8','C2',{c:'y'}),P('C1',{t:'gh'}),P('C3',{t:'gh'})]),
+ S(2,[P('A3',{t:'hi'}),P('r36',{c:'ok'}),P('s62',{c:'ok'}),P('s64',{c:'ok'}),P('C2',{t:'ok'}),P('C4',{t:'ok'})],'(3,2), (3,4)'),
+ S(3,[P('A3',{t:'ok'}),P('A1',{t:'ok'}),P('A5',{t:'ok'}),P('A7',{t:'ok'}),P('r36',{c:''}),P('s62',{c:'y'}),P('s64',{c:'y'})],'{(1,2),(3,2),(3,4),(5,4),(7,2)} → C')]})}
+
+/* 31 */{const pos={1:[20,80],2:[130,80],3:[240,80],4:[350,80],5:[460,80]};const nd=v=>sb('v'+v,pos[v][0],pos[v][1],v,{w:48,h:40});
+DST.push({title:'GATE 1989: transitive closure = reachability',H:215,code:['R = {(1,2),(2,3),(3,4),(5,4)} on {1..5}','1 se: 2, 3, 4 pahunch → (1,3), (1,4) naye','2 se: 3, 4 → (2,4) naya','3 → 4, 5 → 4, 4 se kahin nahi','R⁺ me 4 + 3 = 7 pairs'],steps:[
+ S(0,[1,2,3,4,5].map(nd).concat([mp('e12','v1','v2'),mp('e23','v2','v3'),mp('e34','v3','v4'),A('e54','v5','v4',{hz:1})])),
+ S(1,[P('v1',{t:'hi'}),A('n13','v1','v3',{arc:40,c:'ok',ds:1}),A('n14','v1','v4',{arc:70,c:'ok',ds:1})],'+ (1,3), (1,4)'),
+ S(2,[P('v1',{t:''}),P('v2',{t:'hi'}),A('n24','v2','v4',{arcd:50,c:'ok',ds:1})],'+ (2,4)'),
+ S(3,[P('v2',{t:''}),P('v5',{t:'gh'}),P('v4',{t:'gh'})]),
+ S(4,[L('r',260,200,'4 + 3 = 7 pairs',{fs:17,t:'b'})],'7 pairs')]})}
+
+/* 32 */{const pos={1:[60,80],2:[230,80],3:[400,80]};const nd=v=>sb('v'+v,pos[v][0],pos[v][1],v,{w:48,h:40});
+DST.push({title:'Day 4: closure ka order matter karta hai',H:250,code:['R = {(1,2), (3,2)}','transitive closure: koi naya pair nahi (2 se aage kuch nahi)','phir symmetric: (2,1), (2,3) add → 1→2→3 par (1,3) nahi ✗','sahi order: pehle symmetric, phir transitive → (1,3), (3,1) bhi'],steps:[
+ S(0,[nd(1),nd(2),nd(3),A('a12','v1','v2',{hz:1,oy:-7}),A('a32','v3','v2',{hz:1,oy:-7})]),
+ S(1,[L('t1',260,40,'R⁺ = R (no change)',{t:'b'})]),
+ S(2,[A('a21','v2','v1',{hz:1,oy:7,c:'y'}),A('a23','v2','v3',{hz:1,oy:7,c:'y'}),P('t1',{s:'+ symmetric → (1,2),(2,3) but no (1,3)',t:'bad'}),P('v1',{t:'bad'}),P('v3',{t:'bad',sh:1})],'not transitive'),
+ S(3,[P('t1',{s:'symmetric first, then transitive',t:'ok'}),P('v1',{t:'ok'}),P('v3',{t:'ok'}),A('a13','v1','v3',{arcd:50,c:'ok'}),A('a31','v3','v1',{arcd:80,c:'ok'})],'+ (1,3), (3,1) (+ (1,1),(2,2),(3,3))')]})}
+
+/* 33 */{const col=(pre,x,vals)=>vals.map((v,i)=>sb(pre+v,x,40+i*60,v));
+DST.push({title:'Day 4: f∘g one-one ⇒ g one-one, f free',H:260,code:['g: A → B, f: B → C, (f∘g)(x) = f(g(x))','g: 1→x, 2→y (one-one)','f: x→p, y→q, z→q  (f one-one NAHI: y, z → q)','f∘g: 1→p, 2→q → one-one! sirf andar wala (g) pakka one-one'],steps:[
+ S(0,[...col('A',40,['1','2']),...col('B',238,['x','y','z']),...col('C',436,['p','q','r']),L('la',62,236,'A'),L('lb',260,236,'B'),L('lc',458,236,'C')]),
+ S(1,[mp('g1','A1','Bx'),mp('g2','A2','By')]),
+ S(2,[mp('f1','Bx','Cp'),mp('f2','By','Cq'),mp('f3','Bz','Cq',{c:'bad'}),P('Cq',{t:'bad'}),P('Cr',{t:'gh'})],'f not one-one, not onto'),
+ S(3,[P('Cq',{t:'ok'}),P('Cp',{t:'ok'}),P('g1',{c:'ok'}),P('g2',{c:'ok'}),P('f1',{c:'ok'}),P('f2',{c:'ok'}),P('f3',{c:'mu'})],'f∘g one-one; g one-one; f need not be')]})}
+
+/* 34 */{const xs=[30,124,218,312,406];
+DST.push({title:'GATE 2014: f(f(i)) = i → swaps + fixed points',H:250,code:['f(f(i)) = i: har i ya khud pe (fixed) ya kisi j se swap','swap pairs me aate hain → elements 2-2 karke','domain {0..2014}: 2015 elements (odd) → ek fixed point pakka (Q)','f(f(i)) = i ⇒ har i kisi ka image → onto (R); swap(0,1) se P galat'],steps:[
+ S(0,[0,1,2,3,4].map((v,i)=>sb('n'+v,xs[i],110,v,{w:56,h:40})).concat([L('t',260,40,'small version: {0, 1, 2, 3, 4}',{t:'b'})])),
+ S(1,[A('s01','n0','n1',{arc:36,c:'y'}),A('s10','n1','n0',{arcd:36,c:'y'}),P('n0',{t:'hi'}),P('n1',{t:'hi'})]),
+ S(2,[A('s23','n2','n3',{arc:36,c:'y'}),A('s32','n3','n2',{arcd:36,c:'y'}),P('n2',{t:'hi'}),P('n3',{t:'hi'})]),
+ S(2,[P('n4',{t:'ok',m:'ok'}),L('fx',340,212,'4 akela → f(4) = 4',{t:'ok'})],'odd size → fixed point'),
+ S(3,[L('ans',260,238,'Q and R true, P false (B)',{fs:15,t:'b'})],'Only Q and R')]})}
+
+/* 35 */{const t=(k,y,s,v)=>[B(k,30,y,s,{w:300,h:38}),B(k+'v',360,y,v,{w:90,h:38,t:'ok'})];
+DST.push({title:'Day 4: involutions on {1,2,3,4} = 10',H:240,code:['involution = sirf fixed points + swaps','0 swaps: identity → 1','1 swap: C(4,2) = 6','2 swaps: {12|34}, {13|24}, {14|23} → 3','total = 10'],steps:[
+ S(0,[L('h',260,24,'f(f(x)) = x on 4 elements',{t:'b'})]),
+ S(1,t('a',50,'0 swaps (identity)','1')),
+ S(2,t('b',100,'1 swap: choose 2 of 4','6')),
+ S(3,t('c',150,'2 swaps: 12|34, 13|24, 14|23','3')),
+ S(4,[L('r',405,220,'= 10',{fs:20,t:'b'})],'10')]})}
+
+/* 36 */{const A_=['1','2','3','4'],fv={1:'p',2:'p',3:'q',4:'r'};
+DST.push({title:'GATE 2023: classes of "same f-value" ↔ B',H:270,code:['f: A → B onto, a ∼ a′ ⇔ f(a) = f(a′)','class = ek pre-image: [1] = {1, 2}, [3] = {3}, [4] = {4}','F([x]) = f(x): well-defined (class ke andar sabka f same)','one-one + onto → F bijection (B, C, D)'],steps:[
+ S(0,[...A_.map((v,i)=>sb('a'+v,40,30+i*54,v)),...['p','q','r'].map((v,i)=>sb('b'+v,436,50+i*64,v)),...A_.map(v=>mp('f'+v,'a'+v,'b'+fv[v]))]),
+ S(1,[G('g12',24,20,76,108,'',{}),G('g3',24,128,76,54,'',{}),G('g4',24,182,76,54,'',{}),P('a1',{t:'hi'}),P('a2',{t:'hi'})]),
+ S(2,[X('f1','f2','f3','f4'),B('c1',220,52,'[1]',{w:64,h:36,t:'hi'}),B('c3',220,128,'[3]',{w:64,h:36,t:'hi'}),B('c4',220,192,'[4]',{w:64,h:36,t:'hi'}),mp('F1','c1','bp',{c:'ok'}),mp('F3','c3','bq',{c:'ok'}),mp('F4','c4','br',{c:'ok'})]),
+ S(3,[P('bp',{t:'ok'}),P('bq',{t:'ok'}),P('br',{t:'ok'})],'F is a bijection → B, C, D')]})}
+
+/* 37 */{const r=(k,y,s,v,tt)=>[B(k,20,y,s,{w:300,h:36}),B(k+'v',340,y,v,{w:150,h:36,t:tt||''})];
+DST.push({title:'GATE 2006: symmetric difference identities',H:270,code:['Δ = exactly one of the two sets','I. P Δ (Q ∩ R) = (P Δ Q) ∩ (P Δ R) ?','try P = Q = {1}, R = ∅','II. P ∩ (Q Δ R) = (P ∩ Q) Δ (P ∩ R): AND over XOR → true'],steps:[
+ S(0,[L('h',260,24,'P = {1},  Q = {1},  R = ∅',{t:'b'})]),
+ S(1,r('l',50,'LHS: P Δ (Q ∩ R) = {1} Δ ∅','{1}','hi')),
+ S(2,[...r('m',100,'P Δ Q = ∅,  P Δ R = {1}','∅ and {1}',''),...r('n',150,'RHS: ∅ ∩ {1}','∅','hi')]),
+ S(2,[P('lv',{t:'bad'}),P('nv',{t:'bad',sh:1})],'I false'),
+ S(3,[...r('o',210,'II: element-wise AND/XOR','always equal','ok')],'II only (B)')]})}
+
+/* 38 */{const S5=[[1],[1,1],[1,3,1],[1,7,6,1],[1,15,25,10,1]];const cx=k=>90+(k-1)*66,cy=n=>34+(n-1)*44;
+DST.push({title:'Day 4: S(5,3) = 25 equivalence relations with 3 classes',H:270,code:['S(n,k) = k·S(n−1,k) + S(n−1,k−1)','S(5,3) = 3·S(4,3) + S(4,2) = 3·6 + 7 = 25','check by class sizes: 3+1+1 → C(5,3) = 10','2+2+1 → 5 · C(4,2) / 2 = 15  → total 25'],steps:[
+ S(0,[...[1,2,3,4].flatMap(n=>[L('rn'+n,70,cy(n)+22,'n = '+n,{an:'end',t:'b'}),...S5[n-1].map((v,k)=>B('s'+n+(k+1),cx(k+1),cy(n),v,{w:52,h:34}))]),L('rn5',70,cy(5)+22,'n = 5',{an:'end',t:'b'})]),
+ S(1,[P('s43',{t:'hi'}),P('s42',{t:'hi'}),B('s53',cx(3),cy(5),25,{w:52,h:34,t:'ok'})],'3·6 + 7 = 25'),
+ S(2,[P('s43',{t:''}),P('s42',{t:''}),L('c1',420,cy(2)+22,'3+1+1: 10',{an:'start'})]),
+ S(3,[L('c2',420,cy(3)+22,'2+2+1: 15',{an:'start'}),L('c3',420,cy(4)+22,'total 25',{an:'start',t:'ok'})],'25')]})}

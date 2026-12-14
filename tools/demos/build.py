@@ -82,6 +82,7 @@ topics = {
  'pds-lin': ('demos-lin.js','DLN',[['Array address',0,3],['Linked lists',3,11],['Stack',11,16],['Queue',16,19]]),
  # Day 3 onwards: groups come from the source's first line: /* groups: [["Name",from,to],...] */
  'pds-tree': ('demos-tree.js','DTR',None),
+ 'pds-graph': ('demos-graph.js','DGH',None),
  'dm-sets': ('demos-sets.js','DST',None),
  'ga-spatial': ('demos-spatial.js','DGS',None),
  'ga-verbal': ('demos-gav.js','DGV',None),

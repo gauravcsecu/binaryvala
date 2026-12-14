@@ -1,4 +1,4 @@
-/* groups: [["Grammar",0,5],["Vocabulary & analogy",5,12],["Reading comprehension",12,13]] */
+/* groups: [["Grammar",0,5],["Vocabulary & analogy",5,12],["Reading comprehension",12,13],["Day 4 revisit",13,24]] */
 /* GA Verbal demos (gap fill for Day 1-2 notes) */
 const DGV=[];
 const tw=(s,fs)=>Math.round([...String(s)].length*(fs||16)*0.62+22);
@@ -92,3 +92,73 @@ DGV.push({title:'GATE 2026: antonym of protagonist',H:320,code:['protagonist = m
  S(2,[P('P',{t:'bad',m:'x',sh:1}),P('p1',{t:'hi'}),L('pf',30,206,'line 1 says sometimes, P says always → False',{t:'bad',an:'start'})]),
  S(3,[P('p1',{t:'fr'}),opt('Q',30,236,'Q: "some … probabilities → averages"',{w:340})]),
  S(4,[P('Q',{t:'ok',m:'ok'}),P('p2',{t:'ok'}),L('qt',30,294,'same as line 2 → True',{t:'ok',an:'start'})],'B) P False, Q True')]});
+
+/* ===== Day 4 revisit ===== */
+/* 14 */DGV.push({title:'GATE 2017: do past actions ka order (wished)',H:300,code:['After Rajendra Chola returned from his voyage …','he ___ to visit the temple in Thanjavur.','pehle hua: returned   →   baad me: wished (simple past)','had wished = ichha return se PEHLE thi  → order ulta ✗'],steps:[
+ S(0,[K('tl',30,490,150,'past timeline',{t:'y'}),opt('e1',40,90,'1. returned',{t:'fr'}),B('e2',300,90,'2. ?',{t:'gh',w:140,h:32,fs:14})]),
+ S(2,[A('a12','e1','e2',{hz:1,c:'y'}),L('af',220,82,'after',{t:'y'})]),
+ S(2,[opt('o0',20,190,'was wishing'),opt('o1',150,190,'is wishing'),opt('o2',270,190,'wished'),opt('o3',370,190,'had wished')]),
+ S(3,[P('o3',{t:'bad',m:'x',sh:1}),L('l3',380,250,'= before return',{t:'bad'}),P('o1',{t:'bad',m:'x'}),P('o0',{dm:1})]),
+ S(2,[P('o2',{t:'ok',m:'ok'}),P('e2',{v:'2. wished',t:'ok'})],'wished')]});
+
+/* 15 */{const R=[['during, for','✗','✓'],['for, since','✗','✗'],['for, in','✗','✗'],['within, for','✓','✓']];
+DGV.push({title:'GATE 2020: within / for / since',H:330,code:['Raman is confident of speaking English ___ six months','as he has been practising regularly ___ the last three weeks.','blank 1: future limit → within','blank 2: duration (three weeks) → for   (since + point of time)'],steps:[
+ S(0,[B('h0',40,16,'option',{t:'hd',w:160,h:28}),B('h1',216,16,'blank 1',{t:'hd',w:120,h:28}),B('h2',352,16,'blank 2',{t:'hd',w:120,h:28}),...R.map((r,i)=>B('r'+i,40,56+i*46,r[0],{w:160,h:36,fs:14}))]),
+ S(2,R.map((r,i)=>B('x'+i,216,56+i*46,r[1],{w:120,h:36,t:r[1]==='✓'?'ok':'bad'}))),
+ S(3,R.map((r,i)=>B('y'+i,352,56+i*46,r[2],{w:120,h:36,t:r[2]==='✓'?'ok':'bad'}))),
+ S(3,[P('r3',{t:'ok',m:'ok'}),L('f',260,262,'for + duration · since + point · within + limit',{t:'b'})],'within, for')]})}
+
+/* 16 */DGV.push({title:'Conditionals: GATE 2014 (had known, could have)',H:350,code:['Type 1: If + present,  will + V1      (ho sakta hai)','Type 2: If + past,     would + V1     (abhi unreal)','Type 3: If + had V3,   would/could have V3  (past unreal)','"she did not know → experiment nahi hua" = Type 3'],steps:[
+ S(0,[opt('t1',20,30,'If she knows, she will do',{w:340,fs:13}),L('l1',372,50,'Type 1',{an:'start'})]),
+ S(1,[opt('t2',20,80,'If she knew, she would do',{w:340,fs:13}),L('l2',372,100,'Type 2',{an:'start'})]),
+ S(2,[opt('t3',20,130,'If she had known, she could have done',{w:340,fs:13,t:'hi'}),L('l3',372,150,'Type 3',{an:'start',t:'b'})]),
+ S(3,[P('t1',{dm:1}),P('t2',{dm:1}),opt('o0',20,200,'knows, will have',{t:'bad',m:'x'}),opt('o1',250,200,'knew, had',{t:'bad',m:'x'}),opt('o2',20,250,'had known, could have',{t:'ok',m:'ok'}),opt('o3',20,298,'should have known, would have',{t:'bad',m:'x'})],'had known, could have')]});
+
+/* 17 */DGV.push({title:'GATE 2016: until ke baad "not" nahi',H:330,code:['I will not leave … until the minister ___ me.','"until" already ends the negative "will not leave"','until + does not  = double negative  ✗','subject "the minister" singular → meets'],steps:[
+ S(0,sent('w',['I will not leave','the place','until','the minister','____','me.'],20,24)),
+ S(1,[P('w0',{t:'hi'}),P('w2',{t:'hi'}),L('n',260,134,'negative + until = "jab tak ... nahi"',{t:'b'})]),
+ S(2,[opt('o0',20,156,'A) does not meet',{w:220}),opt('o1',260,156,'B) doesn\'t meet',{w:220})]),
+ S(2,[P('o0',{t:'bad',m:'x',sh:1}),P('o1',{t:'bad',m:'x',sh:1}),L('dn',260,216,'double negative: meaning ulta',{t:'bad'})]),
+ S(3,[opt('o2',20,238,'C) meet',{w:220,t:'bad',m:'x'}),opt('o3',260,238,'D) meets',{w:220,t:'ok',m:'ok'}),L('sv',140,298,'plural verb ✗',{t:'bad'}),P('w4',{v:'meets',t:'ok'})],'D) meets')]});
+
+/* 18 */DGV.push({title:'Subject chhupa hai: The quality of the mangoes …',H:280,code:['The quality of the mangoes supplied by the two vendors ___ not up to the mark.','beech ka "of ... vendors" phrase hatao','asli subject = quality (singular) → was'],steps:[
+ S(0,sent('w',['The quality','of the mangoes','supplied by','the two vendors','____','not up to the mark.'],20,30)),
+ S(1,[P('w1',{dm:1}),P('w2',{dm:1}),P('w3',{dm:1}),L('d',300,140,'sirf description (ignore)',{})]),
+ S(2,[P('w0',{t:'hi'}),L('s',90,140,'subject: singular',{t:'b'})]),
+ S(2,[P('w4',{v:'was',t:'ok',m:'ok'}),L('x',260,210,'"were" ✗  (mangoes subject nahi hai)',{t:'bad'})],'was')]});
+
+/* 19 */DGV.push({title:'GATE 2016: odd one out (mock, deride, praise, jeer)',H:290,code:['har word ka meaning ek line me','teen ka common meaning = mazaak udaana (ridicule)','jo group me nahi = odd one'],steps:[
+ S(0,[chip('a',30,40,'mock'),chip('b',150,40,'deride'),chip('c',280,40,'praise'),chip('d',400,40,'jeer')]),
+ S(1,[P('a',{t:'chip hi'}),P('b',{t:'chip hi'}),P('d',{t:'chip hi'}),G('g',20,110,480,60,'ridicule (mazaak udaana)',{lt:1}),opt('m1',40,130,'mock'),opt('m2',150,130,'deride'),opt('m3',270,130,'jeer')]),
+ S(2,[P('c',{t:'chip ok',m:'ok'}),L('c2',310,220,'praise = taareef (ulta)',{t:'ok',fs:15})],'praise')]});
+
+/* 20 */{const O=[['Adult : Orthopaedist','haddi ka doctor (organ)'],['Females : Gynaecologist','logon ke group ka doctor ✓'],['Kidney : Nephrologist','organ ka doctor'],['Skin : Dermatologist','organ ka doctor']];
+DGV.push({title:'GATE 2015: Children : Pediatrician',H:330,code:['rishta: pediatrician = ek GROUP OF PEOPLE (children) ka doctor','do options "X ka doctor" lagte hain → rishta aur specific karo','organ ka doctor ≠ logon ke group ka doctor'],steps:[
+ S(0,[chip('a',40,20,'Children'),chip('b',300,20,'Pediatrician'),A('ab','a','b',{hz:1}),L('r',220,16,'doctor for group',{t:'y',fs:13})]),
+ S(1,O.map((o,i)=>opt('o'+i,30,90+i*50,o[0],{w:210}))),
+ S(2,O.map((o,i)=>[L('m'+i,260,113+i*50,o[1],{an:'start',t:i===1?'ok':'bad'}),P('o'+i,{t:i===1?'ok':'bad',m:i===1?'ok':'x'})]),'Females : Gynaecologist')]})}
+
+/* 21 */DGV.push({title:'Para-jumble: opening + pronoun links (QSPR)',H:340,code:['Opening: naya topic, koi pronoun/"this"/"such" nahi','"Such bats" → bat ka zikr pehle chahiye','"This discovery" → discovery ke baad','"As a result" → natija, last'],steps:[
+ S(0,[opt('Q',20,20,'Q: In 2019 researchers found the virus in a bat …',{w:470,fs:13}),opt('P',20,64,'P: This discovery forced scientists to rethink …',{w:470,fs:13}),opt('R',20,108,'R: As a result, the old idea … was dropped.',{w:470,fs:13}),opt('S',20,152,'S: Such bats had never been studied …',{w:470,fs:13})]),
+ S(0,[P('Q',{t:'ok'}),P('P',{t:'fr'}),P('S',{t:'fr'}),L('op',260,212,'opening = Q (P, S me "This / Such")',{t:'b'})]),
+ S(1,[B('s1',40,240,'Q',{w:60,h:36,t:'ok'}),B('s2',140,240,'S',{w:60,h:36,t:'hi'}),A('q2','s1','s2',{hz:1,c:'y'})]),
+ S(2,[B('s3',240,240,'P',{w:60,h:36,t:'hi'}),A('q3','s2','s3',{hz:1,c:'y'})]),
+ S(3,[B('s4',340,240,'R',{w:60,h:36,t:'hi'}),A('q4','s3','s4',{hz:1,c:'y'}),L('ans',260,316,'Q S P R',{t:'ok',fs:18})],'QSPR')]});
+
+/* 22 */{const O=[['A: strategies abhi available','passage: future me ✗','bad'],['B: illnesses ka genetic basis','ulta karo → argument toot gaya','ok'],['C: ALL diseases genes se','over-claim, zaroori nahi','bad'],['D: genetics ONLY field','over-claim','bad']];
+DGV.push({title:'GATE 2014: assumption = negation test',H:340,code:['Claim: genetic roots confirm honge → gene therapy se bimari mitegi','Assumption = bina kahe maani hui zaroori baat','Test: option ko ULTA karo; argument toote → wahi assumption'],steps:[
+ S(0,[G('g',16,12,488,58,'argument',{lt:1}),L('c',260,54,'genetic roots → eradicate via gene therapy',{t:'b'})]),
+ S(1,O.map((o,i)=>opt('o'+i,20,90+i*58,o[0],{w:236,fs:12}))),
+ S(2,O.map((o,i)=>[L('n'+i,270,112+i*58,o[1],{an:'start',t:o[2]}),P('o'+i,{t:o[2],m:o[2]==='ok'?'ok':'x'})]),'B')]})}
+
+/* 23 */{const R=[['(i) already successful','"will continue to elude"','F'],['(ii) temperament sudhaare','"lack of temperament"','T'],['(iii) good starts waste','"wicket after foundation"','T'],['(iv) skill → guarantee','skills pehle se hain','F']];
+DGV.push({title:'GATE 2015: (i)–(iv) inference table',H:330,code:['har statement ke liye passage ki line dhoondho','line support kare → T, ulta ya over-claim → F','phir option match karo'],steps:[
+ S(0,[B('h0',12,14,'statement',{t:'hd',w:190,h:28}),B('h1',210,14,'passage line',{t:'hd',w:226,h:28}),B('h2',446,14,'T/F',{t:'hd',w:58,h:28}),...R.map((r,i)=>B('s'+i,12,52+i*48,r[0],{w:190,h:38,fs:11}))]),
+ ...R.map((r,i)=>S(1,[B('l'+i,210,52+i*48,r[1],{w:226,h:38,fs:11,t:'fr'}),B('v'+i,446,52+i*48,r[2],{w:58,h:38,t:r[2]==='T'?'ok':'bad'})])),
+ S(2,[L('a',260,270,'(ii) and (iii)  →  option B',{t:'ok',fs:16})],'(ii) and (iii)')]})}
+
+/* 24 */DGV.push({title:'GATE 2016: code words (relftaga = carefree)',H:330,code:['relftaga = carefree, otaga = careful, fertaga = careless','common: taga = care (code me AAKHIR me, English me SHURU me)','code = (doosra English hissa) + taga','aftercare = after + care → yahan care doosra hai → taga + (after)'],steps:[
+ S(0,[opt('c0',30,20,'relf | taga',{w:150}),opt('e0',280,20,'free | care',{w:150}),opt('c1',30,64,'o | taga',{w:150}),opt('e1',280,64,'ful | care',{w:150}),opt('c2',30,108,'fer | taga',{w:150}),opt('e2',280,108,'less | care',{w:150})]),
+ S(1,[P('c0',{t:'hi'}),P('c1',{t:'hi'}),P('c2',{t:'hi'}),L('t',260,176,'taga = care, order ulta',{t:'b'})]),
+ S(3,[opt('af',150,200,'after | care  →  taga | ?',{w:220,t:'fr'})]),
+ S(3,[opt('o0',20,260,'zentaga',{dm:1}),opt('o1',140,260,'tagafer',{t:'bad',m:'x'}),opt('o2',260,260,'tagazen',{t:'ok',m:'ok'}),opt('o3',380,260,'relffer',{dm:1}),L('fr',180,316,'fer = less ✗',{t:'bad'})],'tagazen')]});

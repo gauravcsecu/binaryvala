@@ -1,0 +1,33 @@
+{
+ "day": 4,
+ "date_label": "Tue 15 Dec 2026",
+ "subtitle": "Sets, relations, functions (revisit)",
+ "out": "content/files/day04-dm-sets.pdf",
+ "meta": [
+  ["Subject", "Discrete Maths"],
+  ["Naye PYQs", "12"],
+  ["Practice", "6"]
+ ],
+ "order": "Block C (Maths track, 1.5 hr): Day 3 PDF ek baar skim, Demo tab ke 'Day 4 revisit' demos (26-38), phir ye 12 PYQs + 6 practice timed.",
+ "topics": [
+  {
+   "id": "dm-sets",
+   "label": "Discrete Maths · Sets, relations, functions (Day 4 revisit)",
+   "heading": "Sets, relations, functions: Day 4 revisit",
+   "body_from": "## Day 4 revisit",
+   "q_from": 33,
+   "formulas": [
+    "Reflexive & antisymmetric = 3^(n(n−1)/2); symmetric & antisymmetric = 2ⁿ; asymmetric = 3^(n(n−1)/2)",
+    "Reflexive OR symmetric = 2^(n²−n) + 2^(n(n+1)/2) − 2^(n(n−1)/2)  (n = 3: 120)",
+    "M(R∘S) = M_R ⊙ M_S (Boolean product); R⁺ = R ∪ R² ∪ … ∪ Rⁿ; R* = R⁺ ∪ I",
+    "Onto m → k = k!·S(m,k); S(5,3) = 25; involutions on n = 1, 1, 2, 4, 10, 26"
+   ],
+   "traps": [
+    "h(a) = g(f(a)) me g bahar hai: h onto ⇒ g onto (naam nahi, position dekho)",
+    "f∘g one-one ⇒ sirf g (andar) one-one; f ke baare me kuch pakka nahi",
+    "Pehle symmetric closure, phir transitive — ulta order me transitive na bhi bane",
+    "f(f⁻¹(D)) ⊆ D hamesha; barabar sirf jab f onto ho"
+   ]
+  }
+ ]
+}

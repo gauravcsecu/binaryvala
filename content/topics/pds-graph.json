@@ -1,0 +1,265 @@
+{
+ "topic": "pds-graph",
+ "v": 1,
+ "title": "Graphs and hashing",
+ "body": "## GATE me baar-baar aane wale patterns\n- **Linear probing ka final table / kis slot me jaayega** (sabse zyada): keys ka order diya, h(k) = k mod m, final table ya ek key ka slot poochna (GATE 2026 Set 1 MSQ, 2009, 2007, 2005).\n- **Table diya, insertion order batao / kitne orders possible** (GATE 2010 linked pair: possible order + 30 sequences).\n- **Chaining me chain lengths**: longest / max-min-average chain (GATE 2026 Set 2 NAT: 3, GATE 2014 Set 1).\n- **Double hashing ka probe address (NAT)**: (h1 + i·h2) mod m, i = 0 se (GATE 2025 Set 1: 10, GATE 2020: 13).\n- **Load factor aur probability**: α = n/m (GATE 2015: 80), simple uniform hashing me \"pehle 3 slots khaali\" (GATE 2014 Set 3), expected keys per slot = n/m (GATE 2022).\n- **Kaunsa hash function sabse uniform** (GATE 2015 Set 2: i³ mod 10), same value pe hash hone wale keys (GATE 2004), adversary ke against universal hashing (GATE 2023).\n- **Representation ki complexity**: adjacency matrix pe DFS/BFS Θ(n²), list pe Θ(n + m) (GATE 2014 Set 1), twin pointers Θ(n + m) (GATE 2016 Set 2), n vertices pe kitne graphs 2^(n(n−1)/2) (GATE 2001).\n- **Theory one-liners**: chaining ka fayda = deletion easy (GATE 1996), open addressing me delete ke liye tombstone.\nTIP: Hashing ke har sawaal me ek chhoti table banao: key | h(k) | probes | slot. Dimaag me probing mat karo, ek key bhi galat jagah gayi toh aage sab galat.\n\n## Adjacency matrix vs list\nDEF: A graph G = (V, E) is a set of vertices V and a set of edges E, where each edge joins a pair of vertices; n = |V| and e (or m) = |E|.\nDEF: The adjacency matrix of G is the n × n matrix A with A[i][j] = 1 if there is an edge from i to j, and 0 otherwise.\nDEF: The adjacency list of G is an array of n lists; the list of vertex u contains every vertex v such that (u, v) is an edge.\n- **Example graph E1** (undirected, vertices 0..4), edges: 0-1, 0-2, 1-2, 1-3, 2-4, 3-4 (n = 5, e = 6).\n```\nAdjacency matrix            Adjacency list\n    0 1 2 3 4   degree      0: 1 → 2\n0 [ 0 1 1 0 0 ]   2         1: 0 → 2 → 3\n1 [ 1 0 1 1 0 ]   3         2: 0 → 1 → 4\n2 [ 1 1 0 0 1 ]   3         3: 1 → 4\n3 [ 0 1 0 0 1 ]   2         4: 2 → 3\n4 [ 0 0 1 1 0 ]   2\n                 sum 12 = 2e   list nodes = 12 = 2e\n```\n- Undirected graph ka matrix **symmetric** hota hai (A = Aᵀ), diagonal 0 (simple graph me self loop nahi).\n- **Row sum = degree** (undirected). Sab degrees ka sum = 2e (handshake), isliye 1 ki ginti = 2e.\n- **Directed graph**: row i ka sum = out-degree(i), column j ka sum = in-degree(j). List me sirf e nodes (har edge ek baar).\n- **Space**: matrix Θ(n²) (edges kitne bhi hon), list Θ(n + e) (undirected me 2e nodes, directed me e).\n- **Operations ki cost**:\n- Edge (u, v) hai ya nahi: matrix O(1), list O(deg(u)).\n- u ke saare neighbours: matrix Θ(n) (poori row scan), list Θ(deg(u)).\n- BFS / DFS poore graph pe: matrix Θ(n²), list Θ(n + e).\n- Transpose (directed graph ke edges ulte): matrix Θ(n²), list Θ(n + e).\n- Edge add: dono O(1) (list me head pe insert). Edge delete: matrix O(1), list O(deg).\n- **Kab kya**: dense graph (e ≈ n²) → matrix theek hai. Sparse graph (e ≪ n²) → list better (space aur traversal dono).\n- **Weighted graph**: matrix me 1 ki jagah weight (no edge = ∞ ya 0), list ke node me (v, w).\n- **Incidence matrix**: n × e matrix, M[v][j] = 1 agar vertex v edge j ka endpoint hai. Undirected me har column me exactly do 1.\n- **Matrix powers**: (Aᵏ)[i][j] = i se j tak length k ke walks ki ginti. E1 me A² ki row 0 = [2, 1, 1, 1, 1] (0 se 0 tak 2 walks: 0-1-0, 0-2-0). Triangles = trace(A³)/6 = 1 (0-1-2).\n- **Graph counting**: n labelled vertices pe possible edges = n(n − 1)/2, toh undirected simple graphs = 2^(n(n−1)/2). Directed (no self loop) = 2^(n(n−1)).\n- **Twin pointers** (GATE 2016): undirected list me har edge do baar aata hai; dono entries ko ek doosre se jodna radix sort se Θ(n + m) me ho jaata hai.\nTIP: \"Complexity on adjacency matrix\" sunte hi Θ(n²) socho — chahe edges 0 hon, har vertex ki poori row padhni padti hai.\n\n## Hashing with chaining\nDEF: A hash table stores keys in an array of m slots; a hash function h maps each key k to a slot h(k) in {0, 1, ..., m − 1}.\nDEF: A collision occurs when two different keys hash to the same slot.\nDEF: In separate chaining, each slot holds a linked list (chain) of all keys that hash to it.\n- **Hash functions**:\n- Division method: h(k) = k mod m. m ko **prime** lo, 2 ki power ke paas nahi (2ᵖ lene se sirf last p bits use hote hain).\n- Multiplication method: h(k) = ⌊m (kA mod 1)⌋, 0 < A < 1 (Knuth: A ≈ 0.618). Yahan m ki value critical nahi, m = 2ᵖ chalega.\n- Universal hashing: hash function ko ek family se **random** chunte hain, toh koi adversary jaan-boojh ke collisions nahi kara sakta (GATE 2023). Kisi bhi do keys ka collision probability ≤ 1/m.\n- **Example E2**: m = 7, h(k) = k mod 7, chain ke END pe insert, keys 50, 700, 76, 85, 92, 73, 101.\n```\nkey :  50  700  76  85  92  73  101\nh(k):   1    0   6   1   1   3    3\n\nslot 0: 700\nslot 1: 50 → 85 → 92\nslot 2: -\nslot 3: 73 → 101\nslot 4: -\nslot 5: -\nslot 6: 76\n```\n- n = 7, m = 7 → α = 1. Longest chain = 3 (slot 1), empty slots = 3.\n- Head pe insert karo toh insert O(1) hota hai (chain order ulta: 92 → 85 → 50). Sawaal padho: \"inserted at the end\" ya \"beginning\".\n- **Search / delete**: chain me linear search. Delete easy (bas list se node hatao) — yahi chaining ka main fayda hai (GATE 1996).\n- **Worst case**: saari keys ek slot me → chain length n → search Θ(n). Average (simple uniform hashing) Θ(1 + α).\n- Chaining me α > 1 bhi ho sakta hai (GATE 2015: 2000 keys, 25 slots → α = 80). Extra space: har node ka pointer.\n- **Probability sawaal** (simple uniform hashing: har key independent, har slot prob 1/m):\n- k keys ke baad ek given slot khaali: (1 − 1/m)ᵏ.\n- Pehle 3 slots 3 inserts ke baad khaali: ((m − 3)/m)³ (GATE 2014: (97/100)³).\n- Expected empty slots after n inserts: m(1 − 1/m)ⁿ. m = n = 10 → 10 × 0.9¹⁰ ≈ 3.49.\n- Pehli k keys sab alag slots me: (m/m)·((m−1)/m)···((m−k+1)/m).\n- Expected keys per slot = n/m (chahe odd keys h1 aur even keys h2 se jaayein, dono uniform hain — GATE 2022).\nTIP: Chaining me \"probability ki koi bhi do keys alag slots\" wale sawaal me (m − 1)/m multiply karte jao; open addressing jaisa \"slot bhar gaya\" logic yahan nahi lagta.\n\n## Open addressing (linear, quadratic, double)\nDEF: In open addressing all keys are stored in the table itself; on a collision the table is probed with a probe sequence h(k, 0), h(k, 1), ..., until an empty slot is found, so α = n/m ≤ 1.\n- **Linear probing**: h(k, i) = (h'(k) + i) mod m. Agle slot pe jao, end ke baad 0 pe wrap.\n- **Quadratic probing**: h(k, i) = (h'(k) + c₁i + c₂i²) mod m; GATE me aksar (h'(k) + i²) mod m.\n- **Double hashing**: h(k, i) = (h₁(k) + i·h₂(k)) mod m. h₂(k) kabhi 0 nahi hona chahiye aur gcd(h₂(k), m) = 1 (m prime lo), tab hi poora table probe hota hai.\n- **Example E3 (GATE 2009 keys)**: m = 10, h(k) = k mod 10, linear probing, keys 12, 18, 13, 2, 3, 23, 5, 15.\n```\nkey  h(k)  probes tried       slot\n12    2    2                   2\n18    8    8                   8\n13    3    3                   3\n 2    2    2, 3, 4             4\n 3    3    3, 4, 5             5\n23    3    3, 4, 5, 6          6\n 5    5    5, 6, 7             7\n15    5    5, 6, 7, 8, 9       9\nFinal: 0 -, 1 -, 2 12, 3 13, 4 2, 5 3, 6 23, 7 5, 8 18, 9 15\n```\n- **Primary clustering** (linear): bhare slots ki lambi run banti hai; jo key run me kahin bhi hash ho, run ke end pe judti hai, run aur lamba. Upar 2..9 ek hi cluster ban gaya.\n- **Example E4 (quadratic)**: m = 7, h(k, i) = (k mod 7 + i²) mod 7, keys 76, 40, 48, 5, 55.\n```\nkey  h'(k)  i=0  i=1  i=2         slot\n76    6      6                     6\n40    5      5                     5\n48    6      6x   0                0\n 5    5      5x   6x   (5+4)%7=2   2\n55    6      6x   0x   (6+4)%7=3   3\nFinal: 0 48, 1 -, 2 5, 3 55, 4 -, 5 40, 6 76\n```\n- **Secondary clustering** (quadratic): same h'(k) wali keys ka poora probe sequence same hota hai. Quadratic probing har slot try nahi karta — m prime aur α ≤ 1/2 ho toh empty slot milna guaranteed hai.\n- **Example E5 (double hashing)**: m = 7, h₁(k) = k mod 7, h₂(k) = 5 − (k mod 5), keys 76, 93, 40, 47, 10, 55.\n```\nkey  h1  h2   probes                 slot\n76    6   4   6                       6\n93    2   2   2                       2\n40    5   5   5                       5\n47    5   3   5x, (5+3)%7=1           1\n10    3   5   3                       3\n55    6   5   6x, (6+5)%7=4           4\nFinal: 0 -, 1 47, 2 93, 3 10, 4 55, 5 40, 6 76\n```\n- Double hashing me alag keys ke alag step size → clustering sabse kam. Probe sequences: linear/quadratic m, double hashing Θ(m²).\n- **Deletion**: slot ko sirf khaali mat karo — search pehle empty slot pe ruk jaata hai, toh uske aage rakhi key \"missing\" lagegi. Slot pe **DELETED (tombstone)** marker lagao: search usse aage chalta hai, insert use dobara bhar sakta hai.\n- **Search**: probe sequence follow karo jab tak key mil jaaye ya EMPTY slot aa jaaye (unsuccessful).\n- **Insertion order ke sawaal (GATE 2010)**: jo key apne home slot pe nahi hai, uske home se uske slot tak ke saare slots usse **pehle** bhare the. In constraints se order check / count karo.\n- **Closed hashing = open addressing** (naam ulta lagta hai). Open hashing = chaining.\nTIP: Linear probing me \"kitne orders possible\" ke liye har displaced key ke liye likho \"X ke pehle {…}\", phir permutations gino (GATE 2010: 3! × 5 = 30).\n\n## Load factor, expected probes\nDEF: The load factor of a hash table is α = n/m, where n is the number of stored keys and m is the number of slots.\n- Chaining: α koi bhi positive number (average chain length). Open addressing: 0 ≤ α ≤ 1.\n- **Chaining (simple uniform hashing)**:\n- Unsuccessful search: Θ(1 + α) (hash compute + poori chain, expected length α).\n- Successful search: 1 + α/2 − α/(2n) ≈ 1 + α/2 elements examined.\n- **Open addressing (uniform hashing, α < 1)**:\n- Unsuccessful search / insert: expected probes ≤ 1/(1 − α).\n- Successful search: expected probes ≤ (1/α) ln(1/(1 − α)).\n```\nalpha   unsuccessful 1/(1-a)   successful (1/a)ln(1/(1-a))\n0.50          2                       1.386\n0.75          4                       1.848\n0.90         10                       2.558\n```\n- Isiliye α 1 ke paas aate hi open addressing bahut slow ho jaata hai. Practical rule: α ≈ 0.5–0.75 pe **rehash** karo (table ka size ~double, naya prime m, saari keys dobara insert, O(n)). Amortised insert phir bhi O(1).\n- **Worked example**: 1000 slots, 750 keys, open addressing → α = 0.75 → unsuccessful search me expected probes ≤ 4.\n- Linear probing (Knuth): unsuccessful ≈ ½(1 + 1/(1 − α)²), successful ≈ ½(1 + 1/(1 − α)) — clustering ki wajah se uniform hashing se zyada.\nTIP: NAT me α = n/m bas divide karna hai — chaining me answer 1 se bada ho sakta hai, galti se \"≤ 1\" maan ke option mat kaato.",
+ "formulas": [
+  "Adjacency matrix space Θ(n²), list Θ(n + e) (undirected list nodes = 2e)",
+  "Σ degree = 2e; directed: row sum = out-degree, column sum = in-degree",
+  "BFS/DFS: matrix Θ(n²), list Θ(n + e)",
+  "(Aᵏ)[i][j] = i se j tak length-k walks; triangles = trace(A³)/6",
+  "Undirected simple graphs on n labelled vertices = 2^(n(n−1)/2)",
+  "α = n/m (chaining me α > 1 ho sakta hai, open addressing me ≤ 1)",
+  "Linear: (h(k) + i) mod m · Quadratic: (h(k) + i²) mod m · Double: (h1 + i·h2) mod m",
+  "Chaining search: Θ(1 + α); successful ≈ 1 + α/2",
+  "Open addressing: unsuccessful ≤ 1/(1 − α), successful ≤ (1/α) ln(1/(1 − α))",
+  "Simple uniform: slot empty after k keys = (1 − 1/m)ᵏ; expected empty slots = m(1 − 1/m)ⁿ"
+ ],
+ "traps": [
+  "Probe count i = 0 se shuru hota hai: 'probe 1' = (h1 + 1·h2) mod m",
+  "Linear probing me table ke end ke baad wrap karo (slot m − 1 ke baad 0)",
+  "Closed hashing = open addressing; open hashing = chaining",
+  "Chaining me 'chain ke end pe' ya 'head pe' insert — order sawaal me padho",
+  "Open addressing me delete = DELETED marker, EMPTY nahi",
+  "Double hashing me h2(k) = 0 kabhi nahi hona chahiye; gcd(h2, m) = 1",
+  "Quadratic probing har slot try nahi karta — table me jagah ho phir bhi fail ho sakta hai",
+  "Adjacency matrix pe traversal Θ(n²) — edges kam hon tab bhi"
+ ],
+ "files": [
+  {
+   "name": "Day 4 · Graphs and hashing notes + PYQs (PDF)",
+   "path": "files/day04-pds-graph.pdf",
+   "kind": "pdf"
+  },
+  {
+   "name": "Day 4 · Graphs and hashing cheat sheet",
+   "path": "files/pds-graph-cheatsheet.png",
+   "kind": "img"
+  }
+ ],
+ "mcqs": [
+  {
+   "q": "The keys 5, 28, 19, 15, 26, 33, 12, 17, 10 are inserted into a hash table using the hash function h(k) = k mod 9. The collisions are resolved by chaining. After all the keys are inserted, the length of the longest chain is ____ . (answer in integer)",
+   "n": 3,
+   "src": "GATE 2026 Set 2",
+   "e": "1. Har key ka h(k) = k mod 9 nikalo:\n\n| key | 5 | 28 | 19 | 15 | 26 | 33 | 12 | 17 | 10 |\n|---|---|---|---|---|---|---|---|---|---|\n| h(k) | 5 | 1 | 1 | 6 | 8 | 6 | 3 | 8 | 1 |\n\n2. Chains:\n\n| Slot | Chain | Length |\n|---|---|---|\n| 1 | 28 → 19 → 10 | 3 |\n| 3 | 12 | 1 |\n| 5 | 5 | 1 |\n| 6 | 15 → 33 | 2 |\n| 8 | 26 → 17 | 2 |\n\n3. Longest chain slot 1 pe.\nAnswer: **3**"
+  },
+  {
+   "q": "Consider a hash table P[0, 1, …, 10] that is initially empty. The hash table is maintained using open addressing with linear probing. The hash function used is h(x) = (x + 7) mod 11. Consider the following sequence of insertions performed on P:\n`1, 13, 22, 15, 11, 24`\nWhich of the following positions in the hash table is/are empty after these insertions are performed?",
+   "o": [
+    "0",
+    "10",
+    "2",
+    "1"
+   ],
+   "a": [
+    2
+   ],
+   "src": "GATE 2026 Set 1",
+   "e": "1. Linear probing trace:\n\n| key | h(x) | probes | slot |\n|---|---|---|---|\n| 1 | 8 | 8 | 8 |\n| 13 | 9 | 9 | 9 |\n| 22 | 7 | 7 | 7 |\n| 15 | 0 | 0 | 0 |\n| 11 | 7 | 7, 8, 9, 10 | 10 |\n| 24 | 9 | 9, 10, 0, 1 | 1 |\n\n2. Bhare slots: 0, 1, 7, 8, 9, 10. Khaali: 2, 3, 4, 5, 6.\n3. Options me sirf position 2 khaali hai (24 wrap karke 1 pe gaya).\nAnswer: **(C) 2**"
+  },
+  {
+   "q": "In a double hashing scheme, h1(k) = k mod 11 and h2(k) = 1 + (k mod 7) are the auxiliary hash functions. The size m of the hash table is 11. The hash function for the i-th probe in the open address table is [h1(k) + i·h2(k)] mod m. The following keys are inserted in the given order:\n`63, 50, 25, 79, 67, 24`\nThe slot at which key 24 gets stored is _______. (Answer in integer)",
+   "n": 10,
+   "src": "GATE 2025 Set 1",
+   "e": "1. Probe i = 0 se shuru, slot = (h1 + i·h2) mod 11:\n\n| key | h1 | h2 | probes | slot |\n|---|---|---|---|---|\n| 63 | 8 | 1 | 8 | 8 |\n| 50 | 6 | 2 | 6 | 6 |\n| 25 | 3 | 5 | 3 | 3 |\n| 79 | 2 | 3 | 2 | 2 |\n| 67 | 1 | 5 | 1 | 1 |\n| 24 | 2 | 4 | 2 (79), 6 (50), 10 | 10 |\n\n2. 24: i = 0 → 2 bhara, i = 1 → 6 bhara, i = 2 → (2 + 8) mod 11 = 10 khaali.\nAnswer: **10**"
+  },
+  {
+   "q": "An algorithm has to store several keys generated by an adversary in a hash table. The adversary is malicious who tries to maximize the number of collisions. Let k be the number of keys, m be the number of slots in the hash table, and k > m. Which one of the following is the best hashing strategy to counteract the adversary?",
+   "o": [
+    "Division method, i.e., use the hash function h(k) = k mod m.",
+    "Multiplication method, i.e., use the hash function h(k) = ⌊m(kA − ⌊kA⌋)⌋, where A is a carefully chosen constant.",
+    "Universal hashing method.",
+    "If k is a prime number, use Division method. Otherwise, use Multiplication method."
+   ],
+   "a": 2,
+   "src": "GATE 2023",
+   "e": "1. Division aur multiplication dono **fixed** functions hain: adversary function jaanta hai, toh aisi keys chun sakta hai jo sab ek slot me jaayein (chain length k, search Θ(k)).\n2. Universal hashing me function ek family se **random** chuna jaata hai (run time pe). Adversary ko pata hi nahi kaunsa function hai; kisi bhi do keys ka collision probability ≤ 1/m.\n3. D bekaar hai: k (keys ki ginti) prime hai ya nahi, isse collision nahi rukte.\nAnswer: **(C) Universal hashing**"
+  },
+  {
+   "q": "Suppose we are given n keys, m hash table slots, and two simple uniform hash functions h1 and h2. Further suppose our hashing scheme uses h1 for the odd keys and h2 for the even keys. What is the expected number of keys in a slot?",
+   "o": [
+    "m/n",
+    "n/m",
+    "2n/m",
+    "n/(2m)"
+   ],
+   "a": 1,
+   "src": "GATE 2022",
+   "e": "1. Simple uniform: har key kisi bhi slot me probability 1/m se jaati hai — chahe h1 se ho ya h2 se.\n2. Ek fixed slot ke liye indicator X_k = 1 agar key k us slot me gayi; E[X_k] = 1/m.\n3. Linearity of expectation: E[keys in slot] = n × 1/m (odd aur even ka split matter nahi karta: (n/2)(1/m) + (n/2)(1/m)).\nAnswer: **(B) n/m**"
+  },
+  {
+   "q": "Consider a hash table with 9 slots. The hash function is h(k) = k mod 9. The collisions are resolved by chaining. The following 9 keys are inserted in the order: 5, 28, 19, 15, 20, 33, 12, 17, 10. The maximum, minimum, and average chain lengths in the hash table, respectively, are",
+   "o": [
+    "3, 0, and 1",
+    "3, 3, and 3",
+    "4, 0, and 1",
+    "3, 0, and 2"
+   ],
+   "a": 0,
+   "src": "GATE 2014 Set 1",
+   "e": "1. h(k) = k mod 9:\n\n| Slot | Chain | Length |\n|---|---|---|\n| 0 | – | 0 |\n| 1 | 28, 19, 10 | 3 |\n| 2 | 20 | 1 |\n| 3 | 12 | 1 |\n| 4 | – | 0 |\n| 5 | 5 | 1 |\n| 6 | 15, 33 | 2 |\n| 7 | – | 0 |\n| 8 | 17 | 1 |\n\n2. Max = 3, min = 0, average = 9 keys / 9 slots = 1.\nAnswer: **(A) 3, 0, and 1**"
+  },
+  {
+   "q": "A hash table of length 10 uses open addressing with hash function h(k) = k mod 10, and linear probing. After inserting 6 values into an empty hash table, the table is as shown below.\n| Slot | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |\n|---|---|---|---|---|---|---|---|---|---|---|\n| Key | | | 42 | 23 | 34 | 52 | 46 | 33 | | |\nHow many different insertion sequences of the key values using the same hash function and linear probing will result in the hash table shown above?",
+   "o": [
+    "10",
+    "20",
+    "30",
+    "40"
+   ],
+   "a": 2,
+   "src": "GATE 2010",
+   "e": "1. Home slots: 42 → 2, 23 → 3, 34 → 4, 46 → 6 (sab apne home pe). 52 → home 2 par baitha 5 pe, 33 → home 3 par baitha 7 pe.\n2. Constraints:\n\n| Key | Slot tak pahunchne ke liye pehle bhare hone chahiye | Matlab |\n|---|---|---|\n| 52 | 2, 3, 4 | 42, 23, 34 pehle |\n| 33 | 3, 4, 5, 6 | 23, 34, 52, 46 pehle |\n\n3. 33 ko 52 aur 46 ke baad aana hai, aur 52 ko 42, 23, 34 ke baad → 33 sabse **last**.\n4. Pehli 5 keys: 42, 23, 34 kisi bhi order me (3! = 6), unke baad 52; 46 in 5 positions me kahin bhi (5 jagah).\n5. Total = 6 × 5 = 30 (brute force se bhi 720 permutations me 30).\nAnswer: **(C) 30**"
+  },
+  {
+   "q": "The keys 12, 18, 13, 2, 3, 23, 5 and 15 are inserted into an initially empty hash table of length 10 using open addressing with hash function h(k) = k mod 10 and linear probing. What is the resultant hash table? (slots 0 to 9 listed in order, '-' = empty)",
+   "o": [
+    "-, -, 2, 23, -, 15, -, -, 18, -",
+    "-, -, 12, 13, -, 5, -, -, 18, -",
+    "-, -, 12, 13, 2, 3, 23, 5, 18, 15",
+    "-, -, (12, 2), (13, 3, 23), -, (5, 15), -, -, 18, -"
+   ],
+   "a": 2,
+   "src": "GATE 2009",
+   "e": "1. Linear probing trace:\n\n| key | h(k) | probes | slot |\n|---|---|---|---|\n| 12 | 2 | 2 | 2 |\n| 18 | 8 | 8 | 8 |\n| 13 | 3 | 3 | 3 |\n| 2 | 2 | 2, 3, 4 | 4 |\n| 3 | 3 | 3, 4, 5 | 5 |\n| 23 | 3 | 3, 4, 5, 6 | 6 |\n| 5 | 5 | 5, 6, 7 | 7 |\n| 15 | 5 | 5, 6, 7, 8, 9 | 9 |\n\n2. A aur B me keys gaayab hain, D chaining hai (open addressing nahi).\nAnswer: **(C)**"
+  },
+  {
+   "q": "Consider a hash table of size seven, with starting index zero, and a hash function (3x + 4) mod 7. Assuming the hash table is initially empty, which of the following is the contents of the table when the sequence 1, 3, 8, 10 is inserted into the table using closed hashing? Note that '_' denotes an empty location in the table.",
+   "o": [
+    "8, _, _, _, _, _, 10",
+    "1, 8, 10, _, _, _, 3",
+    "1, _, _, _, _, _, 3",
+    "1, 10, 8, _, _, _, 3"
+   ],
+   "a": 1,
+   "src": "GATE 2007",
+   "e": "1. Closed hashing = open addressing (linear probing).\n\n| key | 3x + 4 | h | probes | slot |\n|---|---|---|---|---|\n| 1 | 7 | 0 | 0 | 0 |\n| 3 | 13 | 6 | 6 | 6 |\n| 8 | 28 | 0 | 0, 1 | 1 |\n| 10 | 34 | 6 | 6, 0, 1, 2 | 2 |\n\n2. 10 slot 6 se wrap karke 0, 1 (bhare) → 2.\nAnswer: **(B) 1, 8, 10, _, _, _, 3**"
+  },
+  {
+   "q": "A hash table contains 10 buckets and uses linear probing to resolve collisions. The key values are integers and the hash function used is key % 10. If the values 43, 165, 62, 123, 142 are inserted in the table, in what location would the key value 142 be inserted?",
+   "o": [
+    "2",
+    "3",
+    "4",
+    "6"
+   ],
+   "a": 3,
+   "src": "GATE 2005",
+   "e": "1. Trace:\n\n| key | h | probes | slot |\n|---|---|---|---|\n| 43 | 3 | 3 | 3 |\n| 165 | 5 | 5 | 5 |\n| 62 | 2 | 2 | 2 |\n| 123 | 3 | 3, 4 | 4 |\n| 142 | 2 | 2, 3, 4, 5, 6 | 6 |\n\n2. 142 ka home 2 bhara, 3, 4, 5 bhi bhare → pehla khaali 6.\nAnswer: **(D) 6**"
+  },
+  {
+   "q": "Given the following input (4322, 1334, 1471, 9679, 1989, 6171, 6173, 4199) and the hash function x mod 10, which of the following statements are true?\ni) 9679, 1989, 4199 hash to the same value\nii) 1471, 6171 hash to the same value\niii) All elements hash to the same value\niv) Each element hashes to a different value",
+   "o": [
+    "i only",
+    "ii only",
+    "i and ii only",
+    "iii or iv"
+   ],
+   "a": 2,
+   "src": "GATE 2004",
+   "e": "1. x mod 10 = last digit:\n\n| x | 4322 | 1334 | 1471 | 9679 | 1989 | 6171 | 6173 | 4199 |\n|---|---|---|---|---|---|---|---|---|\n| h | 2 | 4 | 1 | 9 | 9 | 1 | 3 | 9 |\n\n2. i) 9679, 1989, 4199 → 9: sahi.\n3. ii) 1471, 6171 → 1: sahi.\n4. iii) galat (5 alag values), iv) galat (collisions hain).\nAnswer: **(C) i and ii only**"
+  },
+  {
+   "q": "An advantage of chained hash table (external hashing) over the open addressing scheme is",
+   "o": [
+    "Worst case complexity of search operations is less",
+    "Space used is less",
+    "Deletion is easier",
+    "None of the above"
+   ],
+   "a": 2,
+   "src": "GATE 1996",
+   "e": "1. A galat: dono me worst case search O(n) (sab keys ek jagah).\n2. B galat: chaining me har node ka extra pointer lagta hai.\n3. C sahi: chaining me key ko bas list se unlink karo. Open addressing me slot khaali karne se search beech me ruk jaata hai, isliye DELETED marker chahiye.\nAnswer: **(C) Deletion is easier**"
+  },
+  {
+   "q": "Let G be a graph with n vertices and m edges. What is the tightest upper bound on the running time of Depth First Search on G, when G is represented as an adjacency matrix?",
+   "o": [
+    "Θ(n)",
+    "Θ(n + m)",
+    "Θ(n²)",
+    "Θ(m²)"
+   ],
+   "a": 2,
+   "src": "GATE 2014 Set 1",
+   "e": "1. DFS har vertex ek baar explore karta hai.\n2. Vertex u ke neighbours dhoondhne ke liye matrix ki poori row (n entries) scan karni padti hai: Θ(n) per vertex.\n3. Total n × Θ(n) = Θ(n²), edges kitne bhi hon.\n4. Θ(n + m) adjacency **list** ka bound hai.\nAnswer: **(C) Θ(n²)**"
+  },
+  {
+   "q": "In an adjacency list representation of an undirected simple graph G = (V, E), each edge (u, v) has two adjacency list entries: [v] in the adjacency list of u, and [u] in the adjacency list of v. These are called twins of each other. A twin pointer is a pointer from an adjacency list entry to its twin. If |E| = m and |V| = n, and the memory size is not a constraint, what is the time complexity of the most efficient algorithm to set the twin pointer in each entry in each adjacency list?",
+   "o": [
+    "Θ(n²)",
+    "Θ(n + m)",
+    "Θ(m²)",
+    "Θ(n⁴)"
+   ],
+   "a": 1,
+   "src": "GATE 2016 Set 2",
+   "e": "1. Lower bound: saari n lists aur 2m entries ek baar dekhni hi padengi → Ω(n + m).\n2. Algorithm: har entry [v] (list of u) ke liye record (min(u, v), max(u, v), pointer) banao → 2m records.\n3. Records ko pair se radix sort karo (keys 1..n, do counting-sort passes) → O(n + m).\n4. Same pair wale do records adjacent aa jaate hain = twins; ek doosre ka pointer set karo O(m).\nAnswer: **(B) Θ(n + m)**"
+  },
+  {
+   "q": "How many undirected graphs (not necessarily connected) can be constructed out of a given set V = {v1, v2, …, vn} of n vertices?",
+   "o": [
+    "n(n − 1)/2",
+    "2ⁿ",
+    "n!",
+    "2^(n(n − 1)/2)"
+   ],
+   "a": 3,
+   "src": "GATE 2001",
+   "e": "1. Simple undirected graph ka edge set decide karta hai graph ko.\n2. Possible edges = vertices ke unordered pairs = C(n, 2) = n(n − 1)/2.\n3. Har edge ya to hai ya nahi (2 choices), independently → 2^(n(n−1)/2).\n4. Check n = 3: 3 possible edges → 2³ = 8 graphs.\nAnswer: **(D) 2^(n(n − 1)/2)**"
+  },
+  {
+   "q": "Example E1 graph: undirected, vertices 0..4, edges 0-1, 0-2, 1-2, 1-3, 2-4, 3-4. Iske adjacency matrix A ke liye kaun se statements sahi hain?",
+   "o": [
+    "A ke saare 1s ka sum 12 hai",
+    "Row 1 ka sum 3 hai, jo vertex 1 ki degree hai",
+    "A² ka entry [0][0] = 2 hai",
+    "Adjacency list me total 6 list nodes honge"
+   ],
+   "a": [
+    0,
+    1,
+    2
+   ],
+   "e": "1. Degrees 2, 3, 3, 2, 2 → sum 12 = 2e (A sahi).\n2. Row 1 = [1, 0, 1, 1, 0] → 3 = deg(1) (B sahi).\n3. (A²)[0][0] = length-2 walks 0 → 0 = deg(0) = 2 (0-1-0, 0-2-0) (C sahi).\n4. Undirected list me har edge do baar → 2e = 12 nodes, 6 nahi (D galat).\nAnswer: **A, B, C**"
+  },
+  {
+   "q": "Hash table: m = 7, quadratic probing h(k, i) = (k mod 7 + i²) mod 7, i = 0, 1, 2, … . Keys insert order:\n`76, 40, 48, 5, 55`\nKey 55 kis slot me jaayegi?",
+   "n": 3,
+   "e": "1. Trace:\n\n| key | k mod 7 | probes (i = 0, 1, 2) | slot |\n|---|---|---|---|\n| 76 | 6 | 6 | 6 |\n| 40 | 5 | 5 | 5 |\n| 48 | 6 | 6x, 0 | 0 |\n| 5 | 5 | 5x, 6x, 2 | 2 |\n| 55 | 6 | 6x, 0x, (6 + 4) mod 7 = 3 | 3 |\n\nAnswer: **3**"
+  },
+  {
+   "q": "Double hashing: m = 7, h1(k) = k mod 7, h2(k) = 5 − (k mod 5), probe (h1 + i·h2) mod 7. Keys insert order:\n`76, 93, 40, 47, 10, 55`\nKaun sa slot khaali bachega?",
+   "o": [
+    "0",
+    "1",
+    "3",
+    "4"
+   ],
+   "a": 0,
+   "e": "1. Trace:\n\n| key | h1 | h2 | probes | slot |\n|---|---|---|---|---|\n| 76 | 6 | 4 | 6 | 6 |\n| 93 | 2 | 2 | 2 | 2 |\n| 40 | 5 | 5 | 5 | 5 |\n| 47 | 5 | 3 | 5x, 1 | 1 |\n| 10 | 3 | 5 | 3 | 3 |\n| 55 | 6 | 5 | 6x, 4 | 4 |\n\n2. Bhare: 1–6. Khaali sirf 0.\nAnswer: **(A) 0**"
+  },
+  {
+   "q": "Open addressing hash table me 1000 slots aur 750 keys hain. Uniform hashing maan ke, ek unsuccessful search me expected probes ki upper bound kya hai?",
+   "n": 4,
+   "e": "1. α = n/m = 750/1000 = 0.75.\n2. Unsuccessful search expected probes ≤ 1/(1 − α) = 1/0.25.\nAnswer: **4**"
+  },
+  {
+   "q": "Chaining wali hash table: m = 10 slots, 10 keys simple uniform hashing se insert. Expected number of empty slots? (2 decimal tak)",
+   "n": 3.49,
+   "tol": 0.02,
+   "e": "1. Ek given slot ke khaali rehne ki probability = (1 − 1/10)¹⁰ = 0.9¹⁰ ≈ 0.3487.\n2. Linearity of expectation: 10 slots × 0.3487.\nAnswer: **≈ 3.49**"
+  },
+  {
+   "q": "Open addressing table se ek key delete karni hai. Kaunsa tareeka sahi hai?",
+   "o": [
+    "Slot ko EMPTY kar do",
+    "Slot pe DELETED (tombstone) marker lagao",
+    "Poora table turant rehash karna zaroori hai",
+    "Open addressing me delete possible hi nahi"
+   ],
+   "a": 1,
+   "e": "1. EMPTY karne se search us slot pe ruk jaayega, aur uske aage probe sequence me rakhi keys 'not found' ho jaayengi (A galat).\n2. DELETED marker: search aage chalta hai, insert us slot ko reuse kar sakta hai (B sahi).\n3. Rehash optional hai (bahut tombstones hon tab), zaroori nahi; delete possible hai (C, D galat).\nAnswer: **(B)**"
+  }
+ ]
+}

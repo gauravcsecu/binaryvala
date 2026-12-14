@@ -1,0 +1,68 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}body{font-family:Inter,sans-serif;color:#15171c;background:#fff;width:1080px;padding:52px}
+.h{display:flex;align-items:center;gap:18px;margin-bottom:28px}.h img{width:56px;height:56px;border-radius:14px}
+.h h1{font-size:38px;letter-spacing:-1px}.h p{color:#6b7080;font-size:17px;margin-top:2px}
+.c{border:1px solid #e6e7eb;border-radius:20px;padding:22px 24px;margin-bottom:18px}
+.c h2{font-size:21px;display:flex;align-items:center;gap:10px;margin-bottom:12px}.c h2:before{content:"";width:10px;height:10px;border-radius:3px;background:#f2b705}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:18px}.g .c{margin:0}.row{margin-bottom:18px}
+.m{font-family:"DejaVu Sans Mono",monospace;font-size:15px;line-height:1.75}.m b{color:#b58500;font-weight:400}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid #eceef1}th{color:#6b7080;font-weight:600;font-size:13px}
+.nodes{display:flex;align-items:center;gap:10px;margin:6px 0 10px}.nd{border:2px solid #15171c;border-radius:10px;display:flex;font-family:"DejaVu Sans Mono",monospace;font-size:15px}
+.nd span{padding:8px 12px}.nd span+span{border-left:2px solid #15171c;color:#6b7080}.ar{color:#f2b705;font-size:22px;font-weight:700}
+.f{color:#8a8f9c;font-size:14px;margin-top:8px}.k{font-size:15px;line-height:1.7}
+.tr{display:flex;gap:26px;align-items:center}.tr svg{flex:0 0 auto}
+.slots{display:flex;gap:6px;margin:6px 0 4px}.sl{border:2px solid #15171c;border-radius:8px;width:52px;text-align:center;font-family:"DejaVu Sans Mono",monospace;font-size:15px}.sl i{display:block;font-style:normal;color:#8a8f9c;font-size:12px;border-bottom:1px solid #e6e7eb;padding:2px 0}.sl span{display:block;padding:6px 0}.sl.e{border-color:#d4d7de;color:#c3c8d3}.sl.y{border-color:#f2b705;background:#fff7d6}
+</style></head><body>
+<div class="h"><img src="../icon-192.png"><div><h1>Graphs and hashing</h1><p>Adjacency matrix vs list, chaining, open addressing, load factor · cheat sheet</p></div></div>
+<div class="c"><h2>Graph E1: 0-1, 0-2, 1-2, 1-3, 2-4, 3-4 (n = 5, e = 6)</h2>
+<div class="tr"><svg width="210" height="160" viewBox="0 0 210 160" font-family="DejaVu Sans Mono" font-size="15">
+<g stroke="#c3c8d3" stroke-width="2"><line x1="30" y1="80" x2="100" y2="30"/><line x1="30" y1="80" x2="100" y2="130"/><line x1="100" y1="30" x2="100" y2="130"/><line x1="100" y1="30" x2="180" y2="30"/><line x1="100" y1="130" x2="180" y2="130"/><line x1="180" y1="30" x2="180" y2="130"/></g>
+<g fill="#fff" stroke="#15171c" stroke-width="2"><circle cx="30" cy="80" r="16" fill="#fff7d6" stroke="#f2b705"/><circle cx="100" cy="30" r="16"/><circle cx="100" cy="130" r="16"/><circle cx="180" cy="30" r="16"/><circle cx="180" cy="130" r="16"/></g>
+<g text-anchor="middle" fill="#15171c"><text x="30" y="85">0</text><text x="100" y="35">1</text><text x="100" y="135">2</text><text x="180" y="35">3</text><text x="180" y="135">4</text></g></svg>
+<div class="m" style="white-space:pre;font-size:14px;line-height:1.55">    0 1 2 3 4  deg
+0 [ 0 1 1 0 0 ] 2
+1 [ 1 0 1 1 0 ] 3
+2 [ 1 1 0 0 1 ] 3
+3 [ 0 1 0 0 1 ] 2
+4 [ 0 0 1 1 0 ] 2</div>
+<div class="m" style="white-space:pre;font-size:14px;line-height:1.55">0: 1 → 2
+1: 0 → 2 → 3
+2: 0 → 1 → 4
+3: 1 → 4
+4: 2 → 3</div></div>
+<table style="margin-top:10px"><tr><th>Kaam</th><th>Matrix</th><th>List</th></tr>
+<tr><td>Space</td><td class="m"><b>Θ(n²)</b></td><td class="m"><b>Θ(n + e)</b> (2e nodes undirected)</td></tr>
+<tr><td>Edge (u, v)?</td><td class="m">O(1)</td><td class="m">O(deg u)</td></tr>
+<tr><td>Neighbours of u</td><td class="m">Θ(n)</td><td class="m">Θ(deg u)</td></tr>
+<tr><td>BFS / DFS / transpose</td><td class="m">Θ(n²)</td><td class="m">Θ(n + e)</td></tr>
+<tr><td>Best for</td><td>dense (e ≈ n²)</td><td>sparse (e ≪ n²)</td></tr></table>
+<div class="f">Σ deg = 2e = 12 · directed: row sum = out-deg, col sum = in-deg · (Aᵏ)[i][j] = length-k walks · graphs on n vertices = 2^(n(n−1)/2) · twin pointers Θ(n + m)</div></div>
+<div class="g row"><div class="c"><h2>Chaining (E2: m = 7, k mod 7)</h2>
+<div class="m" style="white-space:pre;font-size:14px;line-height:1.55">keys 50 700 76 85 92 73 101
+0: 700
+1: 50 → 85 → 92   <b>longest 3</b>
+3: 73 → 101
+6: 76</div>
+<div class="k" style="margin-top:6px">α = n/m (<b>&gt; 1 allowed</b>) · delete easy<br>Unsucc Θ(1 + α) · succ ≈ 1 + α/2<br>Worst Θ(n) (sab ek chain)<br>Slot empty after k keys: (1 − 1/m)ᵏ</div></div>
+<div class="c"><h2>Hash functions</h2><div class="k">Division: k mod m, <b>m prime</b>, 2ᵖ ke paas nahi<br>Multiplication: ⌊m (kA mod 1)⌋, A ≈ 0.618<br>Universal: random function from family → adversary-proof (GATE 2023)<br>Expected keys per slot = n/m (GATE 2022)</div></div></div>
+<div class="c"><h2>Open addressing (probe i = 0, 1, 2, …)</h2>
+<table><tr><th>Scheme</th><th>h(k, i)</th><th>Problem</th></tr>
+<tr><td>Linear</td><td class="m">(h(k) + i) mod m</td><td>primary clustering</td></tr>
+<tr><td>Quadratic</td><td class="m">(h(k) + i²) mod m</td><td>secondary clustering, may miss slots</td></tr>
+<tr><td>Double</td><td class="m">(h₁(k) + i·h₂(k)) mod m</td><td>h₂ ≠ 0, gcd(h₂, m) = 1</td></tr></table>
+<div class="f" style="margin-top:12px">E3 linear, m = 10, keys 12 18 13 2 3 23 5 15 (GATE 2009)</div>
+<div class="slots"><div class="sl e"><i>0</i><span>-</span></div><div class="sl e"><i>1</i><span>-</span></div><div class="sl"><i>2</i><span>12</span></div><div class="sl"><i>3</i><span>13</span></div><div class="sl y"><i>4</i><span>2</span></div><div class="sl y"><i>5</i><span>3</span></div><div class="sl y"><i>6</i><span>23</span></div><div class="sl y"><i>7</i><span>5</span></div><div class="sl"><i>8</i><span>18</span></div><div class="sl y"><i>9</i><span>15</span></div></div>
+<div class="f">E4 quadratic, m = 7, (k mod 7 + i²), keys 76 40 48 5 55</div>
+<div class="slots"><div class="sl y"><i>0</i><span>48</span></div><div class="sl e"><i>1</i><span>-</span></div><div class="sl y"><i>2</i><span>5</span></div><div class="sl y"><i>3</i><span>55</span></div><div class="sl e"><i>4</i><span>-</span></div><div class="sl"><i>5</i><span>40</span></div><div class="sl"><i>6</i><span>76</span></div></div>
+<div class="f">E5 double, m = 7, h₁ = k mod 7, h₂ = 5 − (k mod 5), keys 76 93 40 47 10 55</div>
+<div class="slots"><div class="sl e"><i>0</i><span>-</span></div><div class="sl y"><i>1</i><span>47</span></div><div class="sl"><i>2</i><span>93</span></div><div class="sl"><i>3</i><span>10</span></div><div class="sl y"><i>4</i><span>55</span></div><div class="sl"><i>5</i><span>40</span></div><div class="sl"><i>6</i><span>76</span></div></div>
+<div class="f">Yellow = collision ke baad probe karke baithi key · Delete → <b>DELETED</b> marker (EMPTY nahi) · Closed hashing = open addressing</div></div>
+<div class="g row"><div class="c"><h2>Load factor α = n/m</h2>
+<table><tr><th>α</th><th>Unsucc 1/(1−α)</th><th>Succ (1/α)ln(1/(1−α))</th></tr>
+<tr><td class="m">0.5</td><td class="m">2</td><td class="m">1.386</td></tr>
+<tr><td class="m">0.75</td><td class="m">4</td><td class="m">1.848</td></tr>
+<tr><td class="m">0.9</td><td class="m">10</td><td class="m">2.558</td></tr></table>
+<div class="f">Open addressing α ≤ 1 · α ≈ 0.5–0.75 pe rehash (size double, naya prime)</div></div>
+<div class="c"><h2>Traps</h2><div class="k">"Probe 1" = i = 1 (i = 0 se shuru)<br>Linear probing: m − 1 ke baad <b>0 pe wrap</b><br>Displaced key → uske home se slot tak sab pehle bhare (GATE 2010: 30 orders)<br>Matrix pe DFS Θ(n²) chahe e = 0<br>2000 keys / 25 slots → α = 80</div></div></div>
+<div class="f" style="margin-top:6px">Binary Vala · GATE CSE 2027</div>
+</body></html>

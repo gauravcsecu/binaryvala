@@ -1,0 +1,31 @@
+{
+ "day": 4,
+ "date_label": "Tue 15 Dec 2026",
+ "subtitle": "Verbal (revisit)",
+ "out": "content/files/day04-ga-verbal.pdf",
+ "meta": [["Subject", "General Aptitude"], ["Naye PYQs", "12 (GATE 2014-2020)"], ["Practice", "6"]],
+ "order": "Block D (GA, 30-45 min): Day 4 notes (tense, agreement, idioms, para-jumble, critical reasoning) + Demo tab, phir 12 PYQs + 6 practice timed (2 min each).",
+ "topics": [
+  {
+   "id": "ga-verbal",
+   "label": "General Aptitude · Verbal (Day 4 revisit)",
+   "heading": "Verbal: Day 4 revisit",
+   "body_from": "## Day 4 revisit",
+   "q_from": 14,
+   "formulas": [
+    "Do past actions: pehle wala had + V3, baad wala V2",
+    "for + duration, since + point of time, within + limit",
+    "Third conditional: If + had + V3, would/could have + V3",
+    "Assumption = negation test: ulta karo, argument toote toh wahi",
+    "Analogy: rishta ek sentence me bolo (worker : workplace, doctor : patient-group)"
+   ],
+   "traps": [
+    "until/unless ke baad not mat lagao (double negative)",
+    "\"The quality of the mangoes\" → singular verb (subject quality)",
+    "personnel (staff) ≠ personal; adapt ≠ adopt ≠ adept",
+    "Inference me \"only / exactly / always\" wala option aksar galat",
+    "Passage me na likha sach fact bhi inference nahi hai"
+   ]
+  }
+ ]
+}

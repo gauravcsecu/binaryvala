@@ -1,0 +1,9 @@
+{
+ "day": 4,
+ "date_label": "Tue 15 Dec 2026",
+ "subtitle": "Graphs and hashing",
+ "out": "content/files/day04-pds-graph.pdf",
+ "meta": [["Subject", "Programming & DS"], ["PYQs", "15"], ["Practice", "6"]],
+ "order": "Block A + B (Concept + PYQs): notes + Demo tab (adjacency, chaining, probing), phir PYQs timed. Aaj Subject Test 01 (PDS) bhi hai.",
+ "topics": [{"id": "pds-graph", "label": "Programming & DS · Graphs and hashing"}]
+}

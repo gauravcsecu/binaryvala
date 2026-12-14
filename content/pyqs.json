@@ -1,6 +1,6 @@
 {
- "v": 3,
- "source": "Official GATE papers (IIT). Topic list cross-checked with practicepaper.in topic-wise PYQs; question text from official papers / examside.com / GATE Overflow. C answers compiled with gcc; logic by truth tables; trees/heaps/relations/functions verified by simulation or brute force in Python. GA: CS papers, plus a few common-GA spatial items from other papers (paper named).",
+ "v": 4,
+ "source": "Official GATE papers (IIT). Topic list cross-checked with practicepaper.in topic-wise PYQs; question text from official papers / examside.com / GATE Overflow. C answers compiled with gcc; logic by truth tables; trees/heaps/hashing/relations/functions verified by simulation or brute force in Python. GA: CS papers, plus a few common-GA spatial items from other papers (paper named).",
  "qs": [
   {
    "id": "c11a",
@@ -8037,6 +8037,2539 @@
    ],
    "a": 0,
    "e": "1. A hypothetical syllogism hai: valid.\n2. Baaki ke counter rows:\n\n| Option | P | Q | R | Antecedent | Consequent |\n|---|---|---|---|---|---|\n| B | F | T | - | T | ∼P ⇒ ∼Q = T ⇒ F = F |\n| C | T | F | - | T | Q = F |\n| D | T | F | F | T (Q ⇒ R = T) | T ⇒ F = F |\n\n3. Truth table se check: sirf A valid.\nAnswer: **(A)**"
+  },
+  {
+   "id": "sx25s2a",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Relations and properties",
+   "paper": "GATE CSE 2025 Set 2",
+   "yr": 2025,
+   "src": "GATE CSE 2025 Set 2",
+   "marks": 2,
+   "q": "Let F be the set of all functions from {1, …, n} to {0, 1}. Define the binary relation ≼ on F as follows:\n∀f, g ∈ F, f ≼ g if and only if ∀x ∈ {1, …, n}, f(x) ≤ g(x), where 0 ≤ 1.\nWhich of the following statement(s) is/are TRUE?",
+   "o": [
+    "≼ is a symmetric relation",
+    "(F, ≼) is a partial order",
+    "(F, ≼) is a lattice",
+    "≼ is an equivalence relation"
+   ],
+   "a": [
+    1,
+    2
+   ],
+   "e": "Har f ko ek n-bit string samjho (f(1) f(2) … f(n)). f ≼ g ⇔ har position pe f ka bit ≤ g ka bit (subset order).\n\n1. Reflexive: f(x) ≤ f(x) hamesha. Haan.\n2. Antisymmetric: f ≼ g aur g ≼ f ⇒ har x pe f(x) = g(x) ⇒ f = g. Haan.\n3. Transitive: f(x) ≤ g(x) ≤ h(x) ⇒ f(x) ≤ h(x). Haan. Toh partial order (B sahi).\n4. Symmetric nahi: f = 00…0, g = 11…1 → f ≼ g par g ⋠ f. A galat, isliye equivalence bhi nahi (D galat).\n5. Lattice: f, g ka lub = bitwise OR (max), glb = bitwise AND (min), dono F me hain. C sahi.\n\n| Property | Holds? |\n|---|---|\n| Reflexive | Yes |\n| Antisymmetric | Yes |\n| Transitive | Yes |\n| Symmetric | No |\n| lub/glb exist | Yes (OR / AND) |\n\n(n = 3, saare 8 functions pe Python check.)\n\n**Answer: B, C**"
+  },
+  {
+   "id": "sx06a",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Sets",
+   "paper": "GATE CSE 2006",
+   "yr": 2006,
+   "src": "GATE CSE 2006",
+   "marks": 2,
+   "q": "Let P, Q and R be sets. Let Δ denote the symmetric difference operator defined as P Δ Q = (P ∪ Q) − (P ∩ Q). Using Venn diagrams, determine which of the following is/are TRUE.\nI. P Δ (Q ∩ R) = (P Δ Q) ∩ (P Δ R)\nII. P ∩ (Q Δ R) = (P ∩ Q) Δ (P ∩ R)",
+   "o": [
+    "I only",
+    "II only",
+    "Neither I nor II",
+    "Both I and II"
+   ],
+   "a": 1,
+   "e": "Symmetric difference = jo exactly ek set me ho.\n\n1. Statement I counter-example: P = Q = {1}, R = ∅.\n2. LHS: Q ∩ R = ∅, P Δ ∅ = {1}.\n3. RHS: P Δ Q = ∅, P Δ R = {1}, intersection = ∅. LHS ≠ RHS, I false.\n4. Statement II: ∩ distributes over Δ (jaise AND distributes over XOR). Element P me ho toh dono side Q Δ R wale hi bachte; P me na ho toh dono side khaali. II true.\n\n| Statement | Test | Result |\n|---|---|---|\n| I | P = Q = {1}, R = ∅ | {1} vs ∅ → False |\n| II | 8 Venn regions | Same → True |\n\n(Universe {0, 1, 2} ke saare subsets pe Python check.)\n\n**Answer: II only (B)**"
+  },
+  {
+   "id": "sx06b",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Functions",
+   "paper": "GATE CSE 2006",
+   "yr": 2006,
+   "src": "GATE CSE 2006",
+   "marks": 2,
+   "q": "Given a set of elements N = {1, 2, …, n} and two arbitrary subsets A ⊆ N and B ⊆ N, how many of the n! permutations π from N to N satisfy min(π(A)) = min(π(B)), where min(S) is the smallest integer in the set of integers S, and π(S) is the set of integers obtained by applying permutation π to each element of S?",
+   "o": [
+    "(n − |A ∪ B|) |A| |B|",
+    "(|A|² + |B|²) n²",
+    "n! · |A ∩ B| / |A ∪ B|",
+    "|A ∩ B|² / C(n, |A ∪ B|)"
+   ],
+   "a": 2,
+   "e": "A ∪ B ke elements ko π alag-alag values deta hai. Jis element u ko inme sabse chhoti value mile, wahi decide karta hai.\n\n1. u ∈ A ∩ B ⇒ π(u) dono ka minimum ⇒ min(π(A)) = min(π(B)).\n2. u sirf A me (ya sirf B me) ⇒ ek ka min π(u), doosre ka usse bada ⇒ barabar nahi.\n3. Symmetry: A ∪ B ka har element equally likely 'sabse chhota' banta hai, probability 1/|A ∪ B|.\n4. Favourable = n! · |A ∩ B| / |A ∪ B|.\n\n| Who gets smallest value | Minima equal? |\n|---|---|\n| u ∈ A ∩ B | Yes |\n| u ∈ A − B | No |\n| u ∈ B − A | No |\n\n(n = 4, saare non-empty A, B aur 24 permutations pe Python se check.)\n\n**Answer: n! · |A ∩ B| / |A ∪ B| (C)**"
+  },
+  {
+   "id": "sx07a",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Functions",
+   "paper": "GATE CSE 2007",
+   "yr": 2007,
+   "src": "GATE CSE 2007",
+   "marks": 1,
+   "q": "What is the maximum number of different Boolean functions involving n Boolean variables?",
+   "o": [
+    "n²",
+    "2ⁿ",
+    "2^(2ⁿ)",
+    "2^(n²)"
+   ],
+   "a": 2,
+   "e": "Boolean function = function {0,1}ⁿ → {0,1}.\n\n1. Inputs (truth table rows) = 2ⁿ.\n2. Har row ka output 0 ya 1 → 2 choices.\n3. Total = 2^(2ⁿ).\n\n| n | Rows | Functions |\n|---|---|---|\n| 1 | 2 | 4 |\n| 2 | 4 | 16 |\n| 3 | 8 | 256 |\n\n**Answer: 2^(2ⁿ) (C)**"
+  },
+  {
+   "id": "sx05a",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Functions",
+   "paper": "GATE CSE 2005",
+   "yr": 2005,
+   "src": "GATE CSE 2005",
+   "marks": 1,
+   "q": "Let f be a function from a set A to a set B, g a function from B to C, and h a function from A to C, such that h(a) = g(f(a)) for all a ∈ A. Which of the following statements is always true for all such functions f and g?",
+   "o": [
+    "g is onto ⇒ h is onto",
+    "h is onto ⇒ f is onto",
+    "h is onto ⇒ g is onto",
+    "h is onto ⇒ f and g are onto"
+   ],
+   "a": 2,
+   "e": "Yahan h = g∘f, toh g bahar wala hai.\n\n1. h onto ⇒ har c ∈ C ke liye koi a hai, g(f(a)) = c ⇒ b = f(a) ka g(b) = c ⇒ g onto. C sahi.\n2. B, D galat: A = {1, 2}, B = {p, q, r}, C = {x, y}; f(1) = p, f(2) = q; g(p) = x, g(q) = g(r) = y. h onto, f onto nahi (r chhoot gaya).\n3. A galat: A = {1}, g onto ho sakta hai par h ki sirf ek value → h onto nahi (|C| = 2).\n\n| Option | Always? | Counter-example |\n|---|---|---|\n| g onto ⇒ h onto | No | |A| = 1 |\n| h onto ⇒ f onto | No | r unused |\n| h onto ⇒ g onto | Yes | proof |\n| h onto ⇒ f, g onto | No | r unused |\n\n(Chhote sets ke saare f, g pe Python check.)\n\n**Answer: h is onto ⇒ g is onto (C)**"
+  },
+  {
+   "id": "sx04a",
+   "topic": "dm-sets",
+   "sub": "dm",
+   "sec": "Relations and properties",
+   "paper": "GATE CSE 2004",
+   "yr": 2004,
+   "src": "GATE CSE 2004",
+   "marks": 1,
+   "q": "Let R₁ be a relation from A = {1, 3, 5, 7} to B = {2, 4, 6, 8} and R₂ be another relation from B to C = {1, 2, 3, 4} as defined below:\ni) An element x in A is related to an element y in B (under R₁) if x + y is divisible by 3.\nii) An element x in B is related to an element y in C (under R₂) if x + y is even but not divisible by 3.\nWhich is the composite relation R₁R₂ from A to C?",
+   "o": [
+    "R₁R₂ = {(1, 2), (1, 4), (3, 3), (5, 4), (7, 3)}",
+    "R₁R₂ = {(1, 2), (1, 3), (3, 2), (5, 2), (7, 3)}",
+    "R₁R₂ = {(1, 2), (3, 2), (3, 4), (5, 4), (7, 2)}",
+    "R₁R₂ = {(3, 2), (3, 4), (5, 1), (5, 3), (7, 1)}"
+   ],
+   "a": 2,
+   "e": "1. R₁ (x + y divisible by 3): {(1,2), (1,8), (3,6), (5,4), (7,2), (7,8)}.\n2. R₂ (B sab even, toh y bhi even: 2 ya 4; sum 3 se divisible nahi): {(2,2), (4,4), (6,2), (6,4), (8,2)}.\n3. Compose: x → y (R₁), y → z (R₂).\n\n| x | y via R₁ | z via R₂ | Pairs |\n|---|---|---|---|\n| 1 | 2, 8 | 2 | (1,2) |\n| 3 | 6 | 2, 4 | (3,2), (3,4) |\n| 5 | 4 | 4 | (5,4) |\n| 7 | 2, 8 | 2 | (7,2) |\n\n(Python se compute kiya.)\n\n**Answer: {(1, 2), (3, 2), (3, 4), (5, 4), (7, 2)} (C)**"
+  },
+  {
+   "id": "gv20a",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2020",
+   "yr": 2020,
+   "src": "GATE CSE 2020",
+   "marks": 1,
+   "q": "Raman is confident of speaking English _____ six months as he has been practising regularly _____ the last three weeks.\n(Underlined part ko yahan bold me dikhaya hai.)",
+   "o": [
+    "during, for",
+    "for, since",
+    "for, in",
+    "within, for"
+   ],
+   "a": 3,
+   "e": "1. Pehla blank future ki time-limit: 'six months ke andar' → **within** (during = poore period ke beech, yahan nahi).\n2. Doosra blank: present perfect continuous ('has been practising') + duration 'the last three weeks' → **for** (since point of time ke saath: since Monday).\n\n| Option | Blank 1 | Blank 2 | Sahi? |\n|---|---|---|---|\n| during, for | during six months ✗ | for ✓ | ✗ |\n| for, since | for six months (future limit nahi) | since + duration ✗ | ✗ |\n| for, in | ✗ | in the last three weeks (practising ke saath awkward) | ✗ |\n| within, for | ✓ | ✓ | ✓ |\n\n**Answer: (D) within, for**"
+  },
+  {
+   "id": "gv20b",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2020",
+   "yr": 2020,
+   "src": "GATE CSE 2020",
+   "marks": 1,
+   "q": "His knowledge of the subject was excellent but his classroom performance was ______.",
+   "o": [
+    "extremely poor",
+    "good",
+    "desirable",
+    "praiseworthy"
+   ],
+   "a": 0,
+   "e": "1. 'but' contrast batata hai: knowledge **excellent**, toh performance iska ulta hona chahiye.\n2. Good, desirable, praiseworthy sab positive → contrast nahi banta.\n3. Sirf 'extremely poor' negative hai.\n\n**Answer: (A) extremely poor**"
+  },
+  {
+   "id": "gv20c",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2020",
+   "yr": 2020,
+   "src": "GATE CSE 2020",
+   "marks": 1,
+   "q": "Select the word that fits the analogy:\nCook : Cook :: Fly : _____\n(Underlined part ko yahan bold me dikhaya hai.)",
+   "o": [
+    "Flyer",
+    "Flying",
+    "Flew",
+    "Flighter"
+   ],
+   "a": 0,
+   "e": "1. Cook (verb: khana banana) : Cook (noun: khana banane wala vyakti). Rishta = kaam : us kaam ko karne wala.\n2. Fly (verb: udna / udaana) : karne wala = **Flyer** (pilot, ya udne wala).\n3. Flying (gerund), Flew (past tense), Flighter (koi standard word nahi) — koi bhi 'karne wala' nahi.\n\n**Answer: (A) Flyer** (official key A)"
+  },
+  {
+   "id": "gv20d",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Reading comprehension",
+   "paper": "GATE CSE 2020",
+   "yr": 2020,
+   "src": "GATE CSE 2020",
+   "marks": 1,
+   "q": "The dawn of the 21st century witnessed the melting glaciers oscillating between giving too much and too little to billions of people who depend on them for fresh water. The UN climate report estimates that without deep cuts to man-made emissions, at least 30% of the northern hemisphere’s surface permafrost could melt by the end of the century. Given this situation of imminent global exodus of billions of people displaced by rising seas, nation-states need to rethink their carbon footprint for political concerns, if not for environmental ones. \nWhich one of the following statements can be inferred from the given passage?",
+   "o": [
+    "Nation-states are responsible for providing fresh water to billions of people.",
+    "Billions of people are affected by melting glaciers.",
+    "Nation-states do not have environmental concerns.",
+    "Billions of people are responsible for man-made emissions."
+   ],
+   "a": 1,
+   "e": "Har option ko passage se milao:\n\n| Option | Passage me? | Verdict |\n|---|---|---|\n| A: nation-states fresh water dene ke zimmedar | Kahin nahi likha | ✗ |\n| B: billions of people melting glaciers se affected | 'billions of people who depend on them for fresh water' + glaciers 'too much and too little' de rahe hain | ✓ |\n| C: nation-states ko environmental concerns nahi | 'if not for environmental ones' sirf kehta hai political reason bhi kaafi hai; concern nahi hai aisa nahi | ✗ |\n| D: billions log emissions ke zimmedar | Passage ye nahi kehta | ✗ |\n\n**Answer: (B)**"
+  },
+  {
+   "id": "gv20e",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Reading comprehension",
+   "paper": "GATE CSE 2020",
+   "yr": 2020,
+   "src": "GATE CSE 2020",
+   "marks": 2,
+   "q": "Goods and Services Tax (GST) is an indirect tax introduced in India in 2017 that is imposed on the supply of goods and services, and it subsumes all indirect taxes except few. It is a destination-based tax imposed on goods and services used, and it is not imposed at the point of origin from where goods come. GST also has a few components specific to state governments, central government and Union Territories (UTs). \nWhich one of the following statements can be inferred from the given passage?",
+   "o": [
+    "GST is imposed on the production of goods and services.",
+    "GST includes all indirect taxes.",
+    "GST does not have a component specific to UT.",
+    "GST is imposed at the point of usage of goods and services."
+   ],
+   "a": 3,
+   "e": "Passage: GST 'destination-based ... imposed on goods and services **used** ... not imposed at the point of origin'.\n\n| Option | Check | Verdict |\n|---|---|---|\n| A: production pe lagta hai | 'not at the point of origin' ke khilaaf | ✗ |\n| B: saare indirect taxes include | 'subsumes all indirect taxes **except few**' | ✗ |\n| C: UT ka component nahi | 'components specific to ... UTs' hai | ✗ |\n| D: usage ke point pe lagta hai | destination-based, goods 'used' | ✓ |\n\n**Answer: (D)** (official key D)"
+  },
+  {
+   "id": "gv19a",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2019",
+   "yr": 2019,
+   "src": "GATE CSE 2019",
+   "marks": 1,
+   "q": "The expenditure on the project _____ as follows; equipment Rs.20 lakhs, salaries Rs.12 lakhs, and contingency Rs.3 lakhs.\n(Underlined part ko yahan bold me dikhaya hai.)",
+   "o": [
+    "break down",
+    "break",
+    "breaks",
+    "breaks down"
+   ],
+   "a": 3,
+   "e": "1. Subject 'The expenditure' singular → verb me **-s**: breaks.\n2. Expense ka hisaab/hisson me batna = phrasal verb **break down** ('X breaks down as follows').\n3. 'breaks' akela = toot-ta hai (meaning galat), 'break down' plural form.\n\n**Answer: (D) breaks down**"
+  },
+  {
+   "id": "gv19b",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2019",
+   "yr": 2019,
+   "src": "GATE CSE 2019",
+   "marks": 1,
+   "q": "The search engine's business model _____ around the fulcrum of trust.\n(Underlined part ko yahan bold me dikhaya hai.)",
+   "o": [
+    "bursts",
+    "revolves",
+    "sinks",
+    "plays"
+   ],
+   "a": 1,
+   "e": "1. 'around the fulcrum' (dhuri ke charon taraf) ke saath natural verb = **revolves** (ghoomta hai).\n2. Bursts / sinks / plays 'around a fulcrum' ka meaning nahi banta.\n3. Matlab: business model trust pe tika / uske charon taraf ghoomta hai.\n\n**Answer: (B) revolves**"
+  },
+  {
+   "id": "gv19c",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2019",
+   "yr": 2019,
+   "src": "GATE CSE 2019",
+   "marks": 1,
+   "q": "A court is to a judge as _______ is to a teacher.\n(Underlined part ko yahan bold me dikhaya hai.)",
+   "o": [
+    "a syllabus",
+    "a school",
+    "a punishment",
+    "a student"
+   ],
+   "a": 1,
+   "e": "1. Rishta bolo: 'Judge **court me kaam karta hai**' (workplace : worker).\n2. Wahi lagao: teacher **school** me kaam karta hai.\n3. Syllabus (padhane ki cheez), punishment, student (jise padhata hai) — workplace nahi.\n\n**Answer: (B) a school**"
+  },
+  {
+   "id": "gv19d",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Reading comprehension",
+   "paper": "GATE CSE 2019",
+   "yr": 2019,
+   "src": "GATE CSE 2019",
+   "marks": 2,
+   "q": "\"A recent High Court judgement has sought to dispel the idea of begging as a disease — which leads to its stigmatization and criminalization — and to regard it as a symptom. The underlying disease is the failure of the state to protect citizens who fall through the social security net.\"\nWhich of the following statements can be inferred from the given passage?",
+   "o": [
+    "Beggars are created because of the lack of social welfare schemes",
+    "Beggars are lazy people who beg because they are unwilling to work",
+    "Begging is an offence that has to be dealt with firmly",
+    "Begging has to be banned because it adversely affects the welfare of the state"
+   ],
+   "a": 0,
+   "e": "1. Passage: begging 'disease' nahi, **symptom** hai; asli bimari = state ka un logon ko na bachana jo **social security net** se gir jaate hain.\n2. Matlab beggars social welfare ki kami se bante hain → A.\n3. B (lazy), C (offence), D (ban) wahi stigmatization/criminalization hai jise judgement **dispel** karna chahta hai.\n\n**Answer: (A)**"
+  },
+  {
+   "id": "gv18a",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2018",
+   "yr": 2018,
+   "src": "GATE CSE 2018",
+   "marks": 1,
+   "q": "“From where are they bringing their books? ________ bringing _______ books from _____.”\nThe words that best fill the blanks in the above sentence are\n(Underlined part ko yahan bold me dikhaya hai.)",
+   "o": [
+    "Their, they’re, there",
+    "They’re, their, there",
+    "There, their, they’re",
+    "They’re, there, there"
+   ],
+   "a": 1,
+   "e": "1. Blank 1: 'they are bringing' → **They're**.\n2. Blank 2: books kiski? unki → possessive **their**.\n3. Blank 3: jagah → **there**.\n4. 'They're bringing their books from there.'\n\n**Answer: (B) They're, their, there**"
+  },
+  {
+   "id": "gv18b",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2018",
+   "yr": 2018,
+   "src": "GATE CSE 2018",
+   "marks": 1,
+   "q": "“A _________ investigation can sometimes yield new facts, but typically organized ones are more successful.”\nThe word that best fills the blank in the above sentence is",
+   "o": [
+    "meandering",
+    "timely",
+    "consistent",
+    "systematic"
+   ],
+   "a": 0,
+   "e": "1. 'but typically **organized** ones are more successful' → blank organized ka ulta hona chahiye (contrast).\n2. Meandering = bina plan ke idhar-udhar bhatakti → organized ka ulta.\n3. Systematic = organized (contrast nahi), timely / consistent unrelated.\n\n**Answer: (A) meandering**"
+  },
+  {
+   "id": "gv17s2a",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2017 Set 2",
+   "yr": 2017,
+   "src": "GATE CSE 2017 Set 2",
+   "marks": 1,
+   "q": "Choose the option with words that are not synonyms.",
+   "o": [
+    "aversion, dislike",
+    "luminous, radiant",
+    "plunder, loot",
+    "yielding, resistant"
+   ],
+   "a": 3,
+   "e": "| Pair | Rishta |\n|---|---|\n| aversion, dislike | synonym (napasand) |\n| luminous, radiant | synonym (chamakdaar) |\n| plunder, loot | synonym (lootna) |\n| yielding, resistant | **antonym** (jhukne wala vs virodh karne wala) |\n\n**Answer: (D) yielding, resistant**"
+  },
+  {
+   "id": "gv17s2b",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2017 Set 2",
+   "yr": 2017,
+   "src": "GATE CSE 2017 Set 2",
+   "marks": 1,
+   "q": "Saturn is ____________ to be seen on a clear night with the naked eye.",
+   "o": [
+    "enough bright",
+    "bright enough",
+    "as enough bright",
+    "bright as enough"
+   ],
+   "a": 1,
+   "e": "1. 'Enough' adjective ke **baad** aata hai: bright enough, old enough, tall enough.\n2. Noun ke saath pehle aata hai (enough money), par yahan adjective 'bright' hai.\n3. 'as enough' koi structure nahi.\n\n**Answer: (B) bright enough**"
+  },
+  {
+   "id": "gv17s1a",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2017 Set 1",
+   "yr": 2017,
+   "src": "GATE CSE 2017 Set 1",
+   "marks": 1,
+   "q": "After Rajendra Chola returned from his voyage to Indonesia, he ______ to visit the temple in Thanjavur.",
+   "o": [
+    "was wishing",
+    "is wishing",
+    "wished",
+    "had wished"
+   ],
+   "a": 2,
+   "e": "1. Dono kaam past me, ek ke baad ek: pehle return kiya, **phir** temple jaane ki ichha hui.\n2. Baad wala past event = simple past **wished**.\n3. 'had wished' (past perfect) ka matlab ichha return se **pehle** thi — 'After he returned' ke saath sequence ulta.\n4. 'is wishing' present (tense mismatch), 'was wishing' continuous ki zarurat nahi.\n\n**Answer: (C) wished**"
+  },
+  {
+   "id": "gv17s1b",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2017 Set 1",
+   "yr": 2017,
+   "src": "GATE CSE 2017 Set 1",
+   "marks": 1,
+   "q": "Research in the workplace reveals that people work for many reasons ___________.\n(Underlined part ko yahan bold me dikhaya hai.)",
+   "o": [
+    "money beside",
+    "beside money",
+    "money besides",
+    "besides money"
+   ],
+   "a": 3,
+   "e": "1. **besides** = ke alawa (in addition to); **beside** = ke bagal me.\n2. Matlab chahiye: paiso ke alawa bhi kai reasons → besides.\n3. Preposition object se pehle: 'besides money'.\n\n**Answer: (D) besides money**"
+  },
+  {
+   "id": "gv17s2c",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Reading comprehension",
+   "paper": "GATE CSE 2017 Set 2",
+   "yr": 2017,
+   "src": "GATE CSE 2017 Set 2",
+   "marks": 2,
+   "q": "\"We lived in a culture that denied any merit to literary works, considering them important only when they were handmaidens to something seemingly more urgent – namely ideology. This was a country where all gestures, even the most private, were interpreted in political terms.\"\nThe author's belief that ideology is not as important as literature is revealed by the word:",
+   "o": [
+    "'culture'",
+    "'seemingly'",
+    "'urgent'",
+    "'political'"
+   ],
+   "a": 1,
+   "e": "1. Author kehta hai ideology '**seemingly** more urgent' thi — yaani sirf zyada zaroori **lagti** thi, thi nahi.\n2. Yahi ek word author ki apni raay dikhata hai (literature ideology se kam nahi).\n3. culture, urgent, political sirf society ki soch describe karte hain.\n\n**Answer: (B) 'seemingly'**"
+  },
+  {
+   "id": "gv17s1c",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Reading comprehension",
+   "paper": "GATE CSE 2017 Set 1",
+   "yr": 2017,
+   "src": "GATE CSE 2017 Set 1",
+   "marks": 2,
+   "q": "\"The hold of the nationalist imagination on our colonial past is such that anything inadequately or improperly nationalist is just not history.\"\nWhich of the following statements best reflects the author's opinion?",
+   "o": [
+    "Nationalists are highly imaginative.",
+    "History is viewed through the filter of nationalism.",
+    "Our colonial past never happened.",
+    "Nationalism has to be both adequately and properly imagined."
+   ],
+   "a": 1,
+   "e": "1. 'Jo kuch properly nationalist nahi, wo history hi nahi' → history ko nationalism ke **filter** se dekha jaata hai.\n2. A (nationalists imaginative), C (colonial past hua hi nahi), D (nationalism ko imagine karna chahiye) passage ka claim nahi.\n\n**Answer: (B)**"
+  },
+  {
+   "id": "gv16s1a",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2016 Set 1",
+   "yr": 2016,
+   "src": "GATE CSE 2016 Set 1",
+   "marks": 1,
+   "q": "Out of the following four sentences, select the most suitable sentence with respect to grammar and usage.",
+   "o": [
+    "I will not leave the place until the minister does not meet me.",
+    "I will not leave the place until the minister doesn’t meet me.",
+    "I will not leave the place until the minister meet me.",
+    "I will not leave the place until the minister meets me."
+   ],
+   "a": 3,
+   "e": "1. 'until' khud negative ki boundary batata hai: 'I will not leave until he meets me' = jab tak nahi milte, nahi jaunga.\n2. 'until ... does not meet' = double negative, meaning ulta (A, B ✗).\n3. Subject 'the minister' singular → **meets** (C ✗).\n\n**Answer: (D)**"
+  },
+  {
+   "id": "gv16s1b",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2016 Set 1",
+   "yr": 2016,
+   "src": "GATE CSE 2016 Set 1",
+   "marks": 1,
+   "q": "A rewording of something written or spoken is a ______________.\n(Underlined part ko yahan bold me dikhaya hai.)",
+   "o": [
+    "paraphrase",
+    "paradox",
+    "paradigm",
+    "paraffin"
+   ],
+   "a": 0,
+   "e": "| Word | Meaning |\n|---|---|\n| paraphrase | kisi baat ko apne shabdon me dobara kehna ✓ |\n| paradox | virodhabhaasi kathan |\n| paradigm | model / pattern |\n| paraffin | wax / oil |\n\n**Answer: (A) paraphrase**"
+  },
+  {
+   "id": "gv16s1c",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2016 Set 1",
+   "yr": 2016,
+   "src": "GATE CSE 2016 Set 1",
+   "marks": 1,
+   "q": "Archimedes said, “Give me a lever long enough and a fulcrum on which to place it, and I will move the world.” \nThe sentence above is an example of a ___________ statement.\n(Underlined part ko yahan bold me dikhaya hai.)",
+   "o": [
+    "figurative",
+    "collateral",
+    "literal",
+    "figurine"
+   ],
+   "a": 0,
+   "e": "1. Lever se poori duniya sach me nahi hil sakti → baat **shabdashah (literal)** nahi.\n2. Lever ki taakat dikhane ke liye bada-chadha kar kahi gayi baat = **figurative**.\n3. Collateral = side wala/secondary, figurine = chhoti murti.\n\n**Answer: (A) figurative**"
+  },
+  {
+   "id": "gv16s1d",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2016 Set 1",
+   "yr": 2016,
+   "src": "GATE CSE 2016 Set 1",
+   "marks": 1,
+   "q": "If ‘relftaga’ means carefree, ‘otaga’ means careful and ‘fertaga’ means careless, which of the following could mean ‘aftercare’ ?",
+   "o": [
+    "zentaga",
+    "tagafer",
+    "tagazen",
+    "relffer"
+   ],
+   "a": 2,
+   "e": "1. Teeno codes ke end me 'taga', teeno words 'care' se shuru → **taga = care**.\n2. relf = free, o = ful, fer = less. Code me English ka **doosra hissa pehle**, phir taga.\n3. aftercare = after + **care**: yahan doosra hissa 'care' hai → pehle taga, phir 'after' ka code.\n4. fer = less (after nahi) → zen = after → **tagazen**.\n\n| Code | Word | Order |\n|---|---|---|\n| relf·taga | care·free | doosra hissa pehle |\n| taga·zen | after·care | doosra hissa (care) pehle |\n\n**Answer: (C) tagazen**"
+  },
+  {
+   "id": "gv16s2a",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2016 Set 2",
+   "yr": 2016,
+   "src": "GATE CSE 2016 Set 2",
+   "marks": 1,
+   "q": "The man who is now Municipal Commissioner worked as ____________________.\n(Underlined part ko yahan bold me dikhaya hai.)",
+   "o": [
+    "the security guard at a university",
+    "a security guard at the university",
+    "a security guard at university",
+    "the security guard at the university"
+   ],
+   "a": 1,
+   "e": "1. Wo kai guards me se ek tha → **a** security guard.\n2. University ek khaas jagah (jahan wo kaam karta tha) → **the** university.\n3. 'the security guard' ka matlab akela guard (A, D ✗); 'at university' bina article ✗.\n\n**Answer: (B) a security guard at the university**"
+  },
+  {
+   "id": "gv16s2b",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2016 Set 2",
+   "yr": 2016,
+   "src": "GATE CSE 2016 Set 2",
+   "marks": 1,
+   "q": "Nobody knows how the Indian cricket team is going to **cope with** the difficult and seamer-friendly wickets in Australia.\nChoose the option which is closest in meaning to the underlined phrase in the above sentence.\n(Underlined part ko yahan bold me dikhaya hai.)",
+   "o": [
+    "put up with",
+    "put in with",
+    "put down to",
+    "put up against"
+   ],
+   "a": 0,
+   "e": "| Phrase | Meaning |\n|---|---|\n| cope with | mushkil ko jhelna / sambhalna |\n| put up with | bardaasht karna ✓ |\n| put in with | koi standard idiom nahi |\n| put down to | kisi kaaran ko dena (attribute) |\n| put up against | muqable me khada karna |\n\n**Answer: (A) put up with**"
+  },
+  {
+   "id": "gv16s2c",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2016 Set 2",
+   "yr": 2016,
+   "src": "GATE CSE 2016 Set 2",
+   "marks": 1,
+   "q": "Find the odd one in the following group of words \nmock, deride, praise, jeer",
+   "o": [
+    "mock",
+    "deride",
+    "praise",
+    "jeer"
+   ],
+   "a": 2,
+   "e": "1. mock, deride, jeer = mazaak udaana (ridicule).\n2. praise = taareef → ulta meaning.\n\n**Answer: (C) praise**"
+  },
+  {
+   "id": "gv16s1e",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Reading comprehension",
+   "paper": "GATE CSE 2016 Set 1",
+   "yr": 2016,
+   "src": "GATE CSE 2016 Set 1",
+   "marks": 2,
+   "q": "Indian currency notes show the denomination indicated in at least seventeen languages. If this is not an indication of the nation’s diversity, nothing else is. Which of the following can be logically inferred from the above sentences?",
+   "o": [
+    "India is a country of exactly seventeen languages.",
+    "Linguistic pluralism is the only indicator of a nation’s diversity.",
+    "Indian currency notes have sufficient space for all the Indian languages.",
+    "Linguistic pluralism is strong evidence of India’s diversity."
+   ],
+   "a": 3,
+   "e": "| Option | Kyun |\n|---|---|\n| A: exactly 17 languages | passage 'at least seventeen' kehta hai ✗ |\n| B: linguistic pluralism **hi ekmatra** indicator | 'only' over-claim ✗ |\n| C: notes pe saari bhashaon ki jagah | kahin nahi ✗ |\n| D: linguistic pluralism diversity ka **strong evidence** | 'if this is not ..., nothing else is' ✓ |\n\n**Answer: (D)**"
+  },
+  {
+   "id": "gv16s1f",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Reading comprehension",
+   "paper": "GATE CSE 2016 Set 1",
+   "yr": 2016,
+   "src": "GATE CSE 2016 Set 1",
+   "marks": 2,
+   "q": "Consider the following statements relating to the level of poker play of four players P, Q, R and S.\nI. P always beats Q\nII. R always beats S\nIII. S loses to P only sometimes\nIV. R always loses to Q\nWhich of the following can be logically inferred from the above statements?\n(i) P is likely to beat all the three other players\n(ii) S is the absolute worst player in the set",
+   "o": [
+    "(i) only",
+    "(ii) only",
+    "(i) and (ii)",
+    "neither (i) nor (ii)"
+   ],
+   "a": 3,
+   "e": "1. I, IV, II se: P > Q (always), Q > R (IV: R always loses to Q), R > S (always).\n2. III: S loses to P **only sometimes** → S kabhi-kabhi P ko harata hai. Result transitive nahi.\n3. (ii) S absolute worst nahi, kyunki S kabhi P ko harata hai ✗.\n4. (i) P sabko 'likely' harayega — S ke against sirf sometimes, toh nischit nahi ✗.\n\n**Answer: (D) neither (i) nor (ii)**"
+  },
+  {
+   "id": "gv16s2d",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Reading comprehension",
+   "paper": "GATE CSE 2016 Set 2",
+   "yr": 2016,
+   "src": "GATE CSE 2016 Set 2",
+   "marks": 2,
+   "q": "Computers were invented for performing only high-end useful computations. However, it is no understatement that they have taken over our world today. The internet, for example, is ubiquitous. Many believe that the internet itself is an unintended consequence of the original invention. With the advent of mobile computing on our phones, a whole new dimension is now enabled. One is left wondering if all these developments are good or, more importantly, required.\nWhich of the statement(s) below is/are logically valid and can be inferred from the above paragraph?\n(i) The author believes that computers are not good for us.\n(ii) Mobile computers and the internet are both intended inventions",
+   "o": [
+    "(i) only",
+    "(ii) only",
+    "both (i) and (ii)",
+    "neither (i) nor (ii)"
+   ],
+   "a": 3,
+   "e": "1. (i) Author sirf **sochta** hai ki developments acche hain ya zaroori — ye nahi kehta ki computers bure hain ✗.\n2. (ii) Passage: internet 'unintended consequence' maana jaata hai → 'dono intended' galat ✗.\n\n**Answer: (D) neither (i) nor (ii)**"
+  },
+  {
+   "id": "gv16s2e",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Reading comprehension",
+   "paper": "GATE CSE 2016 Set 2",
+   "yr": 2016,
+   "src": "GATE CSE 2016 Set 2",
+   "marks": 2,
+   "q": "All hill-stations have a lake. Ooty has two lakes.\nWhich of the statement(s) below is/are logically valid and can be inferred from the above sentences?\n(i) Ooty is not a hill-station.\n(ii) No hill-station can have more than one lake.",
+   "o": [
+    "(i) only",
+    "(ii) only",
+    "both (i) and (ii)",
+    "neither (i) nor (ii)"
+   ],
+   "a": 3,
+   "e": "1. 'All hill-stations have a lake' = har hill-station me **kam se kam ek** lake. Upper limit nahi → (ii) ✗.\n2. Ooty me do lakes — ye hill-station hone se contradict nahi karta, aur premises Ooty ke hill-station hone/na hone pe kuch nahi kehte → (i) ✗.\n\n**Answer: (D) neither (i) nor (ii)**"
+  },
+  {
+   "id": "gv15s1a",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2015 Set 1",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 1",
+   "marks": 1,
+   "q": "Didn't you buy _________ when you went shopping?",
+   "o": [
+    "any paper",
+    "much paper",
+    "no paper",
+    "a few paper"
+   ],
+   "a": 0,
+   "e": "1. 'Paper' (kaagaz) uncountable noun hai → 'a few paper' ✗.\n2. Negative question me uncountable ke saath **any**: 'Didn't you buy any paper?'\n3. 'no paper' double negative, 'much paper' bahut zyada quantity ka sense deta hai.\n\n**Answer: (A) any paper**"
+  },
+  {
+   "id": "gv15s1b",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2015 Set 1",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 1",
+   "marks": 1,
+   "q": "Which one of the following combinations is incorrect?",
+   "o": [
+    "Acquiescence – Submission",
+    "Wheedle – Roundabout",
+    "Flippancy – Lightness",
+    "Profligate – Extravagant"
+   ],
+   "a": 1,
+   "e": "| Pair | Sahi? |\n|---|---|\n| Acquiescence – Submission (maan lena) | ✓ |\n| Wheedle (chikni-chupdi baaton se manana) – Roundabout (ghumavdaar) | ✗ |\n| Flippancy – Lightness (gambhirta ki kami) | ✓ |\n| Profligate – Extravagant (fizool-kharch) | ✓ |\n\n**Answer: (B)**"
+  },
+  {
+   "id": "gv15s1c",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2015 Set 1",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 1",
+   "marks": 1,
+   "q": "Which of the following options is the closest in meaning to the sentence below?\nShe enjoyed herself immensely at the party.",
+   "o": [
+    "She had a terrible time at the party.",
+    "She had a horrible time at the party.",
+    "She had a terrific time at the party",
+    "She had a terrifying time at the party"
+   ],
+   "a": 2,
+   "e": "1. 'enjoyed herself immensely' = bahut accha samay.\n2. **terrific** (informal) = bahut badhiya ✓.\n3. terrible, horrible = bahut bura; terrifying = darawna → meaning ulta.\n\n**Answer: (C)**"
+  },
+  {
+   "id": "gv15s3a",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2015 Set 3",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 3",
+   "marks": 1,
+   "q": "Extreme focus on syllabus and studying for tests has become such a dominant concern of Indian students that they close their minds to anything ________ to the requirements of the exam.\n(Underlined part ko yahan bold me dikhaya hai.)",
+   "o": [
+    "related",
+    "extraneous",
+    "outside",
+    "useful"
+   ],
+   "a": 1,
+   "e": "1. Students sirf exam ki zarurat dekhte hain, baaki sab se dimaag band → blank = 'exam se bahar / irrelevant'.\n2. **extraneous to** = asambaddh, bahar ka ✓.\n3. related / useful meaning ulta; 'outside' ke saath 'of' lagta, 'to' nahi.\n\n**Answer: (B) extraneous**"
+  },
+  {
+   "id": "gv15s3b",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2015 Set 3",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 3",
+   "marks": 1,
+   "q": "Select the pair that best expresses a relationship similar to that expressed in the pair:\nChildren : Pediatrician",
+   "o": [
+    "Adult : Orthopaedist",
+    "Females : Gynaecologist",
+    "Kidney : Nephrologist",
+    "Skin : Dermatologist"
+   ],
+   "a": 1,
+   "e": "1. Rishta: Pediatrician = **logon ke ek group (children)** ka doctor.\n2. Gynaecologist = **females** ka doctor → same rishta.\n3. Orthopaedist haddi ka, nephrologist kidney ka, dermatologist skin ka (organ, group nahi).\n\n**Answer: (B) Females : Gynaecologist**"
+  },
+  {
+   "id": "gv15s3c",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2015 Set 3",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 3",
+   "marks": 1,
+   "q": "The Tamil version of ________ John Abraham-starrer Madras Cafe ________ cleared by the Censor Board with no cuts last week, but the film's distributors ________ no takers among the exhibitors for a release in Tamil Nadu ________ this Friday.\n(Underlined part ko yahan bold me dikhaya hai.)",
+   "o": [
+    "Mr., was, found, on",
+    "a, was, found, at",
+    "the, was, found, on",
+    "a, being, find at"
+   ],
+   "a": 2,
+   "e": "1. Khaas film 'Madras Cafe' → **the** John Abraham-starrer.\n2. 'last week' → passive past **was** cleared.\n3. Distributors ne **found** no takers (past).\n4. Din ke saath **on** this Friday.\n\n**Answer: (C) the, was, found, on**"
+  },
+  {
+   "id": "gv15s2a",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2015 Set 2",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 2",
+   "marks": 1,
+   "q": "We ________ our friend's birthday and we ________ how to make it up to him.\n(Underlined part ko yahan bold me dikhaya hai.)",
+   "o": [
+    "completely forgot --- don't just know",
+    "forgot completely --- don't just know",
+    "completely forgot --- just don't know",
+    "forgot completely --- just don't know"
+   ],
+   "a": 2,
+   "e": "1. Adverb verb se pehle: '**completely forgot** our friend's birthday' (verb aur object ke beech adverb nahi).\n2. 'just' negative ko zor deta hai: '**just don't know**' (don't just know = sirf jaante hi nahi, meaning alag).\n\n**Answer: (C) completely forgot --- just don't know**"
+  },
+  {
+   "id": "gv15s2b",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2015 Set 2",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 2",
+   "marks": 1,
+   "q": "Choose the statement where underlined word is used correctly.\n(Har option me underlined word: personnel)",
+   "o": [
+    "The industrialist had a personnel jet.",
+    "I write my experience in my personnel diary.",
+    "All personnel are being given the day off.",
+    "Being religious is a personnel aspect."
+   ],
+   "a": 2,
+   "e": "1. **personnel** (noun) = kisi organisation ke karmchari; **personal** (adj) = vyaktigat.\n2. A personal jet, B personal diary, D personal aspect → personnel galat.\n3. C 'All personnel are being given the day off' ✓.\n\n**Answer: (C)**"
+  },
+  {
+   "id": "gv15s2c",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2015 Set 2",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 2",
+   "marks": 1,
+   "q": "A generic term that includes various items of clothing such as a skirt, a pair of trousers and a shirt is",
+   "o": [
+    "fabric",
+    "textile",
+    "fibre",
+    "apparel"
+   ],
+   "a": 3,
+   "e": "1. Skirt, trousers, shirt sab **kapde (clothing)** → generic word **apparel**.\n2. fabric / textile = kapda (cloth) jisse clothes bante hain; fibre = dhaaga.\n\n**Answer: (D) apparel**"
+  },
+  {
+   "id": "gv15s1d",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2015 Set 1",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 1",
+   "marks": 2,
+   "q": "Select the alternative meaning of the underlined part of the sentence.\nThe chain snatchers **took to their heels** when the police party arrived.\n(Underlined part ko yahan bold me dikhaya hai.)",
+   "o": [
+    "took shelter in a thick jungle",
+    "open indiscriminate fire",
+    "took to flight",
+    "unconditionally surrendered"
+   ],
+   "a": 2,
+   "e": "1. Idiom 'take to one's heels' = bhaag jaana.\n2. 'took to flight' = bhaag gaye ✓.\n3. Jungle me chhupna, firing, surrender — idiom ka meaning nahi.\n\n**Answer: (C) took to flight**"
+  },
+  {
+   "id": "gv15s3d",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Reading comprehension",
+   "paper": "GATE CSE 2015 Set 3",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 3",
+   "marks": 2,
+   "q": "Alexander turned his attention towards India, since he had conquered Persia.\nWhich one of the statements below is logically valid and can be inferred from the above sentence?",
+   "o": [
+    "Alexander would not have turned his attention towards India had he not conquered Persia.",
+    "Alexander was not ready to rest on his laurels, and wanted to march to India.",
+    "Alexander was completely in control of his army and could command it to move towards India.",
+    "Since Alexander's kingdom extended to Indian borders after the conquest of Persia, he was keen to move further."
+   ],
+   "a": 0,
+   "e": "1. 'since' = kyunki → Persia jeetna **kaaran** tha India pe dhyan dene ka.\n2. Kaaran na hota toh result na hota → A.\n3. B (rest on laurels), C (army control), D (kingdom Indian border tak) — sentence me ye facts nahi.\n\n**Answer: (A)**"
+  },
+  {
+   "id": "gv15s3e",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Reading comprehension",
+   "paper": "GATE CSE 2015 Set 3",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 3",
+   "marks": 2,
+   "q": "Most experts feel that in spite of possessing all the technical skills required to be a batsman of the highest order, he is unlikely to be so due to lack of requisite temperament. He was guilty of throwing away his wicket several times after working hard to lay a strong foundation. His critics pointed out that until he addressed this problem, success at the highest level will continue to elude him.\nWhich of the statement(s) below is/are logically valid and can be inferred from the above passage?\n(i) He was already a successful batsman at the highest level.\n(ii) He has to improve his temperament in order to become a great batsman.\n(iii) He failed to make many of his good starts count.\n(iv) Improving his technical skills will guarantee success.",
+   "o": [
+    "(iii) and (iv)",
+    "(ii) and (iii)",
+    "(i), (ii) and (iii)",
+    "(ii) only"
+   ],
+   "a": 1,
+   "e": "| Statement | Passage | Verdict |\n|---|---|---|\n| (i) already successful at highest level | 'success ... will continue to elude him' | ✗ |\n| (ii) temperament sudharna hoga | 'lack of requisite temperament' | ✓ |\n| (iii) good starts count nahi kiye | 'throwing away his wicket after ... strong foundation' | ✓ |\n| (iv) technical skill sudharne se success guaranteed | skills pehle se hain, kami temperament ki | ✗ |\n\n**Answer: (B) (ii) and (iii)**"
+  },
+  {
+   "id": "gv15s2d",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2015 Set 2",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 2",
+   "marks": 2,
+   "q": "Out of the following four sentences, select the most suitable sentence with respect to grammar and usage:",
+   "o": [
+    "Since the report lacked needed information, it was of no use to them.",
+    "The report was useless to them because there were no needed information in it.",
+    "Since the report did not contain the needed information, it was not real useful to them.",
+    "Since the report lacked needed information, it would not had been useful to them."
+   ],
+   "a": 0,
+   "e": "| Option | Galti |\n|---|---|\n| A | koi galti nahi ✓ |\n| B | 'information' uncountable → 'there **was** no' |\n| C | 'real useful' → 'really useful' (adverb) |\n| D | modal ke baad 'have been': 'would not **have** been' |\n\n**Answer: (A)**"
+  },
+  {
+   "id": "gv14s2a",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2014 Set 2",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 2",
+   "marks": 1,
+   "q": "Choose the most appropriate phrase from the options given below to complete the following sentence.\nIndia is a post-colonial country because",
+   "o": [
+    "it was a former British colony",
+    "Indian Information Technology professionals have colonized the world",
+    "India does not follow any colonial practices",
+    "India has helped other countries gain freedom"
+   ],
+   "a": 0,
+   "e": "1. **Post-colonial** = colony rehne ke **baad** ka daur.\n2. India post-colonial hai kyunki pehle British colony tha.\n3. B, C, D colony banne/banane ki baat nahi karte.\n\n**Answer: (A)**"
+  },
+  {
+   "id": "gv14s2b",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2014 Set 2",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 2",
+   "marks": 1,
+   "q": "Who ___________ was coming to see us this evening?\n(Underlined part ko yahan bold me dikhaya hai.)",
+   "o": [
+    "you said",
+    "did you say",
+    "did you say that",
+    "had you said"
+   ],
+   "a": 1,
+   "e": "1. Base question: 'Who was coming to see us?'\n2. Beech me 'did you say' daalte hain (question inversion): 'Who **did you say** was coming...?'\n3. 'you said' me inversion nahi; 'that' subject-question me nahi lagta; 'had you said' tense galat.\n\n**Answer: (B) did you say**"
+  },
+  {
+   "id": "gv14s2c",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2014 Set 2",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 2",
+   "marks": 1,
+   "q": "Match the following.\nColumn 1:\n1) eradicate\n2) distort\n3) saturate\n4) utilize\nColumn 2:\nP) misrepresent\nQ) soak completely\nR) use\nS) destroy utterly",
+   "o": [
+    "1:S, 2:P, 3:Q, 4:R",
+    "1:P, 2:Q, 3:R, 4:S",
+    "1:Q, 2:R, 3:S, 4:P",
+    "1:S, 2:P, 3:R, 4:Q"
+   ],
+   "a": 0,
+   "e": "| Word | Meaning |\n|---|---|\n| 1 eradicate | S destroy utterly |\n| 2 distort | P misrepresent |\n| 3 saturate | Q soak completely |\n| 4 utilize | R use |\n\n**Answer: (A) 1:S, 2:P, 3:Q, 4:R**"
+  },
+  {
+   "id": "gv14s1a",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2014 Set 1",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 1",
+   "marks": 1,
+   "q": "Which of the following options is the closest in meaning to the phrase underlined in the sentence below?\nIt is fascinating to see life forms **cope with** varied environmental conditions.\n(Underlined part ko yahan bold me dikhaya hai.)",
+   "o": [
+    "adopt to",
+    "adapt to",
+    "adept in",
+    "accept with"
+   ],
+   "a": 1,
+   "e": "| Option | Meaning |\n|---|---|\n| adopt to | adopt = apnana (galat word) |\n| adapt to | khud ko dhaal lena ✓ |\n| adept in | maahir hona |\n| accept with | idiomatic nahi |\n\nLife forms 'cope with' (jhelte / dhalte hain) varied conditions = adapt to.\n\n**Answer: (B) adapt to**"
+  },
+  {
+   "id": "gv14s1b",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2014 Set 1",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 1",
+   "marks": 1,
+   "q": "Choose the most appropriate word from the options given below to complete the following sentence.\nHe could not understand the judges awarding her the first prize, because he thought that her performance was quite __________.\n(Underlined part ko yahan bold me dikhaya hai.)",
+   "o": [
+    "superb",
+    "medium",
+    "mediocre",
+    "exhilarating"
+   ],
+   "a": 2,
+   "e": "1. Use samajh nahi aaya ki prize kyun mila → uske hisaab se performance **kamzor / ausat** thi.\n2. **mediocre** = average, second-rate ✓.\n3. superb, exhilarating = taareef; medium quality judge karne ka word nahi.\n\n**Answer: (C) mediocre**"
+  },
+  {
+   "id": "gv14s1c",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2014 Set 1",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 1",
+   "marks": 1,
+   "q": "In a press meet on the recent scam, the minister said, \"The buck stops here\". What did the minister convey by the statement?",
+   "o": [
+    "He wants all the money",
+    "He will return the money",
+    "He will assume final responsibility",
+    "He will resist all enquiries"
+   ],
+   "a": 2,
+   "e": "1. Idiom 'The buck stops here' = antim zimmedari meri hai, main kisi aur pe nahi daalunga.\n2. Paise ('buck') se iska koi lena-dena nahi.\n\n**Answer: (C) He will assume final responsibility**"
+  },
+  {
+   "id": "gv14s3a",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2014 Set 3",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 3",
+   "marks": 1,
+   "q": "**While trying to collect** (I) an envelope **from under the table** (II), **Mr. X fell down** (III) and **was losing consciousness** (IV).\nWhich one of the above underlined parts of the sentence is NOT appropriate?\n(Underlined part ko yahan bold me dikhaya hai.)",
+   "o": [
+    "I",
+    "II",
+    "III",
+    "IV"
+   ],
+   "a": 3,
+   "e": "1. 'fell down' ek poora hua past action.\n2. Uska natija bhi poora hua: '**lost** consciousness'.\n3. 'was losing' (past continuous) chalta hua process batata hai → 'fell down' ke saath mel nahi.\n\n**Answer: (D) IV**"
+  },
+  {
+   "id": "gv14s3b",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2014 Set 3",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 3",
+   "marks": 1,
+   "q": "If she _______________ how to calibrate the instrument, she _______________ done the experiment.",
+   "o": [
+    "knows, will have",
+    "knew, had",
+    "had known, could have",
+    "should have known, would have"
+   ],
+   "a": 2,
+   "e": "1. Past ki unreal condition (use nahi pata tha, experiment nahi hua) → **third conditional**.\n2. Structure: `If + had + V3, ... could/would have + V3`.\n3. 'If she had known ..., she could have done the experiment.'\n\n**Answer: (C) had known, could have**"
+  },
+  {
+   "id": "gv14s3c",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2014 Set 3",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 3",
+   "marks": 1,
+   "q": "Choose the word that is opposite in meaning to the word \"coherent\".",
+   "o": [
+    "sticky",
+    "well-connected",
+    "rambling",
+    "friendly"
+   ],
+   "a": 2,
+   "e": "1. **coherent** = tarkpurn, juda hua, samajhne me aasaan.\n2. Ulta = **rambling** (bina sambandh ke idhar-udhar ki baatein).\n3. well-connected lagbhag synonym; sticky, friendly unrelated.\n\n**Answer: (C) rambling**"
+  },
+  {
+   "id": "gv14s2d",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Reading comprehension",
+   "paper": "GATE CSE 2014 Set 2",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 2",
+   "marks": 2,
+   "q": "The old city of Koenigsberg, which had a German majority population before World War 2, is now called Kaliningrad. After the events of the war, Kaliningrad is now a Russian territory and has a predominantly Russian population. It is bordered by the Baltic Sea on the north and the countries of Poland to the south and west and Lithuania to the east respectively. Which of the statements below can be inferred from this passage?",
+   "o": [
+    "Kaliningrad was historically Russian in its ethnic make up",
+    "Kaliningrad is a part of Russia despite it not being contiguous with the rest of Russia",
+    "Koenigsberg was renamed Kaliningrad, as that was its original Russian name",
+    "Poland and Lithuania are on the route from Kaliningrad to the rest of Russia"
+   ],
+   "a": 1,
+   "e": "1. Kaliningrad Russian territory hai, par uski seemayein: north me Baltic Sea, south-west me Poland, east me Lithuania → Russia ke baaki hisse se **juda nahi** → B ✓.\n2. A: pehle German majority thi ✗. C: 'original Russian name' kahin nahi ✗. D: route ki baat passage me nahi (sea route bhi ho sakta) ✗.\n\n**Answer: (B)**"
+  },
+  {
+   "id": "gv14s1d",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Reading comprehension",
+   "paper": "GATE CSE 2014 Set 1",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 1",
+   "marks": 2,
+   "q": "The Palghat Gap (or Palakkad Gap), a region about 30 km wide in the southern part of the Western Ghats in India, is lower than the hilly terrain to its north and south. The exact reasons for the formation of this gap are not clear. It results in the neighbouring regions of Tamil Nadu getting more rainfall from the South West monsoon and the neighbouring regions of Kerala having higher summer temperatures.\nWhat can be inferred from this passage?",
+   "o": [
+    "The Palghat gap is caused by high rainfall and high temperatures in southern Tamil Nadu and Kerala",
+    "The regions in Tamil Nadu and Kerala that are near the Palghat Gap are low-lying",
+    "The low terrain of the Palghat Gap has a significant impact on weather patterns in neighbouring parts of Tamil Nadu and Kerala",
+    "Higher summer temperatures result in higher rainfall near the Palghat Gap area"
+   ],
+   "a": 2,
+   "e": "1. Passage: gap aas-paas se **neecha** hai, aur iski wajah se Tamil Nadu me zyada baarish, Kerala me zyada garmi.\n2. Matlab neechi zameen ka mausam pe bada asar → C.\n3. A cause-effect ulta (gap ka kaaran baarish nahi), B (regions low-lying) nahi kaha, D (temperature se baarish) nahi kaha.\n\n**Answer: (C)**"
+  },
+  {
+   "id": "gv14s1e",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Reading comprehension",
+   "paper": "GATE CSE 2014 Set 1",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 1",
+   "marks": 2,
+   "q": "Geneticists say that they are very close to confirming the genetic roots of psychiatric illnesses such as depression and schizophrenia, and consequently, that doctors will be able to eradicate these diseases through early identification and gene therapy.\nOn which of the following assumptions does the statement above rely?",
+   "o": [
+    "Strategies are now available for eliminating psychiatric illnesses",
+    "Certain psychiatric illnesses have a genetic basis",
+    "All human diseases can be traced back to genes and how they are expressed",
+    "In the future, genetics will become the only relevant field for identifying psychiatric illnesses"
+   ],
+   "a": 1,
+   "e": "1. **Assumption** = bina kahe maani hui baat jiske bina conclusion tik nahi sakta.\n2. 'Genetic identification + gene therapy se bimari mitegi' tabhi jab bimari ka **genetic basis** ho → B.\n3. A: abhi strategies available (passage future ki baat karta hai) ✗. C 'all diseases', D 'only field' — over-claim ✗.\n\n**Answer: (B)**"
+  },
+  {
+   "id": "gv14s3d",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CSE 2014 Set 3",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 3",
+   "marks": 2,
+   "q": "A dance programme is scheduled for 10.00 a.m. Some students are participating in the programme and they need to come an hour earlier than the start of the event. These students should be accompanied by a parent. Other students and parents should come in time for the programme. The instruction you think that is appropriate for this is",
+   "o": [
+    "Students should come at 9.00 a.m. and parents should come at 10.00 a.m.",
+    "Participating students should come at 9.00 a.m. accompanied by a parent, and other parents and students should come by 10.00 a.m.",
+    "Students who are not participating should come by 10.00 a.m. and they should not bring their parents. Participating students should come at 9.00 a.m.",
+    "Participating students should come before 9.00 a.m. Parents who accompany them should come at 9.00 a.m. All others should come at 10.00 a.m."
+   ],
+   "a": 1,
+   "e": "Zaruratein: participating students 9 baje + saath me parent; baaki students aur parents 10 baje tak.\n\n| Option | Kami |\n|---|---|\n| A | participants aur baaki me farq nahi, parent saath nahi |\n| B | sab zaruratein ✓ |\n| C | non-participants ko parents laane se mana — galat |\n| D | 'before 9' aur parent alag time — galat |\n\n**Answer: (B)**"
+  },
+  {
+   "id": "gv14s3e",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Reading comprehension",
+   "paper": "GATE CSE 2014 Set 3",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 3",
+   "marks": 2,
+   "q": "By the beginning of the 20th century, several hypotheses were being proposed, suggesting a paradigm shift in our understanding of the universe. However, the clinching evidence was provided by experimental measurements of the position of a star which was directly behind our sun.\nWhich of the following inference(s) may be drawn from the above passage?\n(i) Our understanding of the universe changes based on the positions of stars\n(ii) Paradigm shifts usually occur at the beginning of centuries\n(iii) Stars are important objects in the universe\n(iv) Experimental evidence was important in confirming this paradigm shift",
+   "o": [
+    "(i), (ii) and (iv)",
+    "(iii) only",
+    "(i) and (iv)",
+    "(iv) only"
+   ],
+   "a": 3,
+   "e": "1. (iv) Hypotheses the, par **clinching evidence** experimental measurement se mila → ✓.\n2. (i) ek measurement ko general rule bana diya ✗; (ii) 'usually' ek example se ✗; (iii) passage me charcha nahi ✗.\n\n**Answer: (D) (iv) only**"
+  },
+  {
+   "id": "tx26a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary tree traversals",
+   "paper": "GATE CSE 2026 Set 2",
+   "yr": 2026,
+   "src": "GATE CSE 2026 Set 2",
+   "marks": 1,
+   "q": "The set T represents various traversals over binary tree. The set S represents the order of visiting nodes during a traversal.\n| T | S |\n|---|---|\n| I: Inorder | L: left subtree, node, right subtree |\n| II: Preorder | M: node, left subtree, right subtree |\n| III: Postorder | N: left subtree, right subtree, node |\nWhich one of the following is the correct match from T to S?",
+   "o": [
+    "I−L, II−M, III−N",
+    "I−M, II−L, III−N",
+    "I−N, II−M, III−L",
+    "I−L, II−N, III−M"
+   ],
+   "a": 0,
+   "e": "1. Definitions yaad karo:\n\n| Traversal | Order |\n|---|---|\n| Inorder | Left, Node, Right → L |\n| Preorder | Node, Left, Right → M |\n| Postorder | Left, Right, Node → N |\n\n2. Toh I−L, II−M, III−N.\nAnswer: **(A)**"
+  },
+  {
+   "id": "tx15a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "BST insert, delete, search",
+   "paper": "GATE CSE 2015 Set 1",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 1",
+   "marks": 1,
+   "q": "Which of the following is/are correct inorder traversal sequence(s) of binary search tree(s)?\nI. 3, 5, 7, 8, 15, 19, 25\nII. 5, 8, 9, 12, 10, 15, 25\nIII. 2, 7, 10, 8, 14, 16, 20\nIV. 4, 6, 7, 9, 18, 20, 25",
+   "o": [
+    "I and IV only",
+    "II and III only",
+    "II and IV only",
+    "II only"
+   ],
+   "a": 0,
+   "e": "1. BST ka inorder hamesha **sorted (increasing)** hota hai. Bas har sequence check karo:\n\n| Seq | Sorted? | Kahan toota |\n|---|---|---|\n| I | Haan | – |\n| II | Nahi | 12 ke baad 10 |\n| III | Nahi | 10 ke baad 8 |\n| IV | Haan | – |\n\n2. Sirf I aur IV valid.\nAnswer: **(A) I and IV only**"
+  },
+  {
+   "id": "tx15b",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "BST insert, delete, search",
+   "paper": "GATE CSE 2015 Set 1",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 1",
+   "marks": 1,
+   "q": "What are the worst-case complexities of insertion and deletion of a key in a binary search tree?",
+   "o": [
+    "Θ(log n) for both insertion and deletion",
+    "Θ(n) for both insertion and deletion",
+    "Θ(n) for insertion and Θ(log n) for deletion",
+    "Θ(log n) for insertion and Θ(n) for deletion"
+   ],
+   "a": 1,
+   "e": "1. Plain BST balanced nahi rehta. Sorted order me insert karo (1, 2, 3, ..., n) to tree ek chain (skewed) ban jaata hai, height n − 1.\n2. Insert: naya key sabse bada ho to poori chain chalni padegi → Θ(n).\n3. Delete: pehle key dhoondhna padta hai; sabse neeche wala key dhoondhne me Θ(n).\n\n| Operation | Balanced BST | Plain BST worst |\n|---|---|---|\n| Insert | Θ(log n) | Θ(n) |\n| Delete | Θ(log n) | Θ(n) |\n\nAnswer: **(B) Θ(n) for both**"
+  },
+  {
+   "id": "tx15c",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Tree properties (nodes, height)",
+   "paper": "GATE CSE 2015 Set 3",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 3",
+   "marks": 1,
+   "q": "Consider a binary tree T that has 200 leaf nodes. Then, the number of nodes in T that have exactly two children are ________.",
+   "n": 199,
+   "e": "1. n₀ = leaves, n₁ = ek child wale, n₂ = do child wale. Total n = n₀ + n₁ + n₂.\n2. Edges = n − 1 = n₁ + 2n₂.\n3. Dono barabar karo: n₀ + n₁ + n₂ − 1 = n₁ + 2n₂ → **n₀ = n₂ + 1**.\n4. n₂ = 200 − 1 = 199.\nAnswer: **199**"
+  },
+  {
+   "id": "tx14a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary tree traversals",
+   "paper": "GATE CSE 2014 Set 3",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 3",
+   "marks": 1,
+   "q": "Consider the following rooted tree with the vertex labelled P as the root:\nP has two children Q (left) and R (right).\nQ has one child S.\nR has three children T, U, V (left to right).\nU has one child W.\nThe order in which the nodes are visited during an in-order traversal of the tree is",
+   "o": [
+    "SQPTRWUV",
+    "SQPTUWRV",
+    "SQPTWUVR",
+    "SQPTRUWV"
+   ],
+   "a": 0,
+   "e": "1. General (n-ary) tree ka in-order: pehle subtree (first child) ka in-order, phir node, phir baaki children ke subtrees left se right.\n2. Trace:\n\n| Node | In-order |\n|---|---|\n| Q (child S) | S Q |\n| U (child W) | W U |\n| R (T, U, V) | T R W U V |\n| P (Q, R) | S Q P T R W U V |\n\nAnswer: **(A) SQPTRWUV**"
+  },
+  {
+   "id": "tx11a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary heap, build-heap",
+   "paper": "GATE CSE 2011",
+   "yr": 2011,
+   "src": "GATE CSE 2011",
+   "marks": 1,
+   "q": "A max-heap is a heap where the value of each parent is greater than or equal to the value of its children. Which of the following is a max-heap? (Each tree is described as node → (left child, right child).)",
+   "o": [
+    "10 → (8, 6); 8 → (4, none); 6 → (5, 2); 5 → (1, none)",
+    "10 → (8, 6); 8 → (4, 5); 6 → (1, 2)",
+    "10 → (5, 6); 5 → (4, 8); 6 → (2, 1)",
+    "5 → (2, 8); 2 → (1, 4); 8 → (6, 10)"
+   ],
+   "a": 1,
+   "e": "1. Max-heap ki do shartein: (i) complete binary tree (har level bhara, last level left se), (ii) parent ≥ children.\n\n| Option | Complete? | Parent ≥ child? | Heap? |\n|---|---|---|---|\n| A | Nahi: 8 ka sirf ek child, aur 1 teesre level ke neeche latka hai jab level 2 adhoora hai | – | Nahi |\n| B | Haan | 10 ≥ 8, 6; 8 ≥ 4, 5; 6 ≥ 1, 2 | **Haan** |\n| C | Haan | 5 < 8 | Nahi |\n| D | Haan | 5 < 8, root sabse chhota | Nahi |\n\nAnswer: **(B)**"
+  },
+  {
+   "id": "tx07a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Tree properties (nodes, height)",
+   "paper": "GATE CSE 2007",
+   "yr": 2007,
+   "src": "GATE CSE 2007",
+   "marks": 1,
+   "q": "The height of a binary tree is the maximum number of edges in any root to leaf path. The maximum number of nodes in a binary tree of height h is:",
+   "o": [
+    "2^h − 1",
+    "2^(h−1) − 1",
+    "2^(h+1) − 1",
+    "2^(h+1)"
+   ],
+   "a": 2,
+   "e": "1. Height h (edges) me levels 0 se h tak, yaani h + 1 levels.\n2. Level i pe max 2ⁱ nodes:\n\n| Level | Max nodes |\n|---|---|\n| 0 | 1 |\n| 1 | 2 |\n| ... | ... |\n| h | 2ʰ |\n\n3. Sum = 1 + 2 + ... + 2ʰ = 2^(h+1) − 1.\nAnswer: **(C) 2^(h+1) − 1**"
+  },
+  {
+   "id": "tx07b",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Tree properties (nodes, height)",
+   "paper": "GATE CSE 2007",
+   "yr": 2007,
+   "src": "GATE CSE 2007",
+   "marks": 1,
+   "q": "The maximum number of binary trees that can be formed with three unlabeled nodes is:",
+   "o": [
+    "1",
+    "5",
+    "4",
+    "3"
+   ],
+   "a": 1,
+   "e": "1. n unlabeled nodes se structurally alag binary trees = Catalan number C(n) = (2n)! / ((n + 1)! n!).\n2. n = 3: C(3) = 6! / (4! · 3!) = 720 / 144 = 5.\n3. Gin ke bhi dekh lo: 4 skewed shapes (LL, LR, RL, RR) + 1 balanced (root ke dono bachche) = 5.\nAnswer: **(B) 5**"
+  },
+  {
+   "id": "tx06a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Tree properties (nodes, height)",
+   "paper": "GATE CSE 2006",
+   "yr": 2006,
+   "src": "GATE CSE 2006",
+   "marks": 1,
+   "q": "A scheme for storing binary trees in an array X is as follows. Indexing of X starts at 1 instead of 0. The root is stored at X[1]. For a node stored at X[i], the left child, if any, is stored in X[2i] and the right child, if any, in X[2i+1]. To be able to store any binary tree on n vertices the minimum size of X should be",
+   "o": [
+    "log₂ n",
+    "n",
+    "2n + 1",
+    "2ⁿ − 1"
+   ],
+   "a": 3,
+   "e": "1. 'Any binary tree' → worst case socho: right-skewed chain (har node ka sirf right child).\n2. Indices: root 1, phir 2·1 + 1 = 3, phir 7, 15, ... → depth d pe index 2^(d+1) − 1.\n\n| Depth | Index |\n|---|---|\n| 0 | 1 |\n| 1 | 3 |\n| 2 | 7 |\n| n − 1 | 2ⁿ − 1 |\n\n3. Toh array ka size kam se kam 2ⁿ − 1 chahiye.\nAnswer: **(D) 2ⁿ − 1**"
+  },
+  {
+   "id": "tx06b",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Tree properties (nodes, height)",
+   "paper": "GATE CSE 2006",
+   "yr": 2006,
+   "src": "GATE CSE 2006",
+   "marks": 1,
+   "q": "In a binary tree, the number of internal nodes of degree 1 is 5, and the number of internal nodes of degree 2 is 10. The number of leaf nodes in the binary tree is",
+   "o": [
+    "10",
+    "11",
+    "12",
+    "15"
+   ],
+   "a": 1,
+   "e": "1. Binary tree me leaves = (do child wale nodes) + 1, yaani n₀ = n₂ + 1. Ek child wale nodes (n₁) se fark nahi padta.\n2. n₂ = 10 → n₀ = 11.\n3. Check: n = 11 + 5 + 10 = 26, edges = 25 = n₁ + 2n₂ = 5 + 20. ✓\nAnswer: **(B) 11**"
+  },
+  {
+   "id": "tx05a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "BST insert, delete, search",
+   "paper": "GATE CSE 2005",
+   "yr": 2005,
+   "src": "GATE CSE 2005",
+   "marks": 1,
+   "q": "The numbers 1, 2, ..., n are inserted in a binary search tree in some order. In the resulting tree, the right subtree of the root contains p nodes. The first number to be inserted in the tree must be",
+   "o": [
+    "p",
+    "p + 1",
+    "n − p",
+    "n − p + 1"
+   ],
+   "a": 2,
+   "e": "1. Pehla inserted number hi root banta hai, maan lo r.\n2. Right subtree me r se bade saare numbers: r + 1, ..., n → n − r numbers.\n3. n − r = p → r = n − p.\nAnswer: **(C) n − p**"
+  },
+  {
+   "id": "tx04a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "BST insert, delete, search",
+   "paper": "GATE CSE 2004",
+   "yr": 2004,
+   "src": "GATE CSE 2004",
+   "marks": 1,
+   "q": "The following numbers are inserted into an empty binary search tree in the given order: 10, 1, 3, 5, 15, 12, 16. What is the height of the binary search tree (the height is the maximum distance of a leaf node from the root)?",
+   "o": [
+    "2",
+    "3",
+    "4",
+    "6"
+   ],
+   "a": 1,
+   "e": "1. Insert karte jao:\n\n| Key | Path | Depth |\n|---|---|---|\n| 10 | root | 0 |\n| 1 | 10 ka left | 1 |\n| 3 | 10 → 1 ka right | 2 |\n| 5 | 10 → 1 → 3 ka right | 3 |\n| 15 | 10 ka right | 1 |\n| 12 | 15 ka left | 2 |\n| 16 | 15 ka right | 2 |\n\n2. Sabse gehri leaf 5, depth 3.\nAnswer: **(B) 3**"
+  },
+  {
+   "id": "tx04b",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary tree traversals",
+   "paper": "GATE CSE 2004",
+   "yr": 2004,
+   "src": "GATE CSE 2004",
+   "marks": 1,
+   "q": "Level order traversal of a rooted tree can be done by starting from the root and performing",
+   "o": [
+    "preorder traversal",
+    "in-order traversal",
+    "depth first search",
+    "breadth first search"
+   ],
+   "a": 3,
+   "e": "1. Level order = level 0, phir level 1, phir level 2 ... yaani root se doori ke order me.\n2. BFS queue use karke exactly isi order me nodes nikaalta hai.\n3. Preorder/inorder/DFS ek branch me gehre chale jaate hain, level-wise nahi.\nAnswer: **(D) breadth first search**"
+  },
+  {
+   "id": "tx03b",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "BST insert, delete, search",
+   "paper": "GATE CSE 2003",
+   "yr": 2003,
+   "src": "GATE CSE 2003",
+   "marks": 1,
+   "q": "Suppose the numbers 7, 5, 1, 8, 3, 6, 0, 9, 4, 2 are inserted in that order into an initially empty binary search tree. The binary search tree uses the usual ordering on natural numbers. What is the in-order traversal sequence of the resultant tree?",
+   "o": [
+    "7 5 1 0 3 2 4 6 8 9",
+    "0 2 4 3 1 6 5 9 8 7",
+    "0 1 2 3 4 5 6 7 8 9",
+    "9 8 6 4 2 3 0 1 5 7"
+   ],
+   "a": 2,
+   "e": "1. BST ka inorder hamesha keys ka sorted order hota hai, insertion order kuch bhi ho.\n2. Simulate karke bhi: tree 7 (left 5 → (1 → (0, 3 → (2, 4)), 6), right 8 → 9) ka inorder = 0 1 2 3 4 5 6 7 8 9.\n3. Option A preorder hai, B postorder.\nAnswer: **(C) 0 1 2 3 4 5 6 7 8 9**"
+  },
+  {
+   "id": "tx03c",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "BST insert, delete, search",
+   "paper": "GATE CSE 2003",
+   "yr": 2003,
+   "src": "GATE CSE 2003",
+   "marks": 1,
+   "q": "Let T(n) be the number of different binary search trees on n distinct elements. Then T(n) = Σ (k = 1 to n) T(k − 1) T(x), where x is",
+   "o": [
+    "n − k + 1",
+    "n − k",
+    "n − k − 1",
+    "n − k − 2"
+   ],
+   "a": 1,
+   "e": "1. k-th smallest element ko root bana do.\n2. Left subtree me usse chhote k − 1 elements → T(k − 1) tarike.\n3. Right subtree me usse bade n − k elements → T(n − k) tarike.\n4. T(n) = Σ T(k − 1) · T(n − k) (yahi Catalan recurrence hai).\nAnswer: **(B) n − k**"
+  },
+  {
+   "id": "tx00a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary tree traversals",
+   "paper": "GATE CSE 2000",
+   "yr": 2000,
+   "src": "GATE CSE 2000",
+   "marks": 1,
+   "q": "Consider the following nested representation of binary trees: (X Y Z) indicates Y and Z are the left and right subtree, respectively, of node X. Note that Y and Z may be NULL, or further nested. Which of the following represents a valid binary tree?",
+   "o": [
+    "(1 2 (4 5 6 7))",
+    "(1 (2 3 4) 5 6) 7)",
+    "(1 (2 3 4) (5 6 7))",
+    "(1 (2 3 NULL) (4 5))"
+   ],
+   "a": 2,
+   "e": "1. Har bracket me exactly 3 cheezein honi chahiye: node, left, right.\n\n| Option | Problem |\n|---|---|\n| A | (4 5 6 7) me 4 items |\n| B | (1 (2 3 4) 5 6) me 4 items, brackets bhi mismatched |\n| C | (1 (2 3 4) (5 6 7)): har bracket me 3 items ✓ |\n| D | (4 5) me sirf 2 items |\n\n2. C = root 1, left subtree 2 (3, 4), right subtree 5 (6, 7).\nAnswer: **(C)**"
+  },
+  {
+   "id": "tx98a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary tree traversals",
+   "paper": "GATE CSE 1998",
+   "yr": 1998,
+   "src": "GATE CSE 1998",
+   "marks": 1,
+   "q": "Which of the following statements is false?",
+   "o": [
+    "A tree with n nodes has (n − 1) edges",
+    "A labeled rooted binary tree can be uniquely constructed given its postorder and preorder traversal results.",
+    "A complete binary tree with n internal nodes has (n + 1) leaves.",
+    "The maximum number of nodes in a binary tree of height h is (2^(h+1) − 1)."
+   ],
+   "a": 1,
+   "e": "1. Har statement check:\n\n| Option | Sahi/galat | Kyun |\n|---|---|---|\n| A | Sahi | Tree me edges = n − 1 |\n| B | **Galat** | Preorder + postorder se unique tree nahi banta: root A + ek child B (left ho ya right), dono ka pre = A B, post = B A |\n| C | Sahi | 'Complete' (har node 0 ya 2 child) me leaves = internal + 1 |\n| D | Sahi | 1 + 2 + ... + 2ʰ = 2^(h+1) − 1 |\n\nAnswer: **(B)**"
+  },
+  {
+   "id": "tx96a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary tree traversals",
+   "paper": "GATE CSE 1996",
+   "yr": 1996,
+   "src": "GATE CSE 1996",
+   "marks": 1,
+   "q": "Which of the following sequences denotes the post order traversal sequence of the given tree?\nTree: a is the root with left child b and right child e.\nb has left child c and right child d.\nc has left child g.\ne has left child f.",
+   "o": [
+    "f e g c d b a",
+    "g c b d a f e",
+    "g c d b f e a",
+    "f e d g c b a"
+   ],
+   "a": 2,
+   "e": "1. Postorder = Left, Right, Root.\n\n| Subtree | Postorder |\n|---|---|\n| c (left g) | g c |\n| b (c, d) | g c d b |\n| e (left f) | f e |\n| a (b, e) | g c d b f e a |\n\nAnswer: **(C) g c d b f e a**"
+  },
+  {
+   "id": "tx95a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Tree properties (nodes, height)",
+   "paper": "GATE CSE 1995",
+   "yr": 1995,
+   "src": "GATE CSE 1995",
+   "marks": 1,
+   "q": "A binary tree T has n leaf nodes. The number of nodes of degree 2 in T is:",
+   "o": [
+    "log₂ n",
+    "n − 1",
+    "n",
+    "2ⁿ"
+   ],
+   "a": 1,
+   "e": "1. Binary tree me n₀ = n₂ + 1 (edges gin ke: n − 1 = n₁ + 2n₂).\n2. n₀ = n → n₂ = n − 1.\nAnswer: **(B) n − 1**"
+  },
+  {
+   "id": "tx23a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary tree traversals",
+   "paper": "GATE CSE 2023",
+   "yr": 2023,
+   "src": "GATE CSE 2023",
+   "marks": 2,
+   "q": "Consider the C function foo and the binary tree shown.\nTree: root 10 with left child 5 and right child 11.\n5 has left child 3 and right child 8.\n11 has only a right child 13.\nWhen foo is called with a pointer to the root node of the given binary tree, what will it print?",
+   "code": "typedef struct node {\n  int val;\n  struct node *left, *right;\n} node;\n\nint foo(node *p) {\n  int retval;\n  if (p == NULL)\n    return 0;\n  else {\n    retval = p->val + foo(p->left) + foo(p->right);\n    printf(\"%d \", retval);\n    return retval;\n  }\n}",
+   "o": [
+    "3 8 5 13 11 10",
+    "3 5 8 10 11 13",
+    "3 8 16 13 24 50",
+    "3 16 8 50 24 13"
+   ],
+   "a": 2,
+   "e": "1. foo postorder me chalta hai: pehle left, phir right, phir apna subtree-sum print karta hai.\n\n| Call | retval = val + left + right | Print |\n|---|---|---|\n| foo(3) | 3 + 0 + 0 | 3 |\n| foo(8) | 8 + 0 + 0 | 8 |\n| foo(5) | 5 + 3 + 8 | 16 |\n| foo(13) | 13 | 13 |\n| foo(11) | 11 + 0 + 13 | 24 |\n| foo(10) | 10 + 16 + 24 | 50 |\n\n2. gcc se run kiya: output `3 8 16 13 24 50`.\nAnswer: **(C)**"
+  },
+  {
+   "id": "tx14b",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary tree traversals",
+   "paper": "GATE CSE 2014 Set 2",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 2",
+   "marks": 2,
+   "q": "Consider the expression tree shown. Each leaf represents a numerical value, which can either be 0 or 1. Over all possible choices of the values at the leaves, the maximum possible value of the expression represented by the tree is ___.\nTree: root is +.\nLeft child of root is −, whose left child is + (leaves a, b) and right child is − (leaves c, d).\nRight child of root is +, whose left child is − (leaves e, f) and right child is + (leaves g, h).",
+   "n": 6,
+   "e": "1. Expression: `((a + b) − (c − d)) + ((e − f) + (g + h))`.\n2. Har hissa alag se maximize karo:\n\n| Part | Max kaise | Value |\n|---|---|---|\n| a + b | a = b = 1 | 2 |\n| c − d | minimize: c = 0, d = 1 | −1 |\n| Left = 2 − (−1) | | 3 |\n| e − f | e = 1, f = 0 | 1 |\n| g + h | g = h = 1 | 2 |\n| Right = 1 + 2 | | 3 |\n\n3. Total = 3 + 3 = 6 (sab 256 combinations brute force karke bhi max 6).\nAnswer: **6**"
+  },
+  {
+   "id": "tx14c",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Tree properties (nodes, height)",
+   "paper": "GATE CSE 2014 Set 3",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 3",
+   "marks": 2,
+   "q": "Consider the pseudocode given below. The function DoSomething() takes as argument a pointer to the root of an arbitrary tree represented by the leftMostChild-rightSibling representation. Each node of the tree is of type treeNode.\nWhen the pointer to the root of a tree is passed as the argument to DoSomething, the value returned by the function corresponds to the",
+   "code": "typedef struct treeNode* treeptr;\nstruct treeNode {\n  treeptr leftMostChild, rightSibling;\n};\nint DoSomething (treeptr tree) {\n  int value = 0;\n  if (tree != NULL) {\n    if (tree->leftMostChild == NULL)\n      value = 1;\n    else\n      value = DoSomething(tree->leftMostChild);\n    value = value + DoSomething(tree->rightSibling);\n  }\n  return(value);\n}",
+   "o": [
+    "number of internal nodes in the tree.",
+    "height of the tree",
+    "number of nodes without a right sibling in the tree.",
+    "number of leaf nodes in the tree."
+   ],
+   "a": 3,
+   "e": "1. leftMostChild == NULL matlab node ka koi child nahi → leaf → value = 1.\n2. Warna value = DoSomething(leftMostChild) = us node ke saare descendants me leaves.\n3. Phir + DoSomething(rightSibling) = baaki siblings ke subtrees ki leaves.\n4. Example (gcc se run): P → (Q, R), Q → S, R → (T, U, V), U → W. Leaves S, T, W, V → function ne 4 return kiya.\n\n| Node | leftMostChild | Contribution |\n|---|---|---|\n| Leaf | NULL | 1 |\n| Internal | not NULL | apne children ki leaves |\n\nAnswer: **(D) number of leaf nodes in the tree**"
+  },
+  {
+   "id": "tx14d",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "BST insert, delete, search",
+   "paper": "GATE CSE 2014 Set 3",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 3",
+   "marks": 2,
+   "q": "Suppose we have a balanced binary search tree T holding n numbers. We are given two numbers L and H and wish to sum up all the numbers in T that lie between L and H. Suppose there are m such numbers in T. If the tightest upper bound on the time to compute the sum is O(nᵃ logᵇ n + mᶜ logᵈ n), the value of a + 10b + 100c + 1000d is _______.",
+   "n": 110,
+   "e": "1. Balanced BST me L dhoondho: O(log n).\n2. Wahan se inorder me aage badhte jao jab tak key ≤ H: m numbers visit, O(m) (inorder successor walk ka total cost O(m + log n)).\n3. Total = O(log n + m) = O(n⁰ log¹ n + m¹ log⁰ n).\n\n| Exponent | Value |\n|---|---|\n| a | 0 |\n| b | 1 |\n| c | 1 |\n| d | 0 |\n\n4. a + 10b + 100c + 1000d = 0 + 10 + 100 + 0 = 110.\nAnswer: **110**"
+  },
+  {
+   "id": "tx12a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Tree properties (nodes, height)",
+   "paper": "GATE CSE 2012",
+   "yr": 2012,
+   "src": "GATE CSE 2012",
+   "marks": 2,
+   "q": "The height of a tree is defined as the number of edges on the longest path in the tree. The function shown in the pseudocode below is invoked as height(root) to compute the height of a binary tree rooted at the tree pointer root.\nThe appropriate expressions for the two boxes B1 and B2 are",
+   "code": "int height (treeptr n)\n{ if (n == NULL) return -1;\n  if (n->left == NULL)\n    if (n->right == NULL) return 0;\n    else return B1;              // Box 1\n  else { h1 = height(n->left);\n    if (n->right == NULL) return (1 + h1);\n    else { h2 = height(n->right);\n      return B2;                  // Box 2\n    }\n  }\n}",
+   "o": [
+    "B1: (1 + height(n->right)), B2: (1 + max(h1, h2))",
+    "B1: (height(n->right)), B2: (1 + max(h1, h2))",
+    "B1: height(n->right), B2: max(h1, h2)",
+    "B1: (1 + height(n->right)), B2: max(h1, h2)"
+   ],
+   "a": 0,
+   "e": "1. B1 wali line: left child NULL hai par right child hai → height = 1 + height(right).\n2. B2 wali line: dono child hain, h1 aur h2 mil gaye → height = 1 + max(h1, h2).\n3. gcc se option A wala code run kiya: tree 1 → (2 → 4 → 7, 3 → (5, 6)) pe 3, aur right chain 1 → 2 → 3 pe 2 aaya (sahi).\n\n| Case | Return |\n|---|---|\n| n == NULL | −1 |\n| leaf | 0 |\n| sirf right | 1 + height(right) (B1) |\n| sirf left | 1 + h1 |\n| dono | 1 + max(h1, h2) (B2) |\n\nAnswer: **(A)**"
+  },
+  {
+   "id": "tx11b",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "BST insert, delete, search",
+   "paper": "GATE CSE 2011",
+   "yr": 2011,
+   "src": "GATE CSE 2011",
+   "marks": 2,
+   "q": "We are given a set of n distinct elements and an unlabeled binary tree with n nodes. In how many ways can we populate the tree with the given set so that it becomes a binary search tree?",
+   "o": [
+    "0",
+    "1",
+    "n!",
+    "(1/(n + 1)) · ²ⁿCₙ"
+   ],
+   "a": 1,
+   "e": "1. BST ka inorder = sorted order.\n2. Tree ka shape fix hai, toh uska inorder (positions ka order) bhi fix hai.\n3. Sorted elements ko us inorder order me ek-ek bharna hi padega → sirf 1 tarika.\nAnswer: **(B) 1**"
+  },
+  {
+   "id": "tx07c",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Tree properties (nodes, height)",
+   "paper": "GATE CSE 2007",
+   "yr": 2007,
+   "src": "GATE CSE 2007",
+   "marks": 2,
+   "q": "A complete n-ary tree is a tree in which each node has n children or no children. Let I be the number of internal nodes and L be the number of leaves in a complete n-ary tree. If L = 41, and I = 10, what is the value of n?",
+   "o": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "a": 2,
+   "e": "1. Total nodes = I + L. Edges = nI (har internal ke n bachche) = (I + L) − 1.\n2. L = (n − 1)I + 1.\n3. 41 = 10(n − 1) + 1 → n − 1 = 4 → n = 5.\nAnswer: **(C) 5**"
+  },
+  {
+   "id": "tx07d",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Tree properties (nodes, height)",
+   "paper": "GATE CSE 2007",
+   "yr": 2007,
+   "src": "GATE CSE 2007",
+   "marks": 2,
+   "q": "Consider the following C program segment where CellNode represents a node in a binary tree. The value returned by GetValue when a pointer to the root of a binary tree is passed as its argument is:",
+   "code": "struct CellNode {\n  struct CellNode *leftChild;\n  int element;\n  struct CellNode *rightChild;\n};\n\nint GetValue(struct CellNode *ptr) {\n  int value = 0;\n  if (ptr != NULL) {\n    if ((ptr->leftChild == NULL) &&\n        (ptr->rightChild == NULL))\n      value = 1;\n    else\n      value = value + GetValue(ptr->leftChild)\n                    + GetValue(ptr->rightChild);\n  }\n  return(value);\n}",
+   "o": [
+    "the number of nodes in the tree",
+    "the number of internal nodes in the tree",
+    "the number of leaf nodes in the tree",
+    "the height of the tree"
+   ],
+   "a": 2,
+   "e": "1. Leaf (dono child NULL) → 1 return.\n2. Warna value = GetValue(left) + GetValue(right) → bachchon ki counts ka jod; internal node khud kuch add nahi karta.\n3. Toh total = leaves ki ginti. gcc test: tree 1 → (2 → 4 → 7, 3 → (5, 6)) pe 3 aaya (leaves 7, 5, 6).\nAnswer: **(C) the number of leaf nodes in the tree**"
+  },
+  {
+   "id": "tx06c",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary heap, build-heap",
+   "paper": "GATE CSE 2006",
+   "yr": 2006,
+   "src": "GATE CSE 2006",
+   "marks": 2,
+   "q": "Which of the following sequences of array elements forms a heap?",
+   "o": [
+    "{23, 17, 14, 6, 13, 10, 1, 12, 7, 5}",
+    "{23, 17, 14, 6, 13, 10, 1, 5, 7, 12}",
+    "{23, 17, 14, 7, 13, 10, 1, 5, 6, 12}",
+    "{23, 17, 14, 7, 13, 10, 1, 12, 5, 7}"
+   ],
+   "a": 2,
+   "e": "1. Array index 1 se: node i ke bachche 2i, 2i + 1. Max-heap me parent ≥ child.\n\n| Option | Pehla violation |\n|---|---|\n| A | index 4 (6) < index 8 (12) |\n| B | index 4 (6) < index 9 (7) |\n| C | koi nahi: 23 ≥ 17, 14; 17 ≥ 7, 13; 14 ≥ 10, 1; 7 ≥ 5, 6; 13 ≥ 12 ✓ |\n| D | index 4 (7) < index 8 (12) |\n\nAnswer: **(C)**"
+  },
+  {
+   "id": "tx06d",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary heap, build-heap",
+   "paper": "GATE CSE 2006",
+   "yr": 2006,
+   "src": "GATE CSE 2006",
+   "marks": 2,
+   "q": "An array X of n distinct integers is interpreted as a complete binary tree. The index of the first element of the array is 0. The index of the parent of element X[i], i ≠ 0 is?",
+   "o": [
+    "⌊i/2⌋",
+    "⌈(i − 1)/2⌉",
+    "⌈i/2⌉",
+    "⌈i/2 − 1⌉"
+   ],
+   "a": 3,
+   "e": "1. 0-based array me bachche 2i + 1 aur 2i + 2 → parent = ⌊(i − 1)/2⌋.\n2. Options test karo:\n\n| i | Sahi parent | A ⌊i/2⌋ | B ⌈(i−1)/2⌉ | C ⌈i/2⌉ | D ⌈i/2 − 1⌉ |\n|---|---|---|---|---|---|\n| 1 | 0 | 0 | 0 | 1 | 0 |\n| 2 | 0 | 1 | 1 | 1 | 0 |\n| 3 | 1 | 1 | 1 | 2 | 1 |\n| 4 | 1 | 2 | 2 | 2 | 1 |\n\n3. Sirf D har jagah sahi (⌈i/2⌉ − 1 = ⌊(i − 1)/2⌋).\nAnswer: **(D)**"
+  },
+  {
+   "id": "tx06e",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary heap, build-heap",
+   "paper": "GATE CSE 2006",
+   "yr": 2006,
+   "src": "GATE CSE 2006",
+   "marks": 2,
+   "q": "An array X of n distinct integers is interpreted as a complete binary tree. The index of the first element of the array is 0. If only the root node does not satisfy the heap property, the algorithm to convert the complete binary tree into a heap has the best asymptotic time complexity of",
+   "o": [
+    "O(n)",
+    "O(log n)",
+    "O(n log n)",
+    "O(n log log n)"
+   ],
+   "a": 1,
+   "e": "1. Baaki saare subtrees already heap hain; sirf root galat hai.\n2. Root pe ek baar heapify (sift-down) kaafi hai: har level pe ek swap, max height log n tak.\n3. Time = O(log n).\nAnswer: **(B) O(log n)**"
+  },
+  {
+   "id": "tx06f",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary heap, build-heap",
+   "paper": "GATE CSE 2006",
+   "yr": 2006,
+   "src": "GATE CSE 2006",
+   "marks": 2,
+   "q": "An array X of n distinct integers is interpreted as a complete binary tree. The index of the first element of the array is 0. If the root node is at level 0, the level of element X[i], i ≠ 0, is",
+   "o": [
+    "⌊log₂ i⌋",
+    "⌈log₂(i + 1)⌉",
+    "⌊log₂(i + 1)⌋",
+    "⌈log₂ i⌉"
+   ],
+   "a": 2,
+   "e": "1. 0-based index i ko 1-based banao: j = i + 1. 1-based me level = ⌊log₂ j⌋.\n2. Check:\n\n| i | Level | ⌊log₂(i + 1)⌋ |\n|---|---|---|\n| 1, 2 | 1 | 1 |\n| 3 to 6 | 2 | 2 |\n| 7 | 3 | 3 |\n\n3. A (⌊log₂ i⌋) i = 2 pe 1 deta hai par i = 3 pe 1 (galat, level 2); D i = 1 pe 0 deta hai (galat).\nAnswer: **(C) ⌊log₂(i + 1)⌋**"
+  },
+  {
+   "id": "tx05b",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "BST insert, delete, search",
+   "paper": "GATE CSE 2005",
+   "yr": 2005,
+   "src": "GATE CSE 2005",
+   "marks": 2,
+   "q": "Postorder traversal of a given binary search tree T produces the following sequence of keys\n10, 9, 23, 22, 27, 25, 15, 50, 95, 60, 40, 29\nWhich one of the following sequences of keys can be the result of an inorder traversal of the tree T?",
+   "o": [
+    "9, 10, 15, 22, 23, 25, 27, 29, 40, 50, 60, 95",
+    "9, 10, 15, 22, 40, 50, 60, 95, 23, 25, 27, 29",
+    "29, 15, 9, 10, 25, 22, 23, 27, 40, 60, 50, 95",
+    "95, 50, 60, 40, 27, 23, 22, 25, 10, 9, 15, 29"
+   ],
+   "a": 0,
+   "e": "1. BST ka inorder = keys sorted increasing order me. Postorder kuch bhi ho.\n2. Sort: 9, 10, 15, 22, 23, 25, 27, 29, 40, 50, 60, 95 = option A.\n3. Python me postorder se BST bana ke inorder nikaala: wahi aaya.\nAnswer: **(A)**"
+  },
+  {
+   "id": "tx05c",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "BST insert, delete, search",
+   "paper": "GATE CSE 2005",
+   "yr": 2005,
+   "src": "GATE CSE 2005",
+   "marks": 2,
+   "q": "How many distinct binary search trees can be created out of 4 distinct keys?",
+   "o": [
+    "5",
+    "14",
+    "24",
+    "42"
+   ],
+   "a": 1,
+   "e": "1. n distinct keys ke BST = Catalan C(n) = ²ⁿCₙ / (n + 1).\n2. C(4) = ⁸C₄ / 5 = 70 / 5 = 14.\n3. Recurrence se: T(4) = T0T3 + T1T2 + T2T1 + T3T0 = 5 + 2 + 2 + 5 = 14.\nAnswer: **(B) 14**"
+  },
+  {
+   "id": "tx05d",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Tree properties (nodes, height)",
+   "paper": "GATE CSE 2005",
+   "yr": 2005,
+   "src": "GATE CSE 2005",
+   "marks": 2,
+   "q": "In a complete k-ary tree, every internal node has exactly k children. The number of leaves in such a tree with n internal nodes is",
+   "o": [
+    "nk",
+    "(n − 1)k + 1",
+    "n(k − 1) + 1",
+    "n(k − 1)"
+   ],
+   "a": 2,
+   "e": "1. Nodes = n + L. Edges = nk = (n + L) − 1.\n2. L = nk − n + 1 = n(k − 1) + 1.\n3. Check k = 2: L = n + 1 (binary wala formula). ✓\nAnswer: **(C) n(k − 1) + 1**"
+  },
+  {
+   "id": "tx05e",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Tree properties (nodes, height)",
+   "paper": "GATE CSE 2005",
+   "yr": 2005,
+   "src": "GATE CSE 2005",
+   "marks": 2,
+   "q": "In a binary tree, for every node the difference between the number of nodes in the left and right subtrees is at most 2. If the height of the tree is h > 0, then the minimum number of nodes in the tree is:",
+   "o": [
+    "2^(h−1)",
+    "2^(h−1) + 1",
+    "2^h − 1",
+    "2^h"
+   ],
+   "a": 1,
+   "e": "1. N(h) = height h ke liye min nodes. Ek subtree height h − 1 ka (N(h − 1) nodes), doosra kam se kam N(h − 1) − 2 nodes ka.\n2. N(h) = 1 + N(h − 1) + (N(h − 1) − 2) = 2N(h − 1) − 1, aur N(1) = 2 (root + ek child, fark 1).\n\n| h | N(h) | 2^(h−1) + 1 |\n|---|---|---|\n| 1 | 2 | 2 |\n| 2 | 3 | 3 |\n| 3 | 5 | 5 |\n| 4 | 9 | 9 |\n\n3. Brute force (Python) se bhi same.\nAnswer: **(B) 2^(h−1) + 1**"
+  },
+  {
+   "id": "tx04c",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Tree properties (nodes, height)",
+   "paper": "GATE CSE 2004",
+   "yr": 2004,
+   "src": "GATE CSE 2004",
+   "marks": 2,
+   "q": "Consider the following C program segment. The value returned by the function DoSomething when a pointer to the root of a non-empty tree is passed as argument is",
+   "code": "struct CellNode {\n  struct CellNode *leftChild;\n  int element;\n  struct CellNode *rightChild;\n};\n\nint DoSomething (struct CellNode *ptr) {\n  int value = 0;\n  if (ptr != NULL)\n  { if (ptr->leftChild != NULL)\n      value = 1 + DoSomething(ptr->leftChild);\n    if (ptr->rightChild != NULL)\n      value = max(value, 1 + DoSomething(ptr->rightChild));\n  }\n  return (value);\n}",
+   "o": [
+    "The number of leaf nodes in the tree",
+    "The number of nodes in the tree",
+    "The number of internal nodes in the tree",
+    "The height of the tree"
+   ],
+   "a": 3,
+   "e": "1. Leaf pe dono if fail → 0.\n2. Left child ho to value = 1 + (left subtree ka result); right child ho to value = max(value, 1 + right ka result).\n3. Yani node ka value = 1 + max(children ke values), leaf = 0 → yahi height (edges) hai.\n4. gcc test: tree 1 → (2 → 4 → 7, 3 → (5, 6)) pe 3 aaya (path 1-2-4-7).\nAnswer: **(D) The height of the tree**"
+  },
+  {
+   "id": "tx04d",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "BST insert, delete, search",
+   "paper": "GATE CSE 2004",
+   "yr": 2004,
+   "src": "GATE CSE 2004",
+   "marks": 2,
+   "q": "A program takes as input a balanced binary search tree with n leaf nodes and computes the value of a function g(x) for each node x. If the cost of computing g(x) is min{no. of leaf-nodes in left-subtree of x, no. of leaf-nodes in right-subtree of x} then the worst-case time complexity of the program is",
+   "o": [
+    "Θ(n)",
+    "Θ(n log n)",
+    "Θ(n²)",
+    "Θ(n² log n)"
+   ],
+   "a": 1,
+   "e": "1. Perfectly balanced tree lo (n leaves). Kisi level ke saare nodes ki subtrees milke n leaves cover karti hain; har node ka cost = apne leaves ka aadha.\n2. Toh har level ka total cost = n/2, aur levels = log₂ n.\n\n| Level | Nodes | Cost per node | Level total |\n|---|---|---|---|\n| 0 | 1 | n/2 | n/2 |\n| 1 | 2 | n/4 | n/2 |\n| i | 2ⁱ | n/2^(i+1) | n/2 |\n\n3. Total = (n/2) log₂ n → Θ(n log n). (Python: n = 1024 pe 5120 = (1024/2)·10.)\nAnswer: **(B) Θ(n log n)**"
+  },
+  {
+   "id": "tx03d",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary heap, build-heap",
+   "paper": "GATE CSE 2003",
+   "yr": 2003,
+   "src": "GATE CSE 2003",
+   "marks": 2,
+   "q": "A data structure is required for storing a set of integers such that each of the following operations can be done in O(log n) time, where n is the number of elements in the set.\n1. Deletion of the smallest element.\n2. Insertion of an element if it is not already present in the set.\nWhich of the following data structures can be used for this purpose?",
+   "o": [
+    "A heap can be used but not a balanced binary search tree",
+    "A balanced binary search tree can be used but not a heap",
+    "Both balanced binary search tree and heap can be used",
+    "Neither balanced binary search tree nor heap can be used"
+   ],
+   "a": 1,
+   "e": "1. Balanced BST: smallest = leftmost, delete O(log n). Insert se pehle search O(log n) → dono ✓.\n2. Heap (min): delete-min O(log n) ✓, par 'already present?' check ke liye poora heap dekhna padta hai → O(n) ✗.\n\n| Operation | Balanced BST | Min-heap |\n|---|---|---|\n| Delete smallest | O(log n) | O(log n) |\n| Insert if absent | O(log n) | O(n) (search) |\n\nAnswer: **(B) A balanced binary search tree can be used but not a heap**"
+  },
+  {
+   "id": "tx02a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Tree properties (nodes, height)",
+   "paper": "GATE CSE 2002",
+   "yr": 2002,
+   "src": "GATE CSE 2002",
+   "marks": 2,
+   "q": "A weight-balanced tree is a binary tree in which for each node, the number of nodes in the left subtree is at least half and at most twice the number of nodes in the right subtree. The maximum possible height (number of nodes on the path from the root to the furthest leaf) of such a tree on n nodes is best described by which of the following?",
+   "o": [
+    "log₂ n",
+    "log_{4/3} n",
+    "log₃ n",
+    "log_{3/2} n"
+   ],
+   "a": 3,
+   "e": "1. Left ≤ 2 · right aur right ≤ 2 · left → bada subtree total ka zyada se zyada 2/3 hissa: bada ≈ (2/3)n.\n2. Height maximum tab jab har baar bade subtree me jaao: n → (2/3)n → (2/3)²n → ... → 1.\n3. Steps k: (2/3)ᵏ n = 1 → k = log_{3/2} n.\nAnswer: **(D) log_{3/2} n**"
+  },
+  {
+   "id": "tx00b",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary tree traversals",
+   "paper": "GATE CSE 2000",
+   "yr": 2000,
+   "src": "GATE CSE 2000",
+   "marks": 2,
+   "q": "Let LASTPOST, LASTIN and LASTPRE denote the last vertex visited in a postorder, inorder and preorder traversal, respectively, of a complete binary tree. Which of the following is always true?",
+   "o": [
+    "LASTIN = LASTPOST",
+    "LASTIN = LASTPRE",
+    "LASTPRE = LASTPOST",
+    "None of the above"
+   ],
+   "a": 1,
+   "e": "1. Yahan 'complete' = har node ke 0 ya 2 bachche (purani GATE terminology).\n2. Root se right-right chalte jao → rightmost leaf R.\n\n| Traversal | Last vertex |\n|---|---|\n| Inorder (L N R) | rightmost node = R |\n| Preorder (N L R) | rightmost leaf = R |\n| Postorder (L R N) | root |\n\n3. Toh LASTIN = LASTPRE hamesha. (Python me 1, 3, 5, 7, 9 nodes ke saare full trees pe check kiya.)\n4. Note: agar 'complete' ka modern matlab lo (last level left se bhara), root + sirf left child wale tree me ye toot jaata hai; official key (B) hai.\nAnswer: **(B) LASTIN = LASTPRE**"
+  },
+  {
+   "id": "tx98b",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Tree properties (nodes, height)",
+   "paper": "GATE CSE 1998",
+   "yr": 1998,
+   "src": "GATE CSE 1998",
+   "marks": 2,
+   "q": "A complete n-ary tree is one in which every node has 0 or n sons. If x is the number of internal nodes of a complete n-ary tree, the number of leaves in it is given by",
+   "o": [
+    "x(n − 1) + 1",
+    "xn − 1",
+    "xn + 1",
+    "x(n + 1)"
+   ],
+   "a": 0,
+   "e": "1. Nodes = x + L, edges = nx = x + L − 1.\n2. L = nx − x + 1 = x(n − 1) + 1.\nAnswer: **(A) x(n − 1) + 1**"
+  },
+  {
+   "id": "tx97a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "BST insert, delete, search",
+   "paper": "GATE CSE 1997",
+   "yr": 1997,
+   "src": "GATE CSE 1997",
+   "marks": 2,
+   "q": "A binary search tree contains the value 1, 2, 3, 4, 5, 6, 7, 8. The tree is traversed in pre-order and the values are printed out. Which of the following sequences is a valid output?",
+   "o": [
+    "5 3 1 2 4 7 8 6",
+    "5 3 1 2 6 4 8 7",
+    "5 3 2 4 1 6 7 8",
+    "5 3 1 2 4 7 6 8"
+   ],
+   "a": 3,
+   "e": "1. Trick: preorder sequence ko usi order me insert karo, phir uska preorder wahi aana chahiye. Ya check karo: kisi root ke baad pehle saare chhote, phir saare bade.\n\n| Option | Problem |\n|---|---|\n| A 5 3 1 2 4 7 8 6 | 7 ke right subtree (8 ...) me 6 aa gaya |\n| B 5 3 1 2 6 4 8 7 | 3 ke subtree me 6 (> 5) aa gaya |\n| C 5 3 2 4 1 6 7 8 | 2 ke right part (4 ...) ke baad 1 (< 2) |\n| D 5 3 1 2 4 7 6 8 | valid: 5 → (3 → (1 → 2, 4), 7 → (6, 8)) |\n\nAnswer: **(D)**"
+  },
+  {
+   "id": "tx96b",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "BST insert, delete, search",
+   "paper": "GATE CSE 1996",
+   "yr": 1996,
+   "src": "GATE CSE 1996",
+   "marks": 2,
+   "q": "A binary search tree is generated by inserting in order the following integers:\n50, 15, 62, 5, 20, 58, 91, 3, 8, 37, 60, 24\nThe number of nodes in the left subtree and right subtree of the root respectively is",
+   "o": [
+    "(4, 7)",
+    "(7, 4)",
+    "(8, 3)",
+    "(3, 8)"
+   ],
+   "a": 1,
+   "e": "1. Root = 50. Left me 50 se chhote, right me bade:\n\n| Side | Keys | Count |\n|---|---|---|\n| Left (< 50) | 15, 5, 20, 3, 8, 37, 24 | 7 |\n| Right (> 50) | 62, 58, 91, 60 | 4 |\n\nAnswer: **(B) (7, 4)**"
+  },
+  {
+   "id": "tx06g",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary heap, build-heap",
+   "paper": "GATE CSE 2006",
+   "yr": 2006,
+   "src": "GATE CSE 2006",
+   "marks": 1,
+   "q": "In a binary max heap containing n numbers, the smallest element can be found in time",
+   "o": [
+    "O(n)",
+    "O(log n)",
+    "O(log log n)",
+    "O(1)"
+   ],
+   "a": 0,
+   "e": "1. Max-heap me smallest hamesha kisi leaf pe hota hai, par kaunsi leaf, pata nahi.\n2. Leaves ⌈n/2⌉ hain → sab check karni padengi → O(n).\nAnswer: **(A) O(n)**"
+  },
+  {
+   "id": "tx01a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary heap, build-heap",
+   "paper": "GATE CSE 2001",
+   "yr": 2001,
+   "src": "GATE CSE 2001",
+   "marks": 1,
+   "q": "Consider any array representation of an n element binary heap where the elements are stored from index 1 to index n of the array. For the element stored at index i of the array (i ≤ n), the index of the parent is",
+   "o": [
+    "i − 1",
+    "⌊i/2⌋",
+    "⌈i/2⌉",
+    "(i + 1)/2"
+   ],
+   "a": 1,
+   "e": "1. 1-based me bachche 2i aur 2i + 1. Ulta: parent = ⌊i/2⌋.\n\n| i | Parent |\n|---|---|\n| 2, 3 | 1 |\n| 4, 5 | 2 |\n| 6, 7 | 3 |\n\nAnswer: **(B) ⌊i/2⌋**"
+  },
+  {
+   "id": "tx09a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary heap, build-heap",
+   "paper": "GATE CSE 2009",
+   "yr": 2009,
+   "src": "GATE CSE 2009",
+   "marks": 2,
+   "q": "Consider a binary max-heap implemented using an array. Which one of the following array represents a binary max-heap?",
+   "o": [
+    "{25, 12, 16, 13, 10, 8, 14}",
+    "{25, 14, 13, 16, 10, 8, 12}",
+    "{25, 14, 16, 13, 10, 8, 12}",
+    "{25, 14, 12, 13, 10, 8, 16}"
+   ],
+   "a": 2,
+   "e": "1. Index 1 se: node i ke bachche 2i, 2i + 1. Parent ≥ child check:\n\n| Option | Violation |\n|---|---|\n| A | 12 (i = 2) < 13 (i = 4) |\n| B | 14 (i = 2) < 16 (i = 4) |\n| C | koi nahi: 25 ≥ 14, 16; 14 ≥ 13, 10; 16 ≥ 8, 12 ✓ |\n| D | 12 (i = 3) < 16 (i = 7) |\n\nAnswer: **(C) {25, 14, 16, 13, 10, 8, 12}**"
+  },
+  {
+   "id": "tx08a",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary heap, build-heap",
+   "paper": "GATE CSE 2008",
+   "yr": 2008,
+   "src": "GATE CSE 2008",
+   "marks": 2,
+   "q": "We have a binary heap on n elements and wish to insert n more elements (not necessarily one after another) into this heap. The total time required for this is",
+   "o": [
+    "Θ(log n)",
+    "Θ(n)",
+    "Θ(n log n)",
+    "Θ(n²)"
+   ],
+   "a": 1,
+   "e": "1. 'Not necessarily one after another' → saare n naye elements array ke end me daal do (2n elements).\n2. Phir bottom-up build-heap chalao: O(2n) = O(n).\n3. Ek-ek insert karte to O(n log n) hota, par woh zaroori nahi.\nAnswer: **(B) Θ(n)**"
+  },
+  {
+   "id": "tx07e",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary heap, build-heap",
+   "paper": "GATE CSE 2007",
+   "yr": 2007,
+   "src": "GATE CSE 2007",
+   "marks": 2,
+   "q": "Consider the process of inserting an element into a Max Heap, where the Max Heap is represented by an array. Suppose we perform a binary search on the path from the new leaf to the root to find the position for the newly inserted element, the number of comparisons performed is:",
+   "o": [
+    "Θ(log₂ n)",
+    "Θ(log₂ log₂ n)",
+    "Θ(n)",
+    "Θ(n log₂ n)"
+   ],
+   "a": 1,
+   "e": "1. Naye leaf se root tak ka path sorted hota hai (heap property) aur uski length = height ≈ log₂ n.\n2. log₂ n length ki sorted list pe binary search = log₂(log₂ n) comparisons.\n3. (Elements shift karne ke moves fir bhi log n honge, par sawaal comparisons ka hai.)\nAnswer: **(B) Θ(log₂ log₂ n)**"
+  },
+  {
+   "id": "tx06h",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary heap, build-heap",
+   "paper": "GATE CSE 2006",
+   "yr": 2006,
+   "src": "GATE CSE 2006",
+   "marks": 2,
+   "q": "A 3-ary max heap is like a binary max heap, but instead of 2 children, nodes have 3 children. A 3-ary heap can be represented by an array as follows: The root is stored in the first location, a[0], nodes in the next level, from left to right, is stored from a[1] to a[3]. The nodes from the second level of the tree from left to right are stored from a[4] location onward. An item x can be inserted into a 3-ary heap containing n items by placing x in the location a[n] and pushing it up the tree to satisfy the heap property.\nWhich one of the following is a valid sequence of elements in an array representing 3-ary max heap?",
+   "o": [
+    "1, 3, 5, 6, 8, 9",
+    "9, 6, 3, 1, 8, 5",
+    "9, 3, 6, 8, 5, 1",
+    "9, 5, 6, 8, 3, 1"
+   ],
+   "a": 3,
+   "e": "1. 0-based 3-ary: node i ke bachche 3i + 1, 3i + 2, 3i + 3; parent = ⌊(i − 1)/3⌋.\n2. 6 elements: a[0] ke bachche a[1..3], a[1] ke bachche a[4], a[5].\n\n| Option | Root ≥ a[1..3]? | a[1] ≥ a[4], a[5]? | Valid |\n|---|---|---|---|\n| A 1, 3, 5, 6, 8, 9 | 1 sabse chhota ✗ | – | Nahi |\n| B 9, 6, 3, 1, 8, 5 | ✓ | 6 < 8 ✗ | Nahi |\n| C 9, 3, 6, 8, 5, 1 | ✓ | 3 < 5 ✗ | Nahi |\n| D 9, 5, 6, 8, 3, 1 | ✓ | 5 ≥ 3, 1 ✓ | **Haan** |\n\nAnswer: **(D)**"
+  },
+  {
+   "id": "tx06i",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary heap, build-heap",
+   "paper": "GATE CSE 2006",
+   "yr": 2006,
+   "src": "GATE CSE 2006",
+   "marks": 2,
+   "q": "(Same 3-ary max heap as the previous question.) Suppose the elements 7, 2, 10 and 4 are inserted, in that order, into the valid 3-ary max heap found in the previous question (9, 5, 6, 8, 3, 1). Which one of the following is the sequence of items in the array representing the resultant heap?",
+   "o": [
+    "10, 7, 9, 8, 3, 1, 5, 2, 6, 4",
+    "10, 9, 8, 7, 6, 5, 4, 3, 2, 1",
+    "10, 9, 4, 5, 7, 6, 8, 2, 1, 3",
+    "10, 8, 6, 9, 7, 2, 3, 4, 1, 5"
+   ],
+   "a": 0,
+   "e": "1. Shuru: [9, 5, 6, 8, 3, 1]. Insert = a[n] pe rakho, parent ⌊(i − 1)/3⌋ se chhota ho tab tak swap.\n\n| Insert | Index | Swaps | Array |\n|---|---|---|---|\n| 7 | 6 | parent a[1] = 5 → swap | 9, 7, 6, 8, 3, 1, 5 |\n| 2 | 7 | parent a[2] = 6, no swap | 9, 7, 6, 8, 3, 1, 5, 2 |\n| 10 | 8 | a[2] = 6 → swap, phir a[0] = 9 → swap | 10, 7, 9, 8, 3, 1, 5, 2, 6 |\n| 4 | 9 | parent a[2] = 9, no swap | 10, 7, 9, 8, 3, 1, 5, 2, 6, 4 |\n\n2. Python simulation se same.\nAnswer: **(A) 10, 7, 9, 8, 3, 1, 5, 2, 6, 4**"
+  },
+  {
+   "id": "tx04e",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary heap, build-heap",
+   "paper": "GATE CSE 2004",
+   "yr": 2004,
+   "src": "GATE CSE 2004",
+   "marks": 2,
+   "q": "The elements 32, 15, 20, 30, 12, 25, 16 are inserted one by one in the given order into a max Heap. The resultant max Heap is (each heap is written level by level)",
+   "o": [
+    "32 | 30, 25 | 15, 12, 20, 16",
+    "32 | 25, 30 | 12, 15, 20, 16",
+    "32 | 30, 25 | 15, 12, 16, 20",
+    "32 | 25, 30 | 12, 15, 16, 20"
+   ],
+   "a": 0,
+   "e": "1. Har insert: end me rakho, phir sift-up.\n\n| Insert | Swaps | Array (level order) |\n|---|---|---|\n| 32 | – | 32 |\n| 15 | – | 32, 15 |\n| 20 | – | 32, 15, 20 |\n| 30 | 30 ↔ 15 | 32, 30, 20, 15 |\n| 12 | – | 32, 30, 20, 15, 12 |\n| 25 | 25 ↔ 20 | 32, 30, 25, 15, 12, 20 |\n| 16 | – | 32, 30, 25, 15, 12, 20, 16 |\n\nAnswer: **(A)**"
+  },
+  {
+   "id": "tx96c",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary heap, build-heap",
+   "paper": "GATE CSE 1996",
+   "yr": 1996,
+   "src": "GATE CSE 1996",
+   "marks": 2,
+   "q": "The minimum number of interchanges needed to convert the array\n89, 19, 40, 17, 12, 10, 2, 5, 7, 11, 6, 9, 70\ninto a heap with the maximum element at the root is",
+   "o": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "a": 2,
+   "e": "1. Pehle 12 elements already max-heap hain; sirf aakhri 70 (index 13) galat jagah pe hai. Use sift-up karo (index 1 se, parent ⌊i/2⌋):\n\n| Step | 70 ka index | Parent | Swap? |\n|---|---|---|---|\n| 1 | 13 | i = 6 (10) | Haan |\n| 2 | 6 | i = 3 (40) | Haan |\n| 3 | 3 | i = 1 (89) | Nahi |\n\n2. Result: 89, 19, 70, 17, 12, 40, 2, 5, 7, 11, 6, 9, 10. Bottom-up build-heap se bhi exactly yahi 2 swaps.\nAnswer: **(C) 2**"
+  },
+  {
+   "id": "h26s1a",
+   "topic": "pds-graph",
+   "sub": "pds",
+   "sec": "Open addressing (linear, quadratic, double)",
+   "paper": "GATE CSE 2026 Set 1",
+   "yr": 2026,
+   "src": "GATE CSE 2026 Set 1",
+   "marks": 1,
+   "q": "Consider a hash table P[0, 1, …, 10] that is initially empty. The hash table is maintained using open addressing with linear probing. The hash function used is h(x) = (x + 7) mod 11. Consider the following sequence of insertions performed on P:\n`1, 13, 22, 15, 11, 24`\nWhich of the following positions in the hash table is/are empty after these insertions are performed?",
+   "o": [
+    "0",
+    "10",
+    "2",
+    "1"
+   ],
+   "a": [
+    2
+   ],
+   "e": "1. Har key ka home slot h(x) = (x + 7) mod 11 nikalo, collision pe agla slot (mod 11).\n\n| Key | h(x) | Probes | Slot |\n|---|---|---|---|\n| 1 | 8 | 8 | 8 |\n| 13 | 9 | 9 | 9 |\n| 22 | 7 | 7 | 7 |\n| 15 | 0 | 0 | 0 |\n| 11 | 7 | 7, 8, 9, 10 | 10 |\n| 24 | 9 | 9, 10, 0, 1 | 1 |\n\n2. Bhare slots: 0, 1, 7, 8, 9, 10. Khaali: 2, 3, 4, 5, 6.\n3. Options me 0, 10, 1 bhare hain; sirf 2 khaali.\nAnswer: **(C) 2**"
+  },
+  {
+   "id": "h26s2a",
+   "topic": "pds-graph",
+   "sub": "pds",
+   "sec": "Hashing with chaining",
+   "paper": "GATE CSE 2026 Set 2",
+   "yr": 2026,
+   "src": "GATE CSE 2026 Set 2",
+   "marks": 1,
+   "q": "The keys 5, 28, 19, 15, 26, 33, 12, 17, 10 are inserted into a hash table using the hash function h(k) = k mod 9. The collisions are resolved by chaining. After all the keys are inserted, the length of the longest chain is ______. (answer in integer)",
+   "n": 3,
+   "e": "1. h(k) = k mod 9 har key ke liye:\n\n| Key | 5 | 28 | 19 | 15 | 26 | 33 | 12 | 17 | 10 |\n|---|---|---|---|---|---|---|---|---|---|\n| h(k) | 5 | 1 | 1 | 6 | 8 | 6 | 3 | 8 | 1 |\n\n2. Chains: slot 1 → 28, 19, 10 (3); slot 6 → 15, 33 (2); slot 8 → 26, 17 (2); slot 3, 5 → 1-1.\n3. Sabse lambi chain slot 1 ki.\nAnswer: **3**"
+  },
+  {
+   "id": "h25s1a",
+   "topic": "pds-graph",
+   "sub": "pds",
+   "sec": "Open addressing (linear, quadratic, double)",
+   "paper": "GATE CSE 2025 Set 1",
+   "yr": 2025,
+   "src": "GATE CSE 2025 Set 1",
+   "marks": 2,
+   "q": "In a double hashing scheme, h₁(k) = k mod 11 and h₂(k) = 1 + (k mod 7) are the auxiliary hash functions. The size m of the hash table is 11. The hash function for the i-th probe in the open address table is [h₁(k) + i·h₂(k)] mod m. The following keys are inserted in the given order: 63, 50, 25, 79, 67, 24.\nThe slot at which key 24 gets stored is ______. (Answer in integer)",
+   "n": 10,
+   "e": "1. Probe i ka address = (h₁ + i·h₂) mod 11.\n\n| Key | h₁ | h₂ | Probes | Slot |\n|---|---|---|---|---|\n| 63 | 8 | 1 | 8 | 8 |\n| 50 | 6 | 2 | 6 | 6 |\n| 25 | 3 | 5 | 3 | 3 |\n| 79 | 2 | 3 | 2 | 2 |\n| 67 | 1 | 5 | 1 | 1 |\n| 24 | 2 | 4 | 2 (bhara), 6 (bhara), 10 | 10 |\n\n2. 24 ke liye: i = 0 → 2 (79), i = 1 → 6 (50), i = 2 → (2 + 8) mod 11 = 10, khaali.\nAnswer: **10**"
+  },
+  {
+   "id": "h23a",
+   "topic": "pds-graph",
+   "sub": "pds",
+   "sec": "Load factor, expected probes",
+   "paper": "GATE CSE 2023",
+   "yr": 2023,
+   "src": "GATE CSE 2023",
+   "marks": 1,
+   "q": "An algorithm has to store several keys generated by an adversary in a hash table. The adversary is malicious who tries to maximize the number of collisions. Let k be the number of keys, m be the number of slots in the hash table, and k > m.\nWhich one of the following is the best hashing strategy to counteract the adversary?",
+   "o": [
+    "Division method, i.e., use the hash function h(k) = k mod m.",
+    "Multiplication method, i.e., use the hash function h(k) = ⌊m(kA − ⌊kA⌋)⌋, where A is a carefully chosen constant.",
+    "Universal hashing method.",
+    "If k is a prime number, use Division method. Otherwise, use Multiplication method."
+   ],
+   "a": 2,
+   "e": "1. Division aur multiplication method dono fixed (deterministic) functions hain. Adversary function jaanta hai, toh wo aisi keys bhej sakta hai jo sab ek hi slot me jaayein → Θ(k) chain.\n2. Option D bhi fixed function hi choose karta hai, problem wahi.\n3. Universal hashing me function run-time pe ek family se random chuna jaata hai. Kisi bhi do alag keys ke collide hone ki probability ≤ 1/m, chahe adversary keys kuch bhi de. Expected chain length O(1 + k/m).\nAnswer: **(C) Universal hashing method**"
+  },
+  {
+   "id": "h22a",
+   "topic": "pds-graph",
+   "sub": "pds",
+   "sec": "Load factor, expected probes",
+   "paper": "GATE CSE 2022",
+   "yr": 2022,
+   "src": "GATE CSE 2022",
+   "marks": 1,
+   "q": "Suppose we are given n keys, m hash table slots, and two simple uniform hash functions h₁ and h₂. Further suppose our hashing scheme uses h₁ for the odd keys and h₂ for the even keys. What is the expected number of keys in a slot?",
+   "o": [
+    "m/n",
+    "n/m",
+    "2n/m",
+    "n/(2m)"
+   ],
+   "a": 1,
+   "e": "1. Simple uniform: har key, chahe h₁ se ho ya h₂ se, kisi bhi slot me 1/m probability se jaati hai.\n2. Linearity of expectation: kisi slot me expected keys = Σ (har key ke us slot me jaane ki probability) = n × (1/m).\n3. Odd/even ka split kuch nahi badalta: (n₁ + n₂)/m = n/m.\nAnswer: **(B) n/m**"
+  },
+  {
+   "id": "h21s1a",
+   "topic": "pds-graph",
+   "sub": "pds",
+   "sec": "Hashing with chaining",
+   "paper": "GATE CSE 2021 Set 1",
+   "yr": 2021,
+   "src": "GATE CSE 2021 Set 1",
+   "marks": 2,
+   "q": "Consider a dynamic hashing approach for 4-bit integer keys:\n1. There is a main hash table of size 4.\n2. The 2 least significant bits of a key is used to index into the main hash table.\n3. Initially, the main hash table entries are empty.\n4. Thereafter, when more keys are hashed into it, to resolve collisions, the set of all keys corresponding to a main hash table entry is organized as a binary tree that grows on demand.\n5. First, the 3rd least significant bit is used to divide the keys into left and right subtrees.\n6. To resolve more collisions, each node of the binary tree is further sub-divided into left and right subtrees based on 4th least significant bit.\n7. A split is done only if it is needed, i.e., only when there is a collision.\nConsider the following state of the hash table (figure described in text):\nEntry 00: empty.\nEntry 01: a node split on the 3rd bit; its 0-side holds one key; its 1-side is split again on the 4th bit, with one key on the 0-side and one key on the 1-side.\nEntry 10: a node split on the 3rd bit, with one key on the 0-side and one key on the 1-side.\nEntry 11: a single key.\nWhich of the following sequence of key insertions can cause the above state of the hash table (assume the keys are in decimal notation)?",
+   "o": [
+    "10, 9, 6, 7, 5, 13",
+    "5, 9, 4, 13, 10, 7",
+    "9, 5, 13, 6, 10, 14",
+    "9, 5, 10, 6, 7, 1"
+   ],
+   "a": 0,
+   "e": "1. Key ko 4-bit binary me likho: last 2 bits = entry, 3rd bit = pehla split, 4th bit = doosra split.\n\n| Option | Entry 00 | Entry 01 | Entry 10 | Entry 11 | Match? |\n|---|---|---|---|---|---|\n| A: 10, 9, 6, 7, 5, 13 | — | 9 (0001), 5 (0101), 13 (1101) | 10 (1010), 6 (0110) | 7 | Haan |\n| B: 5, 9, 4, 13, 10, 7 | 4 | 5, 9, 13 | 10 | 7 | Nahi (00 bhara) |\n| C: 9, 5, 13, 6, 10, 14 | — | 9, 5, 13 | 6, 10, 14 | — | Nahi (11 khaali) |\n| D: 9, 5, 10, 6, 7, 1 | — | 9, 5, 1 | 10, 6 | 7 | Nahi |\n\n2. A me entry 01: 9 ka 3rd bit 0 (left me akela); 5 aur 13 ka 3rd bit 1, dono takraye, toh 4th bit se split: 5 (0) aur 13 (1). Entry 10: 10 ka 3rd bit 0, 6 ka 1. Bilkul figure jaisa.\n3. D me 9 (1001) aur 1 (0001) dono ka 3rd bit 0 → 01 ke left side pe extra split chahiye, jo figure me nahi.\nAnswer: **(A)**"
+  },
+  {
+   "id": "h20a",
+   "topic": "pds-graph",
+   "sub": "pds",
+   "sec": "Open addressing (linear, quadratic, double)",
+   "paper": "GATE CSE 2020",
+   "yr": 2020,
+   "src": "GATE CSE 2020",
+   "marks": 1,
+   "q": "Consider a double hashing scheme in which the primary hash function is h₁(k) = k mod 23, and the secondary hash function is h₂(k) = 1 + (k mod 19). Assume that the table size is 23. Then the address returned by probe 1 in the probe sequence (assume that the probe sequence begins at probe 0) for key value k = 90 is ______.",
+   "n": 13,
+   "e": "1. h₁(90) = 90 mod 23 = 21.\n2. h₂(90) = 1 + (90 mod 19) = 1 + 14 = 15.\n3. Probe i = (h₁ + i·h₂) mod 23. Probe 0 = 21, probe 1 = (21 + 15) mod 23 = 36 mod 23 = 13.\nAnswer: **13**"
+  },
+  {
+   "id": "h16s2a",
+   "topic": "pds-graph",
+   "sub": "pds",
+   "sec": "Adjacency matrix vs list",
+   "paper": "GATE CSE 2016 Set 2",
+   "yr": 2016,
+   "src": "GATE CSE 2016 Set 2",
+   "marks": 2,
+   "q": "In an adjacency list representation of an undirected simple graph G = (V, E), each edge (u, v) has two adjacency list entries: [v] in the adjacency list of u, and [u] in the adjacency list of v. These are called twins of each other. A twin pointer is a pointer from an adjacency list entry to its twin. If |E| = m and |V| = n, and the memory size is not a constraint, what is the time complexity of the most efficient algorithm to set the twin pointer in each entry in each adjacency list?",
+   "o": [
+    "Θ(n²)",
+    "Θ(n + m)",
+    "Θ(m²)",
+    "Θ(n⁴)"
+   ],
+   "a": 1,
+   "e": "1. Lower bound: saari n lists aur 2m entries kam se kam ek baar dekhni padengi → Ω(n + m).\n2. Upper bound (memory free hai): n × n ka pointer matrix M lo (initialise karna zaroori nahi agar pehle pass me hi likh do). Pass 1: u ki list me har entry [v] ke liye M[u][v] = us entry ka address. Pass 2: entry [v] (u ki list me) ka twin = M[v][u]. Har pass O(n + m).\n3. Isliye Θ(n + m); baaki options zyada hain.\nAnswer: **(B) Θ(n + m)**"
+  },
+  {
+   "id": "h15s3a",
+   "topic": "pds-graph",
+   "sub": "pds",
+   "sec": "Load factor, expected probes",
+   "paper": "GATE CSE 2015 Set 3",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 3",
+   "marks": 1,
+   "q": "Given a hash table T with 25 slots that stores 2000 elements, the load factor α for T is ______.",
+   "n": 80,
+   "e": "1. DEF: Load factor α = n/m = stored elements / slots.\n2. α = 2000/25 = 80 (chaining me average chain length 80).\nAnswer: **80**"
+  },
+  {
+   "id": "h15s2a",
+   "topic": "pds-graph",
+   "sub": "pds",
+   "sec": "Load factor, expected probes",
+   "paper": "GATE CSE 2015 Set 2",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 2",
+   "marks": 2,
+   "q": "Which one of the following hash functions on integers will distribute keys most uniformly over 10 buckets numbered 0 to 9 for i ranging from 0 to 2020?",
+   "o": [
+    "h(i) = i² mod 10",
+    "h(i) = i³ mod 10",
+    "h(i) = (11 ∗ i²) mod 10",
+    "h(i) = (12 ∗ i) mod 10"
+   ],
+   "a": 1,
+   "e": "1. mod 10 ka result sirf i ke last digit d pe depend karta hai. 0..2020 me har last digit ~202 baar aata hai.\n2. Function uniform tabhi jab d → h(d) 0..9 ka permutation ho.\n\n| d | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |\n|---|---|---|---|---|---|---|---|---|---|---|\n| d² mod 10 | 0 | 1 | 4 | 9 | 6 | 5 | 6 | 9 | 4 | 1 |\n| d³ mod 10 | 0 | 1 | 8 | 7 | 4 | 5 | 6 | 3 | 2 | 9 |\n| 12d mod 10 | 0 | 2 | 4 | 6 | 8 | 0 | 2 | 4 | 6 | 8 |\n\n3. A aur C (11i² ≡ i²) sirf 6 buckets use karte hain, D sirf even buckets. B permutation hai: har bucket me 202 ya 203 keys.\nAnswer: **(B) h(i) = i³ mod 10**"
+  },
+  {
+   "id": "h14s3a",
+   "topic": "pds-graph",
+   "sub": "pds",
+   "sec": "Load factor, expected probes",
+   "paper": "GATE CSE 2014 Set 3",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 3",
+   "marks": 2,
+   "q": "Consider a hash table with 100 slots. Collisions are resolved using chaining. Assuming simple uniform hashing, what is the probability that the first 3 slots are unfilled after the first 3 insertions?",
+   "o": [
+    "(97 × 97 × 97)/100³",
+    "(99 × 98 × 97)/100³",
+    "(97 × 96 × 95)/100³",
+    "(97 × 96 × 95)/(3! × 100³)"
+   ],
+   "a": 0,
+   "e": "1. Simple uniform: har key independently kisi bhi slot me 1/100 probability se.\n2. Ek key slot 1, 2, 3 ko miss kare: 97/100.\n3. Teeno keys miss karein: (97/100)³ = (97 × 97 × 97)/100³. Chaining me keys ek hi slot share kar sakti hain, isliye 97 × 96 × 95 wala option galat.\nAnswer: **(A) (97 × 97 × 97)/100³**"
+  },
+  {
+   "id": "h14s1a",
+   "topic": "pds-graph",
+   "sub": "pds",
+   "sec": "Hashing with chaining",
+   "paper": "GATE CSE 2014 Set 1",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 1",
+   "marks": 2,
+   "q": "Consider a hash table with 9 slots. The hash function is h(k) = k mod 9. The collisions are resolved by chaining. The following 9 keys are inserted in the order: 5, 28, 19, 15, 20, 33, 12, 17, 10. The maximum, minimum, and average chain lengths in the hash table, respectively, are",
+   "o": [
+    "3, 0, and 1",
+    "3, 3, and 3",
+    "4, 0, and 1",
+    "3, 0, and 2"
+   ],
+   "a": 0,
+   "e": "1. h(k) = k mod 9:\n\n| Slot | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |\n|---|---|---|---|---|---|---|---|---|---|\n| Keys | — | 28, 19, 10 | 20 | 12 | — | 5 | 15, 33 | — | 17 |\n| Length | 0 | 3 | 1 | 1 | 0 | 1 | 2 | 0 | 1 |\n\n2. Max 3, min 0, average = 9 keys / 9 slots = 1.\nAnswer: **(A) 3, 0 and 1**"
+  },
+  {
+   "id": "h14s1b",
+   "topic": "pds-graph",
+   "sub": "pds",
+   "sec": "Adjacency matrix vs list",
+   "paper": "GATE CSE 2014 Set 1",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 1",
+   "marks": 1,
+   "q": "Let G be a graph with n vertices and m edges. What is the tightest upper bound on the running time of Depth First Search on G, when G is represented as an adjacency matrix?",
+   "o": [
+    "Θ(n)",
+    "Θ(n + m)",
+    "Θ(n²)",
+    "Θ(m²)"
+   ],
+   "a": 2,
+   "e": "1. DFS har vertex ko ek baar explore karta hai.\n2. Adjacency matrix me vertex u ke neighbours dhoondhne ke liye poori row (n entries) scan karni padti hai, chahe edges kitne bhi hon.\n3. n vertices × n = Θ(n²).\n\n| Representation | DFS/BFS time |\n|---|---|\n| Adjacency matrix | Θ(n²) |\n| Adjacency list | Θ(n + m) |\n\nAnswer: **(C) Θ(n²)**"
+  },
+  {
+   "id": "h10a",
+   "topic": "pds-graph",
+   "sub": "pds",
+   "sec": "Open addressing (linear, quadratic, double)",
+   "paper": "GATE CSE 2010",
+   "yr": 2010,
+   "src": "GATE CSE 2010",
+   "marks": 2,
+   "q": "A hash table of length 10 uses open addressing with hash function h(k) = k mod 10, and linear probing. After inserting 6 values into an empty hash table, the table is as shown below.\n| Slot | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |\n|---|---|---|---|---|---|---|---|---|---|---|\n| Key | | | 42 | 23 | 34 | 52 | 46 | 33 | | |\nWhich one of the following choices gives a possible order in which the key values could have been inserted in the table?",
+   "o": [
+    "46, 42, 34, 52, 23, 33",
+    "34, 42, 23, 52, 33, 46",
+    "46, 34, 42, 23, 52, 33",
+    "42, 46, 33, 23, 34, 52"
+   ],
+   "a": 2,
+   "e": "1. 42, 23, 34, 46 apne home slot me hain. 52 (home 2) slot 5 me → 52 se pehle 42, 23, 34 aa chuke the. 33 (home 3) slot 7 me → 33 se pehle 23, 34, 52, 46.\n2. Options check:\n\n| Option | Problem |\n|---|---|\n| A: 46, 42, 34, 52, 23, 33 | 52 slot 3 me chala jaata (23 abhi nahi aaya) |\n| B: 34, 42, 23, 52, 33, 46 | 33 slot 6 me chala jaata |\n| C: 46, 34, 42, 23, 52, 33 | 52 → 2, 3, 4 bhare → 5; 33 → 3..6 bhare → 7. Table match |\n| D: 42, 46, 33, 23, 34, 52 | 33 apne home 3 me baith jaata |\n\nAnswer: **(C)**"
+  },
+  {
+   "id": "h10b",
+   "topic": "pds-graph",
+   "sub": "pds",
+   "sec": "Open addressing (linear, quadratic, double)",
+   "paper": "GATE CSE 2010",
+   "yr": 2010,
+   "src": "GATE CSE 2010",
+   "marks": 2,
+   "q": "A hash table of length 10 uses open addressing with hash function h(k) = k mod 10, and linear probing. After inserting 6 values into an empty hash table, the table is as shown below.\n| Slot | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |\n|---|---|---|---|---|---|---|---|---|---|---|\n| Key | | | 42 | 23 | 34 | 52 | 46 | 33 | | |\nHow many different insertion sequences of the key values using the same hash function and linear probing will result in the hash table shown above?",
+   "o": [
+    "10",
+    "20",
+    "30",
+    "40"
+   ],
+   "a": 2,
+   "e": "1. Shartein: 52 baad me aaye 42, 23, 34 ke; 33 baad me aaye 23, 34, 52, 46 ke. Isliye 33 sabse aakhri (6th).\n2. Pehle 5 me: 42, 23, 34 kisi bhi order me (3! = 6), unke baad 52. 46 pe koi shart nahi: 5 positions me kahin bhi.\n3. Total = 6 × 5 = 30. (Python se saare 720 permutations simulate karke bhi 30 aate hain.)\nAnswer: **(C) 30**"
+  },
+  {
+   "id": "h09a",
+   "topic": "pds-graph",
+   "sub": "pds",
+   "sec": "Open addressing (linear, quadratic, double)",
+   "paper": "GATE CSE 2009",
+   "yr": 2009,
+   "src": "GATE CSE 2009",
+   "marks": 2,
+   "q": "The keys 12, 18, 13, 2, 3, 23, 5 and 15 are inserted into an initially empty hash table of length 10 using open addressing with hash function h(k) = k mod 10 and linear probing. What is the resultant hash table?",
+   "o": [
+    "0: —, 1: —, 2: 2, 3: 23, 4: —, 5: 15, 6: —, 7: —, 8: 18, 9: —",
+    "0: —, 1: —, 2: 12, 3: 13, 4: —, 5: 5, 6: —, 7: —, 8: 18, 9: —",
+    "0: —, 1: —, 2: 12, 3: 13, 4: 2, 5: 3, 6: 23, 7: 5, 8: 18, 9: 15",
+    "0: —, 1: —, 2: 12, 2, 3: 13, 3, 23, 4: —, 5: 5, 15, 6: —, 7: —, 8: 18, 9: —"
+   ],
+   "a": 2,
+   "e": "1. Har key ka trace:\n\n| Key | h(k) | Probes | Slot |\n|---|---|---|---|\n| 12 | 2 | 2 | 2 |\n| 18 | 8 | 8 | 8 |\n| 13 | 3 | 3 | 3 |\n| 2 | 2 | 2, 3, 4 | 4 |\n| 3 | 3 | 3, 4, 5 | 5 |\n| 23 | 3 | 3, 4, 5, 6 | 6 |\n| 5 | 5 | 5, 6, 7 | 7 |\n| 15 | 5 | 5, 6, 7, 8, 9 | 9 |\n\n2. Final: 0 —, 1 —, 2 → 12, 3 → 13, 4 → 2, 5 → 3, 6 → 23, 7 → 5, 8 → 18, 9 → 15.\n3. A aur B me keys gayab hain, D chaining hai.\nAnswer: **(C)**"
+  },
+  {
+   "id": "hi08a",
+   "topic": "pds-graph",
+   "sub": "pds",
+   "sec": "Open addressing (linear, quadratic, double)",
+   "paper": "GATE IT 2008",
+   "yr": 2008,
+   "src": "GATE IT 2008",
+   "marks": 2,
+   "q": "Consider a hash table of size 11 that uses open addressing with linear probing. Let h(k) = k mod 11 be the hash function used. A sequence of records with keys\n`43 36 92 87 11 4 71 13 14`\nis inserted into an initially empty hash table, the bins of which are indexed from zero to ten. What is the index of the bin into which the last record is inserted?",
+   "o": [
+    "3",
+    "4",
+    "6",
+    "7"
+   ],
+   "a": 3,
+   "e": "1. Trace (mod 11, collision pe agla bin):\n\n| Key | h(k) | Probes | Bin |\n|---|---|---|---|\n| 43 | 10 | 10 | 10 |\n| 36 | 3 | 3 | 3 |\n| 92 | 4 | 4 | 4 |\n| 87 | 10 | 10, 0 | 0 |\n| 11 | 0 | 0, 1 | 1 |\n| 4 | 4 | 4, 5 | 5 |\n| 71 | 5 | 5, 6 | 6 |\n| 13 | 2 | 2 | 2 |\n| 14 | 3 | 3, 4, 5, 6, 7 | 7 |\n\n2. Last record 14 bin 7 me.\nAnswer: **(D) 7**"
+  },
+  {
+   "id": "h07a",
+   "topic": "pds-graph",
+   "sub": "pds",
+   "sec": "Open addressing (linear, quadratic, double)",
+   "paper": "GATE CSE 2007",
+   "yr": 2007,
+   "src": "GATE CSE 2007",
+   "marks": 2,
+   "q": "Consider a hash table of size seven, with starting index zero, and a hash function (3x + 4) mod 7. Assuming the hash table is initially empty, which of the following is the contents of the table when the sequence 1, 3, 8, 10 is inserted into the table using closed hashing? Note that '_' denotes an empty location in the table.",
+   "o": [
+    "8, _, _, _, _, _, 10",
+    "1, 8, 10, _, _, _, 3",
+    "1, _, _, _, _, _, 3",
+    "1, 10, 8, _, _, _, 3"
+   ],
+   "a": 1,
+   "e": "1. Closed hashing = open addressing (linear probing).\n\n| x | (3x + 4) mod 7 | Probes | Slot |\n|---|---|---|---|\n| 1 | 0 | 0 | 0 |\n| 3 | 6 | 6 | 6 |\n| 8 | 0 | 0, 1 | 1 |\n| 10 | 6 | 6, 0, 1, 2 | 2 |\n\n2. Table: 1, 8, 10, _, _, _, 3.\nAnswer: **(B)**"
+  },
+  {
+   "id": "h05a",
+   "topic": "pds-graph",
+   "sub": "pds",
+   "sec": "Open addressing (linear, quadratic, double)",
+   "paper": "GATE CSE 2005",
+   "yr": 2005,
+   "src": "GATE CSE 2005",
+   "marks": 1,
+   "q": "A hash table contains 10 buckets and uses linear probing to resolve collisions. The key values are integers and the hash function used is key % 10. If the values 43, 165, 62, 123, 142 are inserted in the table, in what location would the key value 142 be inserted?",
+   "o": [
+    "2",
+    "3",
+    "4",
+    "6"
+   ],
+   "a": 3,
+   "e": "1. Trace:\n\n| Key | h | Probes | Slot |\n|---|---|---|---|\n| 43 | 3 | 3 | 3 |\n| 165 | 5 | 5 | 5 |\n| 62 | 2 | 2 | 2 |\n| 123 | 3 | 3, 4 | 4 |\n| 142 | 2 | 2, 3, 4, 5, 6 | 6 |\n\nAnswer: **(D) 6**"
+  },
+  {
+   "id": "h04a",
+   "topic": "pds-graph",
+   "sub": "pds",
+   "sec": "Hashing with chaining",
+   "paper": "GATE CSE 2004",
+   "yr": 2004,
+   "src": "GATE CSE 2004",
+   "marks": 1,
+   "q": "Given the following input (4322, 1334, 1471, 9679, 1989, 6171, 6173, 4199) and the hash function x mod 10, which of the following statements are true?\ni) 9679, 1989, 4199 hash to the same value\nii) 1471, 6171 hash to the same value\niii) All elements hash to the same value\niv) Each element hashes to a different value",
+   "o": [
+    "i only",
+    "ii only",
+    "i and ii only",
+    "iii or iv"
+   ],
+   "a": 2,
+   "e": "1. x mod 10 = last digit:\n\n| x | 4322 | 1334 | 1471 | 9679 | 1989 | 6171 | 6173 | 4199 |\n|---|---|---|---|---|---|---|---|---|\n| h(x) | 2 | 4 | 1 | 9 | 9 | 1 | 3 | 9 |\n\n2. i) 9679, 1989, 4199 → 9: sahi.\n3. ii) 1471, 6171 → 1: sahi.\n4. iii) aur iv) galat (5 alag values, collisions bhi hain).\nAnswer: **(C) i and ii only**"
+  },
+  {
+   "id": "h96a",
+   "topic": "pds-graph",
+   "sub": "pds",
+   "sec": "Hashing with chaining",
+   "paper": "GATE CSE 1996",
+   "yr": 1996,
+   "src": "GATE CSE 1996",
+   "marks": 1,
+   "q": "An advantage of chained hash table (external hashing) over the open addressing scheme is",
+   "o": [
+    "Worst case complexity of search operations is less",
+    "Space used is less",
+    "Deletion is easier",
+    "None of the above"
+   ],
+   "a": 2,
+   "e": "1. Open addressing me key delete karke slot khaali chhod do toh us probe sequence ke aage wali keys search me miss ho jaati hain; 'deleted' marker lagana padta hai.\n2. Chaining me bas list se node hata do, baaki keys pe asar nahi. Deletion aasaan.\n3. A galat: dono me worst case O(n). B galat: chaining me pointers ki extra space.\nAnswer: **(C) Deletion is easier**"
+  },
+  {
+   "id": "h89a",
+   "topic": "pds-graph",
+   "sub": "pds",
+   "sec": "Open addressing (linear, quadratic, double)",
+   "paper": "GATE CSE 1989",
+   "yr": 1989,
+   "src": "GATE CSE 1989",
+   "marks": 2,
+   "q": "A hash table with ten buckets with one slot per bucket is shown below (figure described in text). The symbols S1 to S7 initially entered using a hashing function with linear probing. The maximum number of comparisons needed in searching an item that is not present is\n| Bucket | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |\n|---|---|---|---|---|---|---|---|---|---|---|\n| Symbol | S7 | S1 | | S4 | S2 | | S5 | | S6 | S3 |",
+   "o": [
+    "4",
+    "5",
+    "6",
+    "3"
+   ],
+   "a": 1,
+   "e": "1. Absent item ki search home slot se shuru hoti hai aur pehle khaali slot pe rukti hai (har dekha slot = 1 comparison, khaali wala bhi).\n2. Khaali slots: 2, 5, 7. Bhare runs: 3-4, 6, aur wrap-around se 8, 9, 0, 1 (length 4).\n3. Worst: home slot 8 → 8, 9, 0, 1 (bhare) + 2 (khaali) = 5 comparisons.\n\n| Home slot | 8 | 3 | 6 | 2 |\n|---|---|---|---|---|\n| Comparisons | 5 | 3 | 2 | 1 |\n\nAnswer: **(B) 5**"
   }
  ]
 }
