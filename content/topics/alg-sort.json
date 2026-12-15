@@ -1,0 +1,270 @@
+{
+ "topic": "alg-sort",
+ "v": 1,
+ "title": "Searching and sorting",
+ "body": "## GATE me baar-baar aane wale patterns\n- **Quick sort ke pivot wale sawaal** (sabse zyada): sorted input pe Θ(n²), median pivot pe n log n, n/4-th smallest pivot, worst split ki probability (GATE 2019: 0.08, 2015 Set 1, 2014 ×2, 2009, 2008, 2006 ×2, 2001, 1996).\n- **Merge sort ki passes / merges**: 2-way merge ke baad array, void merges (GATE 2026 Set 2: 3), time scaling (GATE 2015 Set 3: 512), strings pe n² log n (GATE 2012).\n- **Swaps aur comparisons ki ginti (NAT)**: bubble me swaps = inversions (GATE 2025 Set 1: 435), selection me swaps ≤ n − 1 (GATE 2013, 2009, 2006).\n- **Already sorted input**: insertion n − 1, bubble (flag) n, quick n² (GATE 2021 Set 1, 2016 Set 2).\n- **Binary search ke code me bug** (GATE 2008 linked pair, 2014 Set 3), probes ki ginti (GATE 2017 Set 1: 5), bitonic array (GATE 2025 Set 2).\n- **Radix / counting sort ki complexity**: n³ tak ke integers O(n) me (GATE 1992), range n^k (GATE IT 2008).\n- **Lower bound**: n log n (GATE 2004), 5 elements ke liye 7 (GATE 1991).\n- **Code trace**: sorting loop ka output (GATE 2017 Set 2: 3).\nTIP: Har sort ke liye 4 cheezein ratto: worst case, sorted input pe behaviour, stable?, extra space. Aadhe theory sawaal isi table se nikalte hain.\n\n## Binary search\nDEF: Binary search finds a key in a sorted array by comparing it with the middle element and discarding the half that cannot contain the key.\n```\nint bs(int a[], int n, int x) {\n    int lo = 0, hi = n - 1;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;   // overflow safe\n        if (a[mid] == x) return mid;\n        if (a[mid] < x) lo = mid + 1;\n        else            hi = mid - 1;\n    }\n    return -1;\n}\n```\n- T(n) = T(n/2) + 1 = Θ(log n). Max probes = **⌊log₂ n⌋ + 1** = ⌈log₂(n + 1)⌉. n = 31 → 5, n = 1000 → 10.\n- **Trace**: a = [3, 8, 15, 21, 34, 47, 59, 62, 78, 90], x = 59:\n```\nlo hi mid a[mid]\n0  9  4   34   < 59 → lo = 5\n5  9  7   62   > 59 → hi = 6\n5  6  5   47   < 59 → lo = 6\n6  6  6   59   mila (4 probes)\n```\n- **Bug wale codes** (GATE 2008): lo = mid likha ho (mid + 1 nahi) toh hi = lo + 1 pe mid = lo atak jaata hai → infinite loop. while (lo < hi) likha ho toh aakhri element check hi nahi hota.\n- **Variants**: pehla occurrence (mile toh bhi hi = mid − 1 karke left jao), 0…01…1 me pehla 1 (GATE 2017), sorted array me majority element: pehla occurrence i, phir a[i + n/2] check → Θ(log n) (GATE 2008).\n- **Bitonic array**: peak log n + left me search log n + right me ulti search log n = Θ(log n) (GATE 2025).\n- Answer pe binary search: cube root, √n: log n steps.\n- Linked list pe binary search ka fayda nahi: middle tak jaane me hi O(n).\n- **Sequential search**: successful average (n + 1)/2, worst n. Random index uthate raho (with replacement): expected n (GATE 2002).\n\n## Merge, quick, heap sort\nDEF: Merge sort divides the array into two halves, sorts each half recursively, and merges the two sorted halves.\n- **Merge**: sizes m aur n ke liye comparisons max **m + n − 1**, min **min(m, n)**. Time Θ(m + n), extra space Θ(m + n).\n- T(n) = 2T(n/2) + n = Θ(n log n) hamesha (best = worst). n = 2^k pe max comparisons n log₂ n − n + 1 (n = 8: 17). Sorted input pe (n/2) log₂ n (n = 8: 12).\n- Merge operations ki ginti = n − 1 (8 elements → 7). Passes = ⌈log₂ n⌉.\n- **k-way merge**: k sorted lists, total n elements, min-heap size k → Θ(n log k). log n lists → n log log n (GATE 2005).\n- Linked list ke liye merge sort best (random access nahi chahiye). External sorting (disk) me bhi yahi.\nDEF: Quick sort picks a pivot, partitions the array so that smaller elements come before it and larger elements after it, and then sorts the two parts recursively.\n- **Lomuto partition** (last = pivot), [2, 8, 7, 1, 3, 5, 6, 4], pivot 4:\n```\ni = −1\nj = 0: 2 ≤ 4 → i = 0, swap(0, 0)  2 8 7 1 3 5 6 4\nj = 3: 1 ≤ 4 → i = 1, swap(1, 3)  2 1 7 8 3 5 6 4\nj = 4: 3 ≤ 4 → i = 2, swap(2, 4)  2 1 3 8 7 5 6 4\nend  : swap(i + 1, last)          2 1 3 [4] 7 5 6 8\n```\n- Partition ke baad pivot apni **final jagah** pe. Comparisons n − 1, time Θ(n).\n```\nSplit                          Recurrence                Time\nBalanced / median pivot        2T(n/2) + n               n log n\nFixed fraction (n/5 : 4n/5)    T(n/5) + T(4n/5) + n      n log n\n0 : n − 1 har baar             T(n − 1) + n              n²\nSorted / reverse, first pivot  T(n − 1) + n              n²  (n(n − 1)/2 comparisons)\nSab elements equal (Lomuto)    T(n − 1) + n              n²\n```\n- Randomized quick sort: expected n log n (≈ 1.39 n log₂ n comparisons), worst phir bhi n². Worst pivot ki probability 2/n.\n- **Quickselect** (k-th smallest): average Θ(n), worst Θ(n²). Partition ke baad sirf ek taraf jao (GATE 2015 Set 2 code).\n- **\"Partition ke baad ye array, pivot kaun?\"**: wo element jiske left sab chhote, right sab bade. Example 5 3 1 9 8 4 7 → koi nahi ho sakta; 2 1 4 7 5 → sirf 4.\nDEF: Heap sort builds a max-heap from the array and then repeatedly swaps the root with the last element and restores the heap on the remaining elements.\n- Build-heap Θ(n), phir n − 1 delete-max × O(log n) = **Θ(n log n)** worst. In-place, O(1) extra, **stable nahi**.\n- Θ(log n) time me heap sort kitne elements: m log m = log n → m = log n / log log n (GATE 2013).\n\n## Insertion, selection, bubble\nDEF: Insertion sort takes elements one by one and inserts each into its correct position in the already sorted left part.\nDEF: Selection sort repeatedly selects the minimum of the unsorted part and swaps it into the first unsorted position.\nDEF: Bubble sort repeatedly swaps adjacent elements that are out of order.\nDEF: An inversion is a pair (i, j) with i < j and A[i] > A[j].\n- **Traces** on [5, 2, 4, 6, 1, 3]:\n```\nInsertion (har pass ke baad)     Selection                Bubble (ek pass = max end pe)\n2 5 | 4 6 1 3                    1 | 2 4 6 5 3            2 4 5 1 3 | 6\n2 4 5 | 6 1 3                    1 2 | 4 6 5 3            2 4 1 3 | 5 6\n2 4 5 6 | 1 3                    1 2 3 | 6 5 4            2 1 3 | 4 5 6\n1 2 4 5 6 | 3                    1 2 3 4 | 5 6            1 2 | 3 4 5 6\n1 2 3 4 5 6                      1 2 3 4 5 6              1 2 3 4 5 6\n```\n- **Inversions** (yahan 9): insertion sort ke shifts = bubble sort ke swaps = inversions. Max n(n − 1)/2 (reverse sorted), random permutation me average n(n − 1)/4 (GATE 2003).\n- Insertion time = Θ(n + inversions). At most n inversions → Θ(n) (GATE 2003). Almost sorted array ke liye best.\n- Binary insertion sort: comparisons n log n, shifts phir bhi n² → Θ(n²) (GATE 2003).\n- Selection: comparisons hamesha n(n − 1)/2, swaps ≤ n − 1 → jab write/swap mehenga ho tab use karo.\n- Bubble with flag: sorted input pe ek pass, Θ(n).\n\n## Counting and radix sort\nDEF: Counting sort counts how many keys have each value in the range 0..k and uses prefix sums of these counts to place every key directly; it runs in Θ(n + k) time.\nDEF: Radix sort sorts d-digit keys by applying a stable sort on each digit, from the least significant to the most significant; it runs in Θ(d(n + b)) time for base b.\n- **Counting sort** on [2, 5, 3, 0, 2, 3, 0, 3], k = 5:\n```\nvalue        0 1 2 3 4 5\ncount        2 0 2 3 0 1\nprefix sum   2 2 4 7 7 8     → value v ki aakhri jagah = prefix[v]\noutput       0 0 2 2 3 3 3 5 (right se left padho → stable)\n```\n- k = O(n) ho tab hi fayda. k = n² hua toh Θ(n²).\n- **Radix sort (LSD)** on 329 457 657 839 436 720 355:\n```\nunits     720 355 436 457 657 329 839\ntens      720 329 436 839 355 457 657\nhundreds  329 355 436 457 657 720 839\n```\n- Beech wala sort **stable hona zaroori**, warna pichle digit ka order bigad jaata hai.\n- n integers range [1, n^k]: base n lo → k + 1 digits → Θ(kn) = Θ(n) (GATE 1992: n³ → O(n)). Base constant lo → digits k log n → Θ(n log n) (GATE IT 2008 ka answer).\n- Counting / radix comparison sorts nahi hain, isliye n log n ka bound in pe lagu nahi.\n- Bucket sort: [0, 1) me uniform keys, n buckets → average Θ(n), worst Θ(n²).\n\n## Lower bound, stability\nDEF: A comparison sort determines the order of elements only by comparing pairs of elements.\nDEF: A sorting algorithm is stable if elements with equal keys appear in the output in the same order as in the input.\n- **Decision tree**: har leaf ek permutation → kam se kam n! leaves → height ≥ ⌈log₂(n!)⌉ = **Ω(n log n)** worst case (average case bhi).\n```\nn                1  2  3  4  5   6   7\n⌈log₂(n!)⌉       0  1  3  5  7  10  13\n```\n- **Master table**:\n```\nSort        Best      Average   Worst     Extra space   Stable\nBubble      n (flag)  n²        n²        1             haan\nInsertion   n         n²        n²        1             haan\nSelection   n²        n²        n²        1             nahi\nMerge       n log n   n log n   n log n   n             haan\nQuick       n log n   n log n   n²        log n         nahi\nHeap        n log n   n log n   n log n   1             nahi\nCounting    n + k     n + k     n + k     n + k         haan\nRadix       d(n + b)  d(n + b)  d(n + b)  n + b         haan\n```\n- Selection stable kyun nahi: [2a, 2b, 1] → 1 se swap pe 2a, 2b ke peeche chala gaya → 1 2b 2a.\n- Kisi bhi sort ko stable banana: key ke saath original index jodo (extra space n).\n- **Kab kaunsa**: almost sorted → insertion; swaps mehenge → selection; guaranteed n log n aur kam space → heap; stable + n log n → merge; practical average → quick; chhoti integer range → counting.\n- Min comparisons: min ya max n − 1; dono 3n/2 − 2; na min na max 3 → Θ(1).\nTIP: \"Comparison based\" likha ho tabhi n log n lower bound lagao. Range di ho (1 se n²) toh radix socho.",
+ "formulas": [
+  "Binary search max probes = ⌊log₂ n⌋ + 1; sequential average (n + 1)/2",
+  "Merge of m and n: min(m, n) to m + n − 1 comparisons; merges = n − 1",
+  "Merge sort worst comparisons (n = 2^k) = n log₂ n − n + 1",
+  "k-way merge of n total elements = Θ(n log k)",
+  "Quick sort worst: n(n − 1)/2 comparisons; worst pivot probability = 2/n",
+  "Insertion shifts = bubble swaps = inversions; max n(n − 1)/2, average n(n − 1)/4",
+  "Selection: comparisons n(n − 1)/2 hamesha, swaps ≤ n − 1",
+  "Counting Θ(n + k) · Radix Θ(d(n + b)) · range n^k with base n → Θ(kn)",
+  "Comparison sort lower bound = ⌈log₂(n!)⌉ = Ω(n log n); n = 5 → 7",
+  "Stable: bubble, insertion, merge, counting, radix · Not stable: selection, quick, heap"
+ ],
+ "traps": [
+  "Sorted input: insertion best (n), quick (first/last pivot) worst (n²)",
+  "Middle position ka pivot = median nahi; worst phir bhi n² (GATE 2014)",
+  "Randomized quick sort ka WORST case n² hi hai, expected n log n",
+  "Binary insertion sort bhi Θ(n²): shifts nahi ghate",
+  "lo = mid (bina +1) → infinite loop (GATE 2008)",
+  "Selection sort me swaps O(n), comparisons O(n²)",
+  "Strings sort karte waqt ek comparison O(length) ka hota hai (n² log n)",
+  "n log n lower bound sirf comparison sorts pe; radix/counting pe nahi"
+ ],
+ "files": [
+  {
+   "name": "Day 5 · Searching and sorting notes + PYQs (PDF)",
+   "path": "files/day05-alg-sort.pdf",
+   "kind": "pdf"
+  },
+  {
+   "name": "Day 5 · Searching and sorting cheat sheet",
+   "path": "files/alg-sort-cheatsheet.png",
+   "kind": "img"
+  }
+ ],
+ "mcqs": [
+  {
+   "q": "Consider an array A = [10, 7, 8, 19, 41, 35, 25, 31]. Suppose the merge sort algorithm is executed on array A to sort it in increasing order. The merge sort algorithm will carry out a total of 7 merge operations.\nA merge operation on sorted left array L and sorted right array R is said to be void if the output of the merge operation is the elements of array L followed by the elements of array R.\nThe number of void merge operations among these 7 merge operations is ____. (answer in integer)",
+   "n": 3,
+   "src": "GATE CSE 2026 Set 2",
+   "e": "Void tab hai jab last(L) ≤ first(R).\n\n| Merge | L | R | Void? |\n|---|---|---|---|\n| 1 | 10 | 7 | ✗ |\n| 2 | 8 | 19 | ✓ |\n| 3 | 41 | 35 | ✗ |\n| 4 | 25 | 31 | ✓ |\n| 5 | 7, 10 | 8, 19 | ✗ (10 > 8) |\n| 6 | 35, 41 | 25, 31 | ✗ |\n| 7 | 7, 8, 10, 19 | 25, 31, 35, 41 | ✓ (19 < 25) |\nAnswer: **3**"
+  },
+  {
+   "q": "The pseudocode of a function fun() is given below.\nLet A[0, …, 29] be an array storing 30 distinct integers in descending order. The number of swap operations that will be performed, if the function fun() is called with A[0, …, 29] as argument, is _________. (Answer in integer)",
+   "code": "fun(int A[0, .., n-1]) {\n    for i = 0 to n-2\n        for j = 0 to n-i-2\n            if (A[j] > A[j + 1])\n                then swap A[j] and A[j+1]\n}",
+   "n": 435,
+   "src": "GATE CSE 2025 Set 1",
+   "e": "1. Ye bubble sort hai. Har swap exactly ek inversion hatata hai.\n2. Descending order me har pair inversion hai → C(30, 2) = 30·29/2 = 435.\nAnswer: **435**"
+  },
+  {
+   "q": "An array A of length n with distinct elements is said to be bitonic if there is an index 1 ≤ i ≤ n such that A[1..i] is sorted in the non-decreasing order and A[i + 1..n] is sorted in the non-increasing order.\nWhich ONE of the following represents the best possible asymptotic bound for the worst-case number of comparisons by an algorithm that searches for an element in a bitonic array A?",
+   "o": [
+    "Θ(n)",
+    "Θ(1)",
+    "Θ(log² n)",
+    "Θ(log n)"
+   ],
+   "a": 3,
+   "src": "GATE CSE 2025 Set 2",
+   "e": "1. Peak dhoondo: A[mid] < A[mid + 1] ho toh right jao, warna left → log n.\n2. Left part (increasing) me binary search → log n.\n3. Right part (decreasing) me ulta binary search → log n.\n4. Total 3 log n = Θ(log n).\nAnswer: **(D) Θ(log n)**"
+  },
+  {
+   "q": "Consider the following array.\n`23, 32, 45, 69, 72, 73, 89, 97`\nWhich algorithm out of the following options uses the least number of comparisons (among the array elements) to sort the above array in ascending order?",
+   "o": [
+    "Insertion sort",
+    "Selection sort",
+    "Quicksort using the last element as pivot",
+    "Merge sort"
+   ],
+   "a": 0,
+   "src": "GATE CSE 2021 Set 1",
+   "e": "Array pehle se sorted hai (n = 8):\n\n| Algorithm | Comparisons |\n|---|---|\n| Insertion | n − 1 = 7 |\n| Selection | n(n − 1)/2 = 28 (hamesha) |\n| Quicksort, last pivot | 7 + 6 + … + 1 = 28 (worst case) |\n| Merge | 4 + 4 + 4 = 12 |\nAnswer: **(A) Insertion sort**"
+  },
+  {
+   "q": "An array of 25 distinct elements is to be sorted using quicksort. Assume that the pivot element is chosen uniformly at random. The probability that the pivot element gets placed in the worst possible location in the first round of partitioning (rounded off to 2 decimal places) is ______.",
+   "n": 0.08,
+   "tol": 0.001,
+   "src": "GATE CSE 2019",
+   "e": "1. Worst location = bilkul pehli ya aakhri jagah (pivot smallest ya largest).\n2. P = 2/25 = 0.08.\nAnswer: **0.08**"
+  },
+  {
+   "q": "Let A be an array of 31 numbers consisting of a sequence of 0's followed by a sequence of 1's. The problem is to find the smallest index i such that A[i] is 1 by probing the minimum number of locations in A. The worst case number of probes performed by an optimal algorithm is ________.",
+   "n": 5,
+   "src": "GATE CSE 2017 Set 1",
+   "e": "1. Pehla 1 dhoondna = binary search on sorted 0/1 array.\n2. 31 = 2⁵ − 1 locations → decision tree depth 5: 31 → 15 → 7 → 3 → 1.\n3. 4 probes se sirf 2⁴ = 16 cases alag ho sakte hain → kam possible nahi.\nAnswer: **5**"
+  },
+  {
+   "q": "Consider the following snippet of a C program. Assume that swap(&x, &y) exchanges the contents of x and y.\nThe output of the program is ____________.",
+   "code": "int main() {\n    int array[] = {3, 5, 1, 4, 6, 2};\n    int done = 0;\n    int i;\n    while (done == 0) {\n        done = 1;\n        for (i = 0; i <= 4; i++) {\n            if (array[i] < array[i+1]) {\n                swap(&array[i], &array[i+1]);\n                done = 0;\n            }\n        }\n        for (i = 5; i >= 1; i--) {\n            if (array[i] > array[i-1]) {\n                swap(&array[i], &array[i-1]);\n                done = 0;\n            }\n        }\n    }\n    printf(\"%d\", array[3]);\n}",
+   "n": 3,
+   "src": "GATE CSE 2017 Set 2",
+   "e": "Cocktail (do taraf ka bubble) sort, DESCENDING order me:\n\n| Pass | Array |\n|---|---|\n| start | 3 5 1 4 6 2 |\n| forward 1 | 5 3 4 6 2 1 |\n| backward 1 | 6 5 3 4 2 1 |\n| forward 2 | 6 5 4 3 2 1 |\n| backward 2 | 6 5 4 3 2 1 |\n\nFinal array 6 5 4 3 2 1 → array[3] = 3 (gcc se run kiya).\nAnswer: **3**"
+  },
+  {
+   "q": "Assume that a mergesort algorithm in the worst case takes 30 seconds for an input of size 64. Which of the following most closely approximates the maximum input size of a problem that can be solved in 6 minutes?",
+   "o": [
+    "256",
+    "512",
+    "1024",
+    "2048"
+   ],
+   "a": 1,
+   "src": "GATE CSE 2015 Set 3",
+   "e": "1. T = c·n log₂ n → 30 = c·64·6 → c = 30/384.\n2. 360 sec → n log₂ n = 360·384/30 = 4608.\n3. n = 512: 512 × 9 = 4608 ✓\nAnswer: **(B) 512**"
+  },
+  {
+   "q": "Suppose you are provided with the following function declaration in the C programming language.\n`int partition(int a[], int n);`\nThe function treats the first element of a[] as a pivot and rearranges the array so that all elements less than or equal to the pivot is in the left part of the array, and all elements greater than the pivot is in the right part. In addition, it moves the pivot so that the pivot is the last element of the left part. The return value is the number of elements in the left part.\nThe following partially given function in the C programming language is used to find the k-th smallest element in an array a[] of size n using the partition function. We assume k ≤ n.\nThe missing argument lists are respectively",
+   "code": "int kth_smallest(int a[], int n, int k) {\n    int left_end = partition(a, n);\n    if (left_end + 1 == k) {\n        return a[left_end];\n    }\n    if (left_end + 1 > k) {\n        return kth_smallest(___________);\n    } else {\n        return kth_smallest(___________);\n    }\n}",
+   "o": [
+    "(a, left_end, k) and (a + left_end + 1, n − left_end − 1, k − left_end − 1)",
+    "(a, left_end, k) and (a, n − left_end − 1, k − left_end − 1)",
+    "(a + left_end + 1, n − left_end − 1, k − left_end − 1) and (a, left_end, k)",
+    "(a, n − left_end − 1, k − left_end − 1) and (a, left_end, k)"
+   ],
+   "a": 0,
+   "src": "GATE CSE 2015 Set 2",
+   "e": "Quickselect: pivot index left_end pe hai, yaani (left_end + 1)-th smallest.\n1. k chhota → left part me dhoondo: array a, size left_end, wahi k.\n2. k bada → right part: start a + left_end + 1, size n − left_end − 1, aur k me se left_end + 1 elements ghatao.\nNote: sawaal ke text me return value \"number of elements\" hai, code use pivot ke index ki tarah leta hai; key A hi hai.\nAnswer: **(A) (a, left_end, k) and (a + left_end + 1, n − left_end − 1, k − left_end − 1)**"
+  },
+  {
+   "q": "Let P be a QuickSort Program to sort numbers in ascending order using the first element as pivot. Let t1 and t2 be the number of comparisons made by P for the inputs {1, 2, 3, 4, 5} and {4, 1, 5, 3, 2} respectively. Which one of the following holds?",
+   "o": [
+    "t1 = 5",
+    "t1 < t2",
+    "t1 > t2",
+    "t1 = t2"
+   ],
+   "a": 2,
+   "src": "GATE CSE 2014 Set 1",
+   "e": "| Input | Comparisons | Total |\n|---|---|---|\n| 1 2 3 4 5 | 4 + 3 + 2 + 1 (har baar split 0 : n − 1) | 10 |\n| 4 1 5 3 2 | 4 (pivot 4) + 2 (pivot 1 on 1 3 2) + 1 | 7 |\n\nt1 > t2.\nAnswer: **(C) t1 > t2**"
+  },
+  {
+   "q": "The number of elements that can be sorted in Θ(log n) time using heap sort is",
+   "o": [
+    "Θ(1)",
+    "Θ(√(log n))",
+    "Θ(log n / log log n)",
+    "Θ(log n)"
+   ],
+   "a": 2,
+   "src": "GATE CSE 2013",
+   "e": "1. m elements ka heap sort: Θ(m log m) = Θ(log n) chahiye.\n2. m = log n / log log n try karo: log m = log log n − log log log n ≈ log log n.\n3. m log m ≈ (log n / log log n)·log log n = log n ✓\n4. m = log n lete toh log n · log log n, zyada ho jaata.\nAnswer: **(C) Θ(log n / log log n)**"
+  },
+  {
+   "q": "In quick sort, for sorting n elements, the (n/4)-th smallest element is selected as pivot using an O(n) time algorithm. What is the worst case time complexity of the quick sort?",
+   "o": [
+    "Θ(n)",
+    "Θ(n log n)",
+    "Θ(n²)",
+    "Θ(n² log n)"
+   ],
+   "a": 1,
+   "src": "GATE CSE 2009",
+   "e": "1. T(n) = T(n/4) + T(3n/4) + cn.\n2. Har level ka sum cn (fractions ka sum = 1), depth log base 4/3 of n.\n3. Θ(n log n). Fixed fraction split kabhi n² nahi deta.\nAnswer: **(B) Θ(n log n)**"
+  },
+  {
+   "q": "Consider the following C program that attempts to locate an element x in an array Y[] using binary search. The program is erroneous.\nOn which of the following contents of Y and x does the program fail?",
+   "code": "1. f(int Y[10], int x) {\n2.   int i, j, k;\n3.   i = 0; j = 9;\n4.   do {\n5.     k = (i + j) / 2;\n6.     if (Y[k] < x) i = k; else j = k;\n7.   } while ((Y[k] != x) && (i < j));\n8.   if (Y[k] == x) printf(\"x is in the array\");\n9.   else printf(\"x is not in the array\");\n10. }",
+   "o": [
+    "Y is [1 2 3 4 5 6 7 8 9 10] and x < 10",
+    "Y is [1 3 5 7 9 11 13 15 17 19] and x < 1",
+    "Y is [2 2 2 2 2 2 2 2 2 2] and x > 2",
+    "Y is [2 4 6 8 10 12 14 16 18 20] and 2 < x < 20 and x is even"
+   ],
+   "a": 2,
+   "src": "GATE CSE 2008",
+   "e": "Option C: har Y[k] = 2 < x → hamesha i = k.\n\n| i | j | k |\n|---|---|---|\n| 0 | 9 | 4 |\n| 4 | 9 | 6 |\n| 6 | 9 | 7 |\n| 7 | 9 | 8 |\n| 8 | 9 | 8 |\n| 8 | 9 | 8 … infinite loop |\n\nWajah: i = k likha hai, k + 1 nahi; jab j = i + 1 ho toh k = i atak jaata hai.\nAnswer: **(C) Y is [2 2 2 2 2 2 2 2 2 2] and x > 2**"
+  },
+  {
+   "q": "Suppose there are ⌈log n⌉ sorted lists of ⌊n/log n⌋ elements each. The time complexity of producing a sorted list of all these elements is:\n(Hint: Use a heap data structure)",
+   "o": [
+    "O(n log log n)",
+    "Θ(n log n)",
+    "Ω(n log n)",
+    "Ω(n^(3/2))"
+   ],
+   "a": 0,
+   "src": "GATE CSE 2005",
+   "e": "k-way merge with min-heap:\n1. k = log n lists, heap me har list ka ek element → heap size log n.\n2. Har output pe ek delete-min + insert = O(log k) = O(log log n).\n3. Total n elements → O(n log log n).\nAnswer: **(A) O(n log log n)**"
+  },
+  {
+   "q": "In a permutation a1…an of n distinct integers, an inversion is a pair (ai, aj) such that i < j and ai > aj.\nIf all permutations are equally likely, what is the expected number of inversions in a randomly chosen permutation of 1…n?",
+   "o": [
+    "n(n − 1)/2",
+    "n(n − 1)/4",
+    "n(n + 1)/4",
+    "2n[log₂ n]"
+   ],
+   "a": 1,
+   "src": "GATE CSE 2003",
+   "e": "1. Total pairs C(n, 2) = n(n − 1)/2.\n2. Har pair ke inversion hone ki probability 1/2.\n3. Linearity of expectation: n(n − 1)/2 × 1/2 = n(n − 1)/4.\n4. Check n = 3: inversions 0, 1, 1, 2, 2, 3 → average 9/6 = 1.5 = 3·2/4 ✓\nAnswer: **(B) n(n − 1)/4**"
+  },
+  {
+   "q": "In a permutation a1…an of n distinct integers, an inversion is a pair (ai, aj) such that i < j and ai > aj.\nWhat would be the worst-case time complexity of the Insertion Sort algorithm, if the inputs are restricted to permutations of 1…n with at most n inversions?",
+   "o": [
+    "Θ(n²)",
+    "Θ(n log n)",
+    "Θ(n^1.5)",
+    "Θ(n)"
+   ],
+   "a": 3,
+   "src": "GATE CSE 2003",
+   "e": "1. Insertion sort ka time = Θ(n + inversions), har shift ek inversion hatata hai.\n2. Inversions ≤ n → Θ(n + n) = Θ(n).\nAnswer: **(D) Θ(n)**"
+  },
+  {
+   "q": "Following algorithm(s) can be used to sort n integers in the range [1 … n³] in O(n) time",
+   "o": [
+    "Heapsort",
+    "Quicksort",
+    "Merge sort",
+    "Radix sort"
+   ],
+   "a": 3,
+   "src": "GATE CSE 1992",
+   "e": "1. Base n lo: n³ tak ke numbers me sirf 3 digits (+1).\n2. Har digit pe counting sort: O(n + n) = O(n). 3 passes → O(n).\n3. Baaki teen comparison sorts hain, worst case Ω(n log n).\nAnswer: **(D) Radix sort**"
+  },
+  {
+   "q": "Merge sort (recursive, 2-way) se 16 distinct elements sort karne me worst case me maximum kitne comparisons lagte hain?",
+   "n": 49,
+   "e": "1. Size s ke merge me max s − 1 comparisons.\n\n| Level | Merges | Comparisons |\n|---|---|---|\n| size 2 | 8 | 8 × 1 = 8 |\n| size 4 | 4 | 4 × 3 = 12 |\n| size 8 | 2 | 2 × 7 = 14 |\n| size 16 | 1 | 15 |\n\n2. Total 49 = n log₂ n − n + 1 = 64 − 16 + 1.\nAnswer: **49**"
+  },
+  {
+   "q": "Quick sort ke pehle partition ke baad array `3, 1, 2, 5, 9, 7, 8, 12` hai. Inme se kaun pivot ho sakta/sakte hain?",
+   "o": [
+    "3",
+    "5",
+    "8",
+    "12"
+   ],
+   "a": [
+    1,
+    3
+   ],
+   "e": "Pivot apni final jagah pe hota hai: left me sab chhote, right me sab bade.\n1. 3: right me 1, 2 chhote ✗\n2. 5: left 3, 1, 2 < 5; right 9, 7, 8, 12 > 5 ✓\n3. 8: left me 9 > 8 ✗\n4. 12: left sab chhote, right khaali ✓\nAnswer: **(B), (D)**"
+  },
+  {
+   "q": "Standard implementations me inme se kaun se sorting algorithms stable hain?",
+   "o": [
+    "Merge sort",
+    "Heap sort",
+    "Insertion sort",
+    "Counting sort"
+   ],
+   "a": [
+    0,
+    2,
+    3
+   ],
+   "e": "1. Merge (tie pe left wala pehle), insertion (equal pe aage nahi khiskate), counting (right se left) → stable.\n2. Heap sort door-door swap karta hai → stable nahi. Quick aur selection bhi nahi.\nAnswer: **(A), (C), (D)**"
+  },
+  {
+   "q": "Array `8, 4, 2, 9, 3, 1, 7` ko insertion sort se ascending order me sort karne me kul kitne shifts (element ek position right khiskana) honge?",
+   "n": 13,
+   "e": "Shifts = inversions. Har element ke baad uske chhote gino:\n\n| Element | 8 | 4 | 2 | 9 | 3 | 1 | 7 |\n|---|---|---|---|---|---|---|---|\n| Baad me chhote | 5 | 3 | 1 | 3 | 1 | 0 | 0 |\n\nTotal 5 + 3 + 1 + 3 + 1 = 13.\nAnswer: **13**"
+  },
+  {
+   "q": "10⁶ unsigned 32-bit integers ko radix sort se base 2⁸ me sort karna hai. Kitne counting sort passes lagenge?",
+   "n": 4,
+   "e": "1. Ek digit = 8 bits.\n2. 32/8 = 4 digits → 4 passes.\n3. Har pass Θ(n + 256), isliye total Θ(n).\nAnswer: **4**"
+  },
+  {
+   "q": "1000 elements ke sorted array me binary search (har step me mid ke saath ek 3-way comparison). Unsuccessful search me worst case kitne elements probe honge?",
+   "n": 10,
+   "e": "1. Max probes = ⌊log₂ 1000⌋ + 1 = 9 + 1 = 10.\n2. 1000 → 500 → 250 → 125 → 62 → 31 → 15 → 7 → 3 → 1: 10 steps.\nAnswer: **10**"
+  }
+ ]
+}

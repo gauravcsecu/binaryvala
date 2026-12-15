@@ -1,8 +1,8 @@
 {
  "topic": "ga-quant",
- "v": 4,
+ "v": 5,
  "title": "Quantitative aptitude",
- "body": "## GATE me baar-baar aane wale patterns\n- **Probability (dice / coin / din)**: do ya teen baar dice, \"exactly once\", \"multiple of\" (GATE 2025, 2026 dono me). Binomial idea.\n- **Counting**: knockout tournament ke matches, combinations with repetition (ice-cream scoops), arrangements.\n- **Averages**: galat entry sudhaar ke average badalna → students ki sankhya.\n- **Profit / % / ratio**: shares kharid-bech, successive %, coins ka ratio.\n- **Geometry**: similar triangles ka area ratio, cylinder / cube volume, folding ke baad perimeter.\n- **Graph / function padhna**: max(S − K, 0) jaise functions ko jod-ghata ke graph banana.\n- **Data interpretation**: table, bar, pie chart se %, ratio, average.\n\n## Percentages, ratios\n- Pehle x% badhao phir x% ghatao → net change = −x²/100 %.\n- Successive change a% aur b% → net = a + b + ab/100 %.\n- Ratio jodna: A:B = 2:3 aur B:C = 4:5 → B ko common karo (12) → A:B:C = 8:12:15.\n## Data interpretation\nDEF: Data interpretation questions give a table, bar chart or pie chart and ask for ratios, percentage changes or averages computed from it.\n- Pehle units aur base dekho (lakh, %, kis saal ka base). Sawaal ke liye sirf zaroori rows nikalo.\n- % change = (new − old)/old × 100. \"Kitne % zyada\" me base hamesha jisse compare kar rahe ho.\n- Pie chart: angle = share% × 3.6°. Share = angle/360.\n- Average growth ke liye sab saal jodo, n se bhaag do; CAGR GATE me rarely.\nTIP: Calculation se pehle options dekho; aksar approximate se hi answer mil jaata hai.\n## Series\n- Differences dekho: agar differences khud ek series banate hain (2, 4, 6...) toh n(n+1) jaisa pattern hai.\n## Averages, probability, counting, geometry (GA numerical)\nDEF: Average = (sum of all values) / (number of values).\n- **Galat entry sudhaar**: average ka badlaav = (sahi − galat)/n. Isse n = (sahi − galat)/(naya avg − purana avg). Example: 24 ki jagah 42, avg 30.8 → 31.4 → n = 18/0.6 = 30.\nDEF: For equally likely outcomes, probability = favourable outcomes / total outcomes. Independent events ki probability multiply hoti hai.\n- **Exactly k baar (binomial)**: P = nCk · p^k · (1 − p)^(n − k). Teen dice me '6' exactly once = 3 · (1/6) · (5/6)² = 75/216.\n- **Do dice, \"second first ka multiple\"**: first = 1 → 6 options, 2 → 3, 3 → 2, 4/5/6 → 1 each = 14/36 = 7/18. Aise sawaal me case-wise ginti sabse safe.\n- **Knockout tournament**: har match me ek aadmi bahar → n players ke liye n − 1 matches (64 → 63).\n- **Combinations with repetition** (order mayne nahi, ek flavour kitni baar bhi): C(n + r − 1, r). 4 flavours, 3 scoops → C(6, 3) = 20.\n- **Similar triangles**: sides ka ratio k → area ka ratio k². Parallel line apex se aadhi doori pe → chhota triangle = 1/4 area, trapezium = 3/4 → ratio 1 : 3.\n- Cylinder V = πr²h, curved area 2πrh; cube V = a³, surface 6a²; sheet ko roll karo toh length = 2πr.\n- **Hinge function** H_K(S) = max(S − K, 0): S ≤ K pe 0, uske baad slope 1. H_10 − H_20 = 10 se 20 tak 0 → 10 badhta, phir 10 pe flat.\nTIP: Profit wale sawaal me pehle units (shares) nikalo: Rs 100 / Rs 50 = 2 shares. Phir naye daam se value. Percent change mat jodo.",
+ "body": "## GATE me baar-baar aane wale patterns\n- **Probability (dice / coin / din)**: do ya teen baar dice, \"exactly once\", \"multiple of\" (GATE 2025, 2026 dono me). Binomial idea.\n- **Counting**: knockout tournament ke matches, combinations with repetition (ice-cream scoops), arrangements.\n- **Averages**: galat entry sudhaar ke average badalna → students ki sankhya.\n- **Profit / % / ratio**: shares kharid-bech, successive %, coins ka ratio.\n- **Geometry**: similar triangles ka area ratio, cylinder / cube volume, folding ke baad perimeter.\n- **Graph / function padhna**: max(S − K, 0) jaise functions ko jod-ghata ke graph banana.\n- **Data interpretation**: table, bar, pie chart se %, ratio, average.\n\n## Percentages, ratios\n- Pehle x% badhao phir x% ghatao → net change = −x²/100 %.\n- Successive change a% aur b% → net = a + b + ab/100 %.\n- Ratio jodna: A:B = 2:3 aur B:C = 4:5 → B ko common karo (12) → A:B:C = 8:12:15.\n## Data interpretation\nDEF: Data interpretation questions give a table, bar chart or pie chart and ask for ratios, percentage changes or averages computed from it.\n- Pehle units aur base dekho (lakh, %, kis saal ka base). Sawaal ke liye sirf zaroori rows nikalo.\n- % change = (new − old)/old × 100. \"Kitne % zyada\" me base hamesha jisse compare kar rahe ho.\n- Pie chart: angle = share% × 3.6°. Share = angle/360.\n- Average growth ke liye sab saal jodo, n se bhaag do; CAGR GATE me rarely.\nTIP: Calculation se pehle options dekho; aksar approximate se hi answer mil jaata hai.\n## Series\n- Differences dekho: agar differences khud ek series banate hain (2, 4, 6...) toh n(n+1) jaisa pattern hai.\n## Averages, probability, counting, geometry (GA numerical)\nDEF: Average = (sum of all values) / (number of values).\n- **Galat entry sudhaar**: average ka badlaav = (sahi − galat)/n. Isse n = (sahi − galat)/(naya avg − purana avg). Example: 24 ki jagah 42, avg 30.8 → 31.4 → n = 18/0.6 = 30.\nDEF: For equally likely outcomes, probability = favourable outcomes / total outcomes. Independent events ki probability multiply hoti hai.\n- **Exactly k baar (binomial)**: P = nCk · p^k · (1 − p)^(n − k). Teen dice me '6' exactly once = 3 · (1/6) · (5/6)² = 75/216.\n- **Do dice, \"second first ka multiple\"**: first = 1 → 6 options, 2 → 3, 3 → 2, 4/5/6 → 1 each = 14/36 = 7/18. Aise sawaal me case-wise ginti sabse safe.\n- **Knockout tournament**: har match me ek aadmi bahar → n players ke liye n − 1 matches (64 → 63).\n- **Combinations with repetition** (order mayne nahi, ek flavour kitni baar bhi): C(n + r − 1, r). 4 flavours, 3 scoops → C(6, 3) = 20.\n- **Similar triangles**: sides ka ratio k → area ka ratio k². Parallel line apex se aadhi doori pe → chhota triangle = 1/4 area, trapezium = 3/4 → ratio 1 : 3.\n- Cylinder V = πr²h, curved area 2πrh; cube V = a³, surface 6a²; sheet ko roll karo toh length = 2πr.\n- **Hinge function** H_K(S) = max(S − K, 0): S ≤ K pe 0, uske baad slope 1. H_10 − H_20 = 10 se 20 tak 0 → 10 badhta, phir 10 pe flat.\nTIP: Profit wale sawaal me pehle units (shares) nikalo: Rs 100 / Rs 50 = 2 shares. Phir naye daam se value. Percent change mat jodo.\n\n## Day 5 revisit: number system, ratio, time-work, series, DI, probability\n- Day 1-2 me %, profit, averages, dice aur counting ho chuka hai. Aaj wo patterns jo 2010-2025 ke papers me baar-baar aaye aur abhi tak notes me nahi the.\n- **GATE ne kya poocha**: remainder / LCM (2018), cube banana (2017), base 8 (2014, 2010), AP sum (2013, 2014), telescoping (2013), mixture (2011), trucks + backlog (2011), time-work (2010), average speed (2013), relative speed (2019), Venn (2016, 2010), Bayes (2012), exactly one/two/three (2015), pie/bar/line graphs (2024, 2021, 2015, 2014), clock angle (2014).\n## Numbers: LCM, remainder, power, base\n- **Same remainder r** har divisor se: number = k·LCM + r. 20, 42, 76 se 7 bache → LCM 7980 → 7987 (GATE 2018).\n- Remainder alag lekin (divisor − remainder) same d ho: number = k·LCM − d. Example: 4 se 3, 5 se 4, 6 se 5 → 60 − 1 = 59.\n- **Perfect cube/square banana**: prime factors ke powers 3 (ya 2) ke multiple karo. 162 = 2·3⁴ → × 36 (GATE 2017).\n- **Digits ki ginti**: number = a × 10^k → k + 1 digits (1 ≤ a < 10). X³ ke liye a³ dekho (GATE 2017).\n- **Unit digit**: powers ka cycle 4 ka. 7¹⁰³: 103 mod 4 = 3 → 7³ = 343 → 3.\n- **Divisors**: n = p^a·q^b → (a + 1)(b + 1) divisors.\n- **Ajeeb addition** (137 + 276 = 435): base badla hai. 7 + 6 = 13 likha 5 → base 8 (GATE 2010).\n## Ratio, mixture, time-work, speed\n- **Replacement**: V litre me se x nikaalo, paani daalo, n baar: bacha = V(1 − x/V)ⁿ. 10 L, 1 L, 3 baar → 7.29 (GATE 2011).\n- **Alligation**: sasta c, mehenga d, mean m → ratio c : d = (d − m) : (m − c).\n- **Man-days**: M₁D₁ = M₂D₂. Alag type ke workers: har ek ka \"1 din ka kaam\" nikalo, jodo. A 12 din, B 18 din → 1/12 + 1/18 = 5/36 → 7.2 din.\n- **Backlog wale** (trucks, taps, grass): B + d·x = trucks × d. Do equations se B aur x (GATE 2011: 6 trucks).\n- **Average speed = total distance / total time**, speeds ka average nahi. Aadhi-aadhi distance: 2uv/(u + v). 60, 30, 10 wala → 24 (GATE 2013).\n- **Relative speed**: same direction u − v, opposite u + v. Train ka pole cross: length/speed; platform: (train + platform)/speed.\n- **% ka % points se farak**: 40% se 65% = 25 percentage points, lekin 62.5% increase (GATE 2024).\n- GDP rupee me 7% badha, dollar 50 → 60: 1.07 × 50/60 = 0.892 → 11% kam (GATE 2014).\n## Series aur algebra shortcuts\nDEF: An arithmetic progression has a constant difference d between consecutive terms; a geometric progression has a constant ratio r.\n- AP: nth term a + (n − 1)d, sum n(first + last)/2, **average = (first + last)/2**. 10, 20, …, 190 → 100 (GATE 2014).\n- Maximum sum of 44, 42, 40, …: zero tak jodo → 506 (GATE 2013).\n- GP: sum a(rⁿ − 1)/(r − 1), infinite (|r| < 1): a/(1 − r).\n- **Series ke patterns**: n² + 1 (2, 5, 10, 17…), 2ⁿ − 1 (3, 7, 15, 31), n(n + 1) (2, 6, 12, 20), Fibonacci, ek chhod ke ek do series.\n- **Infinite root**: √(12 + √(12 + …)) = y → y² = y + 12 → 4 (GATE 2014).\n- **Telescoping**: 1/(√k + √(k+1)) = √(k+1) − √k. 1/(k(k+1)) = 1/k − 1/(k+1).\n- z + 1/z = a → z² + 1/z² = a² − 2. min(x, y) = (x + y − |x − y|)/2, max me +.\n- AM ≥ GM, barabar sirf x = y pe. 4q + 100/q minimum jab 4q = 100/q (GATE 2011).\n- log rules: log(ab) = log a + log b, log aⁿ = n log a. log P = ½ log Q = ⅓ log R = k rakho (GATE 2011).\n## Data interpretation ka tareeka\n- **Step 1** graph ki axis aur unit padho. **Step 2** sirf zaroori values table me likho. **Step 3** formula. **Step 4** options se approximate.\n- **Line graph of ratio** (GATE 2014): ratio M:F diya ho, actual number nahi. F = 1 maano, M nikalo, \"F doubled\" ho toh F = 2.\n- **SP from profit with tax**: SP = (profit + cost)/(1 − tax). GATE 2021: 800 : 600 = 4 : 3.\n- **Average marks**: Σ(marks × correct) / total students. Students = correct + wrong + not attempted (kisi ek row se) (GATE 2014, 2015).\n- **Pie chart**: do sectors ka difference bhi share hai. Civil 30% − Mech 10% = Electrical 20% jitna (GATE 2015: 32, bina total nikale).\n- Revenue compare me lakh tak approximate karo, exact multiplication mat karo (GATE 2016).\nDEF: The mean is the sum divided by the count, the median is the middle value after sorting, and the mode is the most frequent value.\n- Sab me k jodo: mean, median + k, SD same. Sab ko k se multiply: mean × k, SD × |k| (GATE 2012).\n## Sets, probability, clock\n- **Venn**: n(A ∪ B) = n(A) + n(B) − n(A ∩ B). Only A = n(A) − both.\n- **Exactly ki ginti**: at least 1, 2, 3 = x₁, x₂, x₃ → exactly 1 = x₁ − x₂, exactly 2 = x₂ − x₃. Sum of P = 1·(ex 1) + 2·(ex 2) + 3·(ex 3) (GATE 2015: 27/20).\n- **At least one = 1 − none**. 5 bags, sab chocolates alag: 10·9·8·7·6/10⁵ = 0.3024 → at least two same 0.6976 (GATE 2021).\n- **Bayes** (GATE 2012): 1000 items maan ke count karo: X ke 576 reliable, Y ke 288 → P(Y | reliable) = 288/864 = 1/3.\n- **Binomial ka most likely k**: ⌊(n + 1)p⌋. 7 rolls, p = 2/3 → 5 (GATE 2018).\n- **Derangement type** (shirts): inclusion-exclusion 24 − 6 − 6 + 2 = 14 (GATE 2017).\n- **Grid me rectangles**: C(rows + 1, 2) × C(cols + 1, 2). 2 × 4 → 30 (GATE 2016).\n- **Clock angle** = |30H − 5.5M|, 180 se zyada ho toh 360 se ghatao. 6:22 → 59°.\nTIP: GA quant me 1.5-2 min per question. Options me values daal ke check karna (back-substitution) aksar equation solve karne se tez hai.",
  "formulas": [
   "Net % change = a + b + ab/100",
   "Up x% then down x% = −x²/100 %",
@@ -12,14 +12,44 @@
   "P(exactly k) = nCk p^k (1−p)^(n−k)",
   "Knockout: n players → n − 1 matches",
   "Repetition allowed, order nahi: C(n + r − 1, r)",
-  "Similar figures: area ratio = (side ratio)²"
+  "Similar figures: area ratio = (side ratio)²",
+  "Same remainder r: k·LCM + r; (divisor − remainder) same d: k·LCM − d",
+  "Replacement: V(1 − x/V)ⁿ",
+  "Average speed = total distance/total time; aadhi-aadhi distance 2uv/(u + v)",
+  "AP sum = n(first + last)/2, average = (first + last)/2",
+  "Exactly 1 = x₁ − x₂, exactly 2 = x₂ − x₃ (x_k = at least k)",
+  "Clock angle = |30H − 5.5M|",
+  "SP = (profit + cost)/(1 − tax)",
+  "Mean, median: × k aur + c dono; SD: sirf × |k|"
  ],
  "traps": [
   "20% up phir 20% down = 0 nahi, −4%",
   "A, B se 25% zyada hai toh B, A se 20% kam hai (25% nahi)",
   "Share price % change ko seedha jodna galat; units × naya daam lo",
   "Scoops wale me 4³ = 64 nahi (wo order wala hai); C(6,3) = 20",
-  "Trapezium ratio poocha hai, poore triangle se nahi: 1/4 : 3/4 = 1 : 3"
+  "Trapezium ratio poocha hai, poore triangle se nahi: 1/4 : 3/4 = 1 : 3",
+  "% points aur % increase alag: 40% → 65% = 25 points, 62.5% increase (GATE 2024)",
+  "Speeds ka seedha average galat hai (GATE 2013: 24, 33 nahi)",
+  "Dono discount \"total fare\" pe hon toh jodo (15%), successive mat lagao (GATE 2014: 850)",
+  "pmc = P(teeno) sirf independent hone pe (GATE 2015)",
+  "Ratio wale graph se actual number seedha nahi milta, female = 1 maano"
+ ],
+ "files": [
+  {
+   "name": "Day 1 · Quant notes + sawaal (PDF)",
+   "path": "files/day01-ga-quant.pdf",
+   "kind": "pdf"
+  },
+  {
+   "name": "Day 2 · Data interpretation + 9 numerical PYQs (PDF)",
+   "path": "files/day02-ga-quant.pdf",
+   "kind": "pdf"
+  },
+  {
+   "name": "Day 5 · Number system, time-work, DI, series: naya hissa + PYQs (PDF)",
+   "path": "files/day05-ga-quant.pdf",
+   "kind": "pdf"
+  }
  ],
  "mcqs": [
   {
@@ -192,18 +222,263 @@
     2
    ],
    "e": "n − 1 = 31 matches. 32 → 16 → 8 → 4 → 2 → 1: 5 rounds. Winner har round me ek match = 5 matches, 6 nahi."
-  }
- ],
- "files": [
-  {
-   "name": "Day 1 · Quant notes + sawaal (PDF)",
-   "path": "files/day01-ga-quant.pdf",
-   "kind": "pdf"
   },
   {
-   "name": "Day 2 · Data interpretation + 9 numerical PYQs (PDF)",
-   "path": "files/day02-ga-quant.pdf",
-   "kind": "pdf"
+   "q": "The pie charts depict the shares of various power generation technologies in the total electricity generation of a country for the years 2007 and 2023.\n| Year | Coal | Gas | Hydro | Solar | Wind |\n|---|---|---|---|---|---|\n| 2007 | 35% | 25% | 30% | 5% | 5% |\n| 2023 | 20% | 15% | 35% | 20% | 10% |\nThe renewable sources of electricity generation consist of Hydro, Solar and Wind. Assuming that the total electricity generated remains the same from 2007 to 2023, what is the percentage increase in the share of the renewable sources of electricity generation over this period?",
+   "o": [
+    "25%",
+    "50%",
+    "77.5%",
+    "62.5%"
+   ],
+   "a": 3,
+   "src": "GATE CSE 2024 Set 2",
+   "e": "1. 2007: 30 + 5 + 5 = 40%. 2023: 35 + 20 + 10 = 65%.\n2. % increase = (65 − 40)/40 × 100 = 62.5%.\nTrap: 65 − 40 = 25 percentage POINTS hai, % increase nahi.\nAnswer: **(D) 62.5%**"
+  },
+  {
+   "q": "Let r be a root of the equation x² + 2x + 6 = 0. Then the value of the expression (r + 2)(r + 3)(r + 4)(r + 5) is",
+   "o": [
+    "51",
+    "−51",
+    "126",
+    "−126"
+   ],
+   "a": 3,
+   "src": "GATE CSE 2022",
+   "e": "1. r² + 2r = −6.\n2. (r + 2)(r + 5) = r² + 7r + 10 = −6 + 5r + 10 = 5r + 4.\n3. (r + 3)(r + 4) = r² + 7r + 12 = 5r + 6.\n4. (5r + 4)(5r + 6) = 25r² + 50r + 24 = 25(−6) + 24 = −126.\nAnswer: **(D) −126**"
+  },
+  {
+   "q": "A box contains five balls of same size and shape. Three of them are green coloured balls and two of them are orange coloured balls. Balls are drawn from the box one at a time. If a green ball is drawn, it is not replaced. If an orange ball is drawn, it is replaced with another orange ball.\nFirst ball is drawn. What is the probability of getting an orange ball in the next draw?",
+   "o": [
+    "1/2",
+    "8/25",
+    "19/50",
+    "23/50"
+   ],
+   "a": 3,
+   "src": "GATE CSE 2022",
+   "e": "| Pehla ball | P | Box me bacha | P(orange next) |\n|---|---|---|---|\n| Green | 3/5 | 2 G + 2 O | 1/2 |\n| Orange | 2/5 | 3 G + 2 O | 2/5 |\n\nP = 3/5·1/2 + 2/5·2/5 = 3/10 + 4/25 = 15/50 + 8/50 = 23/50.\nAnswer: **(D) 23/50**"
+  },
+  {
+   "q": "The number of units of a product sold in three different years and the respective net profits are:\n| Year | Units | Net profit (Rs.) |\n|---|---|---|\n| 1 | 100 | 240 |\n| 2 | 200 | 296 |\n| 3 | 300 | 210 |\nThe cost/unit in year 3 was Rs. 1, which was half the cost/unit in year 2. The cost/unit in year 3 was one-third of the cost/unit in year 1. Taxes were paid on the selling price at 10%, 13% and 15% respectively for the three years. Net profit is calculated as the difference between the selling price and the sum of cost and taxes paid in that year.\nThe ratio of the selling price in Year 2 to the selling price in Year 3 is _______",
+   "o": [
+    "3 : 4",
+    "1 : 2",
+    "1 : 1",
+    "4 : 3"
+   ],
+   "a": 3,
+   "src": "GATE CSE 2021 Set 2",
+   "e": "Profit = SP − tax − cost → SP = (profit + cost)/(1 − tax).\n\n| Year | Cost | SP |\n|---|---|---|\n| 2 | 200 × 2 = 400 | (296 + 400)/0.87 = 800 |\n| 3 | 300 × 1 = 300 | (210 + 300)/0.85 = 600 |\n\n800 : 600 = 4 : 3.\nAnswer: **(D) 4 : 3**"
+  },
+  {
+   "q": "There are five bags each containing identical sets of ten distinct chocolates. One chocolate is picked from each bag.\nThe probability that at least two chocolates are identical is ________.",
+   "o": [
+    "0.6976",
+    "0.3024",
+    "0.4235",
+    "0.8125"
+   ],
+   "a": 0,
+   "src": "GATE CSE 2021 Set 1",
+   "e": "1. \"At least two same\" = 1 − P(sab alag).\n2. Sab alag: (10·9·8·7·6)/10⁵ = 30240/100000 = 0.3024.\n3. 1 − 0.3024 = 0.6976. (Birthday problem / hashing collision wala hi idea.)\nAnswer: **(A) 0.6976**"
+  },
+  {
+   "q": "In appreciation of the social improvements completed in a town, a wealthy philanthropist decided to gift Rs 750 to each male senior citizen in the town and Rs 1000 to each female senior citizen. Altogether, there were 300 senior citizens eligible for this gift. However, only 8/9th of the eligible men and 2/3rd of the eligible women claimed the gift. How much money (in Rupees) did the philanthropist give away in total?",
+   "o": [
+    "1,50,000",
+    "2,00,000",
+    "1,75,000",
+    "1,51,000"
+   ],
+   "a": 1,
+   "src": "GATE CSE 2018",
+   "e": "1. Men m: 750 × 8m/9 = 2000m/3.\n2. Women w: 1000 × 2w/3 = 2000w/3.\n3. Total = (2000/3)(m + w) = (2000/3)(300) = 2,00,000. m aur w alag se nikalne ki zaroorat nahi.\nAnswer: **(B) 2,00,000**"
+  },
+  {
+   "q": "A six sided unbiased die with four green faces and two red faces is rolled seven times. Which of the following combinations is the most likely outcome of the experiment?",
+   "o": [
+    "Three green faces and four red faces.",
+    "Four green faces and three red faces.",
+    "Five green faces and two red faces.",
+    "Six green faces and one red face."
+   ],
+   "a": 2,
+   "src": "GATE CSE 2018",
+   "e": "P(k green) = C(7, k)·2^k/3⁷:\n\n| k | C(7, k)·2^k |\n|---|---|\n| 3 | 35·8 = 280 |\n| 4 | 35·16 = 560 |\n| 5 | 21·32 = 672 |\n| 6 | 7·64 = 448 |\n\nMax k = 5. Shortcut: (n + 1)p = 8·2/3 = 5.33 → 5.\nAnswer: **(C) Five green faces and two red faces.**"
+  },
+  {
+   "q": "The expression ((x + y) − |x − y|)/2 is equal to:",
+   "o": [
+    "the maximum of x and y",
+    "the minimum of x and y",
+    "1",
+    "none of the above"
+   ],
+   "a": 1,
+   "src": "GATE CSE 2017 Set 1",
+   "e": "1. x ≥ y: (x + y − x + y)/2 = y (chhota).\n2. x < y: (x + y − y + x)/2 = x (chhota).\n3. min(x, y). (+ hota toh max.)\nAnswer: **(B) the minimum of x and y**"
+  },
+  {
+   "q": "Arun, Gulab, Neel and Shweta must choose one shirt each from a pile of four shirts coloured red, pink, blue and white respectively. Arun dislikes the colour red and Shweta dislikes the colour white. Gulab and Neel like all the colours. In how many different ways can they choose the shirts so that no one has a shirt with a colour he or she dislikes?",
+   "o": [
+    "21",
+    "18",
+    "16",
+    "14"
+   ],
+   "a": 3,
+   "src": "GATE CSE 2017 Set 1",
+   "e": "Inclusion-exclusion:\n1. Total 4! = 24.\n2. Arun red: 3! = 6. Shweta white: 3! = 6. Dono: 2! = 2.\n3. 24 − 6 − 6 + 2 = 14.\nAnswer: **(D) 14**"
+  },
+  {
+   "q": "Among 150 faculty members in an institute, 55 are connected with each other through Facebook and 85 are connected through WhatsApp. 30 faculty members do not have Facebook or WhatsApp accounts. The number of faculty members connected only through Facebook accounts is ______________.",
+   "o": [
+    "35",
+    "45",
+    "65",
+    "90"
+   ],
+   "a": 0,
+   "src": "GATE CSE 2016 Set 2",
+   "e": "1. Kam se kam ek: 150 − 30 = 120.\n2. Dono: 55 + 85 − 120 = 20.\n3. Sirf Facebook: 55 − 20 = 35.\nAnswer: **(A) 35**"
+  },
+  {
+   "q": "The pie chart gives the breakup of the number of students from different departments in an engineering college for the year 2012: Computer Science 40%, Civil 30%, Electrical 20%, Mechanical 10%. The proportion of male to female students in each department is 5:4. There are 40 males in Electrical Engineering. What is the difference between the numbers of female students in the Civil department and the female students in the Mechanical department?",
+   "n": 32,
+   "src": "GATE CSE 2015 Set 1",
+   "e": "1. Electrical: 40 males → females 40 × 4/5 = 32.\n2. Female count share ke proportional hai. Civil − Mechanical = 30% − 10% = 20% = Electrical jitna.\n3. Difference = 32. (Check: total 360, Civil 108 → 48 F, Mech 36 → 16 F, 48 − 16 = 32.)\nAnswer: **32**"
+  },
+  {
+   "q": "The probabilities that a student passes in Mathematics, Physics and Chemistry are m, p, and c respectively. Of these subjects, the student has 75% chance of passing in at least one, a 50% chance of passing in at least two and a 40% chance of passing in exactly two. Following relations are drawn in m, p, c:\n(I) p + m + c = 27/20\n(II) p + m + c = 13/20\n(III) (p) × (m) × (c) = 1/10",
+   "o": [
+    "Only relation I is true",
+    "Only relation II is true",
+    "Relations II and III are true.",
+    "Relations I and III are true."
+   ],
+   "a": 0,
+   "src": "GATE CSE 2015 Set 1",
+   "e": "1. Exactly three = 0.50 − 0.40 = 0.10. Exactly two = 0.40. Exactly one = 0.75 − 0.50 = 0.25.\n2. p + m + c = 1(0.25) + 2(0.40) + 3(0.10) = 1.35 = 27/20 → I ✓, II ✗.\n3. III tab sach hoga jab teeno independent hon, jo diya nahi hai. AM-GM bhi: sum 1.35 → pmc ≤ 0.45³ = 0.091 < 0.1 → III ✗.\nTrap: P(teeno) = 0.10 dekh ke pmc = 1/10 mat likh dena, product rule sirf independent events pe lagta hai.\nAnswer: **(A) Only relation I is true**"
+  },
+  {
+   "q": "The ratio of male to female students in a college for five years (line graph ki values):\n| Year | 2008 | 2009 | 2010 | 2011 | 2012 |\n|---|---|---|---|---|---|\n| Male : Female | 2.5 | 3 | 2 | 1 | 1.5 |\nIf the number of female students doubled in 2009, by what percent did the number of male students increase in 2009?",
+   "n": 140,
+   "src": "GATE CSE 2014 Set 2",
+   "e": "1. 2008: F = 1, M = 2.5. 2009: F = 2, M = 3 × 2 = 6.\n2. % increase = (6 − 2.5)/2.5 × 100 = 140%.\nAnswer: **140**"
+  },
+  {
+   "q": "The Gross Domestic Product (GDP) in Rupees grew at 7% during 2012-2013. For international comparison, the GDP is compared in US Dollars (USD) after conversion based on the market exchange rate. During the period 2012-2013 the exchange rate for the USD increased from Rs. 50/USD to Rs. 60/USD. India's GDP in USD during the period 2012-2013",
+   "o": [
+    "increased by 5%",
+    "decreased by 13%",
+    "decreased by 20%",
+    "decreased by 11%"
+   ],
+   "a": 3,
+   "src": "GATE CSE 2014 Set 3",
+   "e": "1. GDP 100 Rs maano: USD me 100/50 = 2.\n2. Baad me 107/60 = 1.783.\n3. Change = (1.783 − 2)/2 = −10.8% ≈ 11% kam.\nAnswer: **(D) decreased by 11%**"
+  },
+  {
+   "q": "A tourist covers half of his journey by train at 60 km/h, half of the remainder by bus at 30 km/h and the rest by cycle at 10 km/h. The average speed of the tourist in km/h during his entire journey is",
+   "o": [
+    "36",
+    "30",
+    "24",
+    "18"
+   ],
+   "a": 2,
+   "src": "GATE CSE 2013",
+   "e": "Distance 120 km maano:\n\n| Part | Distance | Speed | Time |\n|---|---|---|---|\n| Train | 60 | 60 | 1 h |\n| Bus | 30 | 30 | 1 h |\n| Cycle | 30 | 10 | 3 h |\n\n120/5 = 24 km/h.\nAnswer: **(C) 24**"
+  },
+  {
+   "q": "An automobile plant contracted to buy shock absorbers from two suppliers X and Y. X supplies 60% and Y supplies 40% of the shock absorbers. All shock absorbers are subjected to a quality test. The ones that pass the quality test are considered reliable. Of X's shock absorbers, 96% are reliable. Of Y's shock absorbers, 72% are reliable.\nThe probability that a randomly chosen shock absorber, which is found to be reliable, is made by Y is",
+   "o": [
+    "0.288",
+    "0.334",
+    "0.667",
+    "0.720"
+   ],
+   "a": 1,
+   "src": "GATE CSE 2012",
+   "e": "Bayes, 1000 absorbers maano:\n\n| Supplier | Count | Reliable |\n|---|---|---|\n| X | 600 | 576 |\n| Y | 400 | 288 |\n\nP(Y | reliable) = 288/(576 + 288) = 1/3 ≈ 0.334 (options me sabse paas).\nAnswer: **(B) 0.334**"
+  },
+  {
+   "q": "A transporter receives the same number of orders each day. Currently, he has some pending orders (backlog) to be shipped. If he uses 7 trucks, then at the end of the 4th day he can clear all the orders. Alternatively, if he uses only 3 trucks, then all the orders are cleared at the end of the 10th day. What is the minimum number of trucks required so that there will be no pending order at the end of the 5th day?",
+   "o": [
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "a": 2,
+   "src": "GATE CSE 2011",
+   "e": "Backlog B, roz x orders, ek truck roz 1 unit:\n1. B + 4x = 28, B + 10x = 30 → x = 1/3, B = 80/3.\n2. 5 din: 5N ≥ 80/3 + 5/3 = 85/3 → N ≥ 5.67.\n3. N = 6.\nAnswer: **(C) 6**"
+  },
+  {
+   "q": "A container originally contains 10 litres of pure spirit. From this container 1 litre of spirit is replaced with 1 litre of water. Subsequently, 1 litre of the mixture is again replaced with 1 litre of water and this process is repeated one more time. How much spirit is now left in the container?",
+   "o": [
+    "7.58 litres",
+    "7.84 litres",
+    "7 litres",
+    "7.29 litres"
+   ],
+   "a": 3,
+   "src": "GATE CSE 2011",
+   "e": "1. Har baar 1/10 nikalta hai → spirit × 0.9.\n2. 3 baar: 10 × 0.9³ = 7.29 litres.\nAnswer: **(D) 7.29 litres**"
+  },
+  {
+   "q": "Sabse chhota number jo 4, 5, 6 se divide karne pe remainder 3, 4, 5 deta hai:",
+   "o": [
+    "57",
+    "58",
+    "59",
+    "61"
+   ],
+   "a": 2,
+   "e": "1. Har baar remainder divisor se 1 kam hai → number + 1, LCM(4, 5, 6) = 60 ka multiple.\n2. 60 − 1 = 59. Check: 59 = 4·14 + 3 = 5·11 + 4 = 6·9 + 5 ✓\nAnswer: **(C) 59**"
+  },
+  {
+   "q": "20 litre doodh me se 4 litre nikaal ke paani daala, ye process kul 2 baar kiya. Ab kitne litre doodh bacha?",
+   "n": 12.8,
+   "tol": 0.01,
+   "e": "1. Har baar doodh × (1 − 4/20) = × 0.8.\n2. 20 × 0.8² = 12.8 litre.\nAnswer: **12.8**"
+  },
+  {
+   "q": "A kaam 12 din me, B 15 din me, C 20 din me karta hai. Teeno milke kitne din me karenge?",
+   "n": 5,
+   "e": "1. LCM 60 units ka kaam maano: A 5, B 4, C 3 units/din.\n2. 60/(5 + 4 + 3) = 5 din.\nAnswer: **5**"
+  },
+  {
+   "q": "7¹⁰³ ka unit digit kya hai?",
+   "o": [
+    "1",
+    "3",
+    "7",
+    "9"
+   ],
+   "a": 1,
+   "e": "1. Cycle: 7, 9, 3, 1 (length 4).\n2. 103 mod 4 = 3 → teesra = 3.\nAnswer: **(B) 3**"
+  },
+  {
+   "q": "Ek data set ka mean m aur standard deviation s hai. Har value x ko 2x + 3 se badla. Kaun se sahi hain?",
+   "o": [
+    "Naya mean 2m + 3",
+    "Naya SD 2s + 3",
+    "Naya variance 4s²",
+    "Range double ho jaati hai"
+   ],
+   "a": [
+    0,
+    2,
+    3
+   ],
+   "e": "1. Mean: 2m + 3 ✓.\n2. SD pe jodne ka asar nahi, sirf multiply ka → 2s, isliye B ✗.\n3. Variance = (2s)² = 4s² ✓. Range = 2·max + 3 − 2·min − 3 = 2 × range ✓.\nAnswer: **(A), (C), (D)**"
+  },
+  {
+   "q": "Company ki sales (crore):\n| Year | 2021 | 2022 | 2023 | 2024 |\n|---|---|---|---|---|\n| Sales | 80 | 100 | 90 | 126 |\nSabse zyada year-on-year % increase kitna hai? (%)",
+   "n": 40,
+   "e": "| Year | Change | % |\n|---|---|---|\n| 2022 | +20 | 25 |\n| 2023 | −10 | −10 |\n| 2024 | +36 | 36/90 = 40 |\nAnswer: **40**"
   }
  ]
 }

@@ -1,0 +1,27 @@
+{
+ "day": 5,
+ "date_label": "Wed 16 Dec 2026",
+ "subtitle": "Posets and lattices",
+ "out": "content/files/day05-dm-po.pdf",
+ "meta": [
+  [
+   "Subject",
+   "Discrete Maths"
+  ],
+  [
+   "PYQs",
+   "12"
+  ],
+  [
+   "Practice",
+   "7"
+  ]
+ ],
+ "order": "Block C (Maths): notes, Hasse diagrams haath se banao (D₁₂, D₃₀), Demo tab, phir 12 PYQs + practice.",
+ "topics": [
+  {
+   "id": "dm-po",
+   "label": "Discrete Maths · Posets and lattices"
+  }
+ ]
+}

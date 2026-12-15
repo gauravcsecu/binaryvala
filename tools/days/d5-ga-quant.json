@@ -1,0 +1,47 @@
+{
+ "day": 5,
+ "date_label": "Wed 16 Dec 2026",
+ "subtitle": "Quantitative (revisit)",
+ "out": "content/files/day05-ga-quant.pdf",
+ "meta": [
+  [
+   "Subject",
+   "General Aptitude"
+  ],
+  [
+   "Naye PYQs",
+   "18"
+  ],
+  [
+   "Practice",
+   "6"
+  ]
+ ],
+ "order": "Block D (GA, 30-45 min): Day 5 notes + Demo tab ke naye demos, phir PYQs timed (2 min each).",
+ "topics": [
+  {
+   "id": "ga-quant",
+   "label": "General Aptitude · Quantitative (Day 5 revisit)",
+   "heading": "Quantitative: Day 5 revisit",
+   "body_from": "## Day 5 revisit",
+   "q_from": 16,
+   "formulas": [
+    "Same remainder r: k·LCM + r; (divisor − remainder) same d: k·LCM − d",
+    "Replacement: V(1 − x/V)ⁿ",
+    "Average speed = total distance/total time; aadhi-aadhi distance 2uv/(u + v)",
+    "AP sum = n(first + last)/2, average = (first + last)/2",
+    "Exactly 1 = x₁ − x₂, exactly 2 = x₂ − x₃ (x_k = at least k)",
+    "Clock angle = |30H − 5.5M|",
+    "SP = (profit + cost)/(1 − tax)",
+    "Mean, median: × k aur + c dono; SD: sirf × |k|"
+   ],
+   "traps": [
+    "% points aur % increase alag: 40% → 65% = 25 points, 62.5% increase (GATE 2024)",
+    "Speeds ka seedha average galat hai (GATE 2013: 24, 33 nahi)",
+    "Dono discount \"total fare\" pe hon toh jodo (15%), successive mat lagao (GATE 2014: 850)",
+    "pmc = P(teeno) sirf independent hone pe (GATE 2015)",
+    "Ratio wale graph se actual number seedha nahi milta, female = 1 maano"
+   ]
+  }
+ ]
+}

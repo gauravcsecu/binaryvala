@@ -1,5 +1,5 @@
 {
- "v": 4,
+ "v": 5,
  "source": "Official GATE papers (IIT). Topic list cross-checked with practicepaper.in topic-wise PYQs; question text from official papers / examside.com / GATE Overflow. C answers compiled with gcc; logic by truth tables; trees/heaps/hashing/relations/functions verified by simulation or brute force in Python. GA: CS papers, plus a few common-GA spatial items from other papers (paper named).",
  "qs": [
   {
@@ -10570,6 +10570,4031 @@
    ],
    "a": 1,
    "e": "1. Absent item ki search home slot se shuru hoti hai aur pehle khaali slot pe rukti hai (har dekha slot = 1 comparison, khaali wala bhi).\n2. Khaali slots: 2, 5, 7. Bhare runs: 3-4, 6, aur wrap-around se 8, 9, 0, 1 (length 4).\n3. Worst: home slot 8 → 8, 9, 0, 1 (bhare) + 2 (khaali) = 5 comparisons.\n\n| Home slot | 8 | 3 | 6 | 2 |\n|---|---|---|---|---|\n| Comparisons | 5 | 3 | 2 | 1 |\n\nAnswer: **(B) 5**"
+  },
+  {
+   "id": "ab26s2a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Asymptotic notation",
+   "paper": "GATE CSE 2026 Set 2",
+   "yr": 2026,
+   "src": "GATE CSE 2026 Set 2",
+   "marks": 1,
+   "q": "Consider the following functions, where n is a positive integer.\n`n^(1/3), log(n), log(n!), 2^(log(n))`\nWhich one of the following options lists the functions in increasing order of asymptotic growth rate?\nNote: Assume the base of log to be 2.",
+   "o": [
+    "log(n), n^(1/3), 2^(log(n)), log(n!)",
+    "n^(1/3), log(n), log(n!), 2^(log(n))",
+    "log(n), n^(1/3), log(n!), 2^(log(n))",
+    "2^(log(n)), n^(1/3), log(n), log(n!)"
+   ],
+   "a": 0,
+   "e": "1. Pehle har function ko simple form me likho:\n\n| Function | Simple form |\n|---|---|\n| log n | log n |\n| n^(1/3) | n^0.33 |\n| 2^(log₂ n) | n |\n| log(n!) | Θ(n log n) (Stirling) |\n\n2. log < polynomial; chhoti power pehle: log n < n^(1/3) < n < n log n.\nAnswer: **(A) log(n), n^(1/3), 2^(log(n)), log(n!)**"
+  },
+  {
+   "id": "ab26s2b",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Recurrences, master theorem",
+   "paper": "GATE CSE 2026 Set 2",
+   "yr": 2026,
+   "src": "GATE CSE 2026 Set 2",
+   "marks": 1,
+   "q": "Which of the following can be recurrence relation(s) corresponding to an algorithm with time complexity Θ(n)?",
+   "o": [
+    "T(n) = T(n − 1) + 1, T(1) = 1",
+    "T(n) = 2T(n/2) + 1, T(1) = 1",
+    "T(n) = 2T(n/2) + n, T(1) = 1",
+    "T(n) = T(n − 1) + n, T(1) = 1"
+   ],
+   "a": [
+    0,
+    1
+   ],
+   "e": "| Option | Solve | Result |\n|---|---|---|\n| A | 1 + 1 + … (n baar) | Θ(n) ✓ |\n| B | a = 2, b = 2, n^(log₂2) = n > 1, case 1 | Θ(n) ✓ |\n| C | f(n) = n, case 2 | Θ(n log n) |\n| D | 1 + 2 + … + n = n(n + 1)/2 | Θ(n²) |\nAnswer: **(A), (B)**"
+  },
+  {
+   "id": "ab26s2c",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Asymptotic notation",
+   "paper": "GATE CSE 2026 Set 2",
+   "yr": 2026,
+   "src": "GATE CSE 2026 Set 2",
+   "marks": 2,
+   "q": "Consider an array A of integers of size n. The indices of A run from 1 to n. An algorithm is to be designed to check whether A satisfies the condition given below.\n`∀ i, j ∈ {1, …, n − 1} such that i > j, (A[i+1] − A[i]) > (A[j+1] − A[j])`\nWhich one of the following gives the worst case time complexity of the fastest algorithm that can be designed for the problem?",
+   "o": [
+    "Θ(n)",
+    "Θ(log(n))",
+    "Θ(n log(n))",
+    "Θ(n²)"
+   ],
+   "a": 0,
+   "e": "1. D[k] = A[k+1] − A[k] maano. Condition ka matlab: D strictly increasing hai.\n2. Strictly increasing check karne ke liye sirf adjacent pairs D[k] < D[k+1] dekhne hain (transitivity), saare pairs nahi.\n3. Ek pass = O(n). Har element padhna zaroori hai, isliye Ω(n).\nAnswer: **(A) Θ(n)**"
+  },
+  {
+   "id": "ab26s1a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Recurrences, master theorem",
+   "paper": "GATE CSE 2026 Set 1",
+   "yr": 2026,
+   "src": "GATE CSE 2026 Set 1",
+   "marks": 1,
+   "q": "Consider the following recurrence relations:\nFor all n > 1,\n`T₁(n) = 4T₁(n/2) + T₂(n)`\n`T₂(n) = 5T₂(n/4) + Θ(log₂ n)`\nAssume that for all n ≤ 1, T₁(n) = 1 and T₂(n) = 1. Which one of the following options is correct?",
+   "o": [
+    "T₁(n) = Θ(n²)",
+    "T₁(n) = Θ(n² log₂ n)",
+    "T₁(n) = Θ(n^(log₄ 5))",
+    "T₁(n) = Θ(n^(log₄ 5) log₂ n)"
+   ],
+   "a": 0,
+   "e": "1. Pehle T₂: a = 5, b = 4 → n^(log₄5) = n^1.16. f = log n isse polynomially chhota → case 1 → T₂ = Θ(n^1.16).\n2. Ab T₁: a = 4, b = 2 → n^(log₂4) = n². f = T₂ = n^1.16, jo n² se polynomially chhota → case 1.\n3. T₁ = Θ(n²).\nAnswer: **(A) T₁(n) = Θ(n²)**"
+  },
+  {
+   "id": "ab25s1a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Recurrences, master theorem",
+   "paper": "GATE CSE 2025 Set 1",
+   "yr": 2025,
+   "src": "GATE CSE 2025 Set 1",
+   "marks": 1,
+   "q": "Consider the following recurrence relation:\n`T(n) = 2T(n − 1) + n·2ⁿ for n > 0, T(0) = 1`\nWhich ONE of the following options is CORRECT?",
+   "o": [
+    "T(n) = Θ(n² 2ⁿ)",
+    "T(n) = Θ(n 2ⁿ)",
+    "T(n) = Θ((log n)² 2ⁿ)",
+    "T(n) = Θ(4ⁿ)"
+   ],
+   "a": 0,
+   "e": "1. Dono side 2ⁿ se divide karo: S(n) = T(n)/2ⁿ → S(n) = S(n − 1) + n, S(0) = 1.\n2. S(n) = 1 + n(n + 1)/2 = Θ(n²).\n3. T(n) = 2ⁿ·S(n) = Θ(n² 2ⁿ). Check: T(1) = 2 + 2 = 4 = 2·(1 + 1) ✓\nAnswer: **(A) T(n) = Θ(n² 2ⁿ)**"
+  },
+  {
+   "id": "ab25s2a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Asymptotic notation",
+   "paper": "GATE CSE 2025 Set 2",
+   "yr": 2025,
+   "src": "GATE CSE 2025 Set 2",
+   "marks": 1,
+   "q": "Consider an unordered list of N distinct integers.\nWhat is the minimum number of element comparisons required to find an integer in the list that is NOT the largest in the list?",
+   "o": [
+    "1",
+    "N − 1",
+    "N",
+    "2N − 1"
+   ],
+   "a": 0,
+   "e": "1. Koi bhi do elements lo aur ek baar compare karo.\n2. Jo chhota nikla wo largest ho hi nahi sakta (usse bada ek mil gaya).\n3. 0 comparison me kuch pakka nahi, isliye minimum = 1.\nAnswer: **(A) 1**"
+  },
+  {
+   "id": "ab24s2a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Recurrences, master theorem",
+   "paper": "GATE CSE 2024 Set 2",
+   "yr": 2024,
+   "src": "GATE CSE 2024 Set 2",
+   "marks": 1,
+   "q": "Let T(n) be the recurrence relation defined as follows:\n`T(0) = 1, T(1) = 2, and T(n) = 5T(n − 1) − 6T(n − 2) for n ≥ 2`\nWhich one of the following statements is TRUE?",
+   "o": [
+    "T(n) = Θ(2ⁿ)",
+    "T(n) = Θ(n 2ⁿ)",
+    "T(n) = Θ(3ⁿ)",
+    "T(n) = Θ(n 3ⁿ)"
+   ],
+   "a": 0,
+   "e": "1. Characteristic equation: r² − 5r + 6 = 0 → r = 2, 3. T(n) = A·3ⁿ + B·2ⁿ.\n2. T(0): A + B = 1. T(1): 3A + 2B = 2 → A = 0, B = 1.\n3. T(n) = 2ⁿ exactly. Trap: bada root 3 dekh ke Θ(3ⁿ) mat maarna, initial values se A = 0 ho gaya. Check: T(2) = 10 − 6 = 4 ✓\nAnswer: **(A) T(n) = Θ(2ⁿ)**"
+  },
+  {
+   "id": "ab24s1a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Asymptotic notation",
+   "paper": "GATE CSE 2024 Set 1",
+   "yr": 2024,
+   "src": "GATE CSE 2024 Set 1",
+   "marks": 1,
+   "q": "Given an integer array of size N, we want to check if the array is sorted (in either ascending or descending order). An algorithm solves this problem by making a single pass through the array and comparing each element of the array only with its adjacent elements. The worst-case time complexity of this algorithm is",
+   "o": [
+    "both O(N) and Ω(N)",
+    "O(N) but not Ω(N)",
+    "Ω(N) but not O(N)",
+    "neither O(N) nor Ω(N)"
+   ],
+   "a": 0,
+   "e": "1. Worst case me (array sorted ho) saare N − 1 adjacent pairs dekhne padte hain → Θ(N).\n2. Θ(N) ka matlab hi hai O(N) aur Ω(N) dono.\nAnswer: **(A) both O(N) and Ω(N)**"
+  },
+  {
+   "id": "ab24s1b",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Recurrences, master theorem",
+   "paper": "GATE CSE 2024 Set 1",
+   "yr": 2024,
+   "src": "GATE CSE 2024 Set 1",
+   "marks": 2,
+   "q": "Consider the following recurrence relation:\n`T(n) = √n·T(√n) + n for n ≥ 1, T(n) = 1 for n = 1`\nWhich one of the following options is CORRECT?",
+   "o": [
+    "T(n) = Θ(n log log n)",
+    "T(n) = Θ(n log n)",
+    "T(n) = Θ(n² log n)",
+    "T(n) = Θ(n² log log n)"
+   ],
+   "a": 0,
+   "e": "1. n se divide: T(n)/n = T(√n)/√n + 1.\n2. S(n) = T(n)/n → S(n) = S(√n) + 1.\n3. n → √n → … 2 tak log₂ log₂ n steps → S(n) = Θ(log log n).\n4. T(n) = Θ(n log log n).\nAnswer: **(A) T(n) = Θ(n log log n)**"
+  },
+  {
+   "id": "ab23a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Asymptotic notation",
+   "paper": "GATE CSE 2023",
+   "yr": 2023,
+   "src": "GATE CSE 2023",
+   "marks": 1,
+   "q": "Let f and g be functions of natural numbers given by f(n) = n and g(n) = n². Which of the following statements is/are TRUE?",
+   "o": [
+    "f ∈ O(g)",
+    "f ∈ Ω(g)",
+    "f ∈ o(g)",
+    "f ∈ Θ(g)"
+   ],
+   "a": [
+    0,
+    2
+   ],
+   "e": "lim f/g = n/n² = 1/n → 0.\n\n| Statement | Matlab | |\n|---|---|---|\n| f ∈ O(g) | f ≤ c·g | ✓ |\n| f ∈ Ω(g) | f ≥ c·g | ✗ |\n| f ∈ o(g) | limit 0 | ✓ |\n| f ∈ Θ(g) | dono side bound | ✗ |\nAnswer: **(A), (C)**"
+  },
+  {
+   "id": "ab23b",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Asymptotic notation",
+   "paper": "GATE CSE 2023",
+   "yr": 2023,
+   "src": "GATE CSE 2023",
+   "marks": 2,
+   "q": "Consider functions Function_1 and Function_2 expressed in pseudocode as follows.\nLet f1(n) and f2(n) denote the number of times the statement \"x = x + 1\" is executed in Function_1 and Function_2, respectively.\nWhich of the following statements is/are TRUE?",
+   "code": "Function_1:\nwhile n > 1 do\n    for i = 1 to n do\n        x = x + 1;\n    end for\n    n = floor(n/2);\nend while\n\nFunction_2:\nfor i = 1 to 100*n do\n    x = x + 1;\nend for",
+   "o": [
+    "f1(n) ∈ Θ(f2(n))",
+    "f1(n) ∈ o(f2(n))",
+    "f1(n) ∈ ω(f2(n))",
+    "f1(n) ∈ O(n)"
+   ],
+   "a": [
+    0,
+    3
+   ],
+   "e": "1. Function_1: n + n/2 + n/4 + … + 2 < 2n → Θ(n) (geometric series).\n2. Function_2: 100n → Θ(n).\n3. Dono Θ(n), constant alag hai bas. Isliye Θ(f2) ✓, o ✗, ω ✗, O(n) ✓.\nAnswer: **(A), (D)**"
+  },
+  {
+   "id": "ab22a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Asymptotic notation",
+   "paper": "GATE CSE 2022",
+   "yr": 2022,
+   "src": "GATE CSE 2022",
+   "marks": 1,
+   "q": "Which one of the following statements is TRUE for all positive functions f(n)?",
+   "o": [
+    "f(n²) = Θ(f(n)²), when f(n) is a polynomial",
+    "f(n²) = o(f(n)²)",
+    "f(n²) = O(f(n)²), when f(n) is an exponential function",
+    "f(n²) = Ω(f(n)²)"
+   ],
+   "a": 0,
+   "e": "| f(n) | f(n²) | f(n)² | Kya dikha |\n|---|---|---|---|\n| n^k | n^(2k) | n^(2k) | barabar → A ✓, B ✗ |\n| 2ⁿ | 2^(n²) | 2^(2n) | f(n²) bahut bada → C ✗ |\n| log n | 2 log n | (log n)² | f(n²) chhota → D ✗ |\n\nPolynomial me leading term c·n^k: f(n²) ≈ c·n^(2k), f(n)² ≈ c²·n^(2k) → Θ.\nAnswer: **(A) f(n²) = Θ(f(n)²), when f(n) is a polynomial**"
+  },
+  {
+   "id": "ab22b",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Recurrences, master theorem",
+   "paper": "GATE CSE 2022",
+   "yr": 2022,
+   "src": "GATE CSE 2022",
+   "marks": 2,
+   "q": "Consider the following recurrence:\n`f(1) = 1;`\n`f(2n) = 2f(n) − 1, for n ≥ 1;`\n`f(2n + 1) = 2f(n) + 1, for n ≥ 1;`\nThen, which of the following statements is/are TRUE?",
+   "o": [
+    "f(2ⁿ − 1) = 2ⁿ − 1",
+    "f(2ⁿ) = 1",
+    "f(5·2ⁿ) = 2^(n+1) + 1",
+    "f(2ⁿ + 1) = 2ⁿ + 1"
+   ],
+   "a": [
+    0,
+    1,
+    2
+   ],
+   "e": "1. Chhoti values nikalo (Josephus problem):\n\n| n | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 20 |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n| f(n) | 1 | 1 | 3 | 1 | 3 | 5 | 7 | 1 | 3 | 5 | 9 |\n\n2. A: f(1) = 1, f(3) = 3, f(7) = 7 ✓\n3. B: f(2) = f(4) = f(8) = 1 ✓\n4. C: f(5) = 3 = 2 + 1, f(10) = 5 = 4 + 1, f(20) = 9 = 8 + 1 ✓\n5. D: f(5) = 3, lekin 2² + 1 = 5 ✗\n6. Closed form: n = 2^m + l → f(n) = 2l + 1.\nAnswer: **(A), (B), (C)**"
+  },
+  {
+   "id": "ab21s1a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Asymptotic notation",
+   "paper": "GATE CSE 2021 Set 1",
+   "yr": 2021,
+   "src": "GATE CSE 2021 Set 1",
+   "marks": 1,
+   "q": "Consider the following three functions.\n`f1 = 10ⁿ, f2 = n^(log n), f3 = n^(√n)`\nWhich one of the following options arranges the functions in the increasing order of asymptotic growth rate?",
+   "o": [
+    "f1, f2, f3",
+    "f2, f1, f3",
+    "f3, f2, f1",
+    "f2, f3, f1"
+   ],
+   "a": 3,
+   "e": "Sabka log lo:\n\n| Function | log |\n|---|---|\n| f2 = n^(log n) | (log n)² |\n| f3 = n^(√n) | √n · log n |\n| f1 = 10ⁿ | n · log 10 |\n\n(log n)² < √n log n < n → f2, f3, f1.\nAnswer: **(D) f2, f3, f1**"
+  },
+  {
+   "id": "ab21s1b",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Recurrences, master theorem",
+   "paper": "GATE CSE 2021 Set 1",
+   "yr": 2021,
+   "src": "GATE CSE 2021 Set 1",
+   "marks": 2,
+   "q": "Consider the following recurrence relation.\n`T(n) = T(n/2) + T(2n/5) + 7n if n > 0, T(n) = 1 if n = 0`\nWhich one of the following options is correct?",
+   "o": [
+    "T(n) = Θ(n log n)",
+    "T(n) = Θ(n^(5/2))",
+    "T(n) = Θ((log n)^(5/2))",
+    "T(n) = Θ(n)"
+   ],
+   "a": 3,
+   "e": "1. Recursion tree: level 0 ka kaam 7n, level 1 ka 7n(1/2 + 2/5) = 7n(0.9), level 2 ka 7n(0.9)².\n2. Fractions ka sum 0.9 < 1 → geometric series: 7n/(1 − 0.9) = 70n → O(n).\n3. Root akela 7n → Ω(n). Isliye Θ(n).\nYaad rakho: fractions ka sum = 1 → n log n; < 1 → n.\nAnswer: **(D) T(n) = Θ(n)**"
+  },
+  {
+   "id": "ab21s2a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Recurrences, master theorem",
+   "paper": "GATE CSE 2021 Set 2",
+   "yr": 2021,
+   "src": "GATE CSE 2021 Set 2",
+   "marks": 2,
+   "q": "For constants a ≥ 1 and b > 1, consider the following recurrence defined on the non-negative integers:\n`T(n) = a·T(n/b) + f(n)`\nWhich one of the following options is correct about the recurrence T(n)?",
+   "o": [
+    "If f(n) is n/log₂(n), then T(n) is Θ(log₂(n)).",
+    "If f(n) is n log₂(n), then T(n) is Θ(n log₂(n)).",
+    "If f(n) is O(n^(log_b(a) − ε)) for some ε > 0, then T(n) is Θ(n^(log_b(a))).",
+    "If f(n) is Θ(n^(log_b(a))), then T(n) is Θ(n^(log_b(a)))."
+   ],
+   "a": 2,
+   "e": "1. C seedha master theorem ka case 1 hai ✓.\n2. D case 2 hai: sahi result Θ(n^(log_b a) · log n), log n missing ✗.\n3. A: T(n) ≥ f(n) = n/log n, jo log n se bada hai ✗.\n4. B: a = b = 2 lo → T(n) = Θ(n log² n) ✗.\nAnswer: **(C) If f(n) is O(n^(log_b(a) − ε)) for some ε > 0, then T(n) is Θ(n^(log_b(a))).**"
+  },
+  {
+   "id": "ab21s2b",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Recurrences, master theorem",
+   "paper": "GATE CSE 2021 Set 2",
+   "yr": 2021,
+   "src": "GATE CSE 2021 Set 2",
+   "marks": 1,
+   "q": "What is the worst-case number of arithmetic operations performed by recursive binary search on a sorted array of size n?",
+   "o": [
+    "Θ(n)",
+    "Θ(√n)",
+    "Θ(log₂(n))",
+    "Θ(n²)"
+   ],
+   "a": 2,
+   "e": "1. Har call me constant arithmetic: mid = (low + high)/2, mid ± 1.\n2. T(n) = T(n/2) + c → depth log₂ n → Θ(log₂ n).\nAnswer: **(C) Θ(log₂(n))**"
+  },
+  {
+   "id": "ab20a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Recurrences, master theorem",
+   "paper": "GATE CSE 2020",
+   "yr": 2020,
+   "src": "GATE CSE 2020",
+   "marks": 1,
+   "q": "For parameters a and b, both of which are ω(1),\n`T(n) = T(n^(1/a)) + 1, and T(b) = 1.`\nThen T(n) is",
+   "o": [
+    "Θ(log_a log_b n)",
+    "Θ(log_ab n)",
+    "Θ(log_b log_a n)",
+    "Θ(log₂ log₂ n)"
+   ],
+   "a": 0,
+   "e": "1. k steps ke baad argument = n^(1/a^k). Rukna tab hai jab n^(1/a^k) = b.\n2. log_b lo: (1/a^k)·log_b n = 1 → a^k = log_b n.\n3. k = log_a log_b n. Har step ka kaam 1 → T(n) = Θ(log_a log_b n).\nAnswer: **(A) Θ(log_a log_b n)**"
+  },
+  {
+   "id": "ab19a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Divide and conquer",
+   "paper": "GATE CSE 2019",
+   "yr": 2019,
+   "src": "GATE CSE 2019",
+   "marks": 2,
+   "q": "There are n unsorted arrays: A1, A2, …, An. Assume that n is odd. Each of A1, A2, …, An contains n distinct elements. There are no common elements between any two arrays. The worst-case time complexity of computing the median of the medians of A1, A2, …, An is:",
+   "o": [
+    "O(n)",
+    "O(n log n)",
+    "O(n² log n)",
+    "O(n²)"
+   ],
+   "a": 3,
+   "e": "1. Unsorted array of size n ka median linear time me nikal jaata hai (selection algorithm, worst case O(n)).\n2. n arrays → n × O(n) = O(n²).\n3. n medians ka median → O(n).\n4. Total O(n²).\nAnswer: **(D) O(n²)**"
+  },
+  {
+   "id": "ab19b",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Divide and conquer",
+   "paper": "GATE CSE 2019",
+   "yr": 2019,
+   "src": "GATE CSE 2019",
+   "marks": 1,
+   "q": "Consider a sequence of 14 elements:\n`A = [−5, −10, 6, 3, −1, −2, 13, 4, −9, −1, 4, 12, −3, 0]`\nThe subsequence sum S(i, j) = Σ A[k], k = i to j. Determine the maximum of S(i, j), where 0 ≤ i ≤ j < 14. (Divide and conquer approach may be used.)",
+   "n": 29,
+   "e": "Kadane: cur = max(A[k], cur + A[k]), best = max(best, cur).\n\n| A[k] | −5 | −10 | 6 | 3 | −1 | −2 | 13 | 4 | −9 | −1 | 4 | 12 | −3 | 0 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| cur | −5 | −10 | 6 | 9 | 8 | 6 | 19 | 23 | 14 | 13 | 17 | 29 | 26 | 26 |\n\nbest = 29 (index 2 se 11 tak: 6 + 3 − 1 − 2 + 13 + 4 − 9 − 1 + 4 + 12).\nAnswer: **29**"
+  },
+  {
+   "id": "ab17s1a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Asymptotic notation",
+   "paper": "GATE CSE 2017 Set 1",
+   "yr": 2017,
+   "src": "GATE CSE 2017 Set 1",
+   "marks": 1,
+   "q": "Consider the following functions from positive integers to real numbers:\n`10, √n, n, log₂ n, 100/n`\nThe CORRECT arrangement of the above functions in increasing order of asymptotic complexity is:",
+   "o": [
+    "log₂ n, 100/n, 10, √n, n",
+    "100/n, 10, log₂ n, √n, n",
+    "10, 100/n, √n, log₂ n, n",
+    "100/n, log₂ n, 10, √n, n"
+   ],
+   "a": 1,
+   "e": "1. 100/n → 0 (ghat raha hai), isliye sabse chhota.\n2. 10 constant, uske baad log₂ n, phir √n, phir n.\n3. 100/n < 10 < log₂ n < √n < n.\nAnswer: **(B) 100/n, 10, log₂ n, √n, n**"
+  },
+  {
+   "id": "ab17s2a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Asymptotic notation",
+   "paper": "GATE CSE 2017 Set 2",
+   "yr": 2017,
+   "src": "GATE CSE 2017 Set 2",
+   "marks": 1,
+   "q": "Match the algorithms with their time complexities:\n| Algorithm | Time complexity |\n|---|---|\n| (P) Towers of Hanoi with n disks | (i) Θ(n²) |\n| (Q) Binary search given n sorted numbers | (ii) Θ(n log n) |\n| (R) Heap sort given n numbers at the worst case | (iii) Θ(2ⁿ) |\n| (S) Addition of two n × n matrices | (iv) Θ(log n) |",
+   "o": [
+    "P → (iii), Q → (iv), R → (i), S → (ii)",
+    "P → (iv), Q → (iii), R → (i), S → (ii)",
+    "P → (iii), Q → (iv), R → (ii), S → (i)",
+    "P → (iv), Q → (iii), R → (ii), S → (i)"
+   ],
+   "a": 2,
+   "e": "| Algorithm | Kyun | Time |\n|---|---|---|\n| Hanoi | T(n) = 2T(n − 1) + 1 = 2ⁿ − 1 | Θ(2ⁿ) |\n| Binary search | T(n) = T(n/2) + 1 | Θ(log n) |\n| Heap sort | n delete-max × log n | Θ(n log n) |\n| Matrix addition | n² entries | Θ(n²) |\nAnswer: **(C) P → (iii), Q → (iv), R → (ii), S → (i)**"
+  },
+  {
+   "id": "ab17s2b",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Recurrences, master theorem",
+   "paper": "GATE CSE 2017 Set 2",
+   "yr": 2017,
+   "src": "GATE CSE 2017 Set 2",
+   "marks": 2,
+   "q": "Consider the recurrence function\n`T(n) = 2T(√n) + 1 for n > 2, T(n) = 2 for 0 < n ≤ 2`\nThen T(n) in terms of Θ notation is",
+   "o": [
+    "Θ(log log n)",
+    "Θ(log n)",
+    "Θ(√n)",
+    "Θ(n)"
+   ],
+   "a": 1,
+   "e": "1. n = 2^m rakho, S(m) = T(2^m) → S(m) = 2S(m/2) + 1.\n2. Master: a = 2, b = 2, m^1 > 1 → S(m) = Θ(m).\n3. m = log₂ n → T(n) = Θ(log n).\nAgar T(√n) ke aage 2 nahi hota (sirf 1 call) toh log log n aata.\nAnswer: **(B) Θ(log n)**"
+  },
+  {
+   "id": "ab17s2c",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Asymptotic notation",
+   "paper": "GATE CSE 2017 Set 2",
+   "yr": 2017,
+   "src": "GATE CSE 2017 Set 2",
+   "marks": 2,
+   "q": "Consider the following C function.\nTime complexity of fun in terms of Θ notation is",
+   "code": "int fun(int n) {\n    int i, j;\n    for (i = 1; i <= n; i++) {\n        for (j = 1; j < n; j += i) {\n            printf(\"%d %d\", i, j);\n        }\n    }\n}",
+   "o": [
+    "Θ(n√n)",
+    "Θ(n²)",
+    "Θ(n log n)",
+    "Θ(n² log n)"
+   ],
+   "a": 2,
+   "e": "1. Inner loop me j, i ke step se badhta hai → approx n/i iterations.\n2. Total = n/1 + n/2 + n/3 + … + n/n = n·Hₙ.\n3. Hₙ = Θ(log n) → Θ(n log n).\nAnswer: **(C) Θ(n log n)**"
+  },
+  {
+   "id": "ab16s2a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Recurrences, master theorem",
+   "paper": "GATE CSE 2016 Set 2",
+   "yr": 2016,
+   "src": "GATE CSE 2016 Set 2",
+   "marks": 2,
+   "q": "The given diagram shows the flowchart for a recursive function A(n). Assume that all statements, except for the recursive calls, have O(1) time complexity. If the worst case time complexity of this function is O(n^α), then the least possible value (accurate up to two decimal positions) of α is ________.\nFlowchart (text me):\n1. Start → call A(n/2) → Decision 1.\n2. Decision 1: ek branch → call A(n/2) → Return. Doosri branch → call A(n/2) → call A(n/2) → Decision 2.\n3. Decision 2: ek branch → Return. Doosri branch → call A(n/2) → Decision 3.\n4. Decision 3: ek branch → call A(n/2) → Return. Doosri branch → Return.",
+   "n": 2.32,
+   "tol": 0.02,
+   "e": "1. Worst case = sabse zyada calls wala path: 1 (start) + 2 (decision 1) + 1 (decision 2) + 1 (decision 3) = 5 calls of A(n/2).\n2. T(n) = 5T(n/2) + O(1) → n^(log₂5).\n3. log₂ 5 = 2.3219 ≈ 2.32.\nAnswer: **2.32**"
+  },
+  {
+   "id": "ab16s2b",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Divide and conquer",
+   "paper": "GATE CSE 2016 Set 2",
+   "yr": 2016,
+   "src": "GATE CSE 2016 Set 2",
+   "marks": 2,
+   "q": "The following function computes X^Y for positive integers X and Y.\nWhich one of the following conditions is TRUE before every iteration of the loop?",
+   "code": "int exp(int X, int Y) {\n    int res = 1, a = X, b = Y;\n    while (b != 0) {\n        if (b % 2 == 0) { a = a * a; b = b / 2; }\n        else            { res = res * a; b = b - 1; }\n    }\n    return res;\n}",
+   "o": [
+    "X^Y = a^b",
+    "(res * a)^Y = (res * X)^b",
+    "X^Y = res * a^b",
+    "X^Y = (res * a)^b"
+   ],
+   "a": 2,
+   "e": "Loop invariant check, X = 2, Y = 5 (X^Y = 32):\n\n| Iteration se pehle | res | a | b | res · a^b |\n|---|---|---|---|---|\n| 1 | 1 | 2 | 5 | 32 |\n| 2 | 2 | 2 | 4 | 32 |\n| 3 | 2 | 4 | 2 | 32 |\n| 4 | 2 | 16 | 1 | 32 |\n| end | 32 | 16 | 0 | 32 |\n\n1. b even: a² aur b/2 → a^b same.\n2. b odd: res me ek a gaya, b me se 1 gaya → res·a^b same.\nYe fast exponentiation hai: Θ(log Y) multiplications.\nAnswer: **(C) X^Y = res * a^b**"
+  },
+  {
+   "id": "ab15s1a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Asymptotic notation",
+   "paper": "GATE CSE 2015 Set 1",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 1",
+   "marks": 2,
+   "q": "Consider the following C function.\nWhich one of the following most closely approximates the return value of the function fun1?",
+   "code": "int fun1(int n) {\n    int i, j, k, p, q = 0;\n    for (i = 1; i < n; ++i) {\n        p = 0;\n        for (j = n; j > 1; j = j / 2)\n            ++p;\n        for (k = 1; k < p; k = k * 2)\n            ++q;\n    }\n    return q;\n}",
+   "o": [
+    "n³",
+    "n(log n)²",
+    "n log n",
+    "n log(log n)"
+   ],
+   "a": 3,
+   "e": "1. j loop: n ko 2 se divide karte jao → p ≈ log₂ n (har i pe reset hota hai).\n2. k loop: 1, 2, 4, … < p → log₂ p = log log n baar ++q.\n3. Outer loop n − 1 baar → q ≈ n · log(log n).\nAnswer: **(D) n log(log n)**"
+  },
+  {
+   "id": "ab15s1b",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Asymptotic notation",
+   "paper": "GATE CSE 2015 Set 1",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 1",
+   "marks": 2,
+   "q": "An algorithm performs (log N)^(1/2) find operations, N insert operations, (log N)^(1/2) delete operations, and (log N)^(1/2) decrease-key operations on a set of data items with keys drawn from a linearly ordered set. For a delete operation, a pointer is provided to the record that must be deleted. For the decrease-key operation, a pointer is provided to the record that has its key decreased. Which one of the following data structures is the most suited for the algorithm to use, if the goal is to achieve the best total asymptotic complexity considering all the operations?",
+   "o": [
+    "Unsorted array",
+    "Min-heap",
+    "Sorted array",
+    "Sorted doubly linked list"
+   ],
+   "a": 0,
+   "e": "k = √(log N) maano. N inserts sabse zyada hain, isliye insert sasta hona chahiye.\n\n| Structure | N inserts | k finds | k deletes | k decrease-key | Total |\n|---|---|---|---|---|---|\n| Unsorted array | N | kN | k | k | N√(log N) |\n| Min-heap | N log N | kN | k log N | k log N | N log N |\n| Sorted array | N² | k log N | kN | kN | N² |\n| Sorted DLL | N² | kN | k | kN | N² |\n\n√(log N) < log N → unsorted array sabse accha.\nAnswer: **(A) Unsorted array**"
+  },
+  {
+   "id": "ab15s3a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Asymptotic notation",
+   "paper": "GATE CSE 2015 Set 3",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 3",
+   "marks": 1,
+   "q": "Consider the equality Σ (i = 0 to n) i³ = X and the following choices for X\nI. Θ(n⁴)\nII. Θ(n⁵)\nIII. O(n⁵)\nIV. Ω(n³)\nThe equality above remains correct if X is replaced by",
+   "o": [
+    "Only I",
+    "Only II",
+    "I or III or IV but not II",
+    "II or III or IV but not I"
+   ],
+   "a": 2,
+   "e": "1. Σ i³ = (n(n + 1)/2)² = Θ(n⁴).\n2. I ✓. II ✗ (n⁴, Ω(n⁵) nahi hai).\n3. III ✓ (upper bound dheela ho sakta hai). IV ✓ (lower bound dheela ho sakta hai).\nAnswer: **(C) I or III or IV but not II**"
+  },
+  {
+   "id": "ab15s3b",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Asymptotic notation",
+   "paper": "GATE CSE 2015 Set 3",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 3",
+   "marks": 2,
+   "q": "Let f(n) = n and g(n) = n^(1 + sin n), where n is a positive integer. Which of the following statements is/are correct?\nI. f(n) = O(g(n))\nII. f(n) = Ω(g(n))",
+   "o": [
+    "Only I",
+    "Only II",
+    "Both I and II",
+    "Neither I nor II"
+   ],
+   "a": 3,
+   "e": "1. sin n, −1 aur 1 ke beech ghoomta rehta hai, toh g(n) n⁰ aur n² ke beech jhoolta hai.\n2. Jab sin n ≈ 1: g ≈ n² ≫ f → f = Ω(g) toot gaya.\n3. Jab sin n ≈ −1: g ≈ 1 ≪ f → f = O(g) toot gaya.\n4. Dono infinitely often hota hai → dono false.\nAnswer: **(D) Neither I nor II**"
+  },
+  {
+   "id": "ab15s3c",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Divide and conquer",
+   "paper": "GATE CSE 2015 Set 3",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 3",
+   "marks": 2,
+   "q": "Suppose c = ⟨c[0], …, c[k − 1]⟩ is an array of length k, where all the entries are from the set {0, 1}. For any positive integers a and n, consider the following pseudocode.\nIf k = 4, c = ⟨1, 0, 1, 1⟩, a = 2 and n = 8, then the output of DOSOMETHING(c, a, n) is ________.",
+   "code": "DOSOMETHING(c, a, n)\n  z = 1\n  for i = 0 to k - 1\n      do z = z^2 mod n\n      if c[i] = 1\n          then z = (z * a) mod n\n  return z",
+   "n": 0,
+   "e": "| i | c[i] | z² mod 8 | × 2 (agar c[i] = 1) |\n|---|---|---|---|\n| 0 | 1 | 1 | 2 |\n| 1 | 0 | 4 | 4 |\n| 2 | 1 | 16 mod 8 = 0 | 0 |\n| 3 | 1 | 0 | 0 |\n\nYe a^((1011)₂) mod n = 2¹¹ mod 8 = 2048 mod 8 = 0 nikaal raha hai (modular exponentiation).\nAnswer: **0**"
+  },
+  {
+   "id": "ab14s1a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Asymptotic notation",
+   "paper": "GATE CSE 2014 Set 1",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 1",
+   "marks": 2,
+   "q": "Consider the following pseudo code. What is the total number of multiplications to be performed?",
+   "code": "D = 2\nfor i = 1 to n do\n    for j = i to n do\n        for k = j + 1 to n do\n            D = D * 3",
+   "o": [
+    "Half of the product of the 3 consecutive integers.",
+    "One-third of the product of the 3 consecutive integers.",
+    "One-sixth of the product of the 3 consecutive integers.",
+    "None of the above."
+   ],
+   "a": 2,
+   "e": "1. k loop (j + 1 to n) = n − j multiplications.\n2. j ka fixed value i = 1, …, j me aata hai, yaani j baar. Total = Σ j(n − j).\n3. = n·n(n + 1)/2 − n(n + 1)(2n + 1)/6 = (n − 1)n(n + 1)/6.\n4. Check n = 3: 1·2 + 2·1 = 4 = 2·3·4/6 ✓\nAnswer: **(C) One-sixth of the product of the 3 consecutive integers.**"
+  },
+  {
+   "id": "ab14s1b",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Divide and conquer",
+   "paper": "GATE CSE 2014 Set 1",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 1",
+   "marks": 2,
+   "q": "The minimum number of comparisons required to find the minimum and the maximum of 100 numbers is ________.",
+   "n": 148,
+   "e": "1. Numbers ke 50 pairs banao: har pair me 1 comparison → 50.\n2. 50 winners me max: 49. 50 losers me min: 49.\n3. Total 50 + 49 + 49 = 148 = 3n/2 − 2.\nAlag-alag karte toh 99 + 98 = 197 lagte.\nAnswer: **148**"
+  },
+  {
+   "id": "ab14s2a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Recurrences, master theorem",
+   "paper": "GATE CSE 2014 Set 2",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 2",
+   "marks": 1,
+   "q": "Which one of the following correctly determines the solution of the recurrence relation with T(1) = 1?\n`T(n) = 2T(n/2) + log n`",
+   "o": [
+    "Θ(n)",
+    "Θ(n log n)",
+    "Θ(n²)",
+    "Θ(log n)"
+   ],
+   "a": 0,
+   "e": "1. a = 2, b = 2 → n^(log₂2) = n.\n2. f(n) = log n = O(n^(1 − ε)) → case 1 (leaves jeete).\n3. T(n) = Θ(n).\nAnswer: **(A) Θ(n)**"
+  },
+  {
+   "id": "ab14s3a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Asymptotic notation",
+   "paper": "GATE CSE 2014 Set 3",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 3",
+   "marks": 1,
+   "q": "The minimum number of arithmetic operations required to evaluate the polynomial P(X) = X⁵ + 4X³ + 6X + 5 for a given value of X, using only one temporary variable is ______.",
+   "n": 7,
+   "e": "1. Horner: P(X) = X(X²(X² + 4) + 6) + 5.\n2. Ek hi temporary variable T ke saath:\n\n| Step | T | Operation |\n|---|---|---|\n| 1 | X·X | × |\n| 2 | X² + 4 | + |\n| 3 | (X² + 4)·X | × |\n| 4 | (X² + 4)·X² | × |\n| 5 | … + 6 | + |\n| 6 | …·X | × |\n| 7 | … + 5 | + |\n\n3. Total 7 (4 multiplications + 3 additions). Official key 7.\nNote: T ka square (T·T) allow karke (X² + 2)² + 2 = X⁴ + 4X² + 6 wala trick 6 operations deta hai, lekin official key Horner wala 7 maanti hai.\nAnswer: **7**"
+  },
+  {
+   "id": "ab13a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Asymptotic notation",
+   "paper": "GATE CSE 2013",
+   "yr": 2013,
+   "src": "GATE CSE 2013",
+   "marks": 2,
+   "q": "Consider the following function:\nThe return value of the function is",
+   "code": "int unknown(int n) {\n    int i, j, k = 0;\n    for (i = n/2; i <= n; i++)\n        for (j = 2; j <= n; j = j * 2)\n            k = k + n/2;\n    return (k);\n}",
+   "o": [
+    "Θ(n²)",
+    "Θ(n² log n)",
+    "Θ(n³)",
+    "Θ(n³ log n)"
+   ],
+   "a": 1,
+   "e": "1. Outer loop: n/2 se n → n/2 + 1 baar.\n2. Inner loop: 2, 4, 8, … ≤ n → log₂ n baar.\n3. Har baar k me n/2 judta hai → k = (n/2)·(log n)·(n/2) = Θ(n² log n).\nTrap: return VALUE poocha hai. Time complexity sirf Θ(n log n) hai.\nAnswer: **(B) Θ(n² log n)**"
+  },
+  {
+   "id": "ab12a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Asymptotic notation",
+   "paper": "GATE CSE 2012",
+   "yr": 2012,
+   "src": "GATE CSE 2012",
+   "marks": 1,
+   "q": "Let W(n) and A(n) denote respectively, the worst case and average case running time of an algorithm executed on an input of size n. Which of the following is ALWAYS TRUE?",
+   "o": [
+    "A(n) = Ω(W(n))",
+    "A(n) = Θ(W(n))",
+    "A(n) = O(W(n))",
+    "A(n) = o(W(n))"
+   ],
+   "a": 2,
+   "e": "1. Average kabhi worst se zyada nahi ho sakta: A(n) ≤ W(n) → A = O(W) hamesha ✓.\n2. Quick sort: A = n log n, W = n² → Ω aur Θ false.\n3. Merge sort: A = W = n log n → o (strictly chhota) false.\nAnswer: **(C) A(n) = O(W(n))**"
+  },
+  {
+   "id": "ab11a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Asymptotic notation",
+   "paper": "GATE CSE 2011",
+   "yr": 2011,
+   "src": "GATE CSE 2011",
+   "marks": 2,
+   "q": "Which of the given options provides the increasing order of asymptotic complexity of functions f1, f2, f3 and f4?\n`f1(n) = 2ⁿ`\n`f2(n) = n^(3/2)`\n`f3(n) = n log₂ n`\n`f4(n) = n^(log₂ n)`",
+   "o": [
+    "f3, f2, f4, f1",
+    "f3, f2, f1, f4",
+    "f2, f3, f1, f4",
+    "f2, f3, f4, f1"
+   ],
+   "a": 0,
+   "e": "1. n log n vs n·√n: log n < √n → f3 < f2.\n2. f4 = n^(log n) = 2^((log n)²), power badhti rehti hai → f2 < f4.\n3. (log n)² < n → f4 < f1.\n4. f3 < f2 < f4 < f1.\nAnswer: **(A) f3, f2, f4, f1**"
+  },
+  {
+   "id": "ab10a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Asymptotic notation",
+   "paper": "GATE CSE 2010",
+   "yr": 2010,
+   "src": "GATE CSE 2010",
+   "marks": 1,
+   "q": "Two alternative packages A and B are available for processing a database having 10^k records. Package A requires 0.0001n² time units and package B requires 10n log₁₀ n time units to process n records. What is the smallest value of k for which package B will be preferred over A?",
+   "o": [
+    "12",
+    "10",
+    "6",
+    "5"
+   ],
+   "a": 2,
+   "e": "n = 10^k:\n\n| k | A = 10^(2k − 4) | B = k·10^(k + 1) | Better |\n|---|---|---|---|\n| 5 | 10⁶ | 5 × 10⁶ | A |\n| 6 | 10⁸ | 6 × 10⁷ | B |\n\nSmallest k = 6.\nAnswer: **(C) 6**"
+  },
+  {
+   "id": "ab09a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Recurrences, master theorem",
+   "paper": "GATE CSE 2009",
+   "yr": 2009,
+   "src": "GATE CSE 2009",
+   "marks": 2,
+   "q": "The running time of an algorithm is represented by the following recurrence relation:\n`T(n) = n for n ≤ 3, T(n) = T(n/3) + cn otherwise`\nWhich one of the following represents the time complexity of the algorithm?",
+   "o": [
+    "Θ(n)",
+    "Θ(n log n)",
+    "Θ(n²)",
+    "Θ(n² log n)"
+   ],
+   "a": 0,
+   "e": "1. cn + cn/3 + cn/9 + … = cn · 1/(1 − 1/3) = 1.5cn.\n2. Master: a = 1, b = 3 → n⁰ = 1, f = cn bada → case 3 → Θ(n).\nAnswer: **(A) Θ(n)**"
+  },
+  {
+   "id": "ab08a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Asymptotic notation",
+   "paper": "GATE CSE 2008",
+   "yr": 2008,
+   "src": "GATE CSE 2008",
+   "marks": 2,
+   "q": "Consider the following functions:\n`f(n) = 2ⁿ`\n`g(n) = n!`\n`h(n) = n^(log n)`\nWhich of the following statements about the asymptotic behaviour of f(n), g(n), and h(n) is true?",
+   "o": [
+    "f(n) = O(g(n)); g(n) = O(h(n))",
+    "f(n) = Ω(g(n)); g(n) = O(h(n))",
+    "g(n) = O(f(n)); h(n) = O(f(n))",
+    "h(n) = O(f(n)); g(n) = Ω(f(n))"
+   ],
+   "a": 3,
+   "e": "Log lo:\n\n| Function | log |\n|---|---|\n| h = n^(log n) | (log n)² |\n| f = 2ⁿ | n |\n| g = n! | n log n |\n\nOrder h < f < g. Sirf D isse match karta hai: h = O(f), g = Ω(f).\nAnswer: **(D) h(n) = O(f(n)); g(n) = Ω(f(n))**"
+  },
+  {
+   "id": "ab08b",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Recurrences, master theorem",
+   "paper": "GATE CSE 2008",
+   "yr": 2008,
+   "src": "GATE CSE 2008",
+   "marks": 2,
+   "q": "Consider the following C functions:\nThe running time of f1(n) and f2(n) are",
+   "code": "int f1(int n) {\n    if (n == 0 || n == 1) return n;\n    else return (2*f1(n-1) + 3*f1(n-2));\n}\nint f2(int n) {\n    int i;\n    int X[N], Y[N], Z[N];\n    X[0] = Y[0] = Z[0] = 0;\n    X[1] = 1; Y[1] = 2; Z[1] = 3;\n    for (i = 2; i <= n; i++) {\n        X[i] = Y[i-1] + Z[i-2];\n        Y[i] = 2 * X[i];\n        Z[i] = 3 * X[i];\n    }\n    return X[n];\n}",
+   "o": [
+    "Θ(n) and Θ(n)",
+    "Θ(2ⁿ) and Θ(n)",
+    "Θ(n) and Θ(2ⁿ)",
+    "Θ(2ⁿ) and Θ(2ⁿ)"
+   ],
+   "a": 1,
+   "e": "1. f1: T(n) = T(n − 1) + T(n − 2) + c → Fibonacci jaisa, exponential (≈ 1.618ⁿ). Options me exponential wala Θ(2ⁿ) likha hai.\n2. f2: ek hi loop 2 se n tak, har step constant → Θ(n).\n3. Dono same value dete hain; f2 bas results store kar leta hai (DP).\nAnswer: **(B) Θ(2ⁿ) and Θ(n)**"
+  },
+  {
+   "id": "ab08c",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Recurrences, master theorem",
+   "paper": "GATE CSE 2008",
+   "yr": 2008,
+   "src": "GATE CSE 2008",
+   "marks": 2,
+   "q": "Consider the following C functions:\nf1(8) and f2(8) return the values",
+   "code": "int f1(int n) {\n    if (n == 0 || n == 1) return n;\n    else return (2*f1(n-1) + 3*f1(n-2));\n}\nint f2(int n) {\n    int i;\n    int X[N], Y[N], Z[N];\n    X[0] = Y[0] = Z[0] = 0;\n    X[1] = 1; Y[1] = 2; Z[1] = 3;\n    for (i = 2; i <= n; i++) {\n        X[i] = Y[i-1] + Z[i-2];\n        Y[i] = 2 * X[i];\n        Z[i] = 3 * X[i];\n    }\n    return X[n];\n}",
+   "o": [
+    "1661 and 1640",
+    "59 and 59",
+    "1640 and 1640",
+    "1640 and 1661"
+   ],
+   "a": 2,
+   "e": "f(n) = 2f(n − 1) + 3f(n − 2):\n\n| n | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |\n|---|---|---|---|---|---|---|---|---|---|\n| f | 0 | 1 | 2 | 7 | 20 | 61 | 182 | 547 | 1640 |\n\n1. f2 me Y[i−1] = 2X[i−1], Z[i−2] = 3X[i−2] → wahi recurrence.\n2. Closed form: (3ⁿ − (−1)ⁿ)/4 = (6561 − 1)/4 = 1640 ✓ (gcc se bhi run kiya).\nAnswer: **(C) 1640 and 1640**"
+  },
+  {
+   "id": "ab07a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Asymptotic notation",
+   "paper": "GATE CSE 2007",
+   "yr": 2007,
+   "src": "GATE CSE 2007",
+   "marks": 1,
+   "q": "Consider the following segment of C-code:\nThe number of comparisons made in the execution of the loop for any n > 0 is:",
+   "code": "int j, n;\nj = 1;\nwhile (j <= n)\n    j = j * 2;",
+   "o": [
+    "⌈log₂ n⌉ + 1",
+    "n",
+    "⌈log₂ n⌉",
+    "⌊log₂ n⌋ + 1"
+   ],
+   "a": 3,
+   "e": "1. j = 1, 2, 4, …, 2^k jahan 2^k ≤ n → k = ⌊log₂ n⌋ → loop body ⌊log₂ n⌋ + 1 baar.\n2. Check n = 3: j = 1, 2 pass → body 2 baar = ⌊1.58⌋ + 1 = 2.\nNote: aakhri fail hone wala test bhi gino toh ⌊log₂ n⌋ + 2 hota hai. Wo option me nahi hai, official key successful comparisons maan ke D hai.\nAnswer: **(D) ⌊log₂ n⌋ + 1**"
+  },
+  {
+   "id": "ab07b",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Recurrences, master theorem",
+   "paper": "GATE CSE 2007",
+   "yr": 2007,
+   "src": "GATE CSE 2007",
+   "marks": 2,
+   "q": "What is the time complexity of the following recursive function?",
+   "code": "int DoSomething(int n) {\n    if (n <= 2)\n        return 1;\n    else\n        return (DoSomething(floor(sqrt(n))) + n);\n}",
+   "o": [
+    "Θ(n²)",
+    "Θ(n log₂ n)",
+    "Θ(log₂ n)",
+    "Θ(log₂ log₂ n)"
+   ],
+   "a": 3,
+   "e": "1. Har call me constant kaam (+ n sirf ek addition hai, n baar ka loop nahi): T(n) = T(√n) + 1.\n2. n = 2^m → S(m) = S(m/2) + 1 = Θ(log m).\n3. T(n) = Θ(log₂ log₂ n).\nAnswer: **(D) Θ(log₂ log₂ n)**"
+  },
+  {
+   "id": "ab07c",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Asymptotic notation",
+   "paper": "GATE CSE 2007",
+   "yr": 2007,
+   "src": "GATE CSE 2007",
+   "marks": 2,
+   "q": "Consider the following C code segment:\nLet T(n) denote the number of times the for loop is executed by the program on input n. Which of the following is TRUE?",
+   "code": "int IsPrime(n) {\n    int i, n;\n    for (i = 2; i <= sqrt(n); i++)\n        if (n % i == 0) {\n            printf(\"Not Prime\\n\");\n            return 0;\n        }\n    return 1;\n}",
+   "o": [
+    "T(n) = O(√n) and T(n) = Ω(√n)",
+    "T(n) = O(√n) and T(n) = Ω(1)",
+    "T(n) = O(n) and T(n) = Ω(√n)",
+    "None of the above"
+   ],
+   "a": 1,
+   "e": "1. n prime → loop poora √n tak → upper bound O(√n).\n2. n even → i = 2 pe hi return → 1 baar → lower bound sirf Ω(1).\n3. Isliye Ω(√n) har n ke liye sach nahi.\nAnswer: **(B) T(n) = O(√n) and T(n) = Ω(1)**"
+  },
+  {
+   "id": "ab07d",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Recurrences, master theorem",
+   "paper": "GATE CSE 2007",
+   "yr": 2007,
+   "src": "GATE CSE 2007",
+   "marks": 2,
+   "q": "In the following C function, let n ≥ m.\nHow many recursive calls are made by this function?",
+   "code": "int gcd(n, m) {\n    if (n % m == 0) return m;\n    n = n % m;\n    return gcd(m, n);\n}",
+   "o": [
+    "Θ(log₂ n)",
+    "Ω(n)",
+    "Θ(log₂ log₂ n)",
+    "Θ(√n)"
+   ],
+   "a": 0,
+   "e": "1. Euclid ka algorithm. n ≥ m me n % m < n/2 hota hai.\n2. Do calls me bada number kam se kam aadha → O(log n).\n3. Worst case consecutive Fibonacci numbers → Θ(log n).\nAnswer: **(A) Θ(log₂ n)**"
+  },
+  {
+   "id": "ab07e",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Divide and conquer",
+   "paper": "GATE CSE 2007",
+   "yr": 2007,
+   "src": "GATE CSE 2007",
+   "marks": 2,
+   "q": "An array of n numbers is given, where n is an even number. The maximum as well as the minimum of these n numbers needs to be determined. Which of the following is TRUE about the number of comparisons needed?",
+   "o": [
+    "At least 2n − c comparisons, for some constant c, are needed.",
+    "At most 1.5n − 2 comparisons are needed.",
+    "At least n log₂ n comparisons are needed.",
+    "None of the above."
+   ],
+   "a": 1,
+   "e": "1. n/2 pairs → n/2 comparisons.\n2. Winners me max: n/2 − 1. Losers me min: n/2 − 1.\n3. Total n/2 + 2(n/2 − 1) = 1.5n − 2. Isliye 2n − c ya n log n \"zaroori\" nahi.\nAnswer: **(B) At most 1.5n − 2 comparisons are needed.**"
+  },
+  {
+   "id": "ab06a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Asymptotic notation",
+   "paper": "GATE CSE 2006",
+   "yr": 2006,
+   "src": "GATE CSE 2006",
+   "marks": 1,
+   "q": "Consider the following C-program fragment in which i, j and n are integer variables.\nLet val(j) denote the value stored in the variable j after termination of the for loop. Which one of the following is true?",
+   "code": "for (i = n, j = 0; i > 0; i /= 2, j += i);",
+   "o": [
+    "val(j) = Θ(log n)",
+    "val(j) = Θ(√n)",
+    "val(j) = Θ(n)",
+    "val(j) = Θ(n log n)"
+   ],
+   "a": 2,
+   "e": "1. Har step pe i aadha hota hai, phir j me judta hai: j = n/2 + n/4 + n/8 + … + 1.\n2. Geometric series ≈ n → Θ(n).\nTrap: loop log n baar chalta hai, lekin VALUE poochi hai. Check n = 16: 8 + 4 + 2 + 1 + 0 = 15.\nAnswer: **(C) val(j) = Θ(n)**"
+  },
+  {
+   "id": "ab06b",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Recurrences, master theorem",
+   "paper": "GATE CSE 2006",
+   "yr": 2006,
+   "src": "GATE CSE 2006",
+   "marks": 2,
+   "q": "Consider the following recurrence:\n`T(n) = 2T(⌈√n⌉) + 1, T(1) = 1`\nWhich one of the following is true?",
+   "o": [
+    "T(n) = Θ(log log n)",
+    "T(n) = Θ(log n)",
+    "T(n) = Θ(√n)",
+    "T(n) = Θ(n)"
+   ],
+   "a": 1,
+   "e": "1. n = 2^m → S(m) = 2S(m/2) + 1 = Θ(m).\n2. m = log n → Θ(log n). (GATE 2017 me yahi sawaal repeat hua.)\nAnswer: **(B) T(n) = Θ(log n)**"
+  },
+  {
+   "id": "ab06c",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Asymptotic notation",
+   "paper": "GATE CSE 2006",
+   "yr": 2006,
+   "src": "GATE CSE 2006",
+   "marks": 2,
+   "q": "Given two arrays of numbers a1, …, an and b1, …, bn where each number is 0 or 1, the fastest algorithm to find the largest span (i, j) such that\n`ai + a(i+1) + … + aj = bi + b(i+1) + … + bj`\nor report that there is not such span,",
+   "o": [
+    "Takes O(3ⁿ) and Ω(2ⁿ) time if hashing is permitted",
+    "Takes O(n³) and Ω(n^2.5) time in the key comparison model",
+    "Takes Θ(n) time and space",
+    "Takes O(√n) time only if the sum of the 2n elements is an even number"
+   ],
+   "a": 2,
+   "e": "1. d[k] = (a1 + … + ak) − (b1 + … + bk) maano. Span (i, j) sahi hai jab d[j] = d[i − 1].\n2. d ki value −n se n tak → size 2n + 1 ka array, har value ka pehla index store karo.\n3. Ek pass me longest span mil jaata hai → Θ(n) time, Θ(n) space.\nAnswer: **(C) Takes Θ(n) time and space**"
+  },
+  {
+   "id": "ab06d",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Asymptotic notation",
+   "paper": "GATE CSE 2006",
+   "yr": 2006,
+   "src": "GATE CSE 2006",
+   "marks": 1,
+   "q": "An element in an array X is called a leader if it is greater than all elements to the right of it in X. The best algorithm to find all leaders in an array",
+   "o": [
+    "Solves it in linear time using a left to right pass of the array",
+    "Solves it in linear time using a right to left pass of the array",
+    "Solves it using divide and conquer in time Θ(n log n)",
+    "Solves it in time Θ(n²)"
+   ],
+   "a": 1,
+   "e": "1. Right se left chalo, ab tak ka max yaad rakho.\n2. Jo element max se bada hai wo leader, max update karo. Ek pass → Θ(n).\nExample [16, 17, 4, 3, 5, 2]: right se 2 (leader), 5 (leader), 3, 4, 17 (leader), 16 → leaders 17, 5, 2.\nAnswer: **(B) Solves it in linear time using a right to left pass of the array**"
+  },
+  {
+   "id": "ab05a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Space complexity",
+   "paper": "GATE CSE 2005",
+   "yr": 2005,
+   "src": "GATE CSE 2005",
+   "marks": 2,
+   "q": "Consider the following C-function:\nThe space complexity of the above function is:",
+   "code": "double foo(int n) {\n    int i;\n    double sum;\n    if (n == 0) return 1.0;\n    sum = 0.0;\n    for (i = 0; i < n; i++) {\n        sum += foo(i);\n    }\n    return sum;\n}",
+   "o": [
+    "O(1)",
+    "O(n)",
+    "O(n!)",
+    "O(nⁿ)"
+   ],
+   "a": 1,
+   "e": "1. Space = ek waqt me stack pe kitne frames (maximum depth), total calls nahi.\n2. Sabse gehri chain: foo(n) → foo(n − 1) → … → foo(0) = n + 1 frames.\n3. Har frame O(1) → O(n). (Time 2ⁿ hai, par space O(n).)\nAnswer: **(B) O(n)**"
+  },
+  {
+   "id": "ab05b",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Space complexity",
+   "paper": "GATE CSE 2005",
+   "yr": 2005,
+   "src": "GATE CSE 2005",
+   "marks": 2,
+   "q": "Consider the following C-function:\nSuppose we modify the above function foo() and store the values of foo(i), 0 ≤ i ≤ n, as and when they are computed. With this modification, the time complexity for function foo() is significantly reduced. The space complexity of the modified function would be:",
+   "code": "double foo(int n) {\n    int i;\n    double sum;\n    if (n == 0) return 1.0;\n    sum = 0.0;\n    for (i = 0; i < n; i++) {\n        sum += foo(i);\n    }\n    return sum;\n}",
+   "o": [
+    "O(1)",
+    "O(n)",
+    "O(n²)",
+    "O(n!)"
+   ],
+   "a": 1,
+   "e": "1. Table: n + 1 values → O(n).\n2. Recursion stack: depth max n + 1 → O(n).\n3. Total O(n). (Memoization se time 2ⁿ se O(n²) ho jaata hai.)\nAnswer: **(B) O(n)**"
+  },
+  {
+   "id": "ab05c",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Recurrences, master theorem",
+   "paper": "GATE CSE 2005",
+   "yr": 2005,
+   "src": "GATE CSE 2005",
+   "marks": 2,
+   "q": "Suppose T(n) = 2T(n/2) + n, T(0) = T(1) = 1.\nWhich one of the following is FALSE?",
+   "o": [
+    "T(n) = O(n²)",
+    "T(n) = Θ(n log n)",
+    "T(n) = Ω(n²)",
+    "T(n) = O(n log n)"
+   ],
+   "a": 2,
+   "e": "1. Master case 2 → T(n) = Θ(n log n).\n2. O(n²) ✓ (dheela upper bound), O(n log n) ✓, Θ ✓.\n3. Ω(n²) ✗, kyunki n log n < n².\nAnswer: **(C) T(n) = Ω(n²)**"
+  },
+  {
+   "id": "ab04a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Asymptotic notation",
+   "paper": "GATE CSE 2004",
+   "yr": 2004,
+   "src": "GATE CSE 2004",
+   "marks": 2,
+   "q": "What does the following algorithm approximate? (Assume m > 1, ε > 0)",
+   "code": "x = m;\ny = 1;\nwhile (x - y > ε) {\n    x = (x + y) / 2;\n    y = m / x;\n}\nprint(x);",
+   "o": [
+    "log m",
+    "m²",
+    "m^(1/2)",
+    "m^(1/3)"
+   ],
+   "a": 2,
+   "e": "1. Rukne pe x ≈ y aur y = m/x → x² = m → x = √m.\n2. Ye Newton / Babylonian method hai. m = 9: x = 5, y = 1.8 → x = 3.4, y = 2.65 → x ≈ 3.02 → 3.\nAnswer: **(C) m^(1/2)**"
+  },
+  {
+   "id": "ab04b",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Asymptotic notation",
+   "paper": "GATE CSE 2004",
+   "yr": 2004,
+   "src": "GATE CSE 2004",
+   "marks": 2,
+   "q": "Let A[1, …, n] be an array storing a bit (1 or 0) at each location, and f(m) is a function whose time complexity is O(m). Consider the following program fragment written in a C like language:\nThe complexity of this program fragment is",
+   "code": "counter = 0;\nfor (i = 1; i <= n; i++) {\n    if (A[i] == 1) counter++;\n    else { f(counter); counter = 0; }\n}",
+   "o": [
+    "Ω(n²)",
+    "Ω(n log n) and O(n²)",
+    "Θ(n)",
+    "o(n)"
+   ],
+   "a": 2,
+   "e": "1. f(counter) ka kharcha = pichle zero ke baad aaye 1s ki ginti, phir counter = 0.\n2. Har 1 sirf ek hi f call me gina jaata hai → saare f calls ka total ≤ n (amortized).\n3. Loop n baar + f ka total O(n) → Θ(n).\nAnswer: **(C) Θ(n)**"
+  },
+  {
+   "id": "ab04c",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Recurrences, master theorem",
+   "paper": "GATE CSE 2004",
+   "yr": 2004,
+   "src": "GATE CSE 2004",
+   "marks": 2,
+   "q": "The time complexity of the following C function is (assume n > 0)",
+   "code": "int recursive(int n) {\n    if (n == 1)\n        return (1);\n    else\n        return (recursive(n - 1) + recursive(n - 1));\n}",
+   "o": [
+    "O(n)",
+    "O(n log n)",
+    "O(n²)",
+    "O(2ⁿ)"
+   ],
+   "a": 3,
+   "e": "1. T(n) = 2T(n − 1) + 1.\n2. Calls: 1 + 2 + 4 + … + 2^(n − 1) = 2ⁿ − 1 → O(2ⁿ).\nSpace phir bhi O(n) hai (depth n).\nAnswer: **(D) O(2ⁿ)**"
+  },
+  {
+   "id": "ab04d",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Recurrences, master theorem",
+   "paper": "GATE CSE 2004",
+   "yr": 2004,
+   "src": "GATE CSE 2004",
+   "marks": 2,
+   "q": "The recurrence equation\n`T(1) = 1`\n`T(n) = 2T(n − 1) + n, n ≥ 2`\nevaluates to",
+   "o": [
+    "2^(n+1) − n − 2",
+    "2ⁿ − n",
+    "2^(n+1) − 2n − 2",
+    "2ⁿ + n"
+   ],
+   "a": 0,
+   "e": "Values nikaal ke options check karo:\n\n| n | T(n) | 2^(n+1) − n − 2 | 2ⁿ − n | 2^(n+1) − 2n − 2 | 2ⁿ + n |\n|---|---|---|---|---|---|\n| 1 | 1 | 1 ✓ | 1 | 0 | 3 |\n| 2 | 4 | 4 ✓ | 2 | 2 | 6 |\n| 3 | 11 | 11 ✓ | 5 | 8 | 11 |\nAnswer: **(A) 2^(n+1) − n − 2**"
+  },
+  {
+   "id": "ab03a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Asymptotic notation",
+   "paper": "GATE CSE 2003",
+   "yr": 2003,
+   "src": "GATE CSE 2003",
+   "marks": 1,
+   "q": "Consider the following three claims\nI. (n + k)^m = Θ(n^m), where k and m are constants\nII. 2^(n+1) = O(2ⁿ)\nIII. 2^(2n+1) = O(2ⁿ)\nWhich of these claims are correct?",
+   "o": [
+    "I and II",
+    "I and III",
+    "II and III",
+    "I, II and III"
+   ],
+   "a": 0,
+   "e": "1. I: leading term n^m → Θ(n^m) ✓.\n2. II: 2^(n+1) = 2·2ⁿ, constant multiple ✓.\n3. III: 2^(2n+1) = 2·4ⁿ, 4ⁿ/2ⁿ = 2ⁿ → ∞ ✗.\nPower me constant jodna theek hai, power ko multiply karna nahi.\nAnswer: **(A) I and II**"
+  },
+  {
+   "id": "ab03b",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Recurrences, master theorem",
+   "paper": "GATE CSE 2003",
+   "yr": 2003,
+   "src": "GATE CSE 2003",
+   "marks": 2,
+   "q": "Consider the following recurrence relation\n`T(1) = 1`\n`T(n + 1) = T(n) + ⌊√(n + 1)⌋ for all n ≥ 1`\nThe value of T(m²) for m ≥ 1 is",
+   "o": [
+    "(m/6)(21m − 39) + 4",
+    "(m/6)(4m² − 3m + 5)",
+    "(m/2)(3m^2.5 − 11m + 20) − 5",
+    "(m/6)(5m³ − 34m² + 137m − 104) + 5/6"
+   ],
+   "a": 1,
+   "e": "1. T(m²) = Σ ⌊√i⌋, i = 1 to m². Value r, i = r² se (r + 1)² − 1 tak (2r + 1 baar) aati hai.\n\n| m | T(m²) | Option A | Option B |\n|---|---|---|---|\n| 1 | 1 | 1 | 1 |\n| 2 | 1+1+1+2 = 5 | 5 | 5 |\n| 3 | 16 | 16 | 16 |\n| 4 | 38 | 34 ✗ | 38 ✓ |\n\n2. m = 4: 3(1) + 5(2) + 7(3) + 4 = 38. Sirf B match.\nTrap: A, m = 3 tak match karta hai, isliye m = 4 tak check karo.\nAnswer: **(B) (m/6)(4m² − 3m + 5)**"
+  },
+  {
+   "id": "ab03c",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Divide and conquer",
+   "paper": "GATE CSE 2003",
+   "yr": 2003,
+   "src": "GATE CSE 2003",
+   "marks": 2,
+   "q": "The cube root of a natural number n is defined as the largest natural number m such that m³ ≤ n. The complexity of computing the cube root of n (n is represented in binary notation) is",
+   "o": [
+    "O(n) but not O(n^0.5)",
+    "O(n^0.5) but not O((log n)^k) for any constant k > 0",
+    "O((log n)^k) for some constant k > 0, but not O((log log n)^m) for any constant m > 0",
+    "O((log log n)^k) for some constant k > 0.5, but not O((log log n)^0.5)"
+   ],
+   "a": 2,
+   "e": "1. 1 se n ke beech binary search: log n steps.\n2. Har step me m³ nikalna: log n bits ke numbers ka multiplication = O((log n)²).\n3. Total polynomial in log n → O((log n)^k).\n4. Input padhne me hi log n bits → (log log n)^m se kam nahi ho sakta.\nAnswer: **(C) O((log n)^k) for some constant k > 0, but not O((log log n)^m) for any constant m > 0**"
+  },
+  {
+   "id": "ab03d",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Asymptotic notation",
+   "paper": "GATE CSE 2003",
+   "yr": 2003,
+   "src": "GATE CSE 2003",
+   "marks": 2,
+   "q": "In the following C program fragment, j, k, n and TwoLog_n are integer variables, and A is an array of integers. The variable n is initialized to an integer ≥ 3, and TwoLog_n is initialized to the value of 2*⌈log₂(n)⌉.\nThe set of numbers printed by this program fragment is",
+   "code": "for (k = 3; k <= n; k++)\n    A[k] = 0;\nfor (k = 2; k <= TwoLog_n; k++)\n    for (j = k + 1; j <= n; j++)\n        A[j] = A[j] || (j % k);\nfor (j = 3; j <= n; j++)\n    if (!A[j]) printf(\"%d\", j);",
+   "o": [
+    "{m | m ≤ n, (∃i)[m = i!]}",
+    "{m | m ≤ n, (∃i)[m = i²]}",
+    "{m | m ≤ n, m is prime}",
+    "{}"
+   ],
+   "a": 3,
+   "e": "1. A[j] = 0 tabhi rahega jab j, har k (2 ≤ k < j, k ≤ 2log n) se divisible ho.\n2. Prime wala sieve lagta hai, par ulta hai: j % k ≠ 0 hone pe A[j] = 1 hota hai.\n3. j = 3: 3 % 2 = 1 → A = 1. j = 4: 4 % 3 = 1 → 1. Har j ≥ 3 ke liye koi na koi k j ko divide nahi karta.\n4. Kuch print nahi hota → {}. (n = 3 se 200 tak run karke check kiya.)\nAnswer: **(D) {}**"
+  },
+  {
+   "id": "ab02a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Recurrences, master theorem",
+   "paper": "GATE CSE 2002",
+   "yr": 2002,
+   "src": "GATE CSE 2002",
+   "marks": 2,
+   "q": "The running time of the following algorithm\n`Procedure A(n): If n ≤ 2 return (1) else return (A(⌈√n⌉));`\nis best described by",
+   "o": [
+    "O(n)",
+    "O(log n)",
+    "O(log log n)",
+    "O(1)"
+   ],
+   "a": 2,
+   "e": "1. T(n) = T(√n) + 1. n = 2^m → m har step me aadha → log m steps.\n2. log m = log log n.\nAnswer: **(C) O(log log n)**"
+  },
+  {
+   "id": "ab02b",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Recurrences, master theorem",
+   "paper": "GATE CSE 2002",
+   "yr": 2002,
+   "src": "GATE CSE 2002",
+   "marks": 1,
+   "q": "The solution to the recurrence equation T(2^k) = 3T(2^(k−1)) + 1, T(1) = 1, is:",
+   "o": [
+    "2^k",
+    "(3^(k+1) − 1)/2",
+    "3^(log₂ k)",
+    "2^(log₃ k)"
+   ],
+   "a": 1,
+   "e": "1. S(k) = 3S(k − 1) + 1, S(0) = 1.\n2. S = 1 + 3 + 9 + … + 3^k = (3^(k+1) − 1)/2.\n3. Check k = 1: 4 = (9 − 1)/2 ✓\nAnswer: **(B) (3^(k+1) − 1)/2**"
+  },
+  {
+   "id": "ab01a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Asymptotic notation",
+   "paper": "GATE CSE 2001",
+   "yr": 2001,
+   "src": "GATE CSE 2001",
+   "marks": 1,
+   "q": "Let f(n) = n² log n and g(n) = n(log n)^10 be two positive functions of n. Which of the following statements is correct?",
+   "o": [
+    "f(n) = O(g(n)) and g(n) ≠ O(f(n))",
+    "g(n) = O(f(n)) and f(n) ≠ O(g(n))",
+    "f(n) ≠ O(g(n)) and g(n) ≠ O(f(n))",
+    "f(n) = O(g(n)) and g(n) = O(f(n))"
+   ],
+   "a": 1,
+   "e": "1. f/g = n² log n / (n (log n)^10) = n/(log n)^9.\n2. Polynomial har log power se tez badhta hai → ratio ∞ → f bada.\n3. g = O(f), f ≠ O(g).\nAnswer: **(B) g(n) = O(f(n)) and f(n) ≠ O(g(n))**"
+  },
+  {
+   "id": "ab00a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Asymptotic notation",
+   "paper": "GATE CSE 2000",
+   "yr": 2000,
+   "src": "GATE CSE 2000",
+   "marks": 2,
+   "q": "Consider the following functions\n`f(n) = 3n^(√n)`\n`g(n) = 2^(√n · log₂ n)`\n`h(n) = n!`\nWhich of the following is true?",
+   "o": [
+    "h(n) is O(f(n))",
+    "h(n) is O(g(n))",
+    "g(n) is not O(f(n))",
+    "f(n) is O(g(n))"
+   ],
+   "a": 3,
+   "e": "1. 2^(√n log₂ n) = (2^(log₂ n))^√n = n^√n. Toh f = 3g → f = Θ(g).\n2. f = O(g) ✓, \"g is not O(f)\" ✗.\n3. n! = 2^(Θ(n log n)), jo √n log n wale se bahut bada → A, B ✗.\nAnswer: **(D) f(n) is O(g(n))**"
+  },
+  {
+   "id": "ab00b",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Asymptotic notation",
+   "paper": "GATE CSE 2000",
+   "yr": 2000,
+   "src": "GATE CSE 2000",
+   "marks": 1,
+   "q": "Let S be a sorted array of n integers. Let t(n) denote the time taken for the most efficient algorithm to determine if there are two elements with sum less than 1000 in S. Which of the following statements is true?",
+   "o": [
+    "t(n) is O(1)",
+    "n < t(n) < n log₂ n",
+    "n log₂ n < t(n) < C(n, 2)",
+    "t(n) = C(n, 2)"
+   ],
+   "a": 0,
+   "e": "1. Sorted array me sabse chhota sum = pehle do elements.\n2. S[0] + S[1] < 1000 check karo: haan toh haan, nahi toh koi pair nahi.\n3. Ek addition + ek comparison → O(1).\nAnswer: **(A) t(n) is O(1)**"
+  },
+  {
+   "id": "ab99a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Divide and conquer",
+   "paper": "GATE CSE 1999",
+   "yr": 1999,
+   "src": "GATE CSE 1999",
+   "marks": 1,
+   "q": "If n is a power of 2, then the minimum number of multiplications needed to compute aⁿ is:",
+   "o": [
+    "log₂ n",
+    "√n",
+    "n − 1",
+    "n"
+   ],
+   "a": 0,
+   "e": "1. Repeated squaring: a → a² → a⁴ → … → aⁿ.\n2. n = 2^k ke liye k = log₂ n multiplications. Har multiplication power ko zyada se zyada double karta hai, isse kam possible nahi.\nAnswer: **(A) log₂ n**"
+  },
+  {
+   "id": "ab97a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Recurrences, master theorem",
+   "paper": "GATE CSE 1997",
+   "yr": 1997,
+   "src": "GATE CSE 1997",
+   "marks": 2,
+   "q": "Let T(n) be the function defined by `T(1) = 1, T(n) = 2T(⌊n/2⌋) + √n`. Which of the following statements is true?",
+   "o": [
+    "T(n) = O(√n)",
+    "T(n) = O(n)",
+    "T(n) = O(log n)",
+    "None of these"
+   ],
+   "a": 1,
+   "e": "1. n^(log₂2) = n, f = n^0.5 chhota → case 1 → Θ(n).\n2. Isliye O(n) sach, baaki chhote bounds galat.\nAnswer: **(B) T(n) = O(n)**"
+  },
+  {
+   "id": "ab96a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Asymptotic notation",
+   "paper": "GATE CSE 1996",
+   "yr": 1996,
+   "src": "GATE CSE 1996",
+   "marks": 1,
+   "q": "Which of the following is false?",
+   "o": [
+    "100n log n = O((n log n)/100)",
+    "√(log n) = O(log log n)",
+    "If 0 < x < y then n^x = O(n^y)",
+    "2ⁿ ≠ O(n^k)"
+   ],
+   "a": 1,
+   "e": "1. A sach: constants (100, 1/100) se farak nahi padta.\n2. B: log n = m rakho → √m vs log m. √m bada → false ✓ (yahi answer).\n3. C, D sach.\nAnswer: **(B) √(log n) = O(log log n)**"
+  },
+  {
+   "id": "ab96b",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Recurrences, master theorem",
+   "paper": "GATE CSE 1996",
+   "yr": 1996,
+   "src": "GATE CSE 1996",
+   "marks": 2,
+   "q": "The recurrence relation\n`T(1) = 2`\n`T(n) = 3T(n/4) + n`\nhas the solution, T(n) equals to",
+   "o": [
+    "O(n)",
+    "O(log n)",
+    "O(n^(3/4))",
+    "None of the above"
+   ],
+   "a": 0,
+   "e": "1. n^(log₄3) = n^0.79, f = n bada → case 3.\n2. Regularity: 3·(n/4) = 0.75n < n ✓ → Θ(n).\nAnswer: **(A) O(n)**"
+  },
+  {
+   "id": "ab94a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Recurrences, master theorem",
+   "paper": "GATE CSE 1994",
+   "yr": 1994,
+   "src": "GATE CSE 1994",
+   "marks": 2,
+   "q": "The recurrence relation that arises in relation with the complexity of binary search is:",
+   "o": [
+    "T(n) = 2T(n/2) + k, k is a constant",
+    "T(n) = T(n/2) + k, k is a constant",
+    "T(n) = T(n/2) + log n",
+    "T(n) = T(n/2) + n"
+   ],
+   "a": 1,
+   "e": "1. Ek comparison (constant k), phir sirf EK half me jaana → T(n/2) + k.\n2. Solution Θ(log n). A wala dono halves me jaata hai → Θ(n).\nAnswer: **(B) T(n) = T(n/2) + k, k is a constant**"
+  },
+  {
+   "id": "ab94b",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Asymptotic notation",
+   "paper": "GATE CSE 1994",
+   "yr": 1994,
+   "src": "GATE CSE 1994",
+   "marks": 2,
+   "q": "Consider the following two functions:\n`g1(n) = n³ for 0 ≤ n < 10,000; n² for n ≥ 10,000`\n`g2(n) = n for 0 ≤ n ≤ 100; n³ for n > 100`\nWhich of the following is true:",
+   "o": [
+    "g1(n) is O(g2(n))",
+    "g1(n) is O(n³)",
+    "g2(n) is O(g1(n))",
+    "g2(n) is O(n)"
+   ],
+   "a": [
+    0,
+    1
+   ],
+   "e": "1. Asymptotics me sirf bade n dekho: g1 = n², g2 = n³.\n2. A: n² = O(n³) ✓. B: ✓. C: n³ ≠ O(n²) ✗. D ✗.\nChhote n pe kya hota hai usse farak nahi padta (n₀ bada le lo).\nAnswer: **(A), (B)**"
+  },
+  {
+   "id": "ab93a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Asymptotic notation",
+   "paper": "GATE CSE 1993",
+   "yr": 1993,
+   "src": "GATE CSE 1993",
+   "marks": 2,
+   "q": "`Σ (1 ≤ k ≤ n) O(n)`, where O(n) stands for order n, is:",
+   "o": [
+    "O(n)",
+    "O(n²)",
+    "O(n³)",
+    "O(3n²)"
+   ],
+   "a": [
+    1,
+    2,
+    3
+   ],
+   "e": "1. n terms, har ek ≤ c·n → sum ≤ c·n² → O(n²).\n2. Jo O(n²) hai wo O(n³) bhi hai; O(3n²) = O(n²).\n3. O(n) nahi.\nAnswer: **(B), (C), (D)**"
+  },
+  {
+   "id": "ab90a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Divide and conquer",
+   "paper": "GATE CSE 1990",
+   "yr": 1990,
+   "src": "GATE CSE 1990",
+   "marks": 2,
+   "q": "Match the pairs in the following:\n| List I | List II |\n|---|---|\n| (a) Strassen's matrix multiplication algorithm | (p) Greedy method |\n| (b) Kruskal's minimum spanning tree algorithm | (q) Dynamic programming |\n| (c) Biconnected components algorithm | (r) Divide and Conquer |\n| (d) Floyd's shortest path algorithm | (s) Depth first search |",
+   "o": [
+    "a – r, b – p, c – s, d – q",
+    "a – r, b – p, c – q, d – s",
+    "a – r, b – s, c – p, d – q",
+    "a – q, b – p, c – s, d – r"
+   ],
+   "a": 0,
+   "e": "1. Strassen: matrix ko 4 parts me baant ke 7 recursive products → divide and conquer.\n2. Kruskal: har baar sabse sasti safe edge → greedy.\n3. Biconnected components: DFS (low values). Floyd: d^(k) table → DP.\nAnswer: **(A) a – r, b – p, c – s, d – q**"
+  },
+  {
+   "id": "as26s2a",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Merge, quick, heap sort",
+   "paper": "GATE CSE 2026 Set 2",
+   "yr": 2026,
+   "src": "GATE CSE 2026 Set 2",
+   "marks": 1,
+   "q": "Consider an array A = [10, 7, 8, 19, 41, 35, 25, 31]. Suppose the merge sort algorithm is executed on array A to sort it in increasing order. The merge sort algorithm will carry out a total of 7 merge operations.\nA merge operation on sorted left array L and sorted right array R is said to be void if the output of the merge operation is the elements of array L followed by the elements of array R.\nThe number of void merge operations among these 7 merge operations is ____. (answer in integer)",
+   "n": 3,
+   "e": "Void tab hai jab last(L) ≤ first(R).\n\n| Merge | L | R | Void? |\n|---|---|---|---|\n| 1 | 10 | 7 | ✗ |\n| 2 | 8 | 19 | ✓ |\n| 3 | 41 | 35 | ✗ |\n| 4 | 25 | 31 | ✓ |\n| 5 | 7, 10 | 8, 19 | ✗ (10 > 8) |\n| 6 | 35, 41 | 25, 31 | ✗ |\n| 7 | 7, 8, 10, 19 | 25, 31, 35, 41 | ✓ (19 < 25) |\nAnswer: **3**"
+  },
+  {
+   "id": "as25s1a",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Insertion, selection, bubble",
+   "paper": "GATE CSE 2025 Set 1",
+   "yr": 2025,
+   "src": "GATE CSE 2025 Set 1",
+   "marks": 1,
+   "q": "The pseudocode of a function fun() is given below.\nLet A[0, …, 29] be an array storing 30 distinct integers in descending order. The number of swap operations that will be performed, if the function fun() is called with A[0, …, 29] as argument, is _________. (Answer in integer)",
+   "code": "fun(int A[0, .., n-1]) {\n    for i = 0 to n-2\n        for j = 0 to n-i-2\n            if (A[j] > A[j + 1])\n                then swap A[j] and A[j+1]\n}",
+   "n": 435,
+   "e": "1. Ye bubble sort hai. Har swap exactly ek inversion hatata hai.\n2. Descending order me har pair inversion hai → C(30, 2) = 30·29/2 = 435.\nAnswer: **435**"
+  },
+  {
+   "id": "as25s2a",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Binary search",
+   "paper": "GATE CSE 2025 Set 2",
+   "yr": 2025,
+   "src": "GATE CSE 2025 Set 2",
+   "marks": 2,
+   "q": "An array A of length n with distinct elements is said to be bitonic if there is an index 1 ≤ i ≤ n such that A[1..i] is sorted in the non-decreasing order and A[i + 1..n] is sorted in the non-increasing order.\nWhich ONE of the following represents the best possible asymptotic bound for the worst-case number of comparisons by an algorithm that searches for an element in a bitonic array A?",
+   "o": [
+    "Θ(n)",
+    "Θ(1)",
+    "Θ(log² n)",
+    "Θ(log n)"
+   ],
+   "a": 3,
+   "e": "1. Peak dhoondo: A[mid] < A[mid + 1] ho toh right jao, warna left → log n.\n2. Left part (increasing) me binary search → log n.\n3. Right part (decreasing) me ulta binary search → log n.\n4. Total 3 log n = Θ(log n).\nAnswer: **(D) Θ(log n)**"
+  },
+  {
+   "id": "as21s1a",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Insertion, selection, bubble",
+   "paper": "GATE CSE 2021 Set 1",
+   "yr": 2021,
+   "src": "GATE CSE 2021 Set 1",
+   "marks": 1,
+   "q": "Consider the following array.\n`23, 32, 45, 69, 72, 73, 89, 97`\nWhich algorithm out of the following options uses the least number of comparisons (among the array elements) to sort the above array in ascending order?",
+   "o": [
+    "Insertion sort",
+    "Selection sort",
+    "Quicksort using the last element as pivot",
+    "Merge sort"
+   ],
+   "a": 0,
+   "e": "Array pehle se sorted hai (n = 8):\n\n| Algorithm | Comparisons |\n|---|---|\n| Insertion | n − 1 = 7 |\n| Selection | n(n − 1)/2 = 28 (hamesha) |\n| Quicksort, last pivot | 7 + 6 + … + 1 = 28 (worst case) |\n| Merge | 4 + 4 + 4 = 12 |\nAnswer: **(A) Insertion sort**"
+  },
+  {
+   "id": "as19a",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Merge, quick, heap sort",
+   "paper": "GATE CSE 2019",
+   "yr": 2019,
+   "src": "GATE CSE 2019",
+   "marks": 1,
+   "q": "An array of 25 distinct elements is to be sorted using quicksort. Assume that the pivot element is chosen uniformly at random. The probability that the pivot element gets placed in the worst possible location in the first round of partitioning (rounded off to 2 decimal places) is ______.",
+   "n": 0.08,
+   "tol": 0.001,
+   "e": "1. Worst location = bilkul pehli ya aakhri jagah (pivot smallest ya largest).\n2. P = 2/25 = 0.08.\nAnswer: **0.08**"
+  },
+  {
+   "id": "as17s1a",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Binary search",
+   "paper": "GATE CSE 2017 Set 1",
+   "yr": 2017,
+   "src": "GATE CSE 2017 Set 1",
+   "marks": 2,
+   "q": "Let A be an array of 31 numbers consisting of a sequence of 0's followed by a sequence of 1's. The problem is to find the smallest index i such that A[i] is 1 by probing the minimum number of locations in A. The worst case number of probes performed by an optimal algorithm is ________.",
+   "n": 5,
+   "e": "1. Pehla 1 dhoondna = binary search on sorted 0/1 array.\n2. 31 = 2⁵ − 1 locations → decision tree depth 5: 31 → 15 → 7 → 3 → 1.\n3. 4 probes se sirf 2⁴ = 16 cases alag ho sakte hain → kam possible nahi.\nAnswer: **5**"
+  },
+  {
+   "id": "as17s2a",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Insertion, selection, bubble",
+   "paper": "GATE CSE 2017 Set 2",
+   "yr": 2017,
+   "src": "GATE CSE 2017 Set 2",
+   "marks": 2,
+   "q": "Consider the following snippet of a C program. Assume that swap(&x, &y) exchanges the contents of x and y.\nThe output of the program is ____________.",
+   "code": "int main() {\n    int array[] = {3, 5, 1, 4, 6, 2};\n    int done = 0;\n    int i;\n    while (done == 0) {\n        done = 1;\n        for (i = 0; i <= 4; i++) {\n            if (array[i] < array[i+1]) {\n                swap(&array[i], &array[i+1]);\n                done = 0;\n            }\n        }\n        for (i = 5; i >= 1; i--) {\n            if (array[i] > array[i-1]) {\n                swap(&array[i], &array[i-1]);\n                done = 0;\n            }\n        }\n    }\n    printf(\"%d\", array[3]);\n}",
+   "n": 3,
+   "e": "Cocktail (do taraf ka bubble) sort, DESCENDING order me:\n\n| Pass | Array |\n|---|---|\n| start | 3 5 1 4 6 2 |\n| forward 1 | 5 3 4 6 2 1 |\n| backward 1 | 6 5 3 4 2 1 |\n| forward 2 | 6 5 4 3 2 1 |\n| backward 2 | 6 5 4 3 2 1 |\n\nFinal array 6 5 4 3 2 1 → array[3] = 3 (gcc se run kiya).\nAnswer: **3**"
+  },
+  {
+   "id": "as16s1a",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Merge, quick, heap sort",
+   "paper": "GATE CSE 2016 Set 1",
+   "yr": 2016,
+   "src": "GATE CSE 2016 Set 1",
+   "marks": 1,
+   "q": "The worst case running times of Insertion sort, Merge sort and Quick sort, respectively, are:",
+   "o": [
+    "Θ(n log n), Θ(n log n), and Θ(n²)",
+    "Θ(n²), Θ(n²), and Θ(n log n)",
+    "Θ(n²), Θ(n log n), and Θ(n log n)",
+    "Θ(n²), Θ(n log n), and Θ(n²)"
+   ],
+   "a": 3,
+   "e": "| Sort | Best | Average | Worst |\n|---|---|---|---|\n| Insertion | n | n² | n² |\n| Merge | n log n | n log n | n log n |\n| Quick | n log n | n log n | n² |\nAnswer: **(D) Θ(n²), Θ(n log n), and Θ(n²)**"
+  },
+  {
+   "id": "as16s2a",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Merge, quick, heap sort",
+   "paper": "GATE CSE 2016 Set 2",
+   "yr": 2016,
+   "src": "GATE CSE 2016 Set 2",
+   "marks": 1,
+   "q": "Assume that the algorithms considered here sort the input sequences in ascending order. If the input is already in ascending order, which of the following are TRUE?\nI. Quicksort runs in Θ(n²) time\nII. Bubblesort runs in Θ(n²) time\nIII. Mergesort runs in Θ(n) time\nIV. Insertion sort runs in Θ(n) time",
+   "o": [
+    "I and II only",
+    "I and III only",
+    "II and IV only",
+    "I and IV only"
+   ],
+   "a": 3,
+   "e": "1. I ✓: first/last pivot, sorted input → split 0 : n − 1 → Θ(n²).\n2. II ✗: \"no swap toh stop\" wala bubble sort ek pass me ruk jaata hai → Θ(n).\n3. III ✗: merge sort hamesha Θ(n log n).\n4. IV ✓: har element ka ek comparison → Θ(n).\nAnswer: **(D) I and IV only**"
+  },
+  {
+   "id": "as15s1a",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Merge, quick, heap sort",
+   "paper": "GATE CSE 2015 Set 1",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 1",
+   "marks": 1,
+   "q": "Which one of the following is the recurrence equation for the worst case time complexity of the Quicksort algorithm for sorting n (≥ 2) numbers? In the recurrence equations given in the options below, c is a constant.",
+   "o": [
+    "T(n) = 2T(n/2) + cn",
+    "T(n) = T(n − 1) + T(1) + cn",
+    "T(n) = 2T(n − 1) + cn",
+    "T(n) = T(n/2) + cn"
+   ],
+   "a": 1,
+   "e": "1. Worst case: pivot smallest/largest → ek taraf n − 1 elements, doosri taraf (almost) khaali.\n2. Partition cost cn → T(n) = T(n − 1) + T(1) + cn = Θ(n²).\n3. A best case hai (Θ(n log n)).\nAnswer: **(B) T(n) = T(n − 1) + T(1) + cn**"
+  },
+  {
+   "id": "as15s2a",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Lower bound, stability",
+   "paper": "GATE CSE 2015 Set 2",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 2",
+   "marks": 1,
+   "q": "An unordered list contains n distinct elements. The number of comparisons to find an element in this list that is neither maximum nor minimum is",
+   "o": [
+    "Θ(n log n)",
+    "Θ(n)",
+    "Θ(log n)",
+    "Θ(1)"
+   ],
+   "a": 3,
+   "e": "1. Koi bhi 3 elements lo, unhe aapas me compare karo (max 3 comparisons).\n2. Beech wala na max hai na min, poori list me bhi.\n3. n pe depend nahi → Θ(1).\nAnswer: **(D) Θ(1)**"
+  },
+  {
+   "id": "as15s3a",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Merge, quick, heap sort",
+   "paper": "GATE CSE 2015 Set 3",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 3",
+   "marks": 2,
+   "q": "Assume that a mergesort algorithm in the worst case takes 30 seconds for an input of size 64. Which of the following most closely approximates the maximum input size of a problem that can be solved in 6 minutes?",
+   "o": [
+    "256",
+    "512",
+    "1024",
+    "2048"
+   ],
+   "a": 1,
+   "e": "1. T = c·n log₂ n → 30 = c·64·6 → c = 30/384.\n2. 360 sec → n log₂ n = 360·384/30 = 4608.\n3. n = 512: 512 × 9 = 4608 ✓\nAnswer: **(B) 512**"
+  },
+  {
+   "id": "as15s2b",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Merge, quick, heap sort",
+   "paper": "GATE CSE 2015 Set 2",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 2",
+   "marks": 2,
+   "q": "Suppose you are provided with the following function declaration in the C programming language.\n`int partition(int a[], int n);`\nThe function treats the first element of a[] as a pivot and rearranges the array so that all elements less than or equal to the pivot is in the left part of the array, and all elements greater than the pivot is in the right part. In addition, it moves the pivot so that the pivot is the last element of the left part. The return value is the number of elements in the left part.\nThe following partially given function in the C programming language is used to find the k-th smallest element in an array a[] of size n using the partition function. We assume k ≤ n.\nThe missing argument lists are respectively",
+   "code": "int kth_smallest(int a[], int n, int k) {\n    int left_end = partition(a, n);\n    if (left_end + 1 == k) {\n        return a[left_end];\n    }\n    if (left_end + 1 > k) {\n        return kth_smallest(___________);\n    } else {\n        return kth_smallest(___________);\n    }\n}",
+   "o": [
+    "(a, left_end, k) and (a + left_end + 1, n − left_end − 1, k − left_end − 1)",
+    "(a, left_end, k) and (a, n − left_end − 1, k − left_end − 1)",
+    "(a + left_end + 1, n − left_end − 1, k − left_end − 1) and (a, left_end, k)",
+    "(a, n − left_end − 1, k − left_end − 1) and (a, left_end, k)"
+   ],
+   "a": 0,
+   "e": "Quickselect: pivot index left_end pe hai, yaani (left_end + 1)-th smallest.\n1. k chhota → left part me dhoondo: array a, size left_end, wahi k.\n2. k bada → right part: start a + left_end + 1, size n − left_end − 1, aur k me se left_end + 1 elements ghatao.\nNote: sawaal ke text me return value \"number of elements\" hai, code use pivot ke index ki tarah leta hai; key A hi hai.\nAnswer: **(A) (a, left_end, k) and (a + left_end + 1, n − left_end − 1, k − left_end − 1)**"
+  },
+  {
+   "id": "as14s1a",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Merge, quick, heap sort",
+   "paper": "GATE CSE 2014 Set 1",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 1",
+   "marks": 1,
+   "q": "Let P be a QuickSort Program to sort numbers in ascending order using the first element as pivot. Let t1 and t2 be the number of comparisons made by P for the inputs {1, 2, 3, 4, 5} and {4, 1, 5, 3, 2} respectively. Which one of the following holds?",
+   "o": [
+    "t1 = 5",
+    "t1 < t2",
+    "t1 > t2",
+    "t1 = t2"
+   ],
+   "a": 2,
+   "e": "| Input | Comparisons | Total |\n|---|---|---|\n| 1 2 3 4 5 | 4 + 3 + 2 + 1 (har baar split 0 : n − 1) | 10 |\n| 4 1 5 3 2 | 4 (pivot 4) + 2 (pivot 1 on 1 3 2) + 1 | 7 |\n\nt1 > t2.\nAnswer: **(C) t1 > t2**"
+  },
+  {
+   "id": "as14s3a",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Merge, quick, heap sort",
+   "paper": "GATE CSE 2014 Set 3",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 3",
+   "marks": 1,
+   "q": "You have an array of n elements. Suppose you implement quicksort by always choosing the central element of the array as the pivot. Then the tightest upper bound for the worst case performance is",
+   "o": [
+    "O(n²)",
+    "O(n log n)",
+    "Θ(n log n)",
+    "O(n³)"
+   ],
+   "a": 0,
+   "e": "1. Central position ka element ≠ median value. Wo smallest ya largest bhi ho sakta hai.\n2. Aisa input bana sakte hain jisme har baar middle wala smallest ho → T(n) = T(n − 1) + cn = O(n²).\nAnswer: **(A) O(n²)**"
+  },
+  {
+   "id": "as14s3b",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Binary search",
+   "paper": "GATE CSE 2014 Set 3",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 3",
+   "marks": 2,
+   "q": "Consider the C function given below. Assume that the array listA contains n (> 0) elements, sorted in ascending order.\nWhich one of the following statements about the function ProcessArray is CORRECT?",
+   "code": "int ProcessArray(int *listA, int x, int n) {\n    int i, j, k;\n    i = 0;\n    j = n - 1;\n    do {\n        k = (i + j) / 2;\n        if (x <= listA[k])\n            j = k - 1;\n        if (listA[k] <= x)\n            i = k + 1;\n    } while (i <= j);\n    if (listA[k] == x)\n        return (k);\n    else\n        return -1;\n}",
+   "o": [
+    "It will run into an infinite loop when x is not in listA",
+    "It is an implementation of binary search.",
+    "It will always find the maximum element in listA.",
+    "It will return −1 even when x is present in listA."
+   ],
+   "a": 1,
+   "e": "1. x < listA[k] → j = k − 1. x > listA[k] → i = k + 1. Ye binary search hai.\n2. x == listA[k] → dono if chalte hain: j = k − 1, i = k + 1 → i > j → loop khatam, listA[k] == x → k return.\n3. Har step me range chhoti hoti hai → infinite loop nahi.\nAnswer: **(B) It is an implementation of binary search.**"
+  },
+  {
+   "id": "as13a",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Insertion, selection, bubble",
+   "paper": "GATE CSE 2013",
+   "yr": 2013,
+   "src": "GATE CSE 2013",
+   "marks": 1,
+   "q": "Which one of the following is the tightest upper bound that represents the number of swaps required to sort n numbers using selection sort?",
+   "o": [
+    "O(log n)",
+    "O(n)",
+    "O(n log n)",
+    "O(n²)"
+   ],
+   "a": 1,
+   "e": "1. Har pass me min dhoondo, phir zyada se zyada EK swap.\n2. n − 1 passes → ≤ n − 1 swaps → O(n).\nComparisons n(n − 1)/2 hain, swaps nahi.\nAnswer: **(B) O(n)**"
+  },
+  {
+   "id": "as13b",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Merge, quick, heap sort",
+   "paper": "GATE CSE 2013",
+   "yr": 2013,
+   "src": "GATE CSE 2013",
+   "marks": 2,
+   "q": "The number of elements that can be sorted in Θ(log n) time using heap sort is",
+   "o": [
+    "Θ(1)",
+    "Θ(√(log n))",
+    "Θ(log n / log log n)",
+    "Θ(log n)"
+   ],
+   "a": 2,
+   "e": "1. m elements ka heap sort: Θ(m log m) = Θ(log n) chahiye.\n2. m = log n / log log n try karo: log m = log log n − log log log n ≈ log log n.\n3. m log m ≈ (log n / log log n)·log log n = log n ✓\n4. m = log n lete toh log n · log log n, zyada ho jaata.\nAnswer: **(C) Θ(log n / log log n)**"
+  },
+  {
+   "id": "as12a",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Merge, quick, heap sort",
+   "paper": "GATE CSE 2012",
+   "yr": 2012,
+   "src": "GATE CSE 2012",
+   "marks": 2,
+   "q": "A list of n strings, each of length n, is sorted into lexicographic order using the merge-sort algorithm. The worst case running time of this computation is",
+   "o": [
+    "O(n log n)",
+    "O(n² log n)",
+    "O(n² + log n)",
+    "O(n²)"
+   ],
+   "a": 1,
+   "e": "1. Merge sort me n log n comparisons.\n2. Yahan ek comparison = do strings of length n → worst case O(n).\n3. Total n · n log n = O(n² log n).\nNote: us saal official key me is question ke marks sabko diye gaye the, lekin sahi tight bound yahi hai.\nAnswer: **(B) O(n² log n)**"
+  },
+  {
+   "id": "as09a",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Insertion, selection, bubble",
+   "paper": "GATE CSE 2009",
+   "yr": 2009,
+   "src": "GATE CSE 2009",
+   "marks": 1,
+   "q": "What is the number of swaps required to sort n elements using selection sort, in the worst case?",
+   "o": [
+    "Θ(n)",
+    "Θ(n log n)",
+    "Θ(n²)",
+    "Θ(n² log n)"
+   ],
+   "a": 0,
+   "e": "1. Har pass me max 1 swap, n − 1 passes → n − 1 swaps = Θ(n).\n2. Example [2, 3, 4, 1]: 3 swaps lagte hain, yaani n − 1.\nAnswer: **(A) Θ(n)**"
+  },
+  {
+   "id": "as09b",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Merge, quick, heap sort",
+   "paper": "GATE CSE 2009",
+   "yr": 2009,
+   "src": "GATE CSE 2009",
+   "marks": 2,
+   "q": "In quick sort, for sorting n elements, the (n/4)-th smallest element is selected as pivot using an O(n) time algorithm. What is the worst case time complexity of the quick sort?",
+   "o": [
+    "Θ(n)",
+    "Θ(n log n)",
+    "Θ(n²)",
+    "Θ(n² log n)"
+   ],
+   "a": 1,
+   "e": "1. T(n) = T(n/4) + T(3n/4) + cn.\n2. Har level ka sum cn (fractions ka sum = 1), depth log base 4/3 of n.\n3. Θ(n log n). Fixed fraction split kabhi n² nahi deta.\nAnswer: **(B) Θ(n log n)**"
+  },
+  {
+   "id": "as08a",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Merge, quick, heap sort",
+   "paper": "GATE CSE 2008",
+   "yr": 2008,
+   "src": "GATE CSE 2008",
+   "marks": 2,
+   "q": "Consider the Quicksort algorithm. Suppose there is a procedure for finding a pivot element which splits the list into two sub-lists each of which contains at least one-fifth of the elements. Let T(n) be the number of comparisons required to sort n elements. Then",
+   "o": [
+    "T(n) ≤ 2T(n/5) + n",
+    "T(n) ≤ T(n/5) + T(4n/5) + n",
+    "T(n) ≤ 2T(4n/5) + n",
+    "T(n) ≤ 2T(n/2) + n"
+   ],
+   "a": 1,
+   "e": "1. Dono parts me kam se kam n/5 → sabse kharab split n/5 aur 4n/5.\n2. Partition n comparisons → T(n) ≤ T(n/5) + T(4n/5) + n.\n3. Check: sizes ka sum n hona chahiye. A ka 2n/5, C ka 8n/5 → galat.\nAnswer: **(B) T(n) ≤ T(n/5) + T(4n/5) + n**"
+  },
+  {
+   "id": "as08b",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Binary search",
+   "paper": "GATE CSE 2008",
+   "yr": 2008,
+   "src": "GATE CSE 2008",
+   "marks": 2,
+   "q": "Consider the following C program that attempts to locate an element x in an array Y[] using binary search. The program is erroneous.\nOn which of the following contents of Y and x does the program fail?",
+   "code": "1. f(int Y[10], int x) {\n2.   int i, j, k;\n3.   i = 0; j = 9;\n4.   do {\n5.     k = (i + j) / 2;\n6.     if (Y[k] < x) i = k; else j = k;\n7.   } while ((Y[k] != x) && (i < j));\n8.   if (Y[k] == x) printf(\"x is in the array\");\n9.   else printf(\"x is not in the array\");\n10. }",
+   "o": [
+    "Y is [1 2 3 4 5 6 7 8 9 10] and x < 10",
+    "Y is [1 3 5 7 9 11 13 15 17 19] and x < 1",
+    "Y is [2 2 2 2 2 2 2 2 2 2] and x > 2",
+    "Y is [2 4 6 8 10 12 14 16 18 20] and 2 < x < 20 and x is even"
+   ],
+   "a": 2,
+   "e": "Option C: har Y[k] = 2 < x → hamesha i = k.\n\n| i | j | k |\n|---|---|---|\n| 0 | 9 | 4 |\n| 4 | 9 | 6 |\n| 6 | 9 | 7 |\n| 7 | 9 | 8 |\n| 8 | 9 | 8 |\n| 8 | 9 | 8 … infinite loop |\n\nWajah: i = k likha hai, k + 1 nahi; jab j = i + 1 ho toh k = i atak jaata hai.\nAnswer: **(C) Y is [2 2 2 2 2 2 2 2 2 2] and x > 2**"
+  },
+  {
+   "id": "as08c",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Binary search",
+   "paper": "GATE CSE 2008",
+   "yr": 2008,
+   "src": "GATE CSE 2008",
+   "marks": 2,
+   "q": "Consider the following C program that attempts to locate an element x in an array Y[] using binary search. The program is erroneous.\nThe correction needed in the program to make it work properly is",
+   "code": "1. f(int Y[10], int x) {\n2.   int i, j, k;\n3.   i = 0; j = 9;\n4.   do {\n5.     k = (i + j) / 2;\n6.     if (Y[k] < x) i = k; else j = k;\n7.   } while ((Y[k] != x) && (i < j));\n8.   if (Y[k] == x) printf(\"x is in the array\");\n9.   else printf(\"x is not in the array\");\n10. }",
+   "o": [
+    "Change line 6 to: if (Y[k] < x) i = k + 1; else j = k − 1;",
+    "Change line 6 to: if (Y[k] < x) i = k − 1; else j = k + 1;",
+    "Change line 6 to: if (Y[k] <= x) i = k; else j = k;",
+    "Change line 7 to: } while ((Y[k] == x) && (i < j));"
+   ],
+   "a": 0,
+   "e": "1. Range har step me chhoti honi chahiye → mid ko bahar karo: i = k + 1, j = k − 1.\n2. B ulta chalta hai, C me wahi infinite loop, D galat condition.\nNote: pura sahi karne ke liye line 7 me i <= j bhi chahiye; options me se key A hai.\nAnswer: **(A) Change line 6 to: if (Y[k] < x) i = k + 1; else j = k − 1;**"
+  },
+  {
+   "id": "as08d",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Binary search",
+   "paper": "GATE CSE 2008",
+   "yr": 2008,
+   "src": "GATE CSE 2008",
+   "marks": 2,
+   "q": "The minimum number of comparisons required to determine if an integer appears more than n/2 times in a sorted array of n integers is",
+   "o": [
+    "Θ(n)",
+    "Θ(log n)",
+    "Θ(log* n)",
+    "Θ(1)"
+   ],
+   "a": 1,
+   "e": "1. Binary search se x ki pehli jagah i dhoondo → log n.\n2. Phir A[i + n/2] == x check karo: sorted hai, toh beech ke sab x honge → 1 comparison.\n3. Total Θ(log n).\nAnswer: **(B) Θ(log n)**"
+  },
+  {
+   "id": "as08ita",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Counting and radix sort",
+   "paper": "GATE IT 2008",
+   "yr": 2008,
+   "src": "GATE IT 2008",
+   "marks": 2,
+   "q": "If we use Radix Sort to sort n integers in the range (n^(k/2), n^k], for some k > 0 which is independent of n, the time taken would be?",
+   "o": [
+    "Θ(n)",
+    "Θ(kn)",
+    "Θ(n log n)",
+    "Θ(n²)"
+   ],
+   "a": 2,
+   "e": "1. Radix sort = digits × (n + base). Base constant (jaise 10 ya 2) maana hai.\n2. Digits in n^k = log(n^k) = k log n.\n3. Time = k log n · n = Θ(n log n) (k constant).\nNote: agar base n lete toh sirf k digits hote aur time Θ(kn) = Θ(n) hota. Sawaal me base nahi diya, key n log n hai.\nAnswer: **(C) Θ(n log n)**"
+  },
+  {
+   "id": "as07a",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Lower bound, stability",
+   "paper": "GATE CSE 2007",
+   "yr": 2007,
+   "src": "GATE CSE 2007",
+   "marks": 1,
+   "q": "Which of the following sorting algorithms has the lowest worst-case complexity?",
+   "o": [
+    "Merge sort",
+    "Bubble sort",
+    "Quick sort",
+    "Selection sort"
+   ],
+   "a": 0,
+   "e": "1. Merge: Θ(n log n) worst case.\n2. Bubble, Quick, Selection: Θ(n²) worst case.\nAnswer: **(A) Merge sort**"
+  },
+  {
+   "id": "as06a",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Insertion, selection, bubble",
+   "paper": "GATE CSE 2006",
+   "yr": 2006,
+   "src": "GATE CSE 2006",
+   "marks": 1,
+   "q": "Which one of the following in place sorting algorithms needs the minimum number of swaps?",
+   "o": [
+    "Quick sort",
+    "Insertion sort",
+    "Selection sort",
+    "Heap sort"
+   ],
+   "a": 2,
+   "e": "| Sort | Worst case swaps |\n|---|---|\n| Selection | n − 1 |\n| Insertion | n²/2 (shifts) |\n| Quick | n² ya n log n |\n| Heap | n log n |\nAnswer: **(C) Selection sort**"
+  },
+  {
+   "id": "as06b",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Merge, quick, heap sort",
+   "paper": "GATE CSE 2006",
+   "yr": 2006,
+   "src": "GATE CSE 2006",
+   "marks": 2,
+   "q": "The median of n elements can be found in O(n) time. Which one of the following is correct about the complexity of quick sort, in which median is selected as pivot?",
+   "o": [
+    "Θ(n)",
+    "Θ(n log n)",
+    "Θ(n²)",
+    "Θ(n³)"
+   ],
+   "a": 1,
+   "e": "1. Median pivot → dono halves n/2.\n2. T(n) = 2T(n/2) + O(n) [median] + O(n) [partition] = Θ(n log n), har input pe.\nAnswer: **(B) Θ(n log n)**"
+  },
+  {
+   "id": "as06c",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Merge, quick, heap sort",
+   "paper": "GATE CSE 2006",
+   "yr": 2006,
+   "src": "GATE CSE 2006",
+   "marks": 2,
+   "q": "Suppose we have an O(n) time algorithm that finds median of an unsorted array. Now consider a Quick Sort implementation where we first find median using the above algorithm, then use median as pivot. What will be the worst-case time complexity of this modified Quick Sort?",
+   "o": [
+    "O(n² log n)",
+    "O(n²)",
+    "O(n log n log n)",
+    "O(n log n)"
+   ],
+   "a": 3,
+   "e": "1. Har level pe median + partition = O(n).\n2. Split barabar → log n levels → O(n log n) worst case me bhi.\nAnswer: **(D) O(n log n)**"
+  },
+  {
+   "id": "as05a",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Merge, quick, heap sort",
+   "paper": "GATE CSE 2005",
+   "yr": 2005,
+   "src": "GATE CSE 2005",
+   "marks": 2,
+   "q": "Suppose there are ⌈log n⌉ sorted lists of ⌊n/log n⌋ elements each. The time complexity of producing a sorted list of all these elements is:\n(Hint: Use a heap data structure)",
+   "o": [
+    "O(n log log n)",
+    "Θ(n log n)",
+    "Ω(n log n)",
+    "Ω(n^(3/2))"
+   ],
+   "a": 0,
+   "e": "k-way merge with min-heap:\n1. k = log n lists, heap me har list ka ek element → heap size log n.\n2. Har output pe ek delete-min + insert = O(log k) = O(log log n).\n3. Total n elements → O(n log log n).\nAnswer: **(A) O(n log log n)**"
+  },
+  {
+   "id": "as04a",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Lower bound, stability",
+   "paper": "GATE CSE 2004",
+   "yr": 2004,
+   "src": "GATE CSE 2004",
+   "marks": 1,
+   "q": "The tightest lower bound on the number of comparisons, in the worst case, for comparison-based sorting is of the order of",
+   "o": [
+    "n",
+    "n²",
+    "n log n",
+    "n log² n"
+   ],
+   "a": 2,
+   "e": "1. Decision tree me kam se kam n! leaves.\n2. Height ≥ log₂(n!) = Θ(n log n).\nAnswer: **(C) n log n**"
+  },
+  {
+   "id": "as03a",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Insertion, selection, bubble",
+   "paper": "GATE CSE 2003",
+   "yr": 2003,
+   "src": "GATE CSE 2003",
+   "marks": 1,
+   "q": "The usual Θ(n²) implementation of Insertion Sort to sort an array uses linear search to identify the position where an element is to be inserted into the already sorted part of the array. If, instead, we use binary search to identify the position, the worst case running time will",
+   "o": [
+    "remain Θ(n²)",
+    "become Θ(n (log n)²)",
+    "become Θ(n log n)",
+    "become Θ(n)"
+   ],
+   "a": 0,
+   "e": "1. Binary search se comparisons n log n ho jaate hain.\n2. Lekin elements ko shift karna phir bhi padta hai: worst 1 + 2 + … + (n − 1) = Θ(n²).\n3. Total Θ(n²) hi rehta hai.\nAnswer: **(A) remain Θ(n²)**"
+  },
+  {
+   "id": "as03b",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Insertion, selection, bubble",
+   "paper": "GATE CSE 2003",
+   "yr": 2003,
+   "src": "GATE CSE 2003",
+   "marks": 2,
+   "q": "In a permutation a1…an of n distinct integers, an inversion is a pair (ai, aj) such that i < j and ai > aj.\nIf all permutations are equally likely, what is the expected number of inversions in a randomly chosen permutation of 1…n?",
+   "o": [
+    "n(n − 1)/2",
+    "n(n − 1)/4",
+    "n(n + 1)/4",
+    "2n[log₂ n]"
+   ],
+   "a": 1,
+   "e": "1. Total pairs C(n, 2) = n(n − 1)/2.\n2. Har pair ke inversion hone ki probability 1/2.\n3. Linearity of expectation: n(n − 1)/2 × 1/2 = n(n − 1)/4.\n4. Check n = 3: inversions 0, 1, 1, 2, 2, 3 → average 9/6 = 1.5 = 3·2/4 ✓\nAnswer: **(B) n(n − 1)/4**"
+  },
+  {
+   "id": "as03c",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Insertion, selection, bubble",
+   "paper": "GATE CSE 2003",
+   "yr": 2003,
+   "src": "GATE CSE 2003",
+   "marks": 2,
+   "q": "In a permutation a1…an of n distinct integers, an inversion is a pair (ai, aj) such that i < j and ai > aj.\nWhat would be the worst-case time complexity of the Insertion Sort algorithm, if the inputs are restricted to permutations of 1…n with at most n inversions?",
+   "o": [
+    "Θ(n²)",
+    "Θ(n log n)",
+    "Θ(n^1.5)",
+    "Θ(n)"
+   ],
+   "a": 3,
+   "e": "1. Insertion sort ka time = Θ(n + inversions), har shift ek inversion hatata hai.\n2. Inversions ≤ n → Θ(n + n) = Θ(n).\nAnswer: **(D) Θ(n)**"
+  },
+  {
+   "id": "as02a",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Binary search",
+   "paper": "GATE CSE 2002",
+   "yr": 2002,
+   "src": "GATE CSE 2002",
+   "marks": 2,
+   "q": "Consider the following algorithm for searching for a given number x in an unsorted array A[1..n] having n distinct values:\n1. Choose an i uniformly at random from 1..n;\n2. If A[i] = x then Stop else Goto 1;\nAssuming that x is present in A, what is the expected number of comparisons made by the algorithm before it terminates?",
+   "o": [
+    "n",
+    "n − 1",
+    "2n",
+    "n/2"
+   ],
+   "a": 0,
+   "e": "1. Har try independent, success probability p = 1/n (dekhe hue index yaad nahi rakhta).\n2. Geometric distribution → expected tries = 1/p = n.\nSimple linear search hota toh (n + 1)/2.\nAnswer: **(A) n**"
+  },
+  {
+   "id": "as01a",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Merge, quick, heap sort",
+   "paper": "GATE CSE 2001",
+   "yr": 2001,
+   "src": "GATE CSE 2001",
+   "marks": 1,
+   "q": "Randomized quicksort is an extension of quicksort where the pivot is chosen randomly. What is the worst case complexity of sorting n numbers using randomized quicksort?",
+   "o": [
+    "O(n)",
+    "O(n log n)",
+    "O(n²)",
+    "O(n!)"
+   ],
+   "a": 2,
+   "e": "1. Random pivot har baar smallest/largest nikal sakta hai (unlucky) → O(n²).\n2. Expected time O(n log n) hai. Sawaal me \"worst case\" hai.\nAnswer: **(C) O(n²)**"
+  },
+  {
+   "id": "as99a",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Lower bound, stability",
+   "paper": "GATE CSE 1999",
+   "yr": 1999,
+   "src": "GATE CSE 1999",
+   "marks": 1,
+   "q": "A sorting technique is called stable if:",
+   "o": [
+    "It takes O(n log n) time",
+    "It maintains the relative order of occurrence of non-distinct elements",
+    "It uses divide and conquer paradigm",
+    "It takes O(n) space"
+   ],
+   "a": 1,
+   "e": "1. Stable = equal keys ka original order same rahe.\n2. Stable: insertion, bubble, merge, counting, radix. Not stable: quick, heap, selection.\nAnswer: **(B) It maintains the relative order of occurrence of non-distinct elements**"
+  },
+  {
+   "id": "as99b",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Merge, quick, heap sort",
+   "paper": "GATE CSE 1999",
+   "yr": 1999,
+   "src": "GATE CSE 1999",
+   "marks": 1,
+   "q": "If one uses straight two-way merge sort algorithm to sort the following elements in ascending order\n`20, 47, 15, 8, 9, 4, 40, 30, 12, 17`\nthen the order of these elements after the second pass of the algorithm is:",
+   "o": [
+    "8, 9, 15, 20, 47, 4, 12, 17, 30, 40",
+    "8, 15, 20, 47, 4, 9, 30, 40, 12, 17",
+    "15, 20, 47, 4, 8, 9, 12, 30, 40, 17",
+    "4, 8, 9, 15, 20, 47, 12, 17, 30, 40"
+   ],
+   "a": 1,
+   "e": "| Pass | Array |\n|---|---|\n| start | 20, 47, 15, 8, 9, 4, 40, 30, 12, 17 |\n| 1 (size 2) | 20 47 · 8 15 · 4 9 · 30 40 · 12 17 |\n| 2 (size 4) | 8 15 20 47 · 4 9 30 40 · 12 17 |\nAnswer: **(B) 8, 15, 20, 47, 4, 9, 30, 40, 12, 17**"
+  },
+  {
+   "id": "as99c",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Merge, quick, heap sort",
+   "paper": "GATE CSE 1999",
+   "yr": 1999,
+   "src": "GATE CSE 1999",
+   "marks": 1,
+   "q": "Suppose we want to arrange the n numbers stored in any array such that all negative values occur before all positive ones. Minimum number of exchanges required in the worst case is",
+   "o": [
+    "n − 1",
+    "n",
+    "n + 1",
+    "None of the above"
+   ],
+   "a": 3,
+   "e": "1. Quicksort partition jaisa: left se positive dhoondo, right se negative, swap.\n2. Worst case: aadhe positive pehle, aadhe negative baad me → n/2 swaps (har swap 2 elements theek karta hai).\n3. ⌊n/2⌋ options me nahi → None of the above.\nAnswer: **(D) None of the above**"
+  },
+  {
+   "id": "as98a",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Merge, quick, heap sort",
+   "paper": "GATE CSE 1998",
+   "yr": 1998,
+   "src": "GATE CSE 1998",
+   "marks": 1,
+   "q": "Give the correct matching for the following pairs:\n| Group 1 | Group 2 |\n|---|---|\n| (A) O(log n) | (P) Selection |\n| (B) O(n) | (Q) Insertion sort |\n| (C) O(n log n) | (R) Binary search |\n| (D) O(n²) | (S) Merge sort |",
+   "o": [
+    "A – R, B – P, C – Q, D – S",
+    "A – R, B – P, C – S, D – Q",
+    "A – P, B – R, C – S, D – Q",
+    "A – P, B – S, C – R, D – Q"
+   ],
+   "a": 1,
+   "e": "1. Binary search O(log n), merge sort O(n log n), insertion sort O(n²).\n2. Selection yahan \"k-th smallest element dhoondna\" (selection problem) hai, selection sort nahi → O(n).\nAnswer: **(B) A – R, B – P, C – S, D – Q**"
+  },
+  {
+   "id": "as96a",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Merge, quick, heap sort",
+   "paper": "GATE CSE 1996",
+   "yr": 1996,
+   "src": "GATE CSE 1996",
+   "marks": 2,
+   "q": "Quicksort is run on two inputs shown below to sort in ascending order taking first element as pivot\n(i) 1, 2, 3, …, n\n(ii) n, n − 1, n − 2, …, 2, 1\nLet C1 and C2 be the number of comparisons made for the inputs (i) and (ii) respectively. Then,",
+   "o": [
+    "C1 < C2",
+    "C1 > C2",
+    "C1 = C2",
+    "we cannot say anything for arbitrary n"
+   ],
+   "a": 2,
+   "e": "1. Sorted: pivot hamesha smallest → split 0 : n − 1.\n2. Reverse sorted: pivot hamesha largest → split n − 1 : 0.\n3. Dono me (n − 1) + (n − 2) + … + 1 = n(n − 1)/2.\nAnswer: **(C) C1 = C2**"
+  },
+  {
+   "id": "as96b",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Binary search",
+   "paper": "GATE CSE 1996",
+   "yr": 1996,
+   "src": "GATE CSE 1996",
+   "marks": 2,
+   "q": "The average number of key comparisons done on a successful sequential search in a list of length n is",
+   "o": [
+    "log n",
+    "(n − 1)/2",
+    "n/2",
+    "(n + 1)/2"
+   ],
+   "a": 3,
+   "e": "1. Key position i pe ho toh i comparisons, har position ki probability 1/n.\n2. (1 + 2 + … + n)/n = (n + 1)/2.\nAnswer: **(D) (n + 1)/2**"
+  },
+  {
+   "id": "as95a",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Merge, quick, heap sort",
+   "paper": "GATE CSE 1995",
+   "yr": 1995,
+   "src": "GATE CSE 1995",
+   "marks": 1,
+   "q": "Merge sort uses",
+   "o": [
+    "Divide and conquer strategy",
+    "Backtracking approach",
+    "Heuristic search",
+    "Greedy approach"
+   ],
+   "a": 0,
+   "e": "1. Divide: do halves. Conquer: dono recursively sort. Combine: merge.\nAnswer: **(A) Divide and conquer strategy**"
+  },
+  {
+   "id": "as95b",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Merge, quick, heap sort",
+   "paper": "GATE CSE 1995",
+   "yr": 1995,
+   "src": "GATE CSE 1995",
+   "marks": 1,
+   "q": "For merging two sorted lists of sizes m and n into a sorted list of size m + n, we require comparisons of",
+   "o": [
+    "O(m)",
+    "O(n)",
+    "O(m + n)",
+    "O(log m + log n)"
+   ],
+   "a": 2,
+   "e": "1. Har comparison ke baad ek element output me jaata hai.\n2. Worst case m + n − 1 comparisons → O(m + n). Minimum min(m, n).\nAnswer: **(C) O(m + n)**"
+  },
+  {
+   "id": "as95c",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Lower bound, stability",
+   "paper": "GATE CSE 1995",
+   "yr": 1995,
+   "src": "GATE CSE 1995",
+   "marks": 1,
+   "q": "Which of the following statements is true?\nI. As the number of entries in a hash table increases, the number of collisions increases.\nII. Recursive programs are efficient\nIII. The worst case complexity for Quicksort is O(n²)\nIV. Binary search using a linear linked list is efficient.",
+   "o": [
+    "I and II",
+    "II and III",
+    "I and IV",
+    "I and III"
+   ],
+   "a": 3,
+   "e": "1. I ✓ (load factor badha). III ✓ (sorted input).\n2. II ✗: stack overhead. IV ✗: linked list me middle tak pahunchne me O(n).\nAnswer: **(D) I and III**"
+  },
+  {
+   "id": "as92a",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Counting and radix sort",
+   "paper": "GATE CSE 1992",
+   "yr": 1992,
+   "src": "GATE CSE 1992",
+   "marks": 2,
+   "q": "Following algorithm(s) can be used to sort n integers in the range [1 … n³] in O(n) time",
+   "o": [
+    "Heapsort",
+    "Quicksort",
+    "Merge sort",
+    "Radix sort"
+   ],
+   "a": 3,
+   "e": "1. Base n lo: n³ tak ke numbers me sirf 3 digits (+1).\n2. Har digit pe counting sort: O(n + n) = O(n). 3 passes → O(n).\n3. Baaki teen comparison sorts hain, worst case Ω(n log n).\nAnswer: **(D) Radix sort**"
+  },
+  {
+   "id": "as91a",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Lower bound, stability",
+   "paper": "GATE CSE 1991",
+   "yr": 1991,
+   "src": "GATE CSE 1991",
+   "marks": 2,
+   "q": "Minimum number of comparisons required to sort 5 elements is ______.",
+   "n": 7,
+   "e": "1. Lower bound ⌈log₂(5!)⌉ = ⌈log₂ 120⌉ = ⌈6.9⌉ = 7.\n2. 7 comparisons me ho bhi jaata hai (merge-insertion / Ford-Johnson).\nAnswer: **7**"
+  },
+  {
+   "id": "as87a",
+   "topic": "alg-sort",
+   "sub": "alg",
+   "sec": "Merge, quick, heap sort",
+   "paper": "GATE CSE 1987",
+   "yr": 1987,
+   "src": "GATE CSE 1987",
+   "marks": 2,
+   "q": "Let P be a quicksort program to sort numbers in ascending order. Let t1 and t2 be the time taken by the program for the inputs [1 2 3 4] and [5 4 3 2 1], respectively. Which of the following holds?",
+   "o": [
+    "t1 = t2",
+    "t1 > t2",
+    "t1 < t2",
+    "t1 = t2 + 5 log 5"
+   ],
+   "a": 2,
+   "e": "1. Dono worst case (first ya last pivot).\n2. n = 4: 3 + 2 + 1 = 6 comparisons. n = 5: 4 + 3 + 2 + 1 = 10.\n3. t1 < t2.\nAnswer: **(C) t1 < t2**"
+  },
+  {
+   "id": "po24s2a",
+   "topic": "dm-po",
+   "sub": "dm",
+   "sec": "Posets, Hasse diagram",
+   "paper": "GATE CSE 2024 Set 2",
+   "yr": 2024,
+   "src": "GATE CSE 2024 Set 2",
+   "marks": 1,
+   "q": "Let P be the partial order defined on the set {1, 2, 3, 4} as follows:\n`P = {(x, x) | x ∈ {1, 2, 3, 4}} ∪ {(1, 2), (3, 2), (3, 4)}`\nThe number of total orders on {1, 2, 3, 4} that contain P is _________.",
+   "n": 5,
+   "e": "Ye linear extensions (topological orders) ki ginti hai. Conditions: 1 pehle 2 se, 3 pehle 2 se, 3 pehle 4 se.\n\n| Pehla element | Orders |\n|---|---|\n| 1 | 1 3 2 4, 1 3 4 2 |\n| 3 | 3 1 2 4, 3 1 4 2, 3 4 1 2 |\n\n2 aur 4 pehle nahi aa sakte (un se neeche koi hai). Total 2 + 3 = 5.\nAnswer: **5**"
+  },
+  {
+   "id": "po17s2a",
+   "topic": "dm-po",
+   "sub": "dm",
+   "sec": "Lattices",
+   "paper": "GATE CSE 2017 Set 2",
+   "yr": 2017,
+   "src": "GATE CSE 2017 Set 2",
+   "marks": 1,
+   "q": "Consider the set X = {a, b, c, d, e} under the partial ordering\n`R = {(a,a),(a,b),(a,c),(a,d),(a,e),(b,b),(b,c),(b,e),(c,c),(c,e),(d,d),(d,e),(e,e)}`\nThe Hasse diagram of the partial order (X, R): a sabse neeche, do raste upar: a – b – c – e aur a – d – e.\nThe minimum number of ordered pairs that need to be added to R to make (X, R) a lattice is ______.",
+   "n": 0,
+   "e": "Sirf incomparable pairs check karo (comparable pair ka LUB/GLB khud wahi hote hain):\n\n| Pair | LUB | GLB |\n|---|---|---|\n| b, d | e | a |\n| c, d | e | a |\n\nHar pair ka unique LUB aur GLB hai → pehle se lattice (pentagon N₅) → 0 pairs.\nLattice hai, lekin distributive nahi.\nAnswer: **0**"
+  },
+  {
+   "id": "po15s1a",
+   "topic": "dm-po",
+   "sub": "dm",
+   "sec": "Lattices",
+   "paper": "GATE CSE 2015 Set 1",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 1",
+   "marks": 2,
+   "q": "Suppose L = {p, q, r, s, t} is a lattice represented by the following Hasse diagram: t sabse upar, p sabse neeche, beech me q, r, s; har ek p se upar aur t se neeche juda (q, r, s aapas me incomparable).\nFor any x, y ∈ L, not necessarily distinct, x ∨ y and x ∧ y are join and meet of x, y, respectively. Let L³ = {(x, y, z): x, y, z ∈ L} be the set of all ordered triplets of the elements of L. Let p_r be the probability that an element (x, y, z) ∈ L³ chosen equiprobably satisfies\n`x ∨ (y ∧ z) = (x ∨ y) ∧ (x ∨ z)`\nThen",
+   "o": [
+    "p_r = 0",
+    "p_r = 1",
+    "0 < p_r ≤ 1/5",
+    "1/5 < p_r < 1"
+   ],
+   "a": 3,
+   "e": "1. Ye M₃ (diamond) lattice hai, distributive nahi.\n2. x = q, y = r, z = s: LHS = q ∨ (r ∧ s) = q ∨ p = q. RHS = (q ∨ r) ∧ (q ∨ s) = t ∧ t = t. Fail.\n3. Fail sirf tab jab {x, y, z} = {q, r, s}: 3! = 6 triplets (brute force se bhi 6).\n4. p_r = (125 − 6)/125 = 119/125 = 0.952.\nAnswer: **(D) 1/5 < p_r < 1**"
+  },
+  {
+   "id": "po07a",
+   "topic": "dm-po",
+   "sub": "dm",
+   "sec": "Posets, Hasse diagram",
+   "paper": "GATE CSE 2007",
+   "yr": 2007,
+   "src": "GATE CSE 2007",
+   "marks": 2,
+   "q": "Consider the set S = {a, b, c, d}. Consider the following 4 partitions π1, π2, π3, π4 on S (har block {} me):\n`π1 = { {a,b,c,d} }, π2 = { {a,b}, {c,d} }, π3 = { {a,b,c}, {d} }, π4 = { {a}, {b}, {c}, {d} }`\nLet ≺ be the partial order on the set of partitions S' = {π1, π2, π3, π4} defined as follows: πi ≺ πj if and only if πi refines πj. The poset diagram for (S', ≺) is (diagrams text me, upar se neeche):",
+   "o": [
+    "Chain: π1 – π2 – π3 – π4",
+    "Triangle: π1 top, π3 bottom; left side pe π2, right side pe π4",
+    "Diamond: π1 top, π2 aur π3 beech me (incomparable), π4 bottom",
+    "V shape: π4 bottom, upar π1, π2, π3 teeno alag-alag jude"
+   ],
+   "a": 2,
+   "e": "πi refines πj = πi ka har block πj ke kisi block ke andar ho.\n1. π4 (singletons) sabko refine karta hai → bottom. Sab π1 ko refine karte hain → top.\n2. π2 vs π3: {c, d}, {a, b, c} ya {d} ke andar nahi; {a, b, c}, {a, b} ya {c, d} ke andar nahi → incomparable.\n3. Diamond.\nAnswer: **(C) Diamond: π1 top, π2 aur π3 beech me (incomparable), π4 bottom**"
+  },
+  {
+   "id": "po06a",
+   "topic": "dm-po",
+   "sub": "dm",
+   "sec": "Posets, Hasse diagram",
+   "paper": "GATE CSE 2006",
+   "yr": 2006,
+   "src": "GATE CSE 2006",
+   "marks": 1,
+   "q": "A relation R is defined on ordered pairs of integers as follows:\n`(x, y) R (u, v) if x < u and y > v.`\nThen R is",
+   "o": [
+    "Neither a Partial Order nor an Equivalence Relation",
+    "A Partial Order but not a Total Order",
+    "A Total Order",
+    "An Equivalence Relation"
+   ],
+   "a": 0,
+   "e": "1. Reflexive? (x, y) R (x, y) ke liye x < x chahiye → kabhi nahi.\n2. Partial order aur equivalence dono ko reflexive chahiye → dono nahi.\n3. R irreflexive + transitive hai = strict partial order. GATE me \"partial order\" = reflexive wala.\nAnswer: **(A) Neither a Partial Order nor an Equivalence Relation**"
+  },
+  {
+   "id": "po05a",
+   "topic": "dm-po",
+   "sub": "dm",
+   "sec": "Lattices",
+   "paper": "GATE CSE 2005",
+   "yr": 2005,
+   "src": "GATE CSE 2005",
+   "marks": 1,
+   "q": "The following is the Hasse diagram of the poset [{a, b, c, d, e}, ≺]: a sabse upar, e sabse neeche, beech me b, c, d (teeno a se neeche aur e se upar jude, aapas me incomparable).\nThe poset is:",
+   "o": [
+    "not a lattice",
+    "a lattice but not a distributive lattice",
+    "a distributive lattice but not a Boolean algebra",
+    "a Boolean algebra"
+   ],
+   "a": 1,
+   "e": "1. Har pair ka LUB, GLB hai: b ∨ c = a, b ∧ c = e → lattice ✓.\n2. Distributive test: b ∧ (c ∨ d) = b ∧ a = b; (b ∧ c) ∨ (b ∧ d) = e ∨ e = e. b ≠ e ✗.\n3. Ye M₃ hai. Shortcut: b ke do complements (c, d) → distributive nahi ho sakta.\nAnswer: **(B) a lattice but not a distributive lattice**"
+  },
+  {
+   "id": "po04a",
+   "topic": "dm-po",
+   "sub": "dm",
+   "sec": "Lattices",
+   "paper": "GATE CSE 2004",
+   "yr": 2004,
+   "src": "GATE CSE 2004",
+   "marks": 2,
+   "q": "The inclusion of which of the following sets into\n`S = { {1, 2}, {1, 2, 3}, {1, 3, 5}, {1, 2, 4}, {1, 2, 3, 4, 5} }`\nis necessary and sufficient to make S a complete lattice under the partial order defined by set containment?",
+   "o": [
+    "{1}",
+    "{1}, {2, 3}",
+    "{1}, {1, 3}",
+    "{1}, {1, 3}, {1, 2, 3, 4}, {1, 2, 3, 5}"
+   ],
+   "a": 0,
+   "e": "1. Top hai: {1, 2, 3, 4, 5}. Bottom nahi: {1, 2} aur {1, 3, 5} ka koi common subset S me nahi.\n2. {1} jodne pe: {1, 2} ∧ {1, 3, 5} = {1}, {1, 2, 3} ∧ {1, 3, 5} = {1}, {1, 2, 3} ∧ {1, 2, 4} = {1, 2}.\n3. Joins: {1, 2, 3} ∨ {1, 3, 5} = {1, 2, 3, 4, 5} etc. Har pair ka LUB/GLB mil gaya → sirf {1} kaafi.\nAnswer: **(A) {1}**"
+  },
+  {
+   "id": "po03a",
+   "topic": "dm-po",
+   "sub": "dm",
+   "sec": "Posets, Hasse diagram",
+   "paper": "GATE CSE 2003",
+   "yr": 2003,
+   "src": "GATE CSE 2003",
+   "marks": 2,
+   "q": "Let (S, ≤) be a partial order with two minimal elements a and b, and a maximum element c. Let P: S → {True, False} be a predicate defined on S. Suppose that P(a) = True, P(b) = False and P(x) ⟹ P(y) for all x, y ∈ S satisfying x ≤ y, where ⟹ stands for logical implication. Which of the following statements CANNOT be true?",
+   "o": [
+    "P(x) = True for all x ∈ S such that x ≠ b",
+    "P(x) = False for all x ∈ S such that x ≠ a and x ≠ c",
+    "P(x) = False for all x ∈ S such that b ≤ x and x ≠ c",
+    "P(x) = False for all x ∈ S such that a ≤ x and b ≤ x"
+   ],
+   "a": 3,
+   "e": "1. a ≤ c aur P(a) = True → P(c) = True.\n2. c maximum hai → a ≤ c aur b ≤ c. Toh D ke hisaab se P(c) = False hona chahiye → contradiction.\n3. S = {a, b, c}: P = T, F, T lo → A, B, C teeno ho sakte hain.\nAnswer: **(D) P(x) = False for all x ∈ S such that a ≤ x and b ≤ x**"
+  },
+  {
+   "id": "po96a",
+   "topic": "dm-po",
+   "sub": "dm",
+   "sec": "Posets, Hasse diagram",
+   "paper": "GATE CSE 1996",
+   "yr": 1996,
+   "src": "GATE CSE 1996",
+   "marks": 1,
+   "q": "Let X = {2, 3, 6, 12, 24}. Let ≤ be the partial order defined by x ≤ y if x divides y. The number of edges in the Hasse diagram of (X, ≤) is",
+   "o": [
+    "3",
+    "4",
+    "9",
+    "None of the above"
+   ],
+   "a": 1,
+   "e": "1. Cover pairs (beech me koi aur nahi): 2–6, 3–6, 6–12, 12–24 → 4 edges.\n2. 2–12, 3–24 jaise transitive edges Hasse me nahi bante. (Poore relation me 9 non-reflexive pairs hain, isliye option C trap hai.)\nAnswer: **(B) 4**"
+  },
+  {
+   "id": "po94a",
+   "topic": "dm-po",
+   "sub": "dm",
+   "sec": "Lattices",
+   "paper": "GATE CSE 1994",
+   "yr": 1994,
+   "src": "GATE CSE 1994",
+   "marks": 2,
+   "q": "The Hasse diagrams of all the lattices with up to four elements are to be drawn. The number of such (non-isomorphic) lattices with 1, 2, 3 or 4 elements in total is ______.\n(Original question fill-in-the-blank tha: \"write all the relevant Hasse diagrams\"; yahan ginti poochi hai.)",
+   "n": 5,
+   "e": "| Elements | Lattices |\n|---|---|\n| 1 | ek point |\n| 2 | chain of 2 |\n| 3 | chain of 3 (top aur bottom zaroori, beech me ek) |\n| 4 | chain of 4, aur diamond (top, bottom, do incomparable) |\n\nTotal 1 + 1 + 1 + 2 = 5 (brute force se verify).\nAnswer: **5**"
+  },
+  {
+   "id": "po91a",
+   "topic": "dm-po",
+   "sub": "dm",
+   "sec": "Posets, Hasse diagram",
+   "paper": "GATE CSE 1991",
+   "yr": 1991,
+   "src": "GATE CSE 1991",
+   "marks": 2,
+   "q": "If the longest chain in a partial order is of length n (n elements), then the partial order can be written as a ______ of n antichains.\n(Original question fill-in-the-blank tha; options practice ke liye jode gaye hain.)",
+   "o": [
+    "disjoint union",
+    "intersection",
+    "Cartesian product",
+    "complement"
+   ],
+   "a": 0,
+   "e": "1. Mirsky's theorem: har element x ka level = x pe khatam hone wali sabse lambi chain ki length (1 … n).\n2. Same level ke do elements comparable nahi ho sakte → har level ek antichain.\n3. n levels alag-alag (disjoint) hain aur milke poora set → disjoint union (partition).\nAnswer: **(A) disjoint union**"
+  },
+  {
+   "id": "po88a",
+   "topic": "dm-po",
+   "sub": "dm",
+   "sec": "Lattices",
+   "paper": "GATE CSE 1988",
+   "yr": 1988,
+   "src": "GATE CSE 1988",
+   "marks": 2,
+   "q": "The complement(s) of the element 'a' in the lattice described below is (are) ________.\nHasse diagram: 1 sabse upar, 0 sabse neeche; unke beech 4 alag raste: 0 – a – 1, 0 – d – 1, 0 – e – 1, aur 0 – c – b – 1.\n(Original question fill-in-the-blank tha; yahan MSQ ki tarah, sahi sab elements chuno.)",
+   "o": [
+    "b",
+    "c",
+    "d",
+    "e"
+   ],
+   "a": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "e": "x complement of a ⟺ a ∨ x = 1 aur a ∧ x = 0.\n1. a sirf 0 aur 1 se comparable hai. Toh b, c, d, e me se kisi ke saath bhi LUB = 1, GLB = 0.\n2. Chaaron complements hain. Complement unique nahi → lattice distributive nahi.\nAnswer: **(A), (B), (C), (D)**"
+  },
+  {
+   "id": "gqx25s2a",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2025 Set 2",
+   "yr": 2025,
+   "src": "GATE CSE 2025 Set 2",
+   "marks": 1,
+   "q": "If P·e^x = Q·e^(−x) for all real values of x, which one of the following statements is true?",
+   "o": [
+    "P = Q = 0",
+    "P = Q = 1",
+    "P = 1; Q = −1",
+    "P/Q = 0"
+   ],
+   "a": 0,
+   "e": "1. x = 0: P = Q.\n2. x = 1: P·e = P/e → P(e − 1/e) = 0 → P = 0.\n3. P = Q = 0. (\"for all x\" ho toh alag-alag x rakho.)\nAnswer: **(A) P = Q = 0**"
+  },
+  {
+   "id": "gqx24s2a",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2024 Set 2",
+   "yr": 2024,
+   "src": "GATE CSE 2024 Set 2",
+   "marks": 1,
+   "q": "For positive non-zero real variables x and y, if\n`ln((x + y)/2) = (1/2)[ln(x) + ln(y)]`\nthen, the value of x/y + y/x is",
+   "o": [
+    "1",
+    "1/2",
+    "2",
+    "4"
+   ],
+   "a": 2,
+   "e": "1. ln((x + y)/2) = ln √(xy) → AM = GM.\n2. AM = GM sirf jab x = y → x/y + y/x = 2.\nAnswer: **(C) 2**"
+  },
+  {
+   "id": "gqx24s2b",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Data interpretation",
+   "paper": "GATE CSE 2024 Set 2",
+   "yr": 2024,
+   "src": "GATE CSE 2024 Set 2",
+   "marks": 2,
+   "q": "The pie charts depict the shares of various power generation technologies in the total electricity generation of a country for the years 2007 and 2023.\n| Year | Coal | Gas | Hydro | Solar | Wind |\n|---|---|---|---|---|---|\n| 2007 | 35% | 25% | 30% | 5% | 5% |\n| 2023 | 20% | 15% | 35% | 20% | 10% |\nThe renewable sources of electricity generation consist of Hydro, Solar and Wind. Assuming that the total electricity generated remains the same from 2007 to 2023, what is the percentage increase in the share of the renewable sources of electricity generation over this period?",
+   "o": [
+    "25%",
+    "50%",
+    "77.5%",
+    "62.5%"
+   ],
+   "a": 3,
+   "e": "1. 2007: 30 + 5 + 5 = 40%. 2023: 35 + 20 + 10 = 65%.\n2. % increase = (65 − 40)/40 × 100 = 62.5%.\nTrap: 65 − 40 = 25 percentage POINTS hai, % increase nahi.\nAnswer: **(D) 62.5%**"
+  },
+  {
+   "id": "gqx24s1a",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2024 Set 1",
+   "yr": 2024,
+   "src": "GATE CSE 2024 Set 1",
+   "marks": 1,
+   "q": "If two distinct non-zero real variables x and y are such that (x + y) is proportional to (x − y) then the value of x/y",
+   "o": [
+    "depends on xy",
+    "depends only on x and not on y",
+    "depends only on y and not on x",
+    "is a constant"
+   ],
+   "a": 3,
+   "e": "1. x + y = k(x − y) → x(1 − k) = −y(1 + k).\n2. x/y = (k + 1)/(k − 1), sirf k pe depend → constant.\nAnswer: **(D) is a constant**"
+  },
+  {
+   "id": "gqx24s1b",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2024 Set 1",
+   "yr": 2024,
+   "src": "GATE CSE 2024 Set 1",
+   "marks": 1,
+   "q": "For positive non-zero real variables p and q, if\n`log(p² + q²) = log p + log q + 2 log 3`\nthen, the value of (p⁴ + q⁴)/(p²q²) is",
+   "o": [
+    "79",
+    "81",
+    "9",
+    "83"
+   ],
+   "a": 0,
+   "e": "1. p² + q² = 9pq.\n2. Square: p⁴ + q⁴ + 2p²q² = 81p²q² → p⁴ + q⁴ = 79p²q².\n3. Ratio = 79.\nAnswer: **(A) 79**"
+  },
+  {
+   "id": "gqx24s1d",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Data interpretation",
+   "paper": "GATE CSE 2024 Set 1",
+   "yr": 2024,
+   "src": "GATE CSE 2024 Set 1",
+   "marks": 2,
+   "q": "The pie chart presents the percentage contribution of different macronutrients to a typical 2,000 kcal diet of a person.\n| Macronutrient | Energy share | Energy density (kcal/g) |\n|---|---|---|\n| Carbohydrates | 35% | 4 |\n| Proteins | 20% | 4 |\n| Unsaturated fat | 20% | 9 |\n| Saturated fat | 20% | 9 |\n| Trans fat | 5% | 9 |\nThe total fat (all three types), in grams, this person consumes is",
+   "o": [
+    "44.4",
+    "77.8",
+    "100",
+    "3,600"
+   ],
+   "a": 2,
+   "e": "1. Fat share = 20 + 20 + 5 = 45% → 0.45 × 2000 = 900 kcal.\n2. Grams = 900/9 = 100.\nAnswer: **(C) 100**"
+  },
+  {
+   "id": "gqx22a",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2022",
+   "yr": 2022,
+   "src": "GATE CSE 2022",
+   "marks": 1,
+   "q": "A function y(x) is defined in the interval [0, 1] on the x-axis as\n`y(x) = 2, if 0 ≤ x < 1/3`\n`y(x) = 3, if 1/3 ≤ x < 3/4`\n`y(x) = 1, if 3/4 ≤ x ≤ 1`\nWhich one of the following is the area under the curve for the interval [0, 1] on the x-axis?",
+   "o": [
+    "5/6",
+    "6/5",
+    "13/6",
+    "6/13"
+   ],
+   "a": 2,
+   "e": "| Interval | Width | Height | Area |\n|---|---|---|---|\n| 0 – 1/3 | 1/3 | 2 | 2/3 |\n| 1/3 – 3/4 | 5/12 | 3 | 5/4 |\n| 3/4 – 1 | 1/4 | 1 | 1/4 |\n\nTotal = 2/3 + 3/2 = 13/6.\nAnswer: **(C) 13/6**"
+  },
+  {
+   "id": "gqx22b",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2022",
+   "yr": 2022,
+   "src": "GATE CSE 2022",
+   "marks": 1,
+   "q": "Let r be a root of the equation x² + 2x + 6 = 0. Then the value of the expression (r + 2)(r + 3)(r + 4)(r + 5) is",
+   "o": [
+    "51",
+    "−51",
+    "126",
+    "−126"
+   ],
+   "a": 3,
+   "e": "1. r² + 2r = −6.\n2. (r + 2)(r + 5) = r² + 7r + 10 = −6 + 5r + 10 = 5r + 4.\n3. (r + 3)(r + 4) = r² + 7r + 12 = 5r + 6.\n4. (5r + 4)(5r + 6) = 25r² + 50r + 24 = 25(−6) + 24 = −126.\nAnswer: **(D) −126**"
+  },
+  {
+   "id": "gqx22c",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2022",
+   "yr": 2022,
+   "src": "GATE CSE 2022",
+   "marks": 2,
+   "q": "A box contains five balls of same size and shape. Three of them are green coloured balls and two of them are orange coloured balls. Balls are drawn from the box one at a time. If a green ball is drawn, it is not replaced. If an orange ball is drawn, it is replaced with another orange ball.\nFirst ball is drawn. What is the probability of getting an orange ball in the next draw?",
+   "o": [
+    "1/2",
+    "8/25",
+    "19/50",
+    "23/50"
+   ],
+   "a": 3,
+   "e": "| Pehla ball | P | Box me bacha | P(orange next) |\n|---|---|---|---|\n| Green | 3/5 | 2 G + 2 O | 1/2 |\n| Orange | 2/5 | 3 G + 2 O | 2/5 |\n\nP = 3/5·1/2 + 2/5·2/5 = 3/10 + 4/25 = 15/50 + 8/50 = 23/50.\nAnswer: **(D) 23/50**"
+  },
+  {
+   "id": "gqx21s2a",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2021 Set 2",
+   "yr": 2021,
+   "src": "GATE CSE 2021 Set 2",
+   "marks": 1,
+   "q": "If (x − 1/2)² − (x − 3/2)² = x + 2, then the value of x is:",
+   "o": [
+    "2",
+    "8",
+    "4",
+    "6"
+   ],
+   "a": 2,
+   "e": "1. a² − b² = (a − b)(a + b) = (1)(2x − 2).\n2. 2x − 2 = x + 2 → x = 4.\nAnswer: **(C) 4**"
+  },
+  {
+   "id": "gqx21s2c",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Data interpretation",
+   "paper": "GATE CSE 2021 Set 2",
+   "yr": 2021,
+   "src": "GATE CSE 2021 Set 2",
+   "marks": 2,
+   "q": "The number of units of a product sold in three different years and the respective net profits are:\n| Year | Units | Net profit (Rs.) |\n|---|---|---|\n| 1 | 100 | 240 |\n| 2 | 200 | 296 |\n| 3 | 300 | 210 |\nThe cost/unit in year 3 was Rs. 1, which was half the cost/unit in year 2. The cost/unit in year 3 was one-third of the cost/unit in year 1. Taxes were paid on the selling price at 10%, 13% and 15% respectively for the three years. Net profit is calculated as the difference between the selling price and the sum of cost and taxes paid in that year.\nThe ratio of the selling price in Year 2 to the selling price in Year 3 is _______",
+   "o": [
+    "3 : 4",
+    "1 : 2",
+    "1 : 1",
+    "4 : 3"
+   ],
+   "a": 3,
+   "e": "Profit = SP − tax − cost → SP = (profit + cost)/(1 − tax).\n\n| Year | Cost | SP |\n|---|---|---|\n| 2 | 200 × 2 = 400 | (296 + 400)/0.87 = 800 |\n| 3 | 300 × 1 = 300 | (210 + 300)/0.85 = 600 |\n\n800 : 600 = 4 : 3.\nAnswer: **(D) 4 : 3**"
+  },
+  {
+   "id": "gqx21s1a",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2021 Set 1",
+   "yr": 2021,
+   "src": "GATE CSE 2021 Set 1",
+   "marks": 2,
+   "q": "There are five bags each containing identical sets of ten distinct chocolates. One chocolate is picked from each bag.\nThe probability that at least two chocolates are identical is ________.",
+   "o": [
+    "0.6976",
+    "0.3024",
+    "0.4235",
+    "0.8125"
+   ],
+   "a": 0,
+   "e": "1. \"At least two same\" = 1 − P(sab alag).\n2. Sab alag: (10·9·8·7·6)/10⁵ = 30240/100000 = 0.3024.\n3. 1 − 0.3024 = 0.6976. (Birthday problem / hashing collision wala hi idea.)\nAnswer: **(A) 0.6976**"
+  },
+  {
+   "id": "gqx20b",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2020",
+   "yr": 2020,
+   "src": "GATE CSE 2020",
+   "marks": 2,
+   "q": "Two straight lines are drawn perpendicular to each other in X-Y plane. If α and β are the acute angles the straight lines make with the X-axis, then α + β is ______.",
+   "o": [
+    "60°",
+    "90°",
+    "120°",
+    "180°"
+   ],
+   "a": 1,
+   "e": "1. Dono lines aur X-axis milke right triangle banate hain.\n2. Triangle ke do acute angles ka sum = 90°.\nAnswer: **(B) 90°**"
+  },
+  {
+   "id": "gqx19a",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2019",
+   "yr": 2019,
+   "src": "GATE CSE 2019",
+   "marks": 1,
+   "q": "Two cars start at the same time from the same location and go in the same direction. The speed of the first car is 50 km/h and the speed of the second car is 60 km/h. The number of hours it takes for the distance between the two cars to be 20 km is _______.",
+   "o": [
+    "3",
+    "2",
+    "1",
+    "6"
+   ],
+   "a": 1,
+   "e": "1. Same direction → relative speed = 60 − 50 = 10 km/h.\n2. Time = 20/10 = 2 hours.\nAnswer: **(B) 2**"
+  },
+  {
+   "id": "gqx18a",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2018",
+   "yr": 2018,
+   "src": "GATE CSE 2018",
+   "marks": 1,
+   "q": "The area of a square is d. What is the area of the circle which has the diagonal of the square as its diameter?",
+   "o": [
+    "πd",
+    "πd²",
+    "(1/4)πd²",
+    "(1/2)πd"
+   ],
+   "a": 3,
+   "e": "1. Side a, a² = d. Diagonal a√2 → radius a/√2.\n2. Area = π·a²/2 = πd/2.\nAnswer: **(D) (1/2)πd**"
+  },
+  {
+   "id": "gqx18b",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2018",
+   "yr": 2018,
+   "src": "GATE CSE 2018",
+   "marks": 1,
+   "q": "What would be the smallest natural number which when divided either by 20 or by 42 or by 76 leaves a remainder of 7 in each case?",
+   "o": [
+    "3047",
+    "6047",
+    "7987",
+    "63847"
+   ],
+   "a": 2,
+   "e": "1. LCM(20, 42, 76): 2²·5, 2·3·7, 2²·19 → 2²·3·5·7·19 = 7980.\n2. 7980 + 7 = 7987.\nAnswer: **(C) 7987**"
+  },
+  {
+   "id": "gqx18c",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2018",
+   "yr": 2018,
+   "src": "GATE CSE 2018",
+   "marks": 2,
+   "q": "In appreciation of the social improvements completed in a town, a wealthy philanthropist decided to gift Rs 750 to each male senior citizen in the town and Rs 1000 to each female senior citizen. Altogether, there were 300 senior citizens eligible for this gift. However, only 8/9th of the eligible men and 2/3rd of the eligible women claimed the gift. How much money (in Rupees) did the philanthropist give away in total?",
+   "o": [
+    "1,50,000",
+    "2,00,000",
+    "1,75,000",
+    "1,51,000"
+   ],
+   "a": 1,
+   "e": "1. Men m: 750 × 8m/9 = 2000m/3.\n2. Women w: 1000 × 2w/3 = 2000w/3.\n3. Total = (2000/3)(m + w) = (2000/3)(300) = 2,00,000. m aur w alag se nikalne ki zaroorat nahi.\nAnswer: **(B) 2,00,000**"
+  },
+  {
+   "id": "gqx18d",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2018",
+   "yr": 2018,
+   "src": "GATE CSE 2018",
+   "marks": 2,
+   "q": "If pqr ≠ 0 and p^(−x) = 1/q, q^(−y) = 1/r, r^(−z) = 1/p, what is the value of the product xyz?",
+   "o": [
+    "−1",
+    "1/(pqr)",
+    "1",
+    "pqr"
+   ],
+   "a": 2,
+   "e": "1. p^x = q, q^y = r, r^z = p.\n2. p = r^z = (q^y)^z = p^(xyz) → xyz = 1.\nAnswer: **(C) 1**"
+  },
+  {
+   "id": "gqx18e",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2018",
+   "yr": 2018,
+   "src": "GATE CSE 2018",
+   "marks": 2,
+   "q": "In a party, 60% of the invited guests are male and 40% are female. If 80% of the invited guests attended the party and if all the invited female guests attended, what would be the ratio of males to females among the attendees in the party?",
+   "o": [
+    "2:3",
+    "1:1",
+    "3:2",
+    "2:1"
+   ],
+   "a": 1,
+   "e": "1. 100 invited maano: 60 M, 40 F. Aaye 80.\n2. 40 F sab aayi → M = 80 − 40 = 40.\n3. 40 : 40 = 1 : 1.\nAnswer: **(B) 1:1**"
+  },
+  {
+   "id": "gqx18f",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2018",
+   "yr": 2018,
+   "src": "GATE CSE 2018",
+   "marks": 2,
+   "q": "A six sided unbiased die with four green faces and two red faces is rolled seven times. Which of the following combinations is the most likely outcome of the experiment?",
+   "o": [
+    "Three green faces and four red faces.",
+    "Four green faces and three red faces.",
+    "Five green faces and two red faces.",
+    "Six green faces and one red face."
+   ],
+   "a": 2,
+   "e": "P(k green) = C(7, k)·2^k/3⁷:\n\n| k | C(7, k)·2^k |\n|---|---|\n| 3 | 35·8 = 280 |\n| 4 | 35·16 = 560 |\n| 5 | 21·32 = 672 |\n| 6 | 7·64 = 448 |\n\nMax k = 5. Shortcut: (n + 1)p = 8·2/3 = 5.33 → 5.\nAnswer: **(C) Five green faces and two red faces.**"
+  },
+  {
+   "id": "gqx17s2a",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2017 Set 2",
+   "yr": 2017,
+   "src": "GATE CSE 2017 Set 2",
+   "marks": 1,
+   "q": "A test has twenty questions worth 100 marks in total. There are two types of questions. Multiple choice questions are worth 3 marks each and essay questions are worth 11 marks each. How many multiple choice questions does the exam have?",
+   "o": [
+    "12",
+    "15",
+    "18",
+    "19"
+   ],
+   "a": 1,
+   "e": "1. 3m + 11(20 − m) = 100 → 220 − 8m = 100 → m = 15.\n2. Check: 45 + 55 = 100 ✓\nAnswer: **(B) 15**"
+  },
+  {
+   "id": "gqx17s2b",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2017 Set 2",
+   "yr": 2017,
+   "src": "GATE CSE 2017 Set 2",
+   "marks": 1,
+   "q": "There are 3 red socks, 4 green socks and 3 blue socks. You choose 2 socks. The probability that they are of the same colour is",
+   "o": [
+    "1/5",
+    "7/30",
+    "1/4",
+    "4/15"
+   ],
+   "a": 3,
+   "e": "1. Total C(10, 2) = 45.\n2. Same colour: C(3, 2) + C(4, 2) + C(3, 2) = 3 + 6 + 3 = 12.\n3. 12/45 = 4/15.\nAnswer: **(D) 4/15**"
+  },
+  {
+   "id": "gqx17s2c",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2017 Set 2",
+   "yr": 2017,
+   "src": "GATE CSE 2017 Set 2",
+   "marks": 2,
+   "q": "X is a 30 digit number starting with the digit 4 followed by the digit 7. Then the number X³ will have",
+   "o": [
+    "90 digits",
+    "91 digits",
+    "92 digits",
+    "93 digits"
+   ],
+   "a": 0,
+   "e": "1. X = 4.7… × 10²⁹.\n2. X³ = (4.7…)³ × 10⁸⁷; 4.7³ = 103.8, 4.8³ = 110.6 → ≈ 1.04 × 10⁸⁹.\n3. 10⁸⁹ wale number me 90 digits.\nAnswer: **(A) 90 digits**"
+  },
+  {
+   "id": "gqx17s2d",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2017 Set 2",
+   "yr": 2017,
+   "src": "GATE CSE 2017 Set 2",
+   "marks": 2,
+   "q": "The number of roots of e^x + 0.5x² − 2 = 0 in the range [−5, 5] is",
+   "o": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "a": 2,
+   "e": "f(x) = e^x + 0.5x² − 2:\n\n| x | −5 | −2 | −1 | 0 | 1 | 5 |\n|---|---|---|---|---|---|---|\n| f | 10.5 | 0.14 | −1.13 | −1 | 1.22 | 159 |\n\nSign do baar badla: (−2, −1) aur (0, 1). f convex hai (f″ = e^x + 1 > 0) → max 2 roots → exactly 2.\nAnswer: **(C) 2**"
+  },
+  {
+   "id": "gqx17s1a",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2017 Set 1",
+   "yr": 2017,
+   "src": "GATE CSE 2017 Set 1",
+   "marks": 1,
+   "q": "Find the smallest number y such that y × 162 is a perfect cube.",
+   "o": [
+    "24",
+    "27",
+    "32",
+    "36"
+   ],
+   "a": 3,
+   "e": "1. 162 = 2·3⁴.\n2. Cube ke liye 2³·3⁶ chahiye → y = 2²·3² = 36.\n3. 36 × 162 = 5832 = 18³ ✓\nAnswer: **(D) 36**"
+  },
+  {
+   "id": "gqx17s1b",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2017 Set 1",
+   "yr": 2017,
+   "src": "GATE CSE 2017 Set 1",
+   "marks": 1,
+   "q": "The probability that a k-digit number does NOT contain the digits 0, 5, or 9 is:",
+   "o": [
+    "0.3^k",
+    "0.6^k",
+    "0.7^k",
+    "0.9^k"
+   ],
+   "a": 2,
+   "e": "1. Har position pe 10 me se 7 digits allowed → 0.7.\n2. k positions → 0.7^k.\n(Pehla digit 0 bhi maan ke, yaani har digit random; official key yahi.)\nAnswer: **(C) 0.7^k**"
+  },
+  {
+   "id": "gqx17s1c",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2017 Set 1",
+   "yr": 2017,
+   "src": "GATE CSE 2017 Set 1",
+   "marks": 2,
+   "q": "The expression ((x + y) − |x − y|)/2 is equal to:",
+   "o": [
+    "the maximum of x and y",
+    "the minimum of x and y",
+    "1",
+    "none of the above"
+   ],
+   "a": 1,
+   "e": "1. x ≥ y: (x + y − x + y)/2 = y (chhota).\n2. x < y: (x + y − y + x)/2 = x (chhota).\n3. min(x, y). (+ hota toh max.)\nAnswer: **(B) the minimum of x and y**"
+  },
+  {
+   "id": "gqx17s1d",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2017 Set 1",
+   "yr": 2017,
+   "src": "GATE CSE 2017 Set 1",
+   "marks": 2,
+   "q": "Arun, Gulab, Neel and Shweta must choose one shirt each from a pile of four shirts coloured red, pink, blue and white respectively. Arun dislikes the colour red and Shweta dislikes the colour white. Gulab and Neel like all the colours. In how many different ways can they choose the shirts so that no one has a shirt with a colour he or she dislikes?",
+   "o": [
+    "21",
+    "18",
+    "16",
+    "14"
+   ],
+   "a": 3,
+   "e": "Inclusion-exclusion:\n1. Total 4! = 24.\n2. Arun red: 3! = 6. Shweta white: 3! = 6. Dono: 2! = 2.\n3. 24 − 6 − 6 + 2 = 14.\nAnswer: **(D) 14**"
+  },
+  {
+   "id": "gqx16s1b",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Data interpretation",
+   "paper": "GATE CSE 2016 Set 1",
+   "yr": 2016,
+   "src": "GATE CSE 2016 Set 1",
+   "marks": 2,
+   "q": "A shaving set company sells 4 different types of razors, Elegance, Smooth, Soft and Executive. Elegance sells at Rs. 48, Smooth at Rs. 63, Soft at Rs. 78 and Executive at Rs. 173 per piece. The table below shows the numbers of each razor sold in each quarter of a year.\n| Quarter | Elegance | Smooth | Soft | Executive |\n|---|---|---|---|---|\n| Q1 | 27300 | 20009 | 17602 | 9999 |\n| Q2 | 25222 | 19392 | 18445 | 8942 |\n| Q3 | 28976 | 22429 | 19544 | 10234 |\n| Q4 | 21012 | 18229 | 16595 | 10109 |\nWhich product contributes the greatest fraction to the revenue of the company in that year?",
+   "o": [
+    "Elegance",
+    "Executive",
+    "Smooth",
+    "Soft"
+   ],
+   "a": 1,
+   "e": "| Product | Units (approx) | Price | Revenue (approx) |\n|---|---|---|---|\n| Elegance | 102.5k | 48 | 49.2 lakh |\n| Smooth | 80.1k | 63 | 50.4 lakh |\n| Soft | 72.2k | 78 | 56.3 lakh |\n| Executive | 39.3k | 173 | 68.0 lakh |\n\nApprox hi kaafi hai, Executive sabse aage.\nAnswer: **(B) Executive**"
+  },
+  {
+   "id": "gqx16s1c",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2016 Set 1",
+   "yr": 2016,
+   "src": "GATE CSE 2016 Set 1",
+   "marks": 2,
+   "q": "If f(x) = 2x⁷ + 3x − 5, which of the following is a factor of f(x)?",
+   "o": [
+    "(x³ + 8)",
+    "(x − 1)",
+    "(2x − 5)",
+    "(x + 1)"
+   ],
+   "a": 1,
+   "e": "1. Factor theorem: (x − a) factor ⟺ f(a) = 0.\n2. f(1) = 2 + 3 − 5 = 0 ✓. f(−1) = −10, f(−2) = −267, f(2.5) > 0 → baaki nahi.\nAnswer: **(B) (x − 1)**"
+  },
+  {
+   "id": "gqx16s1d",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2016 Set 1",
+   "yr": 2016,
+   "src": "GATE CSE 2016 Set 1",
+   "marks": 2,
+   "q": "In a process, the number of cycles to failure decreases exponentially with an increase in load. At a load of 80 units, it takes 100 cycles for failure. When the load is halved, it takes 10000 cycles for failure. The load for which the failure will happen in 5000 cycles is ________.",
+   "o": [
+    "40.00",
+    "46.02",
+    "60.01",
+    "92.02"
+   ],
+   "a": 1,
+   "e": "1. N = C·e^(−kL): log₁₀ N load ke saath linear hai. L = 80 → 2, L = 40 → 4. Slope = −2/40 = −1/20.\n2. log₁₀ 5000 = 3.699 = 4 − (L − 40)/20 → L − 40 = 6.02.\n3. L = 46.02.\nAnswer: **(B) 46.02**"
+  },
+  {
+   "id": "gqx16s2a",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2016 Set 2",
+   "yr": 2016,
+   "src": "GATE CSE 2016 Set 2",
+   "marks": 1,
+   "q": "In a quadratic function, the value of the product of the roots (α, β) is 4. Find the value of\n`(αⁿ + βⁿ) / (α⁻ⁿ + β⁻ⁿ)`",
+   "o": [
+    "n⁴",
+    "4ⁿ",
+    "2^(2n−1)",
+    "4^(n−1)"
+   ],
+   "a": 1,
+   "e": "1. α⁻ⁿ + β⁻ⁿ = (αⁿ + βⁿ)/(αβ)ⁿ.\n2. Ratio = (αβ)ⁿ = 4ⁿ.\nAnswer: **(B) 4ⁿ**"
+  },
+  {
+   "id": "gqx16s2b",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2016 Set 2",
+   "yr": 2016,
+   "src": "GATE CSE 2016 Set 2",
+   "marks": 2,
+   "q": "Among 150 faculty members in an institute, 55 are connected with each other through Facebook and 85 are connected through WhatsApp. 30 faculty members do not have Facebook or WhatsApp accounts. The number of faculty members connected only through Facebook accounts is ______________.",
+   "o": [
+    "35",
+    "45",
+    "65",
+    "90"
+   ],
+   "a": 0,
+   "e": "1. Kam se kam ek: 150 − 30 = 120.\n2. Dono: 55 + 85 − 120 = 20.\n3. Sirf Facebook: 55 − 20 = 35.\nAnswer: **(A) 35**"
+  },
+  {
+   "id": "gqx16s2c",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2016 Set 2",
+   "yr": 2016,
+   "src": "GATE CSE 2016 Set 2",
+   "marks": 2,
+   "q": "In a 2 × 4 rectangle grid (2 rows, 4 columns of cells), each cell is a rectangle. How many rectangles can be observed in the grid?",
+   "o": [
+    "21",
+    "27",
+    "30",
+    "36"
+   ],
+   "a": 2,
+   "e": "1. Rectangle = 2 horizontal lines + 2 vertical lines.\n2. Horizontal lines 3 → C(3, 2) = 3. Vertical lines 5 → C(5, 2) = 10.\n3. 3 × 10 = 30.\nAnswer: **(C) 30**"
+  },
+  {
+   "id": "gqx16s2d",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2016 Set 2",
+   "yr": 2016,
+   "src": "GATE CSE 2016 Set 2",
+   "marks": 2,
+   "q": "The graph of f(x) is an inverted V with its peak at (1, 2); it cuts the x-axis at x = 3 and x = −1 and has slope +1 to the left and −1 to the right of the peak. Choose the correct expression for f(x).\n(Figure text me describe kiya gaya hai.)",
+   "o": [
+    "f(x) = 1 − |x − 1|",
+    "f(x) = 1 + |x − 1|",
+    "f(x) = 2 − |x − 1|",
+    "f(x) = 2 + |x − 1|"
+   ],
+   "a": 2,
+   "e": "1. Ulta V → minus |x − 1|, peak x = 1 pe.\n2. Peak height 2 → 2 − |x − 1|.\n3. Check: f(3) = 2 − 2 = 0 ✓, f(−1) = 0 ✓\nAnswer: **(C) f(x) = 2 − |x − 1|**"
+  },
+  {
+   "id": "gqx15s1a",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2015 Set 1",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 1",
+   "marks": 1,
+   "q": "Given Set A = {2, 3, 4, 5} and Set B = {11, 12, 13, 14, 15}, two numbers are randomly selected, one from each set. What is the probability that the sum of the two numbers equals 16?",
+   "o": [
+    "0.20",
+    "0.25",
+    "0.30",
+    "0.33"
+   ],
+   "a": 0,
+   "e": "1. Total 4 × 5 = 20 pairs.\n2. Sum 16: (2, 14), (3, 13), (4, 12), (5, 11) → 4.\n3. 4/20 = 0.20.\nAnswer: **(A) 0.20**"
+  },
+  {
+   "id": "gqx15s1b",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Data interpretation",
+   "paper": "GATE CSE 2015 Set 1",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 1",
+   "marks": 2,
+   "q": "The pie chart gives the breakup of the number of students from different departments in an engineering college for the year 2012: Computer Science 40%, Civil 30%, Electrical 20%, Mechanical 10%. The proportion of male to female students in each department is 5:4. There are 40 males in Electrical Engineering. What is the difference between the numbers of female students in the Civil department and the female students in the Mechanical department?",
+   "n": 32,
+   "e": "1. Electrical: 40 males → females 40 × 4/5 = 32.\n2. Female count share ke proportional hai. Civil − Mechanical = 30% − 10% = 20% = Electrical jitna.\n3. Difference = 32. (Check: total 360, Civil 108 → 48 F, Mech 36 → 16 F, 48 − 16 = 32.)\nAnswer: **32**"
+  },
+  {
+   "id": "gqx15s1c",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2015 Set 1",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 1",
+   "marks": 2,
+   "q": "The probabilities that a student passes in Mathematics, Physics and Chemistry are m, p, and c respectively. Of these subjects, the student has 75% chance of passing in at least one, a 50% chance of passing in at least two and a 40% chance of passing in exactly two. Following relations are drawn in m, p, c:\n(I) p + m + c = 27/20\n(II) p + m + c = 13/20\n(III) (p) × (m) × (c) = 1/10",
+   "o": [
+    "Only relation I is true",
+    "Only relation II is true",
+    "Relations II and III are true.",
+    "Relations I and III are true."
+   ],
+   "a": 0,
+   "e": "1. Exactly three = 0.50 − 0.40 = 0.10. Exactly two = 0.40. Exactly one = 0.75 − 0.50 = 0.25.\n2. p + m + c = 1(0.25) + 2(0.40) + 3(0.10) = 1.35 = 27/20 → I ✓, II ✗.\n3. III tab sach hoga jab teeno independent hon, jo diya nahi hai. AM-GM bhi: sum 1.35 → pmc ≤ 0.45³ = 0.091 < 0.1 → III ✗.\nTrap: P(teeno) = 0.10 dekh ke pmc = 1/10 mat likh dena, product rule sirf independent events pe lagta hai.\nAnswer: **(A) Only relation I is true**"
+  },
+  {
+   "id": "gqx15s1d",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Data interpretation",
+   "paper": "GATE CSE 2015 Set 1",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 1",
+   "marks": 2,
+   "q": "The number of students in a class who have answered correctly, wrongly, or not attempted each question in an exam, are listed in the table below. The marks for each question are also listed. There is no negative or partial marking.\n| Q No. | Marks | Correct | Wrong | Not attempted |\n|---|---|---|---|---|\n| 1 | 2 | 21 | 17 | 6 |\n| 2 | 3 | 15 | 27 | 2 |\n| 3 | 1 | 11 | 29 | 4 |\n| 4 | 2 | 23 | 18 | 3 |\n| 5 | 5 | 31 | 12 | 1 |\nWhat is the average of the marks obtained by the class in the examination?",
+   "o": [
+    "2.290",
+    "2.970",
+    "6.795",
+    "8.795"
+   ],
+   "a": 2,
+   "e": "1. Students = 21 + 17 + 6 = 44.\n2. Total marks = 2·21 + 3·15 + 1·11 + 2·23 + 5·31 = 42 + 45 + 11 + 46 + 155 = 299.\n3. 299/44 = 6.795.\nAnswer: **(C) 6.795**"
+  },
+  {
+   "id": "gqx15s2a",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2015 Set 2",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 2",
+   "marks": 1,
+   "q": "Consider a function f(x) = 1 − |x| on −1 ≤ x ≤ 1. The value of x at which the function attains a maximum, and the maximum value of the function are:",
+   "o": [
+    "0, −1",
+    "−1, 0",
+    "0, 1",
+    "−1, 2"
+   ],
+   "a": 2,
+   "e": "1. |x| ≥ 0, sabse chhota x = 0 pe.\n2. Max = 1 − 0 = 1 at x = 0.\nAnswer: **(C) 0, 1**"
+  },
+  {
+   "id": "gqx15s2b",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2015 Set 2",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 2",
+   "marks": 2,
+   "q": "In a triangle PQR, PS is the angle bisector of ∠QPR and ∠QPS = 60°. The side PQ has length r and the side PR has length q. What is the length of PS?",
+   "o": [
+    "(q + r)/(qr)",
+    "qr/(q + r)",
+    "√(q² + r²)",
+    "(q + r)²/(qr)"
+   ],
+   "a": 1,
+   "e": "1. ∠QPR = 120°. Area(PQR) = Area(PQS) + Area(PSR).\n2. ½qr sin120° = ½r·PS·sin60° + ½q·PS·sin60°.\n3. sin120° = sin60° → qr = PS(q + r) → PS = qr/(q + r).\nAnswer: **(B) qr/(q + r)**"
+  },
+  {
+   "id": "gqx15s2c",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2015 Set 2",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 2",
+   "marks": 2,
+   "q": "If p, q, r, s are distinct integers such that:\n`f(p, q, r, s) = max(p, q, r, s)`\n`g(p, q, r, s) = min(p, q, r, s)`\n`h(p, q, r, s) = remainder of (p × q)/(r × s) if (p × q) > (r × s), or remainder of (r × s)/(p × q) if (r × s) > (p × q)`\nAlso a function fgh(p, q, r, s) = f(p, q, r, s) × g(p, q, r, s) × h(p, q, r, s). Also the same operations are valid with two variable functions of the form fg(p, q).\nWhat is the value of fg(h(2, 5, 7, 3), 4, 6, 8)?",
+   "n": 8,
+   "e": "1. h(2, 5, 7, 3): 2·5 = 10, 7·3 = 21 → 21 mod 10 = 1.\n2. fg(1, 4, 6, 8) = max × min = 8 × 1 = 8.\nAnswer: **8**"
+  },
+  {
+   "id": "gqx15s2d",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Series",
+   "paper": "GATE CSE 2015 Set 2",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 2",
+   "marks": 2,
+   "q": "If the list of letters, P, R, S, T, U is an arithmetic sequence, which of the following are also in arithmetic sequence?\nI. 2P, 2R, 2S, 2T, 2U\nII. P − 3, R − 3, S − 3, T − 3, U − 3\nIII. P², R², S², T², U²",
+   "o": [
+    "I only",
+    "I and II",
+    "II and III",
+    "I and III"
+   ],
+   "a": 1,
+   "e": "1. I: common difference 2d ✓. II: difference d hi ✓.\n2. III: 1, 4, 9, 16, 25 → differences 3, 5, 7, 9 ✗.\nAnswer: **(B) I and II**"
+  },
+  {
+   "id": "gqx15s3a",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2015 Set 3",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 3",
+   "marks": 1,
+   "q": "A function f(x) is linear and has a value of 29 at x = −2 and 39 at x = 3. Find its value at x = 5.",
+   "o": [
+    "59",
+    "45",
+    "43",
+    "35"
+   ],
+   "a": 2,
+   "e": "1. Slope = (39 − 29)/(3 + 2) = 2.\n2. f(5) = 39 + 2·2 = 43.\nAnswer: **(C) 43**"
+  },
+  {
+   "id": "gqx15s3b",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Data interpretation",
+   "paper": "GATE CSE 2015 Set 3",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 3",
+   "marks": 2,
+   "q": "The exports and imports (in crores of Rs.) of a country from the year 2000 to 2007 (bar chart ki values):\n| Year | 2000 | 2001 | 2002 | 2003 | 2004 | 2005 | 2006 | 2007 |\n|---|---|---|---|---|---|---|---|---|\n| Exports | 50 | 60 | 70 | 60 | 70 | 70 | 100 | 110 |\n| Imports | 40 | 50 | 60 | 70 | 80 | 90 | 120 | 120 |\nIn which year is the combined percentage increase in imports and exports the highest?",
+   "n": 2006,
+   "e": "| Year | Total | % increase |\n|---|---|---|\n| 2000 | 90 | – |\n| 2001 | 110 | 22.2 |\n| 2002 | 130 | 18.2 |\n| 2003 | 130 | 0 |\n| 2004 | 150 | 15.4 |\n| 2005 | 160 | 6.7 |\n| 2006 | 220 | 37.5 |\n| 2007 | 230 | 4.5 |\nAnswer: **2006**"
+  },
+  {
+   "id": "gqx15s3c",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2015 Set 3",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 3",
+   "marks": 2,
+   "q": "Choose the most appropriate equation for the function drawn as a thick line. Figure: thick line positive y-axis ke saath chalti hai (x = 0 for y ≥ 0), phir origin se neeche-right jaati hai aur (2, −1) se guzarti hai.",
+   "o": [
+    "x = y − |y|",
+    "x = −(y − |y|)",
+    "x = y + |y|",
+    "x = −(y + |y|)"
+   ],
+   "a": 1,
+   "e": "1. y ≥ 0: x = 0 chahiye → y − |y| = 0 ✓ (A, B).\n2. y = −1: x = 2 chahiye. y − |y| = −1 − 1 = −2 → −(−2) = 2 → B.\nAnswer: **(B) x = −(y − |y|)**"
+  },
+  {
+   "id": "gqx14s1a",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2014 Set 1",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 1",
+   "marks": 1,
+   "q": "If (z + 1/z)² = 98, compute (z² + 1/z²).",
+   "n": 96,
+   "e": "1. (z + 1/z)² = z² + 1/z² + 2.\n2. 98 − 2 = 96.\nAnswer: **96**"
+  },
+  {
+   "id": "gqx14s1b",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2014 Set 1",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 1",
+   "marks": 1,
+   "q": "The roots of ax² + bx + c = 0 are real and positive. a, b and c are real. Then ax² + b|x| + c = 0 has",
+   "o": [
+    "no roots",
+    "2 real roots",
+    "3 real roots",
+    "4 real roots"
+   ],
+   "a": 3,
+   "e": "1. t = |x| rakho: at² + bt + c = 0 → t = α, β (dono positive).\n2. |x| = α → x = ±α, |x| = β → x = ±β → 4 roots.\nAnswer: **(D) 4 real roots**"
+  },
+  {
+   "id": "gqx14s1c",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2014 Set 1",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 1",
+   "marks": 2,
+   "q": "Round-trip tickets to a tourist destination are eligible for a discount of 10% on the total fare. In addition, groups of 4 or more get a discount of 5% on the total fare. If the one way single person fare is Rs 100, a group of 5 tourists purchasing round-trip tickets will be charged Rs ________.",
+   "n": 850,
+   "e": "1. Total fare = 5 × 2 × 100 = 1000.\n2. Dono discount \"total fare\" pe → 10% + 5% = 15% = 150.\n3. 1000 − 150 = 850. (Successive lagate toh 855, lekin sawaal me dono total fare pe hain.)\nAnswer: **850**"
+  },
+  {
+   "id": "gqx14s1d",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Data interpretation",
+   "paper": "GATE CSE 2014 Set 1",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 1",
+   "marks": 2,
+   "q": "In a survey, 300 respondents were asked whether they own a vehicle or not. If yes, they were further asked to mention whether they own a car or scooter or both. Their responses are tabulated below. What percent of respondents do not own a scooter?\n| | Men | Women |\n|---|---|---|\n| Own: Car only | 40 | 34 |\n| Own: Scooter only | 30 | 20 |\n| Own: Both | 60 | 46 |\n| Do not own vehicle | 20 | 50 |",
+   "n": 48,
+   "e": "1. Scooter nahi = sirf car + koi vehicle nahi = (40 + 34) + (20 + 50) = 144.\n2. 144/300 × 100 = 48%.\nAnswer: **48**"
+  },
+  {
+   "id": "gqx14s1e",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2014 Set 1",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 1",
+   "marks": 2,
+   "q": "When a point inside of a tetrahedron (a solid with four triangular surfaces) is connected by straight lines to its corners, how many (new) internal planes are created with these lines?",
+   "n": 6,
+   "e": "1. Andar ka point + do corners = ek plane.\n2. 4 corners me se 2: C(4, 2) = 6 (tetrahedron ke 6 edges).\nAnswer: **6**"
+  },
+  {
+   "id": "gqx14s2a",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Series",
+   "paper": "GATE CSE 2014 Set 2",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 2",
+   "marks": 1,
+   "q": "What is the average of all multiples of 10 from 2 to 198?",
+   "o": [
+    "90",
+    "100",
+    "110",
+    "120"
+   ],
+   "a": 1,
+   "e": "1. 10, 20, …, 190 ek AP hai.\n2. AP ka average = (first + last)/2 = (10 + 190)/2 = 100.\nAnswer: **(B) 100**"
+  },
+  {
+   "id": "gqx14s2b",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Series",
+   "paper": "GATE CSE 2014 Set 2",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 2",
+   "marks": 1,
+   "q": "The value of √(12 + √(12 + √(12 + …))) is",
+   "o": [
+    "3.464",
+    "3.932",
+    "4.000",
+    "4.444"
+   ],
+   "a": 2,
+   "e": "1. y = √(12 + y) → y² − y − 12 = 0 → (y − 4)(y + 3) = 0.\n2. y > 0 → y = 4.\nAnswer: **(C) 4.000**"
+  },
+  {
+   "id": "gqx14s2c",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2014 Set 2",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 2",
+   "marks": 2,
+   "q": "If x is real and |x² − 2x + 3| = 11, then possible values of |−x³ + x² − x| include",
+   "o": [
+    "2, 4",
+    "2, 14",
+    "4, 52",
+    "14, 52"
+   ],
+   "a": 3,
+   "e": "1. x² − 2x + 3 = (x − 1)² + 2 > 0 → = 11 → x² − 2x − 8 = 0 → x = 4, −2.\n2. x = 4: |−64 + 16 − 4| = 52. x = −2: |8 + 4 + 2| = 14.\nAnswer: **(D) 14, 52**"
+  },
+  {
+   "id": "gqx14s2d",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Data interpretation",
+   "paper": "GATE CSE 2014 Set 2",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 2",
+   "marks": 2,
+   "q": "The ratio of male to female students in a college for five years (line graph ki values):\n| Year | 2008 | 2009 | 2010 | 2011 | 2012 |\n|---|---|---|---|---|---|\n| Male : Female | 2.5 | 3 | 2 | 1 | 1.5 |\nIf the number of female students doubled in 2009, by what percent did the number of male students increase in 2009?",
+   "n": 140,
+   "e": "1. 2008: F = 1, M = 2.5. 2009: F = 2, M = 3 × 2 = 6.\n2. % increase = (6 − 2.5)/2.5 × 100 = 140%.\nAnswer: **140**"
+  },
+  {
+   "id": "gqx14s2e",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2014 Set 2",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 2",
+   "marks": 2,
+   "q": "At what time between 6 a.m. and 7 a.m. will the minute hand and hour hand of a clock make an angle closest to 60°?",
+   "o": [
+    "6:22 a.m.",
+    "6:27 a.m.",
+    "6:38 a.m.",
+    "6:45 a.m."
+   ],
+   "a": 0,
+   "e": "Angle = |30H − 5.5M| = |180 − 5.5M|:\n\n| Time | Angle |\n|---|---|\n| 6:22 | 59° |\n| 6:27 | 31.5° |\n| 6:38 | 29° |\n| 6:45 | 67.5° |\n\n59° sabse paas.\nAnswer: **(A) 6:22 a.m.**"
+  },
+  {
+   "id": "gqx14s3a",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Series",
+   "paper": "GATE CSE 2014 Set 3",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 3",
+   "marks": 1,
+   "q": "Which number does not belong in the series below?\n`2, 5, 10, 17, 26, 37, 50, 64`",
+   "o": [
+    "17",
+    "37",
+    "64",
+    "26"
+   ],
+   "a": 2,
+   "e": "1. Pattern n² + 1: 2, 5, 10, 17, 26, 37, 50, 65.\n2. 64 ki jagah 65 hona chahiye. (Differences 3, 5, 7, 9, 11, 13, aur phir 14 galat.)\nAnswer: **(C) 64**"
+  },
+  {
+   "id": "gqx14s3b",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Data interpretation",
+   "paper": "GATE CSE 2014 Set 3",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 3",
+   "marks": 1,
+   "q": "The table below has question-wise data on the performance of students in an examination. The marks for each question are also listed. There is no negative or partial marking in the examination.\n| Q No. | Marks | Correct | Wrong | Not attempted |\n|---|---|---|---|---|\n| 1 | 2 | 21 | 17 | 6 |\n| 2 | 3 | 15 | 27 | 2 |\n| 3 | 2 | 23 | 18 | 3 |\nWhat is the average of the marks obtained by the class in the examination?",
+   "o": [
+    "1.34",
+    "1.74",
+    "3.02",
+    "3.91"
+   ],
+   "a": 2,
+   "e": "1. Students = 21 + 17 + 6 = 44.\n2. Marks = 42 + 45 + 46 = 133.\n3. 133/44 = 3.02.\nAnswer: **(C) 3.02**"
+  },
+  {
+   "id": "gqx14s3c",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2014 Set 3",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 3",
+   "marks": 2,
+   "q": "The Gross Domestic Product (GDP) in Rupees grew at 7% during 2012-2013. For international comparison, the GDP is compared in US Dollars (USD) after conversion based on the market exchange rate. During the period 2012-2013 the exchange rate for the USD increased from Rs. 50/USD to Rs. 60/USD. India's GDP in USD during the period 2012-2013",
+   "o": [
+    "increased by 5%",
+    "decreased by 13%",
+    "decreased by 20%",
+    "decreased by 11%"
+   ],
+   "a": 3,
+   "e": "1. GDP 100 Rs maano: USD me 100/50 = 2.\n2. Baad me 107/60 = 1.783.\n3. Change = (1.783 − 2)/2 = −10.8% ≈ 11% kam.\nAnswer: **(D) decreased by 11%**"
+  },
+  {
+   "id": "gqx14s3d",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Data interpretation",
+   "paper": "GATE CSE 2014 Set 3",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 3",
+   "marks": 2,
+   "q": "The ratio of male to female students in a college for five years (line graph ki values):\n| Year | 2008 | 2009 | 2010 | 2011 | 2012 |\n|---|---|---|---|---|---|\n| Male : Female | 2.5 | 3 | 2 | 1 | 1.5 |\nIf the number of female students in 2011 and 2012 is equal, what is the ratio of male students in 2012 to male students in 2011?",
+   "o": [
+    "1:1",
+    "2:1",
+    "1.5:1",
+    "2.5:1"
+   ],
+   "a": 2,
+   "e": "1. F same = F. 2011: M = 1·F, 2012: M = 1.5·F.\n2. Ratio 1.5 : 1.\nAnswer: **(C) 1.5:1**"
+  },
+  {
+   "id": "gqx14s3e",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2014 Set 3",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 3",
+   "marks": 2,
+   "q": "Consider the equation: (7526)₈ − (Y)₈ = (4364)₈, where (X)_N stands for X to the base N. Find Y.",
+   "o": [
+    "1634",
+    "1737",
+    "3142",
+    "3162"
+   ],
+   "a": 2,
+   "e": "1. Y = 7526 − 4364 base 8 me (borrow = 8):\n2. 6 − 4 = 2. 2 − 6 → 10 − 6 = 4 (borrow). 4 − 3 = 1. 7 − 4 = 3 → 3142.\n3. Check: 4364 + 3142 = 7526 (base 8) ✓. 1634 iska decimal value hai (trap).\nAnswer: **(C) 3142**"
+  },
+  {
+   "id": "gqx13a",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Series",
+   "paper": "GATE CSE 2013",
+   "yr": 2013,
+   "src": "GATE CSE 2013",
+   "marks": 1,
+   "q": "What will be the maximum sum of 44, 42, 40, …?",
+   "o": [
+    "502",
+    "504",
+    "506",
+    "500"
+   ],
+   "a": 2,
+   "e": "1. Positive terms tak hi jodo: 44, 42, …, 2 → 22 terms.\n2. Sum = 22(44 + 2)/2 = 506.\nAnswer: **(C) 506**"
+  },
+  {
+   "id": "gqx13b",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Series",
+   "paper": "GATE CSE 2013",
+   "yr": 2013,
+   "src": "GATE CSE 2013",
+   "marks": 2,
+   "q": "Find the sum of the expression\n`1/(√1 + √2) + 1/(√2 + √3) + 1/(√3 + √4) + … + 1/(√80 + √81)`",
+   "o": [
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "a": 1,
+   "e": "1. Rationalise: 1/(√k + √(k + 1)) = √(k + 1) − √k.\n2. Telescoping: √81 − √1 = 9 − 1 = 8.\nAnswer: **(B) 8**"
+  },
+  {
+   "id": "gqx13c",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2013",
+   "yr": 2013,
+   "src": "GATE CSE 2013",
+   "marks": 2,
+   "q": "Out of all the 2-digit integers between 1 and 100, a 2-digit number has to be selected at random. What is the probability that the selected number is not divisible by 7?",
+   "o": [
+    "13/90",
+    "12/90",
+    "78/90",
+    "77/90"
+   ],
+   "a": 3,
+   "e": "1. 2-digit numbers: 10 – 99 = 90.\n2. 7 ke multiples: 14, 21, …, 98 = 13.\n3. (90 − 13)/90 = 77/90.\nAnswer: **(D) 77/90**"
+  },
+  {
+   "id": "gqx13d",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2013",
+   "yr": 2013,
+   "src": "GATE CSE 2013",
+   "marks": 2,
+   "q": "A tourist covers half of his journey by train at 60 km/h, half of the remainder by bus at 30 km/h and the rest by cycle at 10 km/h. The average speed of the tourist in km/h during his entire journey is",
+   "o": [
+    "36",
+    "30",
+    "24",
+    "18"
+   ],
+   "a": 2,
+   "e": "Distance 120 km maano:\n\n| Part | Distance | Speed | Time |\n|---|---|---|---|\n| Train | 60 | 60 | 1 h |\n| Bus | 30 | 30 | 1 h |\n| Cycle | 30 | 10 | 3 h |\n\n120/5 = 24 km/h.\nAnswer: **(C) 24**"
+  },
+  {
+   "id": "gqx13e",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2013",
+   "yr": 2013,
+   "src": "GATE CSE 2013",
+   "marks": 2,
+   "q": "The current erection cost of a structure is Rs. 13,200. If the labour wages per day increase by 1/5 of the current wages and the working hours decrease by 1/24 of the current period, then the new cost of erection in Rs. is",
+   "o": [
+    "16,500",
+    "15,180",
+    "11,000",
+    "10,120"
+   ],
+   "a": 1,
+   "e": "1. Cost = wages × time. Wages × 6/5, time × 23/24.\n2. 13200 × 1.2 × 23/24 = 13200 × 1.15 = 15180.\nAnswer: **(B) 15,180**"
+  },
+  {
+   "id": "gqx12a",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2012",
+   "yr": 2012,
+   "src": "GATE CSE 2012",
+   "marks": 1,
+   "q": "The cost function for a product in a firm is given by 5q², where q is the amount of production. The firm can sell the product at a market price of ₹50 per unit. The number of units to be produced by the firm such that the profit is maximized is",
+   "o": [
+    "5",
+    "10",
+    "15",
+    "25"
+   ],
+   "a": 0,
+   "e": "1. Profit = 50q − 5q².\n2. Derivative 50 − 10q = 0 → q = 5. (Ya price = marginal cost: 50 = 10q.)\nAnswer: **(A) 5**"
+  },
+  {
+   "id": "gqx12b",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2012",
+   "yr": 2012,
+   "src": "GATE CSE 2012",
+   "marks": 2,
+   "q": "A political party orders an arch for the entrance to the ground in which the annual convention is being held. The profile of the arch follows the equation y = 2x − 0.1x² where y is the height of the arch in meters. The maximum possible height of the arch is",
+   "o": [
+    "8 meters",
+    "10 meters",
+    "12 meters",
+    "14 meters"
+   ],
+   "a": 1,
+   "e": "1. dy/dx = 2 − 0.2x = 0 → x = 10.\n2. y = 20 − 10 = 10 m.\nAnswer: **(B) 10 meters**"
+  },
+  {
+   "id": "gqx12c",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2012",
+   "yr": 2012,
+   "src": "GATE CSE 2012",
+   "marks": 2,
+   "q": "An automobile plant contracted to buy shock absorbers from two suppliers X and Y. X supplies 60% and Y supplies 40% of the shock absorbers. All shock absorbers are subjected to a quality test. The ones that pass the quality test are considered reliable. Of X's shock absorbers, 96% are reliable. Of Y's shock absorbers, 72% are reliable.\nThe probability that a randomly chosen shock absorber, which is found to be reliable, is made by Y is",
+   "o": [
+    "0.288",
+    "0.334",
+    "0.667",
+    "0.720"
+   ],
+   "a": 1,
+   "e": "Bayes, 1000 absorbers maano:\n\n| Supplier | Count | Reliable |\n|---|---|---|\n| X | 600 | 576 |\n| Y | 400 | 288 |\n\nP(Y | reliable) = 288/(576 + 288) = 1/3 ≈ 0.334 (options me sabse paas).\nAnswer: **(B) 0.334**"
+  },
+  {
+   "id": "gqx12d",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2012",
+   "yr": 2012,
+   "src": "GATE CSE 2012",
+   "marks": 2,
+   "q": "Which of the following assertions are CORRECT?\nP: Adding 7 to each entry in a list adds 7 to the mean of the list\nQ: Adding 7 to each entry in a list adds 7 to the standard deviation of the list\nR: Doubling each entry in a list doubles the mean of the list\nS: Doubling each entry in a list leaves the standard deviation of the list unchanged",
+   "o": [
+    "P, Q",
+    "Q, R",
+    "P, R",
+    "R, S"
+   ],
+   "a": 2,
+   "e": "1. Sab me 7 jodo: mean + 7 ✓ (P), SD same (phailav nahi badla) → Q ✗.\n2. Sab double: mean double ✓ (R), SD bhi double → S ✗.\nAnswer: **(C) P, R**"
+  },
+  {
+   "id": "gqx11a",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2011",
+   "yr": 2011,
+   "src": "GATE CSE 2011",
+   "marks": 1,
+   "q": "If log(P) = (1/2)log(Q) = (1/3)log(R), then which of the following options is TRUE?",
+   "o": [
+    "P² = Q³R²",
+    "Q² = PR",
+    "Q² = R³P",
+    "R = P²Q²"
+   ],
+   "a": 1,
+   "e": "1. log P = k → log Q = 2k, log R = 3k.\n2. Q² → 4k. PR → k + 3k = 4k ✓\nAnswer: **(B) Q² = PR**"
+  },
+  {
+   "id": "gqx11b",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Data interpretation",
+   "paper": "GATE CSE 2011",
+   "yr": 2011,
+   "src": "GATE CSE 2011",
+   "marks": 2,
+   "q": "P, Q, R and S are four types of dangerous microbes recently found in a human habitat. The area of each circle with its diameter printed in brackets represents the growth of a single microbe surviving human immunity system within 24 hours of entering the body. The danger to human beings varies proportionately with the toxicity, potency and growth attributed to a microbe. Figure ki values:\n| Microbe | Toxicity axis: milligrams of microbe required to destroy half of the body mass in kilograms | Potency (probability that microbe will overcome human immunity system) | Circle diameter |\n|---|---|---|---|\n| P | 800 | 0.4 | 50 mm |\n| Q | 600 | 0.5 | 40 mm |\n| R | 300 | 0.4 | 30 mm |\n| S | 200 | 0.8 | 20 mm |\nA pharmaceutical company is contemplating the development of a vaccine against the most dangerous microbe. Which microbe should the company target in its first attempt?",
+   "o": [
+    "P",
+    "Q",
+    "R",
+    "S"
+   ],
+   "a": 3,
+   "e": "Axis pe \"kitne mg chahiye\" hai: kam mg = zyada toxic → toxicity ∝ 1/value. Growth ∝ d².\n\n| Microbe | potency × d² / value |\n|---|---|\n| P | 0.4 × 2500/800 = 1.25 |\n| Q | 0.5 × 1600/600 = 1.33 |\n| R | 0.4 × 900/300 = 1.20 |\n| S | 0.8 × 400/200 = 1.60 |\n\nS sabse dangerous.\nAnswer: **(D) S**"
+  },
+  {
+   "id": "gqx11c",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2011",
+   "yr": 2011,
+   "src": "GATE CSE 2011",
+   "marks": 2,
+   "q": "The variable cost (V) of manufacturing a product varies according to the equation V = 4q, where q is the quantity produced. The fixed cost (F) of production of same product reduces with q according to the equation F = 100/q. How many units should be produced to minimize the total cost (V + F)?",
+   "o": [
+    "5",
+    "4",
+    "7",
+    "6"
+   ],
+   "a": 0,
+   "e": "1. T = 4q + 100/q. AM-GM: minimum jab 4q = 100/q → q² = 25 → q = 5.\n2. T(5) = 40; T(4) = 41, T(6) = 40.67 ✓\nAnswer: **(A) 5**"
+  },
+  {
+   "id": "gqx11d",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2011",
+   "yr": 2011,
+   "src": "GATE CSE 2011",
+   "marks": 2,
+   "q": "A transporter receives the same number of orders each day. Currently, he has some pending orders (backlog) to be shipped. If he uses 7 trucks, then at the end of the 4th day he can clear all the orders. Alternatively, if he uses only 3 trucks, then all the orders are cleared at the end of the 10th day. What is the minimum number of trucks required so that there will be no pending order at the end of the 5th day?",
+   "o": [
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "a": 2,
+   "e": "Backlog B, roz x orders, ek truck roz 1 unit:\n1. B + 4x = 28, B + 10x = 30 → x = 1/3, B = 80/3.\n2. 5 din: 5N ≥ 80/3 + 5/3 = 85/3 → N ≥ 5.67.\n3. N = 6.\nAnswer: **(C) 6**"
+  },
+  {
+   "id": "gqx11e",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2011",
+   "yr": 2011,
+   "src": "GATE CSE 2011",
+   "marks": 2,
+   "q": "A container originally contains 10 litres of pure spirit. From this container 1 litre of spirit is replaced with 1 litre of water. Subsequently, 1 litre of the mixture is again replaced with 1 litre of water and this process is repeated one more time. How much spirit is now left in the container?",
+   "o": [
+    "7.58 litres",
+    "7.84 litres",
+    "7 litres",
+    "7.29 litres"
+   ],
+   "a": 3,
+   "e": "1. Har baar 1/10 nikalta hai → spirit × 0.9.\n2. 3 baar: 10 × 0.9³ = 7.29 litres.\nAnswer: **(D) 7.29 litres**"
+  },
+  {
+   "id": "gqx10a",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2010",
+   "yr": 2010,
+   "src": "GATE CSE 2010",
+   "marks": 1,
+   "q": "25 persons are in a room. 15 of them play hockey, 17 of them play football and 10 of them play both hockey and football. Then the number of persons playing neither hockey nor football is:",
+   "o": [
+    "2",
+    "17",
+    "13",
+    "3"
+   ],
+   "a": 3,
+   "e": "1. Kam se kam ek: 15 + 17 − 10 = 22.\n2. Koi nahi: 25 − 22 = 3.\nAnswer: **(D) 3**"
+  },
+  {
+   "id": "gqx10b",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Series",
+   "paper": "GATE CSE 2010",
+   "yr": 2010,
+   "src": "GATE CSE 2010",
+   "marks": 2,
+   "q": "If 137 + 276 = 435 how much is 731 + 672?",
+   "o": [
+    "534",
+    "1403",
+    "1623",
+    "1513"
+   ],
+   "a": 2,
+   "e": "1. 7 + 6 = 13, lekin likha 5 → carry ke saath 13 = 8 + 5 → base 8.\n2. 731 + 672 base 8: 1 + 2 = 3; 3 + 7 = 10 = 12₈ → 2 carry 1; 7 + 6 + 1 = 14 = 16₈ → 1623.\nAnswer: **(C) 1623**"
+  },
+  {
+   "id": "gqx10c",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2010",
+   "yr": 2010,
+   "src": "GATE CSE 2010",
+   "marks": 2,
+   "q": "5 skilled workers can build a wall in 20 days; 8 semi-skilled workers can build a wall in 25 days; 10 unskilled workers can build a wall in 30 days. If a team has 2 skilled, 6 semi-skilled and 5 unskilled workers, how long will it take to build the wall?",
+   "o": [
+    "20 days",
+    "18 days",
+    "16 days",
+    "15 days"
+   ],
+   "a": 3,
+   "e": "| Type | Ek worker ka roz ka kaam | Team |\n|---|---|---|\n| Skilled | 1/100 | 2/100 |\n| Semi | 1/200 | 6/200 |\n| Unskilled | 1/300 | 5/300 |\n\nSum = 12/600 + 18/600 + 10/600 = 40/600 = 1/15 → 15 days.\nAnswer: **(D) 15 days**"
+  },
+  {
+   "id": "gqx10d",
+   "topic": "ga-quant",
+   "sub": "ga",
+   "sec": "Percentages, ratios",
+   "paper": "GATE CSE 2010",
+   "yr": 2010,
+   "src": "GATE CSE 2010",
+   "marks": 2,
+   "q": "Given digits 2, 2, 3, 3, 3, 4, 4, 4, 4 how many distinct 4 digit numbers greater than 3000 can be formed?",
+   "o": [
+    "50",
+    "51",
+    "52",
+    "54"
+   ],
+   "a": 1,
+   "e": "1. Pehla digit 3: baaki 3 jagah 3³ = 27; nahi ban sakte 222 (sirf do 2) aur 333 (do 3 bache) → 25.\n2. Pehla digit 4: 27 − 1 (222) = 26 (444 chalega, teen 4 bache).\n3. 25 + 26 = 51.\nAnswer: **(B) 51**"
   }
  ]
 }

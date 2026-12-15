@@ -1,0 +1,27 @@
+{
+ "day": 5,
+ "date_label": "Wed 16 Dec 2026",
+ "subtitle": "Asymptotics and divide & conquer",
+ "out": "content/files/day05-alg-basics.pdf",
+ "meta": [
+  [
+   "Subject",
+   "Algorithms"
+  ],
+  [
+   "PYQs",
+   "17"
+  ],
+  [
+   "Practice",
+   "6"
+  ]
+ ],
+ "order": "Block A (Concept, pehla aadha): notes + Demo tab (growth, recursion tree, √n substitution). Block B me ye PYQs timed, phir PYQs page pe alg-basics ke baaki.",
+ "topics": [
+  {
+   "id": "alg-basics",
+   "label": "Algorithms · Asymptotics and divide & conquer"
+  }
+ ]
+}

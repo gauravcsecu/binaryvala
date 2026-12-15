@@ -1,0 +1,45 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}body{font-family:Inter,sans-serif;color:#15171c;background:#fff;width:1080px;padding:52px}
+.h{display:flex;align-items:center;gap:18px;margin-bottom:28px}.h img{width:56px;height:56px;border-radius:14px}
+.h h1{font-size:38px;letter-spacing:-1px}.h p{color:#6b7080;font-size:17px;margin-top:2px}
+.c{border:1px solid #e6e7eb;border-radius:20px;padding:22px 24px;margin-bottom:18px}
+.c h2{font-size:21px;display:flex;align-items:center;gap:10px;margin-bottom:12px}.c h2:before{content:"";width:10px;height:10px;border-radius:3px;background:#f2b705}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:18px}.g .c{margin:0}.row{margin-bottom:18px}
+.m{font-family:"DejaVu Sans Mono",monospace;font-size:15px;line-height:1.75}.m b{color:#b58500;font-weight:400}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid #eceef1}th{color:#6b7080;font-weight:600;font-size:13px}
+.nodes{display:flex;align-items:center;gap:10px;margin:6px 0 10px}.nd{border:2px solid #15171c;border-radius:10px;display:flex;font-family:"DejaVu Sans Mono",monospace;font-size:15px}
+.nd span{padding:8px 12px}.nd span+span{border-left:2px solid #15171c;color:#6b7080}.ar{color:#f2b705;font-size:22px;font-weight:700}
+.f{color:#8a8f9c;font-size:14px;margin-top:8px}.k{font-size:15px;line-height:1.7}
+.tr{display:flex;gap:26px;align-items:center}.tr svg{flex:0 0 auto}
+.slots{display:flex;gap:6px;margin:6px 0 4px}.sl{border:2px solid #15171c;border-radius:8px;width:52px;text-align:center;font-family:"DejaVu Sans Mono",monospace;font-size:15px}.sl i{display:block;font-style:normal;color:#8a8f9c;font-size:12px;border-bottom:1px solid #e6e7eb;padding:2px 0}.sl span{display:block;padding:6px 0}.sl.e{border-color:#d4d7de;color:#c3c8d3}.sl.y{border-color:#f2b705;background:#fff7d6}
+.p{white-space:pre;font-size:14px;line-height:1.55}</style></head><body>
+<div class="h"><img src="../icon-192.png"><div><h1>Asymptotics and divide &amp; conquer</h1><p>O, Ω, Θ, recurrences, master theorem, D&amp;C, space complexity · cheat sheet</p></div></div>
+<div class="c"><h2>Growth order (chhota → bada)</h2><div class="m">1/n &lt; 1 &lt; log log n &lt; √(log n) &lt; log n &lt; (log n)ᵏ &lt; √n &lt; n &lt; <b>n log n = log(n!)</b> &lt; n² &lt; n³ &lt; <b>n^(log n)</b> &lt; 2ⁿ &lt; 3ⁿ &lt; n! &lt; nⁿ</div>
+<div class="f">Confuse ho toh log lo: n^(log n) → (log n)² · n^√n → √n log n · 2ⁿ → n · n! → n log n</div></div>
+<div class="g row"><div class="c"><h2>Notation</h2><table><tr><th>Symbol</th><th>Matlab</th><th>lim f/g</th></tr>
+<tr><td class="m"><b>o</b></td><td>&lt; (strict)</td><td class="m">0</td></tr><tr><td class="m"><b>O</b></td><td>≤ upper bound</td><td class="m">finite</td></tr><tr><td class="m"><b>Θ</b></td><td>= tight</td><td class="m">0 &lt; c &lt; ∞</td></tr><tr><td class="m"><b>Ω</b></td><td>≥ lower bound</td><td class="m">&gt; 0 ya ∞</td></tr><tr><td class="m"><b>ω</b></td><td>&gt; (strict)</td><td class="m">∞</td></tr></table>
+<div class="f">2^(n+1) = O(2ⁿ) ✓ · 2^(2n) = O(2ⁿ) ✗ · average ≤ worst</div></div>
+<div class="c"><h2>Loops</h2><table><tr><td class="m">i *= 2</td><td class="m"><b>⌊log₂n⌋ + 1</b></td></tr><tr><td class="m">i = i*i</td><td class="m"><b>log log n</b></td></tr><tr><td class="m">i*i &lt;= n</td><td class="m"><b>√n</b></td></tr><tr><td class="m">i: 1..n, j += i</td><td class="m"><b>n log n</b> (n·Hₙ)</td></tr><tr><td class="m">i: 1..n, j: 1..i</td><td class="m"><b>n²</b></td></tr><tr><td class="m">i /= 2, j: 1..i</td><td class="m"><b>n</b> (geometric)</td></tr></table></div></div>
+<div class="c"><h2>Master theorem: T(n) = a·T(n/b) + f(n), compare n^(log_b a) vs f(n)</h2><table><tr><th>Kaun bada</th><th>T(n)</th><th>Example</th></tr>
+<tr><td>Case 1: n^(log_b a) (leaves)</td><td class="m"><b>Θ(n^(log_b a))</b></td><td class="m">4T(n/2) + n → n²</td></tr>
+<tr><td>Case 2: f = n^(log_b a)·(log n)ᵖ, p &gt; −1</td><td class="m"><b>× (log n)^(p+1)</b></td><td class="m">2T(n/2) + n log n → n log²n</td></tr>
+<tr><td>p = −1</td><td class="m"><b>× log log n</b></td><td class="m">2T(n/2) + n/log n → n log log n</td></tr>
+<tr><td>Case 3: f(n) (root), a·f(n/b) ≤ c·f(n)</td><td class="m"><b>Θ(f(n))</b></td><td class="m">2T(n/2) + n² → n²</td></tr></table></div>
+<div class="g row"><div class="c"><h2>√n wale: n = 2ᵐ</h2><div class="m p">T(√n) + 1        <b>log log n</b>
+2T(√n) + 1       <b>log n</b>
+2T(√n) + log n   <b>log n·log log n</b>
+√n·T(√n) + n     <b>n log log n</b></div><div class="f">GATE 2024, 2020, 2017, 2007, 2006, 2002</div></div>
+<div class="c"><h2>n − 1 aur unequal split</h2><div class="m p">T(n−1) + 1        <b>n</b>
+T(n−1) + n        <b>n²</b>
+2T(n−1) + 1       <b>2ⁿ</b>
+T(n/2)+T(2n/5)+7n <b>n</b>   (sum &lt; 1)
+T(n/3)+T(2n/3)+n  <b>n log n</b> (sum = 1)</div></div></div>
+<div class="g row"><div class="c"><h2>Divide and conquer</h2><table><tr><td>Binary search</td><td class="m">T(n/2) + 1</td><td class="m"><b>log n</b></td></tr><tr><td>Merge sort</td><td class="m">2T(n/2) + n</td><td class="m"><b>n log n</b></td></tr><tr><td>Karatsuba</td><td class="m">3T(n/2) + n</td><td class="m"><b>n^1.585</b></td></tr><tr><td>Strassen</td><td class="m">7T(n/2) + n²</td><td class="m"><b>n^2.81</b></td></tr><tr><td>Median of medians</td><td class="m">T(n/5)+T(7n/10)+n</td><td class="m"><b>n</b></td></tr></table></div>
+<div class="c"><h2>Comparisons (NAT)</h2><div class="k">Min + max: <b>⌈3n/2⌉ − 2</b> (100 → 148)<br>Max + second max: <b>n + ⌈log₂n⌉ − 2</b> (64 → 68)<br>Na min na max: <b>3</b> → Θ(1)<br>Max subarray: Kadane Θ(n), D&amp;C n log n<br>xⁿ: log n multiplications</div></div></div>
+<div class="g row"><div class="c"><h2>Space = max depth × frame</h2><div class="m p">fact(n)      time n       space <b>n</b>
+fib(n)       time 1.618ⁿ  space <b>n</b>
+binary srch  time log n   space <b>log n</b> (rec)
+merge sort   n log n      <b>n</b>
+quick sort   n log n avg  <b>log n</b> avg, n worst</div></div>
+<div class="c"><h2>Traps</h2><div class="k">Return <b>value</b> ≠ time (GATE 2013, 2015)<br>Inner loop i pe depend → <b>sum</b>, multiply nahi<br>Root 3 dikha, par coefficient 0 → Θ(2ⁿ) (GATE 2024)<br>n/log n pe basic master theorem nahi lagta<br>Exact recurrence → T(1), T(2), T(3) se options check</div></div></div>
+<div class="f" style="margin-top:6px">Binary Vala · GATE CSE 2027</div></body></html>

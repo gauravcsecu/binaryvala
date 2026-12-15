@@ -88,6 +88,9 @@ topics = {
  'ga-verbal': ('demos-gav.js','DGV',None),
  'ga-quant': ('demos-gaq.js','DGQ',None),
  'ga-reason': ('demos-gar.js','DGR',None),
+ 'alg-basics': ('demos-asym.js','DAB',None),
+ 'alg-sort': ('demos-sort.js','DSO',None),
+ 'dm-po': ('demos-poset.js','DPO',None),
 }
 for tid,(f,var,groups) in topics.items():
     if not (SRC/f).exists():

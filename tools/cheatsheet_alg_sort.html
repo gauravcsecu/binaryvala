@@ -1,0 +1,43 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}body{font-family:Inter,sans-serif;color:#15171c;background:#fff;width:1080px;padding:52px}
+.h{display:flex;align-items:center;gap:18px;margin-bottom:28px}.h img{width:56px;height:56px;border-radius:14px}
+.h h1{font-size:38px;letter-spacing:-1px}.h p{color:#6b7080;font-size:17px;margin-top:2px}
+.c{border:1px solid #e6e7eb;border-radius:20px;padding:22px 24px;margin-bottom:18px}
+.c h2{font-size:21px;display:flex;align-items:center;gap:10px;margin-bottom:12px}.c h2:before{content:"";width:10px;height:10px;border-radius:3px;background:#f2b705}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:18px}.g .c{margin:0}.row{margin-bottom:18px}
+.m{font-family:"DejaVu Sans Mono",monospace;font-size:15px;line-height:1.75}.m b{color:#b58500;font-weight:400}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid #eceef1}th{color:#6b7080;font-weight:600;font-size:13px}
+.nodes{display:flex;align-items:center;gap:10px;margin:6px 0 10px}.nd{border:2px solid #15171c;border-radius:10px;display:flex;font-family:"DejaVu Sans Mono",monospace;font-size:15px}
+.nd span{padding:8px 12px}.nd span+span{border-left:2px solid #15171c;color:#6b7080}.ar{color:#f2b705;font-size:22px;font-weight:700}
+.f{color:#8a8f9c;font-size:14px;margin-top:8px}.k{font-size:15px;line-height:1.7}
+.tr{display:flex;gap:26px;align-items:center}.tr svg{flex:0 0 auto}
+.slots{display:flex;gap:6px;margin:6px 0 4px}.sl{border:2px solid #15171c;border-radius:8px;width:52px;text-align:center;font-family:"DejaVu Sans Mono",monospace;font-size:15px}.sl i{display:block;font-style:normal;color:#8a8f9c;font-size:12px;border-bottom:1px solid #e6e7eb;padding:2px 0}.sl span{display:block;padding:6px 0}.sl.e{border-color:#d4d7de;color:#c3c8d3}.sl.y{border-color:#f2b705;background:#fff7d6}
+.p{white-space:pre;font-size:14px;line-height:1.55}</style></head><body>
+<div class="h"><img src="../icon-192.png"><div><h1>Searching and sorting</h1><p>Binary search, saare sorts, lower bound, stability · cheat sheet</p></div></div>
+<div class="c"><h2>Master table</h2><table><tr><th>Sort</th><th>Best</th><th>Average</th><th>Worst</th><th>Extra space</th><th>Stable</th><th>Sorted input pe</th></tr>
+<tr><td>Bubble</td><td class="m">n (flag)</td><td class="m">n²</td><td class="m">n²</td><td class="m">1</td><td>✓</td><td>1 pass</td></tr>
+<tr><td>Insertion</td><td class="m"><b>n</b></td><td class="m">n²</td><td class="m">n²</td><td class="m">1</td><td>✓</td><td>n − 1 comparisons</td></tr>
+<tr><td>Selection</td><td class="m">n²</td><td class="m">n²</td><td class="m">n²</td><td class="m">1</td><td>✗</td><td>phir bhi n(n − 1)/2</td></tr>
+<tr><td>Merge</td><td class="m">n log n</td><td class="m">n log n</td><td class="m"><b>n log n</b></td><td class="m">n</td><td>✓</td><td>(n/2) log₂ n</td></tr>
+<tr><td>Quick</td><td class="m">n log n</td><td class="m">n log n</td><td class="m"><b>n²</b></td><td class="m">log n</td><td>✗</td><td>worst (first/last pivot)</td></tr>
+<tr><td>Heap</td><td class="m">n log n</td><td class="m">n log n</td><td class="m"><b>n log n</b></td><td class="m">1</td><td>✗</td><td>same</td></tr>
+<tr><td>Counting</td><td class="m">n + k</td><td class="m">n + k</td><td class="m">n + k</td><td class="m">n + k</td><td>✓</td><td>same</td></tr>
+<tr><td>Radix</td><td class="m">d(n + b)</td><td class="m">d(n + b)</td><td class="m">d(n + b)</td><td class="m">n + b</td><td>✓</td><td>same</td></tr></table></div>
+<div class="g row"><div class="c"><h2>Binary search</h2><div class="m p">while (lo &lt;= hi) {
+  mid = lo + (hi − lo)/2;
+  if (a[mid] == x) return mid;
+  if (a[mid] &lt; x) lo = <b>mid + 1</b>;
+  else            hi = <b>mid − 1</b>;
+}</div><div class="f">Probes ≤ ⌊log₂n⌋ + 1 (31 → 5) · lo = mid → infinite loop (GATE 2008) · bitonic: 3 searches, Θ(log n) (GATE 2025)</div></div>
+<div class="c"><h2>Quick sort splits</h2><table><tr><td>Median pivot</td><td class="m"><b>n log n</b></td></tr><tr><td>n/5 : 4n/5 ya n/4-th smallest</td><td class="m"><b>n log n</b></td></tr><tr><td>0 : n − 1 (sorted, reverse)</td><td class="m"><b>n²</b>, n(n−1)/2</td></tr><tr><td>Middle position pivot</td><td class="m">worst <b>n²</b></td></tr><tr><td>Random pivot</td><td class="m">expected n log n</td></tr></table><div class="f">Worst pivot probability 2/n (25 → 0.08) · quickselect avg n, worst n²</div></div></div>
+<div class="c"><h2>Partition (last pivot 4)</h2><div class="slots"><div class="sl"><i>0</i><span>2</span></div><div class="sl"><i>1</i><span>1</span></div><div class="sl"><i>2</i><span>3</span></div><div class="sl y"><i>3</i><span>4</span></div><div class="sl"><i>4</i><span>7</span></div><div class="sl"><i>5</i><span>5</span></div><div class="sl"><i>6</i><span>6</span></div><div class="sl"><i>7</i><span>8</span></div></div>
+<div class="f">2 8 7 1 3 5 6 4 → 2 1 3 [4] 7 5 6 8 · pivot final jagah pe · n − 1 comparisons · "pivot kaun tha?" = left sab chhote, right sab bade</div></div>
+<div class="g row"><div class="c"><h2>Merge sort numbers</h2><div class="k">Merge m, n: comparisons <b>min(m, n) … m + n − 1</b><br>Merges = <b>n − 1</b>, passes = <b>⌈log₂n⌉</b><br>Worst comparisons = <b>n log₂n − n + 1</b> (8 → 17, 16 → 49)<br>Void merge: last(L) ≤ first(R) (GATE 2026: 3)<br>k-way merge: <b>n log k</b> · log n lists → n log log n<br>n strings of length n → <b>n² log n</b></div></div>
+<div class="c"><h2>Inversions</h2><div class="k">Insertion shifts = bubble swaps = <b>inversions</b><br>Max <b>n(n − 1)/2</b> (30 elements → 435)<br>Average <b>n(n − 1)/4</b><br>≤ n inversions → insertion sort Θ(n)<br>Selection swaps <b>≤ n − 1</b><br>Binary insertion sort phir bhi Θ(n²)</div></div></div>
+<div class="g row"><div class="c"><h2>Counting / radix</h2><div class="m p">A: 2 5 3 0 2 3 0 3
+count   2 0 2 3 0 1
+prefix  <b>2 2 4 7 7 8</b>  (aakhri jagah)
+sorted  0 0 2 2 3 3 3 5</div><div class="f">Radix LSD: har digit pe <b>stable</b> sort · range [1, n³], base n → Θ(n) (GATE 1992) · base constant, range nᵏ → n log n (GATE IT 2008)</div></div>
+<div class="c"><h2>Lower bound ⌈log₂(n!)⌉</h2><table><tr><th>n</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr><tr><td>min comparisons</td><td class="m">3</td><td class="m">5</td><td class="m"><b>7</b></td><td class="m">10</td><td class="m">13</td></tr></table><div class="f">Decision tree: n! leaves → height Ω(n log n). Sirf comparison sorts pe. Heap sort in Θ(log n) time: log n / log log n elements (GATE 2013)</div></div></div>
+<div class="c"><h2>Kab kaunsa</h2><div class="k">Almost sorted → <b>insertion</b> · swap mehenga → <b>selection</b> · guaranteed n log n, O(1) space → <b>heap</b> · stable + n log n / linked list / disk → <b>merge</b> · practical fast → <b>quick</b> · chhoti range → <b>counting</b></div></div>
+<div class="f" style="margin-top:6px">Binary Vala · GATE CSE 2027</div></body></html>

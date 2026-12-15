@@ -1,0 +1,233 @@
+{
+ "topic": "dm-po",
+ "v": 1,
+ "title": "Posets and lattices",
+ "body": "## GATE me baar-baar aane wale patterns\n- **Total orders / topological orders ki ginti** (linear extensions): chhota poset diya, kitne total orders use contain karte hain (GATE 2024 Set 2 NAT: 5).\n- **Lattice hai ya nahi, kitne pairs jodne padenge** (GATE 2017 Set 2 NAT: 0, GATE 2004: {1} jodo).\n- **Distributive hai ya nahi: M₃ aur N₅** (GATE 2015 Set 1, 2005). Figure me ye do shapes pehchaan lo.\n- **Hasse diagram ki edges** (GATE 1996 divisibility: 4), refinement of partitions (GATE 2007: diamond).\n- **Partial order ki properties check** (GATE 2006: strict order → reflexive nahi), functions ya sets pe relation (GATE 2025 Set 2 MSQ).\n- **Complements** of an element (GATE 1988, 1997): LUB = top aur GLB = bottom.\n- **Chain / antichain** (GATE 1991): longest chain n → n antichains me baant sakte ho.\nTIP: Har sawaal me pehle Hasse diagram banao. Lattice check me sirf INCOMPARABLE pairs dekhne hain, comparable pairs ka LUB/GLB wahi dono hote hain.\n\n## Posets, Hasse diagram\nDEF: A partial order on a set S is a relation that is reflexive, antisymmetric and transitive; the pair (S, ≤) is called a partially ordered set (poset).\nDEF: Elements a and b are comparable if a ≤ b or b ≤ a; otherwise they are incomparable.\nDEF: A total order (linear order, chain) is a partial order in which every two elements are comparable.\n- **Yaad rakhne wale examples**: (Z, ≤) total order; (Z⁺, divides) partial; (P(A), ⊆) partial; partitions ka refinement partial.\n- (Z, divides) poset **nahi**: 2 | −2 aur −2 | 2 lekin 2 ≠ −2. (Z, <) reflexive nahi → strict order.\nDEF: b covers a if a < b and there is no c with a < c < b. The Hasse diagram draws an edge from a up to b exactly when b covers a.\n- **Hasse banane ke steps**: 1. self loops hatao. 2. transitive edges hatao. 3. chhota neeche, bada upar, arrows hatao.\n- **D₁₂ = {1, 2, 3, 4, 6, 12}** (divisibility):\n```\n        12\n       /  \\\n      4    6\n      |   / \\\n      |  /   |\n      2      3\n       \\    /\n         1\nedges: 1-2, 1-3, 2-4, 2-6, 3-6, 4-12, 6-12  → 7\n```\n- **Edges ki ginti**: P(A) me |A| = n → n·2^(n−1) edges (n = 3: 12). n = p^a·q^b ke divisors: a(b + 1) + b(a + 1) (12 = 2²·3: 2·2 + 1·3 = 7).\nDEF: An element m is maximal if no element is strictly greater than m, and minimal if no element is strictly smaller. An element g is the greatest if x ≤ g for every x, and the least if g ≤ x for every x.\n- **Maximal vs greatest**: maximal kai ho sakte hain; greatest ek hi ya koi nahi. Greatest ho toh wahi akela maximal. Finite poset me maximal aur minimal hamesha hote hain.\n- Finite poset me ek hi maximal ho toh wahi greatest. Infinite me ye sach nahi.\nDEF: u is an upper bound of a subset B if b ≤ u for every b in B; the least upper bound (LUB, supremum) is the least among all upper bounds. The greatest lower bound (GLB, infimum) is defined dually.\n- LUB exist na kare do tarah se: koi upper bound hi nahi, ya upper bounds hain lekin unme least nahi (do minimal upper bounds).\nDEF: A chain is a subset in which every two elements are comparable; an antichain is a subset in which no two distinct elements are comparable.\n- **Mirsky**: longest chain ki length (elements) = minimum antichains jinme poset bant jaaye. **Dilworth**: sabse bada antichain = minimum chains jinme poset bant jaaye.\n- P(A), |A| = n: longest chain n + 1, sabse bada antichain C(n, ⌊n/2⌋) (Sperner). n = 4 → 5 aur 6.\n- mn + 1 elements wale poset me ya toh m + 1 ki chain ya n + 1 ka antichain zaroor hai.\nDEF: A linear extension (topological order) of a poset is a total order that contains the partial order.\n- **Ginti ka tareeka**: har step pe koi ek MINIMAL element uthao, hatao, baaki pe repeat. Cases jodo. GATE 2024: 1 < 2, 3 < 2, 3 < 4 → 5.\n- Antichain of n → n! extensions. Chain → 1. Do alag chains m aur n → C(m + n, m). Root wala tree (n nodes) → n! / (har subtree size ka product).\n- **Product order**: (a, b) ≤ (c, d) iff a ≤ c aur b ≤ d (partial). **Lexicographic order**: total agar dono total hon.\nDEF: A well-ordered set is a totally ordered set in which every non-empty subset has a least element.\n- (N, ≤) well-ordered; (Z, ≤) aur [0, 1] nahi.\n- Posets ki ginti (n labelled elements): 1, 3, 19, 219. Total orders n!.\n\n## Lattices\nDEF: A lattice is a poset in which every pair of elements has a least upper bound (join, a ∨ b) and a greatest lower bound (meet, a ∧ b).\n- **Examples**: har chain (∨ = max, ∧ = min); P(A) (∨ = ∪, ∧ = ∩); Dₙ (∨ = LCM, ∧ = GCD).\n- **Lattice nahi**: top ya bottom na ho (finite me), ya do elements ke do minimal upper bounds hon:\n```\n   e   f          a ∨ b = ?  upper bounds {e, f}, dono incomparable\n   |\\ /|          → least nahi → lattice nahi\n   | X |\n   |/ \\|\n   a   b\n```\n- **Laws**: commutative, associative, idempotent (a ∨ a = a), absorption a ∨ (a ∧ b) = a. Aur a ≤ b ⟺ a ∨ b = b ⟺ a ∧ b = a.\n- **Finite lattice hamesha bounded** (top 1, bottom 0 hote hain) aur complete bhi. (Z, ≤) lattice hai par bounded nahi.\nDEF: A lattice is complete if every subset (not only every pair) has a LUB and a GLB.\nDEF: A lattice is bounded if it has a greatest element 1 and a least element 0.\nDEF: A lattice is distributive if a ∧ (b ∨ c) = (a ∧ b) ∨ (a ∧ c) for all a, b, c (equivalently with ∨ and ∧ interchanged).\n- **Test**: lattice distributive hai ⟺ usme M₃ (diamond) ya N₅ (pentagon) sublattice nahi hai.\n```\n     M₃              N₅\n     t               e\n   / | \\            / \\\n  q  r  s          c   d\n   \\ | /           |   |\n     p             b   |\n                    \\ /\n                     a\n```\n- Har lattice me inequality hoti hai: a ∨ (b ∧ c) ≤ (a ∨ b) ∧ (a ∨ c). Barabar sirf distributive me.\n- M₃ me 125 me se 119 triples law follow karte hain, 6 fail (GATE 2015).\n- Har chain distributive. P(A) aur Dₙ dono distributive.\nDEF: In a bounded lattice, b is a complement of a if a ∨ b = 1 and a ∧ b = 0. The lattice is complemented if every element has at least one complement.\n- **Distributive lattice me complement zyada se zyada ek**. Kisi element ke 2 complements mile → distributive nahi (M₃ me q ke r aur s).\n- 0 aur 1 ek doosre ke complements. 3 ya zyada elements wali chain complemented nahi.\n- Dₙ me d ka complement n/d hota hai, sirf jab gcd(d, n/d) = 1. D₁₂: 4 ↔ 3, 1 ↔ 12; 2 aur 6 ka complement nahi.\nDEF: A sublattice is a non-empty subset closed under the join and meet of the original lattice.\n- Subset khud lattice ho sakta hai, phir bhi sublattice nahi (join/meet original jaisa hona chahiye).\n- 4 elements tak ke lattices (isomorphism tak): 1, 1, 1, 2 → total 5 (GATE 1994). 5 elements ke: 5.\n\n## Boolean lattice\nDEF: A Boolean lattice (Boolean algebra) is a complemented distributive lattice.\n- **Har finite Boolean algebra ≅ P(A)** kisi A ke liye → elements **2ⁿ**. 6 ya 12 elements wala lattice Boolean ho hi nahi sakta.\nDEF: An atom is an element that covers 0.\n- n atoms → 2ⁿ elements, n·2^(n−1) Hasse edges. Har element kuch atoms ka join hai. Diagram = n-dimensional cube.\n- **Dₙ Boolean ⟺ n squarefree** (koi prime square divide na kare): D₃₀ (8 elements) ✓, D₂₁₀ (16) ✓, D₁₂ ✗, D₄₂ ✓.\n```\n            30\n         /  |  \\\n        6   10  15        D₃₀ ≅ P({2, 3, 5})\n        | X   X |         atoms: 2, 3, 5\n        2   3   5         2' = 15, 3' = 10, 5' = 6\n         \\  |  /\n            1\n```\n- Complement **unique** hota hai. De Morgan: (a ∨ b)' = a' ∧ b', (a ∧ b)' = a' ∨ b'. Involution: (a')' = a.\n- a ≤ b ⟺ a ∧ b' = 0 ⟺ a' ∨ b = 1 ⟺ b' ≤ a'.\n- **Checklist (Boolean hai?)**: 1. elements 2ⁿ? 2. LUB/GLB har pair ka? 3. har element ka exactly ek complement? 4. M₃/N₅ nahi? Chain of 4 me 2² elements hain, par complement nahi → Boolean nahi.\n- {1, …, n} se {0, 1} ke functions, f ≤ g pointwise: ye P({1, …, n}) hi hai → Boolean lattice, 2ⁿ elements (GATE 2025 Set 2).\nTIP: Boolean algebra dikhana mushkil, todna aasaan: elements 2 ki power nahi, ya ek element ke 0 ya 2 complements → bas khatam.",
+ "formulas": [
+  "Partial order = reflexive + antisymmetric + transitive",
+  "Hasse edges: P(A) → n·2^(n−1); n = p^a q^b ke divisors → a(b+1) + b(a+1)",
+  "Linear extensions: chains m, n alag → C(m + n, m); tree → n!/∏(subtree sizes)",
+  "Longest chain = min antichain partition (Mirsky); largest antichain = min chain partition (Dilworth)",
+  "P(A): longest chain n + 1, largest antichain C(n, ⌊n/2⌋)",
+  "Dₙ: join = LCM, meet = GCD · P(A): join = ∪, meet = ∩",
+  "a ≤ b ⟺ a ∨ b = b ⟺ a ∧ b = a",
+  "Distributive ⟺ M₃ aur N₅ sublattice nahi",
+  "Boolean lattice: 2ⁿ elements, n atoms; Dₙ Boolean ⟺ n squarefree",
+  "Dₙ me d ka complement n/d, sirf jab gcd(d, n/d) = 1"
+ ],
+ "traps": [
+  "Maximal ≠ greatest: maximal kai ho sakte hain",
+  "Lattice check me sirf incomparable pairs dekho; N₅ lattice HAI, bas distributive nahi",
+  "Do upper bounds hone se LUB nahi banta, unme least hona chahiye",
+  "x < u wali relation reflexive nahi → partial order nahi (GATE 2006)",
+  "Transitive edges Hasse diagram me mat gino (GATE 1996: 4, 9 nahi)",
+  "2ⁿ elements hona kaafi nahi: 4 ki chain Boolean nahi",
+  "Complement kisi element ka 2 ya zyada → distributive nahi, isliye Boolean nahi",
+  "(Z, divides) poset nahi (2 aur −2), (Z⁺, divides) hai"
+ ],
+ "files": [
+  {
+   "name": "Day 5 · Posets and lattices notes + PYQs (PDF)",
+   "path": "files/day05-dm-po.pdf",
+   "kind": "pdf"
+  },
+  {
+   "name": "Day 5 · Posets and lattices cheat sheet",
+   "path": "files/dm-po-cheatsheet.png",
+   "kind": "img"
+  }
+ ],
+ "mcqs": [
+  {
+   "q": "Let P be the partial order defined on the set {1, 2, 3, 4} as follows:\n`P = {(x, x) | x ∈ {1, 2, 3, 4}} ∪ {(1, 2), (3, 2), (3, 4)}`\nThe number of total orders on {1, 2, 3, 4} that contain P is _________.",
+   "n": 5,
+   "src": "GATE CSE 2024 Set 2",
+   "e": "Ye linear extensions (topological orders) ki ginti hai. Conditions: 1 pehle 2 se, 3 pehle 2 se, 3 pehle 4 se.\n\n| Pehla element | Orders |\n|---|---|\n| 1 | 1 3 2 4, 1 3 4 2 |\n| 3 | 3 1 2 4, 3 1 4 2, 3 4 1 2 |\n\n2 aur 4 pehle nahi aa sakte (un se neeche koi hai). Total 2 + 3 = 5.\nAnswer: **5**"
+  },
+  {
+   "q": "Consider the set X = {a, b, c, d, e} under the partial ordering\n`R = {(a,a),(a,b),(a,c),(a,d),(a,e),(b,b),(b,c),(b,e),(c,c),(c,e),(d,d),(d,e),(e,e)}`\nThe Hasse diagram of the partial order (X, R): a sabse neeche, do raste upar: a – b – c – e aur a – d – e.\nThe minimum number of ordered pairs that need to be added to R to make (X, R) a lattice is ______.",
+   "n": 0,
+   "src": "GATE CSE 2017 Set 2",
+   "e": "Sirf incomparable pairs check karo (comparable pair ka LUB/GLB khud wahi hote hain):\n\n| Pair | LUB | GLB |\n|---|---|---|\n| b, d | e | a |\n| c, d | e | a |\n\nHar pair ka unique LUB aur GLB hai → pehle se lattice (pentagon N₅) → 0 pairs.\nLattice hai, lekin distributive nahi.\nAnswer: **0**"
+  },
+  {
+   "q": "Suppose L = {p, q, r, s, t} is a lattice represented by the following Hasse diagram: t sabse upar, p sabse neeche, beech me q, r, s; har ek p se upar aur t se neeche juda (q, r, s aapas me incomparable).\nFor any x, y ∈ L, not necessarily distinct, x ∨ y and x ∧ y are join and meet of x, y, respectively. Let L³ = {(x, y, z): x, y, z ∈ L} be the set of all ordered triplets of the elements of L. Let p_r be the probability that an element (x, y, z) ∈ L³ chosen equiprobably satisfies\n`x ∨ (y ∧ z) = (x ∨ y) ∧ (x ∨ z)`\nThen",
+   "o": [
+    "p_r = 0",
+    "p_r = 1",
+    "0 < p_r ≤ 1/5",
+    "1/5 < p_r < 1"
+   ],
+   "a": 3,
+   "src": "GATE CSE 2015 Set 1",
+   "e": "1. Ye M₃ (diamond) lattice hai, distributive nahi.\n2. x = q, y = r, z = s: LHS = q ∨ (r ∧ s) = q ∨ p = q. RHS = (q ∨ r) ∧ (q ∨ s) = t ∧ t = t. Fail.\n3. Fail sirf tab jab {x, y, z} = {q, r, s}: 3! = 6 triplets (brute force se bhi 6).\n4. p_r = (125 − 6)/125 = 119/125 = 0.952.\nAnswer: **(D) 1/5 < p_r < 1**"
+  },
+  {
+   "q": "Consider the set S = {a, b, c, d}. Consider the following 4 partitions π1, π2, π3, π4 on S (har block {} me):\n`π1 = { {a,b,c,d} }, π2 = { {a,b}, {c,d} }, π3 = { {a,b,c}, {d} }, π4 = { {a}, {b}, {c}, {d} }`\nLet ≺ be the partial order on the set of partitions S' = {π1, π2, π3, π4} defined as follows: πi ≺ πj if and only if πi refines πj. The poset diagram for (S', ≺) is (diagrams text me, upar se neeche):",
+   "o": [
+    "Chain: π1 – π2 – π3 – π4",
+    "Triangle: π1 top, π3 bottom; left side pe π2, right side pe π4",
+    "Diamond: π1 top, π2 aur π3 beech me (incomparable), π4 bottom",
+    "V shape: π4 bottom, upar π1, π2, π3 teeno alag-alag jude"
+   ],
+   "a": 2,
+   "src": "GATE CSE 2007",
+   "e": "πi refines πj = πi ka har block πj ke kisi block ke andar ho.\n1. π4 (singletons) sabko refine karta hai → bottom. Sab π1 ko refine karte hain → top.\n2. π2 vs π3: {c, d}, {a, b, c} ya {d} ke andar nahi; {a, b, c}, {a, b} ya {c, d} ke andar nahi → incomparable.\n3. Diamond.\nAnswer: **(C) Diamond: π1 top, π2 aur π3 beech me (incomparable), π4 bottom**"
+  },
+  {
+   "q": "A relation R is defined on ordered pairs of integers as follows:\n`(x, y) R (u, v) if x < u and y > v.`\nThen R is",
+   "o": [
+    "Neither a Partial Order nor an Equivalence Relation",
+    "A Partial Order but not a Total Order",
+    "A Total Order",
+    "An Equivalence Relation"
+   ],
+   "a": 0,
+   "src": "GATE CSE 2006",
+   "e": "1. Reflexive? (x, y) R (x, y) ke liye x < x chahiye → kabhi nahi.\n2. Partial order aur equivalence dono ko reflexive chahiye → dono nahi.\n3. R irreflexive + transitive hai = strict partial order. GATE me \"partial order\" = reflexive wala.\nAnswer: **(A) Neither a Partial Order nor an Equivalence Relation**"
+  },
+  {
+   "q": "The following is the Hasse diagram of the poset [{a, b, c, d, e}, ≺]: a sabse upar, e sabse neeche, beech me b, c, d (teeno a se neeche aur e se upar jude, aapas me incomparable).\nThe poset is:",
+   "o": [
+    "not a lattice",
+    "a lattice but not a distributive lattice",
+    "a distributive lattice but not a Boolean algebra",
+    "a Boolean algebra"
+   ],
+   "a": 1,
+   "src": "GATE CSE 2005",
+   "e": "1. Har pair ka LUB, GLB hai: b ∨ c = a, b ∧ c = e → lattice ✓.\n2. Distributive test: b ∧ (c ∨ d) = b ∧ a = b; (b ∧ c) ∨ (b ∧ d) = e ∨ e = e. b ≠ e ✗.\n3. Ye M₃ hai. Shortcut: b ke do complements (c, d) → distributive nahi ho sakta.\nAnswer: **(B) a lattice but not a distributive lattice**"
+  },
+  {
+   "q": "The inclusion of which of the following sets into\n`S = { {1, 2}, {1, 2, 3}, {1, 3, 5}, {1, 2, 4}, {1, 2, 3, 4, 5} }`\nis necessary and sufficient to make S a complete lattice under the partial order defined by set containment?",
+   "o": [
+    "{1}",
+    "{1}, {2, 3}",
+    "{1}, {1, 3}",
+    "{1}, {1, 3}, {1, 2, 3, 4}, {1, 2, 3, 5}"
+   ],
+   "a": 0,
+   "src": "GATE CSE 2004",
+   "e": "1. Top hai: {1, 2, 3, 4, 5}. Bottom nahi: {1, 2} aur {1, 3, 5} ka koi common subset S me nahi.\n2. {1} jodne pe: {1, 2} ∧ {1, 3, 5} = {1}, {1, 2, 3} ∧ {1, 3, 5} = {1}, {1, 2, 3} ∧ {1, 2, 4} = {1, 2}.\n3. Joins: {1, 2, 3} ∨ {1, 3, 5} = {1, 2, 3, 4, 5} etc. Har pair ka LUB/GLB mil gaya → sirf {1} kaafi.\nAnswer: **(A) {1}**"
+  },
+  {
+   "q": "Let (S, ≤) be a partial order with two minimal elements a and b, and a maximum element c. Let P: S → {True, False} be a predicate defined on S. Suppose that P(a) = True, P(b) = False and P(x) ⟹ P(y) for all x, y ∈ S satisfying x ≤ y, where ⟹ stands for logical implication. Which of the following statements CANNOT be true?",
+   "o": [
+    "P(x) = True for all x ∈ S such that x ≠ b",
+    "P(x) = False for all x ∈ S such that x ≠ a and x ≠ c",
+    "P(x) = False for all x ∈ S such that b ≤ x and x ≠ c",
+    "P(x) = False for all x ∈ S such that a ≤ x and b ≤ x"
+   ],
+   "a": 3,
+   "src": "GATE CSE 2003",
+   "e": "1. a ≤ c aur P(a) = True → P(c) = True.\n2. c maximum hai → a ≤ c aur b ≤ c. Toh D ke hisaab se P(c) = False hona chahiye → contradiction.\n3. S = {a, b, c}: P = T, F, T lo → A, B, C teeno ho sakte hain.\nAnswer: **(D) P(x) = False for all x ∈ S such that a ≤ x and b ≤ x**"
+  },
+  {
+   "q": "Let X = {2, 3, 6, 12, 24}. Let ≤ be the partial order defined by x ≤ y if x divides y. The number of edges in the Hasse diagram of (X, ≤) is",
+   "o": [
+    "3",
+    "4",
+    "9",
+    "None of the above"
+   ],
+   "a": 1,
+   "src": "GATE CSE 1996",
+   "e": "1. Cover pairs (beech me koi aur nahi): 2–6, 3–6, 6–12, 12–24 → 4 edges.\n2. 2–12, 3–24 jaise transitive edges Hasse me nahi bante. (Poore relation me 9 non-reflexive pairs hain, isliye option C trap hai.)\nAnswer: **(B) 4**"
+  },
+  {
+   "q": "The Hasse diagrams of all the lattices with up to four elements are to be drawn. The number of such (non-isomorphic) lattices with 1, 2, 3 or 4 elements in total is ______.\n(Original question fill-in-the-blank tha: \"write all the relevant Hasse diagrams\"; yahan ginti poochi hai.)",
+   "n": 5,
+   "src": "GATE CSE 1994",
+   "e": "| Elements | Lattices |\n|---|---|\n| 1 | ek point |\n| 2 | chain of 2 |\n| 3 | chain of 3 (top aur bottom zaroori, beech me ek) |\n| 4 | chain of 4, aur diamond (top, bottom, do incomparable) |\n\nTotal 1 + 1 + 1 + 2 = 5 (brute force se verify).\nAnswer: **5**"
+  },
+  {
+   "q": "If the longest chain in a partial order is of length n (n elements), then the partial order can be written as a ______ of n antichains.\n(Original question fill-in-the-blank tha; options practice ke liye jode gaye hain.)",
+   "o": [
+    "disjoint union",
+    "intersection",
+    "Cartesian product",
+    "complement"
+   ],
+   "a": 0,
+   "src": "GATE CSE 1991",
+   "e": "1. Mirsky's theorem: har element x ka level = x pe khatam hone wali sabse lambi chain ki length (1 … n).\n2. Same level ke do elements comparable nahi ho sakte → har level ek antichain.\n3. n levels alag-alag (disjoint) hain aur milke poora set → disjoint union (partition).\nAnswer: **(A) disjoint union**"
+  },
+  {
+   "q": "The complement(s) of the element 'a' in the lattice described below is (are) ________.\nHasse diagram: 1 sabse upar, 0 sabse neeche; unke beech 4 alag raste: 0 – a – 1, 0 – d – 1, 0 – e – 1, aur 0 – c – b – 1.\n(Original question fill-in-the-blank tha; yahan MSQ ki tarah, sahi sab elements chuno.)",
+   "o": [
+    "b",
+    "c",
+    "d",
+    "e"
+   ],
+   "a": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "src": "GATE CSE 1988",
+   "e": "x complement of a ⟺ a ∨ x = 1 aur a ∧ x = 0.\n1. a sirf 0 aur 1 se comparable hai. Toh b, c, d, e me se kisi ke saath bhi LUB = 1, GLB = 0.\n2. Chaaron complements hain. Complement unique nahi → lattice distributive nahi.\nAnswer: **(A), (B), (C), (D)**"
+  },
+  {
+   "q": "Divisors of 60 ke poset (D₆₀, divides) ke Hasse diagram me kitni edges hain?",
+   "n": 20,
+   "e": "1. 60 = 2²·3·5 → exponents 2, 1, 1. Edge = ek prime ek power upar.\n2. Prime 2 wali edges: 2 × (1 + 1)(1 + 1) = 8.\n3. Prime 3: 1 × (2 + 1)(1 + 1) = 6. Prime 5: 6.\n4. Total 8 + 6 + 6 = 20.\nAnswer: **20**"
+  },
+  {
+   "q": "Divisibility ke under inme se kaun se lattices Boolean algebra hain?",
+   "o": [
+    "D₁₂",
+    "D₃₀",
+    "D₃₆",
+    "D₆₆"
+   ],
+   "a": [
+    1,
+    3
+   ],
+   "e": "Dₙ Boolean ⟺ n squarefree.\n\n| n | Factorisation | Elements | Boolean? |\n|---|---|---|---|\n| 12 | 2²·3 | 6 | ✗ |\n| 30 | 2·3·5 | 8 | ✓ |\n| 36 | 2²·3² | 9 | ✗ |\n| 66 | 2·3·11 | 8 | ✓ |\nAnswer: **(B), (D)**"
+  },
+  {
+   "q": "(P({a, b, c, d, e}), ⊆) me sabse bade antichain ka size ______ hai.",
+   "n": 10,
+   "e": "1. Same size ke subsets aapas me incomparable hote hain.\n2. Sperner: max = C(5, ⌊5/2⌋) = C(5, 2) = 10.\nAnswer: **10**"
+  },
+  {
+   "q": "Ek lattice me 0, 1 aur 4 beech ke elements hain jo aapas me incomparable hain. Kitne ordered pairs (x, y) aise hain jisme y, x ka complement hai?",
+   "n": 14,
+   "e": "1. Beech ka har element baaki 3 ka complement hai: 4 × 3 = 12 ordered pairs.\n2. (0, 1) aur (1, 0): 2.\n3. Total 14. Complement unique nahi → distributive nahi.\nAnswer: **14**"
+  },
+  {
+   "q": "Positive integers ka poset (Z⁺, divides). Kaun se statements TRUE hain?",
+   "o": [
+    "Ye lattice hai",
+    "Iska least element hai",
+    "Iska greatest element hai",
+    "Ye distributive hai"
+   ],
+   "a": [
+    0,
+    1,
+    3
+   ],
+   "e": "1. Join = LCM, meet = GCD, dono hamesha exist → lattice ✓.\n2. 1 sabko divide karta hai → least ✓.\n3. Aisa koi number nahi jise sab divide karein → greatest ✗ (bounded nahi, isliye complemented bhi nahi).\n4. Har prime ki power pe min/max chalta hai, jo distributive hai ✓.\nAnswer: **(A), (B), (D)**"
+  },
+  {
+   "q": "D₁₂ = {1, 2, 3, 4, 6, 12} ka divisibility order contain karne wale total orders (linear extensions) kitne hain?",
+   "n": 5,
+   "e": "1. 1 hamesha pehle, 12 hamesha aakhri. Beech me 2, 3, 4, 6 with 2 < 4, 2 < 6, 3 < 6.\n2. 2 pehle: baaki {3, 4, 6} with 3 < 6 → 3!/2 = 3.\n3. 3 pehle: phir 2, phir {4, 6} → 2.\n4. Total 5.\nAnswer: **5**"
+  },
+  {
+   "q": "a ∨ b = b aur a ∧ c = a kisi lattice me diya hai. Kaunsa hamesha sahi hai?",
+   "o": [
+    "b ≤ c",
+    "a ≤ b ∧ c",
+    "b ∨ c = a",
+    "b = c"
+   ],
+   "a": 1,
+   "e": "1. a ∨ b = b ⟺ a ≤ b. a ∧ c = a ⟺ a ≤ c.\n2. a, b aur c dono ka lower bound → a ≤ GLB(b, c) = b ∧ c.\nAnswer: **(B) a ≤ b ∧ c**"
+  }
+ ]
+}
