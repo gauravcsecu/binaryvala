@@ -1,0 +1,27 @@
+{
+ "day": 6,
+ "date_label": "Thu 17 Dec 2026",
+ "subtitle": "MST and shortest paths",
+ "out": "content/files/day06-alg-mst.pdf",
+ "meta": [
+  [
+   "Subject",
+   "Algorithms"
+  ],
+  [
+   "PYQs",
+   "22"
+  ],
+  [
+   "Practice",
+   "6"
+  ]
+ ],
+ "order": "Block A (Concept): MST properties table yaad karo, phir Dijkstra / Bellman-Ford / Floyd-Warshall demos. Block B: 22 PYQs + 6 practice.",
+ "topics": [
+  {
+   "id": "alg-mst",
+   "label": "Algorithms · MST and shortest paths"
+  }
+ ]
+}

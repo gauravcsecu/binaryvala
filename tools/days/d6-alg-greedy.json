@@ -1,0 +1,27 @@
+{
+ "day": 6,
+ "date_label": "Thu 17 Dec 2026",
+ "subtitle": "Greedy, BFS and DFS",
+ "out": "content/files/day06-alg-greedy.pdf",
+ "meta": [
+  [
+   "Subject",
+   "Algorithms"
+  ],
+  [
+   "PYQs",
+   "19"
+  ],
+  [
+   "Practice",
+   "6"
+  ]
+ ],
+ "order": "Block A (Concept): greedy notes, phir BFS/DFS + Demo tab. Block B: 19 PYQs + 6 practice, phir app ke PYQs page pe baaki.",
+ "topics": [
+  {
+   "id": "alg-greedy",
+   "label": "Algorithms · Greedy and traversal"
+  }
+ ]
+}

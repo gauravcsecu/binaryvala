@@ -1,0 +1,45 @@
+{
+ "day": 6,
+ "date_label": "Thu 17 Dec 2026",
+ "subtitle": "Reasoning (revisit)",
+ "out": "content/files/day06-ga-reason.pdf",
+ "meta": [
+  [
+   "Subject",
+   "General Aptitude"
+  ],
+  [
+   "Naye PYQs",
+   "12 (GATE 2010-2026)"
+  ],
+  [
+   "Practice",
+   "6"
+  ]
+ ],
+ "order": "Block D (GA, 30-45 min): Day 6 notes + Demo tab ke 15 naye demos, phir 12 PYQs + 6 practice timed (2 min each).",
+ "topics": [
+  {
+   "id": "ga-reason",
+   "label": "General Aptitude · Reasoning (Day 6 revisit)",
+   "heading": "Reasoning: Day 6 revisit",
+   "body_from": "## Day 6 revisit",
+   "q_from": 14,
+   "formulas": [
+    "Sufficiency: I akela? II akela? phir dono",
+    "Centre ki taraf muh: right = anticlockwise agla",
+    "Southeast d km = (d/√2, −d/√2)",
+    "Distance = √(Δx² + Δy²)",
+    "n zones jodne ko minimum n − 1 bridges",
+    "Round trip: har node ke exactly 2 edges"
+   ],
+   "traps": [
+    "All A are M + All B are M se A aur B ka koi rishta nahi nikalta (GATE 2021)",
+    "√ lagana bhoolna: 28.5 nahi, 5.34 (GATE 2015)",
+    "Conclusion ko SUPPORT karne wala option usse contradict nahi karta; sawaal ka \"not\" dhyan se padho (GATE 2014)",
+    "Data sufficiency me poora solve mat karo: bas ye dekho ki UNIQUE answer niklega ya nahi",
+    "\"Apples\" label wala box kholne se pakka pata nahi chalta, mixed label wala kholo (GATE 2017)"
+   ]
+  }
+ ]
+}

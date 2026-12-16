@@ -1,0 +1,34 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}body{font-family:Inter,sans-serif;color:#15171c;background:#fff;width:1080px;padding:52px}
+.h{display:flex;align-items:center;gap:18px;margin-bottom:28px}.h img{width:56px;height:56px;border-radius:14px}
+.h h1{font-size:38px;letter-spacing:-1px}.h p{color:#6b7080;font-size:17px;margin-top:2px}
+.c{border:1px solid #e6e7eb;border-radius:20px;padding:22px 24px;margin-bottom:18px}
+.c h2{font-size:21px;display:flex;align-items:center;gap:10px;margin-bottom:12px}.c h2:before{content:"";width:10px;height:10px;border-radius:3px;background:#f2b705}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:18px}.g .c{margin:0}.row{margin-bottom:18px}
+.m{font-family:"DejaVu Sans Mono",monospace;font-size:15px;line-height:1.75}.m b{color:#b58500;font-weight:400}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid #eceef1}th{color:#6b7080;font-weight:600;font-size:13px}
+.nodes{display:flex;align-items:center;gap:10px;margin:6px 0 10px}.nd{border:2px solid #15171c;border-radius:10px;display:flex;font-family:"DejaVu Sans Mono",monospace;font-size:15px}
+.nd span{padding:8px 12px}.nd span+span{border-left:2px solid #15171c;color:#6b7080}.ar{color:#f2b705;font-size:22px;font-weight:700}
+.f{color:#8a8f9c;font-size:14px;margin-top:8px}.k{font-size:15px;line-height:1.7}
+.tr{display:flex;gap:26px;align-items:center}.tr svg{flex:0 0 auto}
+.slots{display:flex;gap:6px;margin:6px 0 4px}.sl{border:2px solid #15171c;border-radius:8px;width:52px;text-align:center;font-family:"DejaVu Sans Mono",monospace;font-size:15px}.sl i{display:block;font-style:normal;color:#8a8f9c;font-size:12px;border-bottom:1px solid #e6e7eb;padding:2px 0}.sl span{display:block;padding:6px 0}.sl.e{border-color:#d4d7de;color:#c3c8d3}.sl.y{border-color:#f2b705;background:#fff7d6}
+.p{white-space:pre;font-size:14px;line-height:1.55}</style></head><body>
+<div class="h"><img src="../icon-192.png"><div><h1>Groups</h1><p>Semigroup, monoid, group, subgroup, order, Lagrange, cyclic · cheat sheet</p></div></div>
+<div class="c"><h2>Structure ladder</h2><table><tr><th></th><th>Closed</th><th>Assoc</th><th>Identity</th><th>Inverse</th><th>Example</th></tr><tr><td>Semigroup</td><td>✓</td><td>✓</td><td></td><td></td><td>(Z⁺, +), (Z, max), Σ⁺</td></tr><tr><td>Monoid</td><td>✓</td><td>✓</td><td>✓</td><td></td><td>(Z, ×), Σ*, matrices ×, functions A → A</td></tr><tr><td>Group</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>bijections, non-singular matrices</td></tr><tr><td>Abelian group</td><td>✓</td><td>✓</td><td>✓</td><td>✓ + comm</td><td>(Z, +), (Zₙ, +), Uₙ, (2^X, Δ)</td></tr></table><div class="f">(Z, −) semigroup bhi nahi · x² + y² commutative par associative nahi (GATE 2013) · x^y me sirf right identity (GATE 2006)</div></div>
+<div class="g row"><div class="c"><h2>Group ke rules</h2><div class="k">Identity aur inverse <b>unique</b><br><b>(ab)⁻¹ = b⁻¹a⁻¹</b> · ab = ac → b = c<br>Cayley table: har row/column me har element ek baar<br>Subgroup test: a, b ∈ H → <b>ab⁻¹ ∈ H</b><br>H₁ ∩ H₂ subgroup ✓ · H₁ ∪ H₂ ✗ (aam taur pe)<br>Abelian pakka: x² = e sab, (xy)² = x²y², order p ya p², cyclic, order ≤ 5</div></div>
+<div class="c"><h2>Modulo groups</h2><div class="k">Zₙ (+): inverse n − a · o(a) = <b>n/gcd(n, a)</b><br>Uₙ (×): gcd(a, n) = 1 wale, size <b>φ(n)</b><br>{1..p−1} × mod p group ⟺ <b>p prime</b><br>U₁₅ = {1, 2, 4, 7, 8, 11, 13, 14}<br>2 ↔ 8, 4 ↔ 4, 7 ↔ 13, 11 ↔ 11, 14 ↔ 14 (GATE 2005)<br>mod 10: 3 ↔ 7; 2, 5, 8 ka inverse nahi (GATE 2006)</div></div>
+</div>
+<div class="c"><h2>Lagrange: |H| divides |G|</h2><table><tr><th>Sawaal</th><th>Soch</th><th>Answer</th></tr><tr><td>GATE 2018: |G| = 84, largest proper subgroup</td><td>84 / 2</td><td><b>42</b></td></tr><tr><td>GATE 2020: |G| = 35</td><td>35 / 5</td><td><b>7</b></td></tr><tr><td>GATE 2014: |G| = 15, |L| ≥ 4, L ≠ G</td><td>1, 3, 5, 15</td><td><b>5</b></td></tr><tr><td>GATE 2021: |G| = 6, 1 &lt; |H| &lt; 6</td><td>|H| = 2 ya 3 (prime) → cyclic; G = S₃ ho sakta hai</td><td><b>H cyclic, G zaroori nahi</b></td></tr><tr><td>GATE 2024: Z₂ × Z₃ × Z₄ me x = −x</td><td>2 × 1 × 2</td><td><b>4</b></td></tr><tr><td>GATE 2014: x² = y² = (xy)² = e</td><td>{e, x, y, xy}</td><td><b>4</b></td></tr></table></div>
+<div class="g row"><div class="c"><h2>Order aur cyclic</h2><div class="k">o(a) divides |G| · aᵐ = e ⟺ o(a) | m<br>o(aᵏ) = <b>o(a)/gcd(o(a), k)</b><br>Cyclic order n: <b>φ(n)</b> generators<br>har divisor d: ek subgroup, φ(d) elements of order d<br>Prime order → cyclic · cyclic → Abelian (ulta ✗)<br>Z_m × Z_n cyclic ⟺ <b>gcd(m, n) = 1</b><br>(1 2 3 4)(5 6 7): order LCM(4, 3) = <b>12</b></div></div>
+<div class="c"><h2>Order 4 ke do groups</h2><div class="m p">Klein (Z2 x Z2)     Z4
+* e a b c           + 0 1 2 3
+e <b>e</b> a b c           0 <b>0</b> 1 2 3
+a a <b>e</b> c b           1 1 2 3 0
+b b c <b>e</b> a           2 2 3 <b>0</b> 1
+c c b a <b>e</b>           3 3 0 1 2</div><div class="f">diagonal sab e → generator nahi · do e → cyclic, 2 generators (GATE 2009: c, d)</div></div>
+</div>
+<div class="g row"><div class="c"><h2>Ginti</h2><table><tr><td>Binary operations on n elements</td><td><b>n^(n²)</b></td></tr><tr><td>Commutative</td><td><b>n^(n(n+1)/2)</b></td></tr><tr><td>|Sₙ|, |Aₙ|</td><td>n!, n!/2</td></tr><tr><td>Abelian groups of p¹ p² p³ p⁴</td><td><b>1, 2, 3, 5</b></td></tr><tr><td>Order 72 = 2³·3²</td><td>3 × 2 = <b>6</b></td></tr><tr><td>φ(n)</td><td>n ∏(1 − 1/p)</td></tr></table></div>
+<div class="c"><h2>Traps</h2><div class="k">Σ* monoid hai, group <b>nahi</b> (GATE 2003, 1996)<br>(Z, max): identity nahi → sirf semigroup (1997)<br>f: A → N values: −f nahi → Abelian <b>monoid</b> (2025)<br>Q under ×: 0 ka inverse nahi (1996)<br>A Δ A = ∅ → inverse A khud, complement nahi (2023)<br>Lagrange ulta sach nahi: A₄ me order 6 nahi<br>Order 6 cyclic zaroori nahi: S₃</div></div>
+</div>
+
+<div class="f" style="margin-top:6px">Binary Vala · GATE CSE 2027</div></body></html>

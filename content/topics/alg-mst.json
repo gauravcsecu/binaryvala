@@ -1,0 +1,323 @@
+{
+ "topic": "alg-mst",
+ "v": 1,
+ "title": "MST and shortest paths",
+ "body": "## GATE me baar-baar aane wale patterns\n- **Statements true/false: cut property, cycle property, distinct weights** (GATE 2026, 2022, 2021, 2019, 2017, 2016, 2007, 2000). Lagbhag har saal.\n- **Kitne MST hain?** ties ke groups multiply karo (GATE 2024: 9, 2021: 3, 2018: 4, 2014: 6).\n- **MST weight** ke chhote numericals aur structured graphs |i − j|, i + j (GATE 2020, 2011, 2006).\n- **Sab weights me +c**: MST same, shortest path badal sakta hai (GATE 2025, 2016, 2015: 995).\n- **Unknown edge weight x** (GATE 2025: 5, 2016: 12, 2015: 69).\n- **Kruskal / Prim ka edge order valid hai ya nahi** (GATE 2009, 2006, IT 2008, IT 2004).\n- **Dijkstra**: finalize order (GATE 2004), strict update se parent (GATE 2012), negative edge pe bhi sahi ho sakta hai (GATE 2008), complexity (GATE 2005).\n- **Bellman-Ford**: at most k edges (GATE 2026, 2010), negative cycle reachable (GATE 2009), Θ(n³) complete graph pe (GATE 2013).\n- **Floyd-Warshall = DP**, design paradigm matching (GATE 2017, 2016, 2015).\nTIP: MST ka true/false aaye toh chhota triangle banao: weights (1, 1, 1), (1, 2, 4) ya triangle + pendant edge. 90% galat statements wahi toot jaate hain.\n\n## Kruskal\nDEF: A spanning tree of a connected undirected graph G is a subgraph that is a tree and contains every vertex of G. A minimum spanning tree (MST) is a spanning tree of least total edge weight.\n- n vertices → n − 1 edges, cycle nahi, connected. Disconnected graph me minimum spanning **forest**: n − k edges.\n- Kₙ ke spanning trees: **n^(n−2)** (Cayley). K₄ → 16. Cycle Cₙ → n. Connected graph, n vertices, n edges → cycle ki length (≥ 3).\n- General graph: Kirchhoff (Laplacian L = D − A ka koi bhi cofactor).\nDEF: Cut property: for any cut (S, V − S), a minimum-weight edge crossing the cut belongs to some MST; if that edge is the unique minimum, it belongs to every MST.\nDEF: Cycle property: for any cycle, if an edge is strictly heavier than all other edges of the cycle, it belongs to no MST.\n- **Yaad rakhne wale results**:\n\n```\nStatement                                                      Sach?\n---------------------------------------------------------------------------\nDistinct weights → unique MST                                  ✓\nUnique MST → distinct weights                                  ✗\nDistinct: 1st aur 2nd sabse chhoti edge MST me (simple graph)  ✓\nTeesri sabse chhoti hamesha MST me                             ✗ (triangle)\nCycle ki sabse badi (unique) edge kabhi MST me nahi            ✓\nCycle ki sabse chhoti edge hamesha MST me                      ✗\nVertex ki unique sabse chhoti edge MST me                      ✓\nGraph ki sabse badi edge kabhi MST me nahi                     ✗ (bridge)\nMST me u-v ka path = shortest path                             ✗\nMST me u-v ka path = minimax (bottleneck) path                 ✓\n```\n\n- **Weights pe operation**: +c ya × positive constant ya koi bhi strictly increasing function → MST wahi. Weight badla: +c pe W + (n − 1)c. Shortest path sirf × constant pe wahi rehta hai, +c pe nahi.\n- MST ke edge weights ka sorted list har MST me same hota hai.\nDEF: Kruskal's algorithm considers the edges in non-decreasing order of weight and adds an edge whenever it does not form a cycle with the edges already chosen.\n```\nedges: BE 2, AC 3, EF 3, BC 4, FG 4, AB 5, CD 5, EG 5, ...\nBE ✓  AC ✓  EF ✓  BC ✓  FG ✓  AB ✗ (cycle A-C-B)  CD ✓ → 6 edges, weight 21\n```\n- **Time**: sorting O(E log E) = O(E log V) + union-find lagbhag O(E α(V)). Edges pehle se sorted → O(E α(V)) (GATE 1992). Weights 1..k chhote → counting sort, lagbhag linear.\n- **Valid Kruskal order**: weights non-decreasing + cycle nahi. Beech me forest ho sakta hai (tukde alag-alag).\n- **Union-find (disjoint set)**: union by rank + path compression → O(α(n)) amortized. Sirf union by rank → O(log n).\n- **MST ki ginti**: har weight group ko alag process karo. Group shuru hone se pehle ke components ko nodes maano, us weight ki edges se jitne tareeke se jud sakte hain, multiply karo.\n- **Edge (u, v) weight x har MST me kab**: u-v ke baaki raaste ka minimax M nikaalo. x < M → har MST me; x = M → kuch me; x > M → kisi me nahi (GATE 2025: M = 6 → x = 5).\n- **Nayi edge jodi, MST badla?** T me u-v path ki max edge dekho: Θ(V) (GATE 2020).\n\n## Prim\nDEF: Prim's algorithm grows a single tree from a start vertex, at every step adding the cheapest edge that joins a vertex in the tree to a vertex outside it.\n```\nPrim(r):\n  key[v] = ∞ for all v; key[r] = 0; Q = all vertices\n  while Q not empty:\n    u = extract-min(Q)\n    for each v in Adj[u]:\n      if v in Q and w(u, v) < key[v]: key[v] = w(u, v); parent[v] = u\n```\n- **Example** (GATE IT 2004): A-D 7, A-B 10, D-F 22, F-C 4, F-G 5, G-E 2. Har waqt ek hi connected tree.\n- key[v] = v ko tree se jodne wali sabse sasti **ek edge** (Dijkstra me poora path).\n\n```\nImplementation            Prim aur Dijkstra dono\n-------------------------------------------------------\nAdjacency matrix + array  O(V²)\nBinary heap + list        O((V + E) log V) = O(E log V)\nFibonacci heap            O(E + V log V)\n```\n\n- **Dense graph** (E ≈ V²): array wala O(V²) best; binary heap O(V² log V). **Sparse**: Kruskal / heap Prim.\n- **Prim vs Kruskal order**: Prim me har nayi edge tree ko chhooti hai; Kruskal me weights badhte order me. Prim me weights upar-neeche ho sakte hain.\n- Distinct weights: dono same MST dete hain, start vertex koi bhi ho. Negative weights pe bhi dono sahi.\n\n## Dijkstra\nDEF: Single-source shortest path problem: given a source s, find a path of minimum total weight from s to every other vertex.\nDEF: Relaxation of an edge (u, v): if d[u] + w(u, v) < d[v], then set d[v] = d[u] + w(u, v) and parent[v] = u.\nDEF: Dijkstra's algorithm repeatedly selects the unfinalised vertex with the smallest tentative distance, finalises it and relaxes its outgoing edges. It is correct when all edge weights are non-negative.\n```\nP→Q 1, P→S 6, P→T 7, Q→R 1, Q→S 4, R→S 2, R→U 1, S→T 3     (GATE 2004)\nfinalize: P0  Q1  R2  U3  S4  T7\nd[S]: 6 → 5 → 4\n```\n- **Distances finalize non-decreasing order me** hoti hain (non-negative weights).\n- **Tie / strict update**: \"<\" hai toh pehla parent bana rehta hai (GATE 2012: SACET).\n- **Negative edge**: galat ho SAKTA hai, hamesha nahi. Galat tab jab koi finalize ho chuka vertex baad me sasta raasta paaye (GATE 2008 me saare sahi the). Negative edge sirf source se nikal rahi ho (aur source pe cycle na ho) toh bhi sahi.\n- Unweighted graph → BFS, O(V + E). Weights sirf 0 aur 1 → deque wala 0-1 BFS, O(V + E).\n- Complexity: extract-min V baar, decrease-key E baar.\n- Undirected, edge uv: |d(u) − d(v)| ≤ w(u, v) (GATE IT 2007: 65 − 53 = 12).\n- Longest path ke liye Dijkstra me max mat lagao; DAG ho toh topological order, warna NP-hard.\n- **Same idea, alag operation**: minimax path me d[v] = min(d[v], max(d[u], w)).\n\n## Bellman-Ford\nDEF: The Bellman-Ford algorithm relaxes every edge |V| − 1 times; it handles negative edge weights and reports a negative-weight cycle reachable from the source.\n```\nd[s] = 0, baaki ∞\nrepeat |V| − 1 times:\n  for each edge (u, v): relax(u, v)\nfor each edge (u, v):\n  if d[u] + w(u, v) < d[v]: \"negative cycle reachable\"\n```\n- **Time Θ(VE)**: complete graph pe Θ(V³) (GATE 2013). Adjacency matrix se O(V³).\n- **Kyun |V| − 1?** Simple path me max |V| − 1 edges.\n- **k passes ke baad**: d[v] ≤ \"at most k edges wala shortest path\" (edges ke acche order me aur jaldi sahi ho sakta hai). Exactly \"≤ k edges\" chahiye toh har pass me purani copy use karo (GATE 2010, 2026).\n- Kisi pass me kuch na badle → ruk jao.\n- Negative cycle jo **source se reachable nahi**, detect nahi hoti (GATE 2009). Undirected graph me ek negative edge = negative cycle (aage-peeche).\n- **DAG**: topological order me ek baar relax, Θ(V + E) (GATE 2026 Set 2).\nDEF: Reweighting: for any function h on the vertices, w'(u, v) = w(u, v) + h(u) − h(v) changes every u–v path weight by the same constant h(u) − h(v), so shortest paths stay shortest.\n- Johnson (sparse all-pairs): Bellman-Ford se h, phir V baar Dijkstra: O(V² log V + VE) (GATE 2020).\n\n## Floyd-Warshall\nDEF: The Floyd-Warshall algorithm finds shortest paths between all pairs of vertices by dynamic programming over the set {1, ..., k} of allowed intermediate vertices.\n```\nfor k = 1 to n          // k SABSE BAHAR\n  for i = 1 to n\n    for j = 1 to n\n      D[i][j] = min(D[i][j], D[i][k] + D[k][j])\n```\n- Recurrence: d_k(i, j) = min(d_(k−1)(i, j), d_(k−1)(i, k) + d_(k−1)(k, j)). **Time Θ(V³), space Θ(V²)**.\n- Shuru me D[i][i] = 0, edge nahi toh ∞.\n- **Negative edges theek**, negative cycle nahi. Run ke baad D[i][i] < 0 → i negative cycle par.\n- **k-th pass me row k aur column k nahi badalte** (D[k][k] = 0), isliye ek hi matrix kaafi.\n- **Example**: 1→2 3, 1→4 7, 2→1 8, 2→3 2, 3→1 5, 3→4 1, 4→1 2\n```\nD0              k=1             k=2             k=3             k=4\n0 3 ∞ 7        0 3 ∞ 7        0 3 5 7        0 3 5 6        0 3 5 6\n8 0 2 ∞        8 0 2 15       8 0 2 15       7 0 2 3        5 0 2 3\n5 ∞ 0 1        5 8 0 1        5 8 0 1        5 8 0 1        3 6 0 1\n2 ∞ ∞ 0        2 5 ∞ 0        2 5 7 0        2 5 7 0        2 5 7 0\n```\n- **Transitive closure (Warshall)**: min → OR, + → AND. Reachability Θ(V³).\n- **All-pairs kaise karein**:\n\n```\nSituation               Best                           Time\n-----------------------------------------------------------------------\nUnweighted              V baar BFS                     O(V(V + E))\nNon-negative, sparse    V baar Dijkstra (binary heap)  O(VE log V)\nNegative edges, sparse  Johnson                        O(VE + V² log V)\nDense                   Floyd-Warshall                 Θ(V³)\n```\n\n**Single source: kaunsa algorithm?**\n\n```\nGraph                 Algorithm          Time\n---------------------------------------------------------\nUnweighted            BFS                O(V + E)\nDAG (koi bhi weight)  Topological order  O(V + E)\nNon-negative weights  Dijkstra           O((V + E) log V)\nNegative edges        Bellman-Ford       O(VE)\n```",
+ "formulas": [
+  "Spanning tree edges = n − 1; forest = n − k",
+  "Kₙ ke spanning trees = n^(n−2)",
+  "Sab weights + c → MST weight + (n − 1)c; shortest path badal sakta hai",
+  "Kruskal O(E log V); edges sorted ho toh O(E α(V))",
+  "Prim / Dijkstra: array O(V²), binary heap O((V + E) log V), Fibonacci O(E + V log V)",
+  "Edge uv: |d(u) − d(v)| ≤ w(u, v) (undirected)",
+  "Bellman-Ford Θ(VE), |V| − 1 passes; complete graph Θ(V³)",
+  "DAG shortest path Θ(V + E)",
+  "Floyd-Warshall: d_k(i, j) = min(d_(k−1)(i, j), d_(k−1)(i, k) + d_(k−1)(k, j)), Θ(V³)",
+  "Negative cycle: FW me D[i][i] < 0, BF me V-th pass me relax",
+  "w'(p) = w(p) + h(start) − h(end)",
+  "Edge x har MST me ⟺ x < baaki raaste ka minimax"
+ ],
+ "traps": [
+  "Cycle ki LIGHTEST edge MST me hona zaroori nahi; HEAVIEST ka na hona pakka (GATE 2016, 2026)",
+  "Graph ki sabse badi edge bridge ho toh MST me aayegi (GATE 2000)",
+  "+c: MST same, shortest path nahi (GATE 2025, 2016)",
+  "MST ka path shortest path nahi, minimax path hai (GATE 2005)",
+  "300 edges se matlab nahi, MST me 99 edges: 500 + 99 × 5 (GATE 2015)",
+  "Prim me beech ka forest nahi ban sakta; alag tukda dikha toh Kruskal ka order hai (GATE IT 2008)",
+  "Dijkstra negative edge pe kabhi-kabhi sahi bhi hota hai, graph trace karo (GATE 2008)",
+  "Bellman-Ford unreachable negative cycle nahi pakadta (GATE 2009)",
+  "Floyd-Warshall me k ka loop sabse BAHAR; andar rakha toh galat",
+  "Distinct weights se MST unique hota hai, shortest path nahi (GATE 2017)"
+ ],
+ "files": [
+  {
+   "name": "Day 6 · MST and shortest paths notes + PYQs (PDF)",
+   "path": "files/day06-alg-mst.pdf",
+   "kind": "pdf"
+  },
+  {
+   "name": "Day 6 · MST and shortest paths cheat sheet",
+   "path": "files/alg-mst-cheatsheet.png",
+   "kind": "img"
+  }
+ ],
+ "mcqs": [
+  {
+   "q": "Let G(V, E) be a simple, undirected, edge-weighted graph with unique edge weights. Which of the following statements about the minimum spanning trees (MST) of G is/are true?",
+   "o": [
+    "In every cycle C of G, the edge with the largest weight in C is not in any MST",
+    "In every cycle C of G, the edge with the smallest weight in C is in every MST",
+    "For every vertex v ∈ V, the edge with the largest weight incident on v is not in any MST",
+    "For every vertex v ∈ V, the edge with the smallest weight incident on v is in every MST"
+   ],
+   "a": [
+    0,
+    3
+   ],
+   "src": "GATE CSE 2026 Set 1",
+   "e": "(A) Sahi: cycle property.\n(B) Galat: cycle ki lightest edge kisi doosri cycle ki heaviest ho sakti hai.\n(C) Galat: v ki ek hi edge ho (leaf) toh wahi largest hai aur MST me aayegi.\n(D) Sahi: cut property, cut = ({v}, baaki sab).\nAnswer: **(A), (D)**"
+  },
+  {
+   "q": "Let G be an undirected connected graph in which every edge has a positive integer weight. Suppose that every spanning tree in G has even weight. Which of the following statements is/are TRUE for every such graph G?",
+   "o": [
+    "All edges in G have even weight",
+    "All edges in G have even weight OR all edges in G have odd weight",
+    "In each cycle C in G, all edges in C have even weight",
+    "In each cycle C in G, either all edges in C have even weight OR all edges in C have odd weight"
+   ],
+   "a": [
+    3
+   ],
+   "src": "GATE CSE 2024 Set 2",
+   "e": "1. Cycle me edges e, f lo. Ek spanning tree jisme e hai, f nahi; swap karo → weight difference w(f) − w(e) even hona chahiye → e, f same parity → (D) sahi.\n2. Triangle weights 1, 1, 1: har tree = 2 (even), par edges odd → (A), (C) galat.\n3. Isi triangle me weight 2 ki ek pendant edge jodo: har tree = 4, par mix parity → (B) galat.\nAnswer: **(D)**"
+  },
+  {
+   "q": "Consider a simple undirected weighted graph G, all of whose edge weights are distinct. Which of the following statements about the minimum spanning trees of G is/are TRUE?",
+   "o": [
+    "The edge with the second smallest weight is always part of any minimum spanning tree of G.",
+    "One or both of the edges with the third smallest and the fourth smallest weights are part of any minimum spanning tree of G.",
+    "Suppose S ⊆ V be such that S ≠ ∅ and S ≠ V. Consider the edge with the minimum weight such that one of its vertices is in S and the other in V \\ S. Such an edge will always be part of any minimum spanning tree of G.",
+    "G can have multiple minimum spanning trees."
+   ],
+   "a": [
+    0,
+    1,
+    2
+   ],
+   "src": "GATE CSE 2022",
+   "e": "(A) Sahi: Kruskal me pehli do edges cycle nahi bana sakti (simple graph me cycle ko 3 edges chahiye).\n(B) Sahi: pehli teen edges triangle bana dein toh 3rd reject; par tab 4th unke saath cycle nahi bana sakti (triangle ke vertices ke beech nayi edge nahi bachi).\n(C) Sahi: cut property.\n(D) Galat: distinct weights → unique MST.\nAnswer: **(A), (B), (C)**"
+  },
+  {
+   "q": "The maximum value of x such that the edge between the nodes B and C is included in every minimum spanning tree of the given graph is _______. (Answer in integer)\n`Edges: A-B 7, A-D 6, D-C 8, B-C x, A-C 3, B-D 1`",
+   "n": 5,
+   "src": "GATE CSE 2025 Set 1",
+   "e": "1. BC ke bina, B se C ka sabse accha (minimax) path dekho: `B-D-A-C` = 1, 6, 3 → sabse badi edge 6.\n2. BC har MST me tabhi jab x < 6 (x = 6 pe tie: AD ya BC koi bhi).\n3. Integer max x = 5 (program se bhi: x = 1..5 pe har MST me, 6 pe nahi).\nAnswer: **5**"
+  },
+  {
+   "q": "The number of distinct minimum-weight spanning trees of the following graph is ________.\n`Edges: a-b 1, a-f 1, c-d 1, d-e 1, a-g 2, b-g 2, f-g 2, c-g 2, d-g 2, e-g 2, b-c 3, f-e 3`",
+   "n": 9,
+   "src": "GATE CSE 2024 Set 2",
+   "e": "1. Weight 1 ki saari 4 edges aayengi: components {a, b, f}, {c, d, e}, {g}.\n2. Weight 2: g ko {a, b, f} se jodne ke 3 tareeke (ag, bg, fg), {c, d, e} se 3 tareeke.\n3. 3 × 3 = 9. Weight 3 ki zaroorat nahi. (Brute force: 9.)\nAnswer: **9**"
+  },
+  {
+   "q": "Consider the following undirected graph G:\n`Edges: A-B 4, A-C 4, B-C 1, B-D 3, C-D 4, B-E x, D-E 5`\nChoose a value for x that will maximize the number of minimum weight spanning trees (MWSTs) of G. The number of MWSTs of G for this value of x is ______.",
+   "n": 4,
+   "src": "GATE CSE 2018",
+   "e": "1. Kruskal: B-C (1), B-D (3) pakki.\n2. A ko jodna: A-B 4 ya A-C 4 → 2 choices. (C-D cycle banati hai.)\n3. E ko jodna: B-E x ya D-E 5. x = 5 pe 2 choices, warna 1.\nMax = 2 × 2 = 4 (x = 5). Brute force x = 1..8: baaki sab pe 2.\nAnswer: **4**"
+  },
+  {
+   "q": "Let G be a complete undirected graph on 4 vertices, having 6 edges with weights being 1, 2, 3, 4, 5, and 6. The maximum possible weight that a minimum weight spanning tree of G can have is ________.",
+   "n": 7,
+   "src": "GATE CSE 2016 Set 1",
+   "e": "MST me 3 edges. 1 aur 2 hamesha aati hain.\nWeight badhane ke liye 1, 2, 3 ko triangle bana do → 3 reject. Phir chautha vertex 4 wali edge se judega: 1 + 2 + 4 = 7.\n(Saare 720 arrangements program se: max 7.)\nAnswer: **7**"
+  },
+  {
+   "q": "The graph shown below has 8 edges with distinct integer edge weights. The minimum spanning tree (MST) is of weight 36 and contains the edges: {(A, C), (B, C), (B, E), (E, F), (D, F)}. The edge weights of only those edges which are in the MST are given in the figure:\n`A-C 9, B-C 2, B-E 15, E-F 4, D-F 6; non-MST edges: A-B, D-E, C-D`\nThe minimum possible sum of weights of all 8 edges of this graph is __________.",
+   "n": 69,
+   "src": "GATE CSE 2015 Set 1",
+   "e": "Non-MST edge apni cycle ki baaki saari edges se badi honi chahiye (cycle property), aur weights distinct.\n\n| Non-MST edge | Cycle ki MST edges | Minimum weight |\n|---|---|---|\n| A-B | 9, 2 | 10 |\n| D-E | 4, 6 | 7 |\n| C-D | 2, 15, 4, 6 | 16 |\n\nTotal = 36 + 10 + 7 + 16 = 69.\nAnswer: **69**"
+  },
+  {
+   "q": "Let G be a connected undirected graph of 100 vertices and 300 edges. The weight of a minimum spanning tree of G is 500. When the weight of each edge of G is increased by five, the weight of a minimum spanning tree becomes ________.",
+   "n": 995,
+   "src": "GATE CSE 2015 Set 3",
+   "e": "MST same rehta hai. Usme 99 edges hain (300 se matlab nahi).\n500 + 99 × 5 = 500 + 495 = 995.\nAnswer: **995**"
+  },
+  {
+   "q": "Let G = (V, E) be a weighted undirected graph and let T be a Minimum Spanning Tree (MST) of G maintained using adjacency lists. Suppose a new weighted edge (u, v) ∈ V × V is added to G. The worst case time complexity of determining if T is still an MST of the resultant graph is",
+   "o": [
+    "Θ(|E| + |V|)",
+    "Θ(|E||V|)",
+    "Θ(|E| log |V|)",
+    "Θ(|V|)"
+   ],
+   "a": 3,
+   "src": "GATE CSE 2020",
+   "e": "1. T me u se v ka unique path nikaalo (BFS/DFS sirf T pe): T me |V| − 1 edges → Θ(|V|).\n2. Us path ki sabse badi edge ≤ w(u, v) ho toh T abhi bhi MST, warna nahi (cycle property).\nG ki baaki edges dekhne ki zaroorat nahi.\nAnswer: **(D) Θ(|V|)**"
+  },
+  {
+   "q": "Consider a complete undirected graph with vertex set {0, 1, 2, 3, 4}. Entry Wᵢⱼ in the matrix W below is the weight of the edge {i, j}.\n\n| W | 0 | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|---|\n| 0 | 0 | 1 | 8 | 1 | 4 |\n| 1 | 1 | 0 | 12 | 4 | 9 |\n| 2 | 8 | 12 | 0 | 7 | 3 |\n| 3 | 1 | 4 | 7 | 0 | 2 |\n| 4 | 4 | 9 | 3 | 2 | 0 |\n\nWhat is the minimum possible weight of a spanning tree T in this graph such that vertex 0 is a leaf node in the tree T?",
+   "o": [
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "a": 3,
+   "src": "GATE CSE 2010",
+   "e": "0 leaf hai → pehle baaki {1, 2, 3, 4} ka MST, phir 0 ki sabse sasti edge.\n1. Kruskal {1, 2, 3, 4} pe: 3-4 (2), 2-4 (3), 1-3 (4) = 9.\n2. 0 ki sasti edge: 1 (0-1 ya 0-3).\nTotal 10.\nAnswer: **(D) 10**"
+  },
+  {
+   "q": "Let s and t be two vertices in an undirected graph G = (V, E) having distinct positive edge weights. Let [X, Y] be a partition of V such that s ∈ X and t ∈ Y. Consider the edge e having the minimum weight amongst all those edges that have one vertex in X and one vertex in Y.\nLet the weight of an edge e denote the congestion on that edge. The congestion on a path is defined to be the maximum of the congestions on the edges of the path. We wish to find the path from s to t having minimum congestion. Which one of the following paths is always such a path of minimum congestion?",
+   "o": [
+    "a path from s to t in the minimum weighted spanning tree",
+    "a weighted shortest path from s to t",
+    "an Euler walk from s to t",
+    "a Hamiltonian path from s to t"
+   ],
+   "a": 0,
+   "src": "GATE CSE 2005",
+   "e": "MST ka path hamesha minimax (bottleneck) path hota hai.\nKyun: us path ki sabse badi edge f hatao → cut bana, f us cut ki lightest edge hai. Har s-t path cut cross karega, toh uski max edge ≥ w(f).\nAnswer: **(A) a path from s to t in the minimum weighted spanning tree**"
+  },
+  {
+   "q": "Consider the undirected graph below:\n`Edges: A-B 10, A-C 22, A-D 7, B-C 30, B-E 49, C-D 26, C-E 10, C-F 4, D-F 22, E-G 2, F-G 5`\nUsing Prim's algorithm to construct a minimum spanning tree starting with node A, which one of the following sequences of edges represents a possible order in which the edges would be added to construct the minimum spanning tree?",
+   "o": [
+    "(E, G), (C, F), (F, G), (A, D), (A, B), (A, C)",
+    "(A, D), (A, B), (A, C), (C, F), (G, E), (F, G)",
+    "(A, B), (A, D), (D, F), (F, G), (G, E), (F, C)",
+    "(A, D), (A, B), (D, F), (F, C), (F, G), (G, E)"
+   ],
+   "a": 3,
+   "src": "GATE IT 2004",
+   "e": "Prim: andar wale set S se bahar jaane wali sabse sasti edge.\n\n| S | Sabse sasti crossing edge |\n|---|---|\n| A | A-D 7 |\n| A D | A-B 10 |\n| A D B | A-C 22 ya D-F 22 (tie) |\n| + F (D-F liya) | F-C 4 |\n| + C | F-G 5 |\n| + G | G-E 2 |\n\n(A) Kruskal ka order hai. (B) me (G, E) tab aayi jab G, E dono bahar the. (C) me A-B 10 pehle, jabki A-D 7 sasti.\nAnswer: **(D) (A, D), (A, B), (D, F), (F, C), (F, G), (G, E)**"
+  },
+  {
+   "q": "Consider the directed graph with the following weighted edges. There are multiple shortest paths between vertices S and T. Which one will be reported by Dijkstra's shortest path algorithm? Assume that, in any iteration, the shortest path to a vertex v is updated only when a strictly shorter path to v is discovered.\n`S→A 4, S→B 3, S→D 7, A→C 1, C→E 1, C→D 3, D→E 1, B→D 4, B→S 3, D→T 3, D→F 5, E→T 4, E→G 2, G→E 2, G→T 3, T→F 5`",
+   "o": [
+    "SDT",
+    "SBDT",
+    "SACDT",
+    "SACET"
+   ],
+   "a": 3,
+   "src": "GATE CSE 2012",
+   "e": "| Finalize | d | Update |\n|---|---|---|\n| S | 0 | A 4, B 3, D 7 |\n| B | 3 | D: 3 + 4 = 7, strict nahi → no |\n| A | 4 | C 5 |\n| C | 5 | E 6, D: 8 no |\n| E | 6 | T 10 (parent E), G 8 |\n| D | 7 | T: 7 + 3 = 10, strict nahi → no |\n\nT ka parent E hi raha: T ← E ← C ← A ← S, length 10.\nAnswer: **(D) SACET**"
+  },
+  {
+   "q": "Dijkstra's single source shortest path algorithm when run from vertex a in the following directed graph, computes the correct shortest path distance to\n`a→b 1, b→c 2, b→e −3, c→d 3, c→h −5, d→a 2, d→g 2, e→f 2, f→g 3, g→e 1, g→h 2, h→e 1`",
+   "o": [
+    "only vertex a",
+    "only vertices a, e, f, g, h",
+    "only vertices a, b, c, d",
+    "all the vertices"
+   ],
+   "a": 3,
+   "src": "GATE CSE 2008",
+   "e": "| Finalize order | a | b | e | f | c | h | g | d |\n|---|---|---|---|---|---|---|---|---|\n| Dijkstra d | 0 | 1 | −2 | 0 | 3 | −2 | 3 | 6 |\n\nBellman-Ford se asli distances bhi yahi: h = 3 − 5 = −2, h → e = −1 > −2, toh e nahi badalta.\nNegative edges ke bawajood is graph me saare sahi. Negative edge = hamesha galat, ye sochna trap hai.\nAnswer: **(D) all the vertices**"
+  },
+  {
+   "q": "Suppose we run Dijkstra's single source shortest-path algorithm on the following edge-weighted directed graph with vertex P as the source.\n`P→Q 1, P→S 6, P→T 7, Q→R 1, Q→S 4, R→S 2, R→U 1, S→T 3, S→U 2, T→U 2`\nIn what order do the nodes get included into the set of vertices for which the shortest path distances are finalized?",
+   "o": [
+    "P, Q, R, S, T, U",
+    "P, Q, R, U, S, T",
+    "P, Q, R, U, T, S",
+    "P, Q, T, R, U, S"
+   ],
+   "a": 1,
+   "src": "GATE CSE 2004",
+   "e": "| Finalize | Q | R | S | T | U |\n|---|---|---|---|---|---|\n| P (0) | 1 | ∞ | 6 | 7 | ∞ |\n| Q (1) | – | 2 | 5 | 7 | ∞ |\n| R (2) | – | – | 4 | 7 | 3 |\n| U (3) | – | – | 4 | 7 | – |\n| S (4) | – | – | – | 7 | – |\n| T (7) | – | – | – | – | – |\nAnswer: **(B) P, Q, R, U, S, T**"
+  },
+  {
+   "q": "Consider the weighted undirected graph with 4 vertices, where the weight of edge {i, j} is given by the entry Wᵢⱼ in the matrix W.\n\n| | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|\n| 1 | 0 | 2 | 8 | 5 |\n| 2 | 2 | 0 | 5 | 8 |\n| 3 | 8 | 5 | 0 | x |\n| 4 | 5 | 8 | x | 0 |\n\nThe largest possible integer value of x, for which at least one shortest path between some pair of vertices will contain the edge with weight x is ________.",
+   "n": 12,
+   "src": "GATE CSE 2016 Set 1",
+   "e": "Edge x vertices 3-4 ke beech hai. Uske bina 3 se 4 ka shortest: `3-2-1-4` = 5 + 2 + 5 = 12 (3-1-4 = 13, 3-2-4 = 13).\nx ≤ 12 ho toh edge khud ek shortest path hai. Sabse bada x = 12.\nAnswer: **12**"
+  },
+  {
+   "q": "Let G be a weighted directed acyclic graph with m edges and n vertices. Given G and a source vertex s in G, which one of the following options gives the worst case time complexity of the fastest algorithm to find the lengths of shortest paths from s to all vertices that are reachable from s in G?",
+   "o": [
+    "Θ(m + n)",
+    "Θ(m + n log n)",
+    "Θ(nm)",
+    "Θ(n³)"
+   ],
+   "a": 0,
+   "src": "GATE CSE 2026 Set 2",
+   "e": "1. Topological sort: Θ(m + n).\n2. Isi order me har vertex ki edges EK baar relax karo: Θ(m).\nJab u ki baari aati hai, d[u] final ho chuka hota hai. Negative weights pe bhi chalta hai. Total Θ(m + n).\nAnswer: **(A) Θ(m + n)**"
+  },
+  {
+   "q": "Let G = (V, E) be a directed, weighted graph with weight function w : E → R. For some function f : V → R, for each edge (u, v) ∈ E, define w'(u, v) as w(u, v) + f(u) − f(v).\nWhich one of the options completes the following sentence so that it is TRUE?\n\"The shortest paths in G under w are shortest paths under w' too, _______\".",
+   "o": [
+    "for every f : V → R",
+    "if and only if ∀u ∈ V, f(u) is positive",
+    "if and only if ∀u ∈ V, f(u) is negative",
+    "if and only if f(u) is the distance from s to u in the graph obtained by adding a new vertex s to G and edges of zero weight from s to every vertex of G"
+   ],
+   "a": 0,
+   "src": "GATE CSE 2020",
+   "e": "Path p: v₀ → v₁ → ... → vₖ ka naya weight (beech ke f cancel, telescoping):\n`w'(p) = w(p) + f(v₀) − f(vₖ)`\nSource aur destination fix hain toh sab paths me same constant juda → shortest wahi rehta hai, kisi bhi f ke liye. Johnson ka algorithm isi pe bana hai ((D) wala f weights ko non-negative banata hai, par condition zaroori nahi).\nAnswer: **(A) for every f : V → R**"
+  },
+  {
+   "q": "Consider a complete undirected graph with vertex set {0, 1, 2, 3, 4}. Entry Wᵢⱼ in the matrix W below is the weight of the edge {i, j}.\n\n| W | 0 | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|---|\n| 0 | 0 | 1 | 8 | 1 | 4 |\n| 1 | 1 | 0 | 12 | 4 | 9 |\n| 2 | 8 | 12 | 0 | 7 | 3 |\n| 3 | 1 | 4 | 7 | 0 | 2 |\n| 4 | 4 | 9 | 3 | 2 | 0 |\n\nWhat is the minimum possible weight of a path P from vertex 1 to vertex 2 in this graph such that P contains at most 3 edges?",
+   "o": [
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "a": 1,
+   "src": "GATE CSE 2010",
+   "e": "| Path | Weight |\n|---|---|\n| 1-2 | 12 |\n| 1-0-2 | 9 |\n| 1-3-2 | 11 |\n| 1-4-2 | 12 |\n| 1-0-4-2 | 1 + 4 + 3 = **8** |\n| 1-3-4-2 | 9 |\n| 1-0-3-2 | 9 |\n\nOverall shortest 1-0-3-4-2 = 7 hai par usme 4 edges hain. Yahi Bellman-Ford ke 3 passes wala sawaal hai.\nAnswer: **(B) 8**"
+  },
+  {
+   "q": "Which of the following statement(s) is/are correct regarding Bellman-Ford shortest path algorithm?\nP. Always finds a negative weighted cycle, if one exists.\nQ. Finds whether any negative weighted cycle is reachable from the source.",
+   "o": [
+    "P Only",
+    "Q Only",
+    "Both P and Q",
+    "Neither P nor Q"
+   ],
+   "a": 1,
+   "src": "GATE CSE 2009",
+   "e": "Source se unreachable negative cycle ke vertices ∞ hi rehte hain, unki edges relax hoti hi nahi → detect nahi. P galat, Q sahi (V-th pass me koi edge relax hui → reachable negative cycle).\nAnswer: **(B) Q Only**"
+  },
+  {
+   "q": "Let G = (V, E) be a directed graph with n vertices. A path from vᵢ to vⱼ in G is a sequence of vertices (vᵢ, vᵢ₊₁, ..., vⱼ) such that (vₖ, vₖ₊₁) ∈ E for all k in i through j − 1. A simple path is a path in which no vertex appears more than once.\nLet A be an n × n array initialized as follows:\n`A[j, k] = 1 if (j, k) ∈ E, and 0 otherwise`\nConsider the following algorithm.\nWhich of the following statements is necessarily true for all j and k after termination of the above algorithm?",
+   "code": "for i = 1 to n\n  for j = 1 to n\n    for k = 1 to n\n      A[j,k] = max(A[j,k], (A[j,i] + A[i,k]));",
+   "o": [
+    "A[j, k] ≤ n",
+    "If A[j, k] = n − 1, then G has a Hamiltonian cycle",
+    "If there exists a path from j to k, A[j, k] contains the longest path length from j to k",
+    "If there exists a path from j to k, every simple path from j to k contains at most A[j, k] edges"
+   ],
+   "a": 3,
+   "src": "GATE CSE 2003",
+   "e": "Floyd-Warshall jaisa hai, bas min ki jagah max, aur \"no edge\" = 0 (−∞ nahi).\n1. Har simple path ka i-th intermediate pass me jodna hota hai, toh A[j, k] ≥ us path ki edges → (D) sahi.\n2. Cycle ho, ya \"no edge = 0\" ki wajah se values asli path length se badi ho jaati hain → (C) galat.\n3. Example n = 3, edges sirf (1, 3), (3, 2), cycle hai hi nahi: end me A[1, 1] = 2 = n − 1 aur A[3, 3] = 4 > n (program se) → (A), (B) galat.\nAnswer: **(D) If there exists a path from j to k, every simple path from j to k contains at most A[j, k] edges**"
+  },
+  {
+   "q": "Graph edges: `A-B 4, A-H 8, B-C 8, B-H 11, C-D 7, C-F 4, C-I 2, D-E 9, D-F 14, E-F 10, F-G 2, G-H 1, G-I 6, H-I 7`. MST ka weight kya hai?",
+   "n": 37,
+   "e": "Kruskal:\n\n| Weight | Edge |\n|---|---|\n| 1 | G-H |\n| 2 | C-I, F-G |\n| 4 | A-B, C-F |\n| 6 | G-I ✗ cycle |\n| 7 | C-D ✓, H-I ✗ |\n| 8 | A-H ya B-C (ek) |\n| 9 | D-E |\n\n1 + 2 + 2 + 4 + 4 + 7 + 8 + 9 = 37.\nAnswer: **37**"
+  },
+  {
+   "q": "Let T be an MST of a connected graph G with positive edge weights. Which of the following is/are TRUE?",
+   "o": [
+    "If every edge weight is squared, T remains an MST",
+    "If every edge weight is multiplied by 3, every shortest path remains a shortest path",
+    "If every edge weight is increased by 3, every shortest path remains a shortest path",
+    "If every edge weight is negated, T remains an MST"
+   ],
+   "a": [
+    0,
+    1
+   ],
+   "e": "(A) ✓ positive weights pe square strictly increasing hai → Kruskal ka order same.\n(B) ✓ har path ×3.\n(C) ✗ zyada edges wale path pe zyada jodta hai.\n(D) ✗ order ulta ho jaata hai → maximum spanning tree.\nAnswer: **(A), (B)**"
+  },
+  {
+   "q": "Directed graph: `s→a 4, s→b 3, b→a −2, a→c 1, b→c 5`. Dijkstra (source s, finalize hone ke baad update nahi) aur Bellman-Ford ke d[c] me difference kitna hoga?",
+   "n": 0,
+   "e": "Dijkstra:\n\n| Finalize | a | b | c |\n|---|---|---|---|\n| s (0) | 4 | 3 | ∞ |\n| b (3) | 1 | – | 8 |\n| a (1) | – | – | 2 |\n| c (2) | – | – | – |\n\nBellman-Ford: a = 3 − 2 = 1, c = 2. Dono same → difference 0.\nNegative edge ke bawajood yahan Dijkstra sahi hai, kyunki a abhi finalize nahi hua tha.\nAnswer: **0**"
+  },
+  {
+   "q": "Bellman-Ford is run from source s on a graph with 6 vertices. Edges har pass me isi order me relax hoti hain: `(d, e), (c, d), (b, c), (a, b), (s, a)`, sab weights 1. d[e] pehli baar kis pass me finite hoga?",
+   "n": 5,
+   "e": "Order ulta hai, toh har pass me sirf ek nayi edge kaam aati hai.\n\n| Pass | Naya finite |\n|---|---|\n| 1 | a = 1 |\n| 2 | b = 2 |\n| 3 | c = 3 |\n| 4 | d = 4 |\n| 5 | e = 5 |\n\nYahi worst case hai: |V| − 1 = 5 passes.\nAnswer: **5**"
+  },
+  {
+   "q": "Floyd-Warshall on vertices 1, 2, 3 with edges `1→2 5, 2→3 −3, 3→1 2, 1→3 4`. Final D[3][2] kya hoga?",
+   "n": 7,
+   "e": "3 se 2 ka raasta: 3 → 1 → 2 = 2 + 5 = 7 (k = 1 pe mila).\nNegative cycle check: 1 → 2 → 3 → 1 = 5 − 3 + 2 = 4 > 0, theek.\nAnswer: **7**"
+  },
+  {
+   "q": "Let G be a dense graph with |E| = Θ(|V|²) and non-negative weights, given as an adjacency matrix. Which implementation of Dijkstra's algorithm is asymptotically faster?",
+   "o": [
+    "Simple array: Θ(V²)",
+    "Binary heap: Θ(V² log V)",
+    "Both are Θ(V²)",
+    "Both are Θ(V² log V)"
+   ],
+   "a": 0,
+   "e": "Array: V baar extract-min × O(V) + E × O(1) = Θ(V²).\nBinary heap: (V + E) log V = Θ(V² log V).\nDense me array behtar, sparse me heap.\nAnswer: **(A) Simple array: Θ(V²)**"
+  }
+ ]
+}

@@ -48,7 +48,7 @@ const MK={
 
 const UP={
  b(N,e){const w=bw(e),h=bh(e);N.g.style.transform=`translate(${e.x}px,${e.y}px)`;
-  N.r.setAttribute('width',w);N.r.setAttribute('height',h);
+  N.r.setAttribute('rx',e.rx||9);N.r.setAttribute('width',w);N.r.setAttribute('height',h);
   N.v.setAttribute('x',w/2);N.v.setAttribute('y',h/2);if(e.fs)N.v.style.fontSize=e.fs+'px';else N.v.style.fontSize='';
   const val=e.v==null?'':String(e.v);if(!N.fresh&&N.v.textContent!==val)retrig(N.i,'d-pulse');N.v.textContent=val;
   if(e.ns==='l'){N.n.setAttribute('x',-9);N.n.setAttribute('y',h/2+4);N.n.setAttribute('text-anchor','end')}else{N.n.setAttribute('x',w/2);N.n.setAttribute('y',-9);N.n.setAttribute('text-anchor','middle')}
@@ -69,6 +69,10 @@ const UP={
  l(N,e){const g=N.g;g.setAttribute('x',e.x);g.setAttribute('y',e.y);g.setAttribute('text-anchor',e.an||'middle');g.setAttribute('class',pc('lb '+(e.t||'')));if(e.fs)g.style.fontSize=e.fs+'px';g.textContent=e.s}};
 
 function apath(a,b,e){
+ /* e.st: straight edge between node centres (graphs); e.bd bends it (px), e.c without marker needs no gap */
+ if(e.st){const ax=cx(a),ay=cy(a),bx=cx(b),by=cy(b),D=Math.hypot(bx-ax,by-ay)||1,ux=(bx-ax)/D,uy=(by-ay)/D,bd=e.bd||0,
+   ra=bh(a)/2+1,rb=bh(b)/2+(/nm/.test(e.c||'')?1:4),k=bd/D*1.6,x1=ax+(ux-uy*k)*ra,y1=ay+(uy+ux*k)*ra,x2=bx-(ux+uy*k)*rb,y2=by-(uy-ux*k)*rb;
+   return `M${x1} ${y1}Q${(ax+bx)/2-uy*bd} ${(ay+by)/2+ux*bd} ${x2} ${y2}`}
  if(e.arc){const x1=cx(a)+(e.ox||0),y1=a.y-(a.n&&a.ns!=='l'?18:0),x2=cx(b)+(e.tx||0),y2=b.y-topPad(b),top=Math.min(y1,y2)-e.arc;return `M${x1} ${y1}C${x1} ${top} ${x2} ${top} ${x2} ${y2}`}
  if(e.arcd){const x1=cx(a)+(e.ox||0),y1=a.y+bh(a)+(a.a?18:0),x2=cx(b)+(e.tx||0),y2=b.y+bh(b)+botPad(b),bot=Math.max(y1,y2)+e.arcd;return `M${x1} ${y1}C${x1} ${bot} ${x2} ${bot} ${x2} ${y2}`}
  const dx=cx(b)-cx(a),dy=cy(b)-cy(a),vert=e.v||(!e.hz&&Math.abs(dy)>Math.abs(dx)*.5);

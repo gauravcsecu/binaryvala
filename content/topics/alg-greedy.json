@@ -1,0 +1,299 @@
+{
+ "topic": "alg-greedy",
+ "v": 1,
+ "title": "Greedy, BFS and DFS",
+ "body": "## GATE me baar-baar aane wale patterns\n- **Huffman**: encoded length ya average bits (GATE 2021 Set 2: 23, GATE 2017 Set 2: 225, GATE 2007: 1.9375), code decode karna (GATE IT 2006).\n- **Optimal merge pattern**: files/sequences merge (GATE 2014 Set 2: 358 comparisons, GATE 1999: 165 movements). Huffman ka hi roop.\n- **Scheduling**: rooms ki minimum ginti (GATE 2003: 4), deadlines + profit (GATE 2005: 147), weighted completion time wᵢ/tᵢ (GATE IT 2007).\n- **0/1 knapsack me greedy kitna peeche** (GATE 2018: 16).\n- **BFS order valid hai ya nahi** (GATE 2017, 2008), BFS level wale facts |d(u) − d(v)| ≤ 1 (GATE 2015, 2018, 2025), BFS tree height vs diameter (GATE 2025).\n- **DFS**: edge types + discovery/finish time (GATE 2026, IT 2007), tree edges = n − k (GATE 2024, 2004), articulation point (GATE 2021, 1999), recursion depth (GATE 2014).\n- **Topological orders ki ginti** (GATE 2016: 6, GATE 2014, 2007).\nTIP: Traversal order wale sawaal me option ko simulate karo: BFS me queue likho, DFS me stack. 30 second me galat option pakda jaata hai.\n\n## Activity selection, Huffman\nDEF: A greedy algorithm builds a solution step by step, always taking the choice that looks best at that moment, and never changes a choice later.\n- Greedy sahi tabhi hai jab do cheezein hon: **greedy choice property** (local best se global best milta hai) aur **optimal substructure** (bacha hua part bhi optimal).\nDEF: Activity selection problem: given n activities with start time sᵢ and finish time fᵢ, choose the maximum number of activities such that no two of them overlap.\n- **Rule: finish time ke ascending order me sort karo**, pehli lo, phir har wo activity lo jiska start ≥ pichli li hui ka finish. Time O(n log n), sorted ho toh O(n).\n```\nactivity:  A     B     C     D     E     F\n(s, f)   (1,4) (3,5) (0,6) (5,7) (8,9) (5,9)\nlo A (f = 4) → B, C start 3, 0 < 4 ✗ → D (5 ≥ 4) ✓ → E (8 ≥ 7) ✓\nanswer: A, D, E = 3\n```\n- **Galat rules** (counterexample hai): earliest start, shortest duration, fewest conflicts.\n- **Minimum rooms (interval partitioning)** alag sawaal hai: saari activities karni hain. Answer = ek waqt pe max overlap. Events ko time pe sort karo, start +1, end −1, max dekho (GATE 2003: 4).\nDEF: Job sequencing with deadlines: each job takes one unit of time and gives profit pᵢ only if finished by its deadline dᵢ; maximise the total profit.\n- **Rule**: profit ke descending order me, har job ko deadline se pehle ka **sabse late khaali slot** do. Slot na mile toh job chhodo. Simple O(n²), union-find se lagbhag O(n log n).\n- **Weighted completion time** Σ wᵢTᵢ minimum: wᵢ/tᵢ ke descending order me (Smith's rule). Sab weights same → shortest job first.\nDEF: A prefix code is a binary code in which no codeword is a prefix of another codeword, so a bit string can be decoded without any separator.\nDEF: Huffman coding builds an optimal prefix code by repeatedly merging the two nodes of smallest frequency into one node whose frequency is their sum.\n- **Example**: a 5, b 9, c 12, d 13, e 16, f 45\n```\n5 + 9   = 14      c 12, d 13, 14, e 16, f 45\n12 + 13 = 25      14, e 16, 25, f 45\n14 + 16 = 30      25, 30, f 45\n25 + 30 = 55      f 45, 55\n45 + 55 = 100\ntotal bits = 14 + 25 + 30 + 55 + 100 = 224\nlengths: f 1, c 3, d 3, e 3, a 4, b 4\n```\n- **Shortcut**: total bits = saare **internal nodes ka sum**. Tree draw karne ki zaroorat nahi.\n- n symbols → n − 1 merges, tree me 2n − 1 nodes, full binary tree (har internal node ke 2 children). Time O(n log n) min-heap se.\n- Fixed length code: ⌈log₂ n⌉ bits per symbol. Bachat = fixed − Huffman.\n- Huffman code unique nahi (0/1 badal sakte ho, tie), lekin **total length hamesha same**.\n- Sabse kam frequency wale do symbols sabse neeche, siblings hote hain. Max length n − 1 (Fibonacci ya 2 ki powers jaisi frequencies).\n- Saare probabilities 1/2ᵏ → length = k aur average = entropy (GATE 2007).\n- Sab frequencies barabar aur n = 2ᵏ → sabke code k bits.\nDEF: Kraft inequality: a binary prefix code with codeword lengths l₁, ..., lₙ exists if and only if Σ 2^(−lᵢ) ≤ 1. For a Huffman code the sum is exactly 1.\nDEF: Optimal merge pattern: to merge n sorted files two at a time with minimum cost, always merge the two smallest files.\n- Record movements = Σ sizes of merged files. **Worst case comparisons** me har merge m + n − 1, yaani total = movements − (n − 1). GATE 2014: 362 − 4 = 358.\n- Har merge k files ka ho sakta ho (k-ary): pehle dummy 0-size files jodo jab tak (n − 1) mod (k − 1) = 0.\n\n## Fractional knapsack\nDEF: Fractional knapsack: given items with value vᵢ and weight wᵢ and a capacity W, choose fractions 0 ≤ xᵢ ≤ 1 that maximise Σ xᵢvᵢ subject to Σ xᵢwᵢ ≤ W.\n- **Rule**: v/w ke descending order me lo; jo poora na aaye uska fraction lo. Time O(n log n); median-finding se O(n) bhi possible.\n- **Example** W = 50: (v, w) = (60, 10), (100, 20), (120, 30). Ratios 6, 5, 4.\n```\nitem 1 poora:  10 kg, 60\nitem 2 poora:  20 kg, 100\nitem 3 ka 2/3: 20 kg, 80\ntotal 240   (0/1 knapsack me best 220 = item 2 + 3)\n```\n- Optimal solution me **zyada se zyada ek** item ka fraction hota hai.\nDEF: In the 0/1 knapsack problem each item is either taken completely or not taken at all.\n- 0/1 me ratio greedy **optimal nahi**; DP chahiye, O(nW) (alg-dp topic). Hamesha: V_greedy(0/1) ≤ V_opt(0/1) ≤ V_fractional.\n- GATE 2018: ratio greedy 44, optimal 60 → 16.\n\n```\nProblem                                Greedy chalta hai?\n-----------------------------------------------------------------------------------\nFractional knapsack                    haan, v/w\n0/1 knapsack                           nahi, DP\nActivity selection (count)             haan, earliest finish\nWeighted activity selection            nahi, DP\nCoin change (koi bhi coins)            nahi, {1, 3, 4} se 6: greedy 3 coins, best 2\nHuffman, MST, Dijkstra (non-negative)  haan\n```\n\n## BFS\nDEF: Breadth-first search (BFS) visits the vertices of a graph in order of their distance (number of edges) from the source, using a FIFO queue.\n```\nBFS(s):\n  mark s; d[s] = 0; enqueue s\n  while queue not empty:\n    u = dequeue\n    for each neighbour v of u:\n      if v unmarked: mark v; d[v] = d[u] + 1; parent[v] = u; enqueue v\n```\n- **Time**: adjacency list O(V + E), matrix O(V²). Space O(V). Mark **enqueue karte waqt** karo, dequeue pe nahi (warna duplicate).\n- **Valid order check**: pehle nikle vertex ke saare naye neighbours, doosre ke naye neighbours se pehle aate hain.\n- BFS tree = unweighted graph me source se **shortest path tree**. Do non-source vertices ke beech shortest path nahi deta.\nDEF: The level (depth) of a vertex in a BFS tree equals its shortest distance in edges from the source.\n- **Undirected me har edge (u, v)**: |level(u) − level(v)| ≤ 1. Non-tree edge same level ya padosi level pe. 0 possible hai, 2 nahi.\n- **Directed me** edge u → v: level(v) ≤ level(u) + 1 (neeche koodna mana, upar kitna bhi). BFS me forward edge nahi hoti.\n- Queue me ek waqt pe sirf do levels ke vertices: k aur k + 1.\n- **Height vs diameter**: ⌈D/2⌉ ≤ BFS tree height ≤ D. D = 30 → height 15 se 30 (GATE 2025).\n- **Tree ka diameter**: do baar BFS. Kisi bhi vertex se sabse door u, phir u se sabse door z; d(u, z) = diameter (GATE 2025 Set 2).\nDEF: A graph is bipartite (2-colourable) if its vertices can be split into two sets such that every edge joins the two sets; this holds if and only if the graph has no odd cycle.\n- **Applications**: shortest path (unweighted), connected components, bipartite test (same level pe edge mili → odd cycle → bipartite nahi), cycle detection, sabse chhoti cycle.\n- Connected components ki ginti: O(V + E) (GATE 2008).\n\n## DFS, topological sort\nDEF: Depth-first search (DFS) explores as far as possible along each branch before backtracking, using a stack (usually the recursion stack).\n- d[v] = discovery time, f[v] = finish time. Time O(V + E) list, O(V²) matrix.\nDEF: Parenthesis theorem: for any two vertices u and v, the intervals [d[u], f[u]] and [d[v], f[v]] are either disjoint or one contains the other; v is a descendant of u if and only if d[u] < d[v] < f[v] < f[u].\n- **Edge types** edge (u, v) ke liye:\n\n```\nType     Matlab                     Times                      v ka colour jab edge dekhi\n-----------------------------------------------------------------------------------------\nTree     v naya mila                d[u] < d[v] < f[v] < f[u]  white\nBack     v ancestor                 d[v] < d[u] < f[u] < f[v]  grey\nForward  v descendant (child nahi)  d[u] < d[v] < f[v] < f[u]  black, d[u] < d[v]\nCross    koi rishta nahi            d[v] < f[v] < d[u] < f[u]  black, d[v] < d[u]\n```\n\n- **Undirected DFS me sirf tree aur back edges**. Cross aur forward nahi. (BFS me undirected cross edges hoti hain.)\n- **Directed graph me cycle ⟺ back edge**. DAG me har edge (u, v) ke liye f[u] > f[v].\n- **DFS forest edges = n − k** (k = components). GATE 2024: 100 − 40 = 60.\n- Recursion depth max = sabse lamba simple path jo DFS bana sake (path graph: n).\n- Number of back edges (undirected) = m − (n − k).\nDEF: An articulation point (cut vertex) is a vertex whose removal increases the number of connected components; a bridge is an edge with the same property.\n- DFS tree me: **root** articulation ⟺ 2 ya zyada children. **Non-root u** ⟺ uska koi child c jiske subtree se u ke upar koi back edge nahi: low[c] ≥ d[u]. **Leaf kabhi nahi**.\n- Bridge (u, c) ⟺ low[c] > d[u]. Sab O(V + E) me.\nDEF: A topological ordering of a directed graph is a linear ordering of its vertices such that for every edge u → v, u comes before v. It exists if and only if the graph is a DAG.\n- **Method 1 (DFS)**: finish time ke descending order me likho.\n- **Method 2 (Kahn)**: in-degree 0 wala nikaalo, uski edges hatao, repeat. Kuch bach gaya toh cycle hai. Dono O(V + E).\n```\nedges: a→b, b→c, c→f, a→d, d→e, e→f\nin-degree 0: a  → phir {b, d} → ... → f\nchains b c aur d e interleave: C(4, 2) = 6 orders   (GATE 2016)\n```\n- **Ginti**: har step pe in-degree 0 wale choices ke cases jodo. Do alag chains m, n → C(m + n, m). Unique order ⟺ Hamiltonian path.\n- DAG me kam se kam ek source (in-degree 0) aur ek sink hota hai. n vertices ke DAG me max edges n(n − 1)/2.\nDEF: A strongly connected component (SCC) of a directed graph is a maximal set of vertices in which every vertex can reach every other vertex.\n- **Kosaraju**: G pe DFS (finish times) → transpose Gᵀ pe DFS, finish ke descending order me. Har tree ek SCC. O(V + E). G aur Gᵀ ke SCC same (GATE 2014).\n- SCC ko ek-ek node bana do toh **condensation graph hamesha DAG**. Ek nayi edge jodne se SCC ki ginti ghat sakti hai, badh nahi sakti.\n- **DAG me shortest / longest path**: topological order me relax, O(V + E), negative weights bhi theek (GATE 2026 Set 2).\n\n```\n                            BFS                  DFS\n------------------------------------------------------------------------------------\nData structure              Queue                Stack / recursion\nShortest path (unweighted)  haan                 nahi\nUndirected non-tree edges   same / padosi level  sirf ancestor-descendant\nBest for                    distance, bipartite  cycle, topo sort, SCC, articulation\n```",
+ "formulas": [
+  "Huffman total bits = Σ internal nodes; merges = n − 1; nodes = 2n − 1",
+  "Optimal merge: worst comparisons = Σ merged sizes − (n − 1)",
+  "Kraft: Σ 2^(−lᵢ) ≤ 1 (Huffman me = 1)",
+  "Minimum rooms = max overlap",
+  "Fractional knapsack: v/w descending; weighted completion: w/t descending",
+  "BFS / DFS: O(V + E) list, O(V²) matrix",
+  "BFS undirected edge: |d(u) − d(v)| ≤ 1",
+  "⌈diameter/2⌉ ≤ BFS tree height ≤ diameter",
+  "DFS forest edges = n − (components)",
+  "Cycle (directed) ⟺ back edge; DAG: f[u] > f[v] for every edge u → v",
+  "Bipartite ⟺ odd cycle nahi",
+  "Topological orders: do alag chains → C(m + n, m)"
+ ],
+ "traps": [
+  "Activity selection me sort FINISH time se, start ya duration se nahi",
+  "Merge comparisons m + n − 1, movements m + n: sawaal me kya poocha hai dekho (GATE 2014 vs 1999)",
+  "0/1 knapsack me ratio greedy optimal nahi (GATE 2018)",
+  "BFS me edge ke ends ka level difference 0 bhi ho sakta hai (GATE 2018)",
+  "Undirected DFS me cross edge kabhi nahi; directed me ho sakti hai",
+  "BFS tree sirf SOURCE se shortest path deta hai, har pair ke beech nahi (GATE 2014)",
+  "Diameter 30 → BFS height exactly 30 nahi, at least 15 (GATE 2025)",
+  "Edge u → v pe d[u] < d[v] zaroori nahi (cross edge), par DAG me f[u] > f[v] pakka",
+  "DFS tree ki leaf kabhi articulation point nahi; root tabhi jab 2+ children",
+  "Greedy coin change har coin system pe sahi nahi ({1, 3, 4}, amount 6)"
+ ],
+ "files": [
+  {
+   "name": "Day 6 · Greedy, BFS and DFS notes + PYQs (PDF)",
+   "path": "files/day06-alg-greedy.pdf",
+   "kind": "pdf"
+  },
+  {
+   "name": "Day 6 · Greedy, BFS and DFS cheat sheet",
+   "path": "files/alg-greedy-cheatsheet.png",
+   "kind": "img"
+  }
+ ],
+ "mcqs": [
+  {
+   "q": "Consider the string abbccddeee. Each letter in the string must be assigned a binary code satisfying the following properties:\n1. For any two letters, the code assigned to one letter must not be a prefix of the code assigned to the other letter.\n2. For any two letters of the same frequency, the letter which occurs earlier in the dictionary order is assigned a code whose length is at most the length of the code assigned to the other letter.\nAmong the set of all binary code assignments which satisfy the above two properties, what is the minimum length of the encoded string?",
+   "o": [
+    "23",
+    "21",
+    "25",
+    "30"
+   ],
+   "a": 0,
+   "src": "GATE CSE 2021 Set 2",
+   "e": "Property 1 = prefix code → minimum Huffman se. Frequencies: a 1, b 2, c 2, d 2, e 3.\n\n| Merge | Naya node |\n|---|---|\n| a(1) + d(2) | 3 |\n| b(2) + c(2) | 4 |\n| ad(3) + e(3) | 6 |\n| 4 + 6 | 10 |\n\nLength = internal nodes ka sum = 3 + 4 + 6 + 10 = 23.\nProperty 2: b, c, d same frequency; length b ≤ c ≤ d chahiye. Isliye a ke saath d ko merge kiya: b = 2, c = 2, d = 3 bits ✓.\nAnswer: **(A) 23**"
+  },
+  {
+   "q": "A message is made up entirely of characters from the set X = {P, Q, R, S, T}. The table of probabilities for each of the characters is shown below:\n\n| Character | Probability |\n|---|---|\n| P | 0.22 |\n| Q | 0.34 |\n| R | 0.17 |\n| S | 0.19 |\n| T | 0.08 |\n| Total | 1.00 |\n\nIf a message of 100 characters over X is encoded using Huffman coding, then the expected length of the encoded message in bits is ____________.",
+   "n": 225,
+   "src": "GATE CSE 2017 Set 2",
+   "e": "| Merge | Naya node |\n|---|---|\n| T 0.08 + R 0.17 | 0.25 |\n| S 0.19 + P 0.22 | 0.41 |\n| 0.25 + Q 0.34 | 0.59 |\n| 0.41 + 0.59 | 1.00 |\n\nBits per character = 0.25 + 0.41 + 0.59 + 1.00 = 2.25.\n100 characters → 225 bits.\nAnswer: **225**"
+  },
+  {
+   "q": "The characters a to h have the set of frequencies based on the first 8 Fibonacci numbers as follows\n`a : 1, b : 1, c : 2, d : 3, e : 5, f : 8, g : 13, h : 21`\nA Huffman code is used to represent the characters. What is the sequence of characters corresponding to the following code?\n`110111100111010`",
+   "o": [
+    "fdheg",
+    "ecgdf",
+    "dchfg",
+    "fehdg"
+   ],
+   "a": 0,
+   "src": "GATE IT 2006",
+   "e": "Fibonacci frequencies → ek taraf jhuka hua (skewed) tree: h = 0, g = 10, f = 110, e = 1110, d = 11110, ...\n\n| Code ka hissa | 110 | 11110 | 0 | 1110 | 10 |\n|---|---|---|---|---|---|\n| Letter | f | d | h | e | g |\nAnswer: **(A) fdheg**"
+  },
+  {
+   "q": "Consider n jobs J₁, J₂, ..., Jₙ such that job Jᵢ has execution time tᵢ and a non-negative integer weight wᵢ. The weighted mean completion time of the jobs is defined to be (Σ wᵢTᵢ) / (Σ wᵢ), where Tᵢ is the completion time of job Jᵢ. Assuming that there is only one processor available, in what order must the jobs be executed in order to minimize the weighted mean completion time of the jobs?",
+   "o": [
+    "Non-decreasing order of tᵢ",
+    "Non-increasing order of wᵢ",
+    "Non-increasing order of wᵢtᵢ",
+    "Non-increasing order of wᵢ/tᵢ"
+   ],
+   "a": 3,
+   "src": "GATE IT 2007",
+   "e": "Exchange argument: do padosi jobs i, j (pehle se time T beet chuka).\n1. Order i, j: cost = wᵢ(T + tᵢ) + wⱼ(T + tᵢ + tⱼ)\n2. Order j, i: cost = wⱼ(T + tⱼ) + wᵢ(T + tⱼ + tᵢ)\n3. Pehla better tab jab wⱼtᵢ < wᵢtⱼ, yaani wᵢ/tᵢ > wⱼ/tⱼ.\nToh bada w/t pehle (Smith's rule). Saare weights barabar hon toh shortest job first.\nAnswer: **(D) Non-increasing order of wᵢ/tᵢ**"
+  },
+  {
+   "q": "We are given 9 tasks T1, T2, ..., T9. The execution of each task requires one unit of time. We can execute one task at a time. Each task Tᵢ has a profit Pᵢ and a deadline dᵢ. Profit Pᵢ is earned if the task is completed before the end of the dᵢ-th unit of time.\n\n| Task | T1 | T2 | T3 | T4 | T5 | T6 | T7 | T8 | T9 |\n|---|---|---|---|---|---|---|---|---|---|\n| Profit | 15 | 20 | 30 | 18 | 18 | 10 | 23 | 16 | 25 |\n| Deadline | 7 | 2 | 5 | 3 | 4 | 5 | 2 | 7 | 3 |\n\nWhat is the maximum profit earned?",
+   "o": [
+    "147",
+    "165",
+    "167",
+    "175"
+   ],
+   "a": 0,
+   "src": "GATE CSE 2005",
+   "e": "Job sequencing: profit ke descending order me, har job ko deadline se pehle ka sabse LATE khaali slot do.\n\n| Job (profit, deadline) | T3 (30, 5) | T9 (25, 3) | T7 (23, 2) | T2 (20, 2) | T4 (18, 3) | T5 (18, 4) | T8 (16, 7) | T1 (15, 7) | T6 (10, 5) |\n|---|---|---|---|---|---|---|---|---|---|\n| Slot | 5 | 3 | 2 | 1 | nahi | 4 | 7 | 6 | nahi |\n\nProfit = 30 + 25 + 23 + 20 + 18 + 16 + 15 = 147.\nAnswer: **(A) 147**"
+  },
+  {
+   "q": "The following are the starting and ending times of activities A, B, C, D, E, F, G and H respectively in chronological order:\n`as bs cs ae ds ce es fs be de gs ee fe hs ge he`\nHere, xs denotes the starting time and xe denotes the ending time of activity X. We need to schedule the activities in a set of rooms available to us. An activity can be scheduled in a room only if the room is reserved for the activity for its entire duration. What is the minimum number of rooms required?",
+   "o": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "a": 1,
+   "src": "GATE CSE 2003",
+   "e": "Minimum rooms = ek time pe max kitni activities chal rahi hain. Start pe +1, end pe −1.\n\n| as | bs | cs | ae | ds | ce | es | fs | be | de | gs | ee | fe | hs | ge | he |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| 1 | 2 | 3 | 2 | 3 | 2 | 3 | 4 | 3 | 2 | 3 | 2 | 1 | 2 | 1 | 0 |\n\nMaximum = 4 (fs ke baad B, D, E, F chal rahi hain).\nAnswer: **(B) 4**"
+  },
+  {
+   "q": "Consider the weights and values of items listed below. Note that there is only one unit of each item.\n\n| Item number | Weight (in Kgs) | Value (in Rupees) |\n|---|---|---|\n| 1 | 10 | 60 |\n| 2 | 7 | 28 |\n| 3 | 4 | 20 |\n| 4 | 2 | 24 |\n\nThe task is to pick a subset of these items such that their total weight is no more than 11 Kgs and their total value is maximized. Moreover, no item may be split. The total value of items picked by an optimal algorithm is denoted by V_opt. A greedy algorithm sorts the items by their value-to-weight ratios in descending order and packs them greedily, starting from the first item in the ordered list. The total value of items picked by the greedy algorithm is denoted by V_greedy.\nThe value of V_opt − V_greedy is ____________.",
+   "n": 16,
+   "src": "GATE CSE 2018",
+   "e": "| Item | v/w | Greedy (capacity 11) |\n|---|---|---|\n| 4 | 12 | liya, bacha 9 |\n| 1 | 6 | weight 10 > 9, nahi |\n| 3 | 5 | liya, bacha 5 |\n| 2 | 4 | weight 7 > 5, nahi |\n\nV_greedy = 24 + 20 = 44.\nV_opt: sirf item 1 → 60 (item 2 + 3 = 48, item 2 + 4 = 52 chhote hain).\nDifference = 60 − 44 = 16. 0/1 knapsack me ratio greedy fail ho sakta hai.\nAnswer: **16**"
+  },
+  {
+   "q": "Let G(V, E) be an undirected and unweighted graph with 100 vertices. Let d(u, v) denote the number of edges in a shortest path between vertices u and v in V. Let the maximum value of d(u, v), u, v ∈ V such that u ≠ v, be 30. Let T be any breadth-first-search tree of G. Which ONE of the given options is CORRECT for every such graph G?",
+   "o": [
+    "The height of T is exactly 15.",
+    "The height of T is exactly 30.",
+    "The height of T is at least 15.",
+    "The height of T is at least 30."
+   ],
+   "a": 2,
+   "src": "GATE CSE 2025 Set 1",
+   "e": "BFS tree ki height h = root se sabse door vertex ki distance.\n1. Diameter ke ends x, y: d(x, y) = 30.\n2. Triangle inequality: 30 = d(x, y) ≤ d(x, r) + d(r, y) ≤ h + h.\n3. Toh h ≥ 15. Root beech me ho toh 15, root end pe ho toh 30, isliye \"exactly\" wale galat.\nAnswer: **(C) The height of T is at least 15.**"
+  },
+  {
+   "q": "Let G be a directed graph and T a depth first search (DFS) spanning tree in G that is rooted at a vertex v. Suppose T is also a breadth first search (BFS) tree in G, rooted at v. Which of the following statements is/are TRUE for every such graph G and tree T?",
+   "o": [
+    "There are no back-edges in G with respect to the tree T",
+    "There are no cross-edges in G with respect to the tree T",
+    "There are no forward-edges in G with respect to the tree T",
+    "The only edges in G are the edges in T"
+   ],
+   "a": [
+    2
+   ],
+   "src": "GATE CSE 2024 Set 1",
+   "e": "1. Forward edge (u, w): w, u ka descendant hai par child nahi → tree me w ki depth ≥ depth(u) + 2.\n2. BFS tree me edge u → w ho toh depth(w) ≤ depth(u) + 1. Contradiction → forward edge nahi (C sahi).\n3. Counterexample (A), (B), (D) ke liye: tree v → a, v → b; extra edges a → v (back) aur b → a (cross). T dono ka tree rehta hai.\nAnswer: **(C)**"
+  },
+  {
+   "q": "Let G be a simple undirected graph. Let T_D be a depth first search tree of G. Let T_B be a breadth first search tree of G. Consider the following statements.\n(I) No edge of G is a cross edge with respect to T_D. (A cross edge in G is between two nodes neither of which is an ancestor of the other in T_D.)\n(II) For every edge (u, v) of G, if u is at depth i and v is at depth j in T_B, then |i − j| = 1.\nWhich of the statements above must necessarily be true?",
+   "o": [
+    "I only",
+    "II only",
+    "Both I and II",
+    "Neither I nor II"
+   ],
+   "a": 0,
+   "src": "GATE CSE 2018",
+   "e": "(I) Sahi: undirected DFS me sirf tree aur back edges hoti hain.\n(II) Galat: |i − j| ≤ 1 hota hai, 0 bhi ho sakta hai. Triangle a, b, c me a se BFS: b, c dono depth 1, edge (b, c) ka difference 0.\nAnswer: **(A) I only**"
+  },
+  {
+   "q": "The Breadth First Search (BFS) algorithm has been implemented using the queue data structure. Which one of the following is a possible order of visiting the nodes in the graph below?\n`Edges: M-N, N-O, M-R, M-Q, N-Q, O-Q, O-P, Q-P`",
+   "o": [
+    "MNOPQR",
+    "NQMPOR",
+    "QMNROP",
+    "POQNMR"
+   ],
+   "a": 3,
+   "src": "GATE CSE 2017 Set 2",
+   "e": "Rule: pehle queue se nikle node ke saare neighbours, phir agle ke.\n\n| Option | Check |\n|---|---|\n| MNOPQR | M ke neighbours N, R, Q pehle aane chahiye, O nahi ✗ |\n| NQMPOR | N ke neighbours M, O, Q; P unse pehle aa gaya ✗ |\n| QMNROP | Q ke neighbours M, N, O, P; R pehle aa gaya ✗ |\n| POQNMR | P → O, Q; O → N; Q → M; M → R ✓ |\nAnswer: **(D) POQNMR**"
+  },
+  {
+   "q": "Let G = (V, E) be a simple undirected graph, and s be a particular vertex in it called the source. For x ∈ V, let d(x) denote the shortest distance in G from s to x. A breadth first search (BFS) is performed starting at s. Let T be the resultant BFS tree. If (u, v) is an edge of G that is not in T, then which one of the following CANNOT be the value of d(u) − d(v)?",
+   "o": [
+    "−1",
+    "0",
+    "1",
+    "2"
+   ],
+   "a": 3,
+   "src": "GATE CSE 2015 Set 1",
+   "e": "Edge (u, v) ho toh d(u) ≤ d(v) + 1 aur d(v) ≤ d(u) + 1 → |d(u) − d(v)| ≤ 1.\n0: triangle me. ±1: 4-cycle s, a, c, b me edge (c, b). 2 kabhi nahi.\nAnswer: **(D) 2**"
+  },
+  {
+   "q": "Consider the following pseudocode for depth-first search (DFS) algorithm which takes a directed graph G(V, E) as input, where d[v] and f[v] are the discovery time and finishing time, respectively, of the vertex v ∈ V.\nSuppose that the input directed graph G(V, E) is a directed acyclic graph (DAG). For an edge (u, v) ∈ E, which of the following options will NEVER be correct?",
+   "code": "DFS(G):\n  unmark all v in V\n  t = 0\n  for each v in V\n    if v is unmarked\n      t = Explore(G, v, t)\n\nExplore(G, v, t):\n  mark v\n  t = t + 1\n  d[v] = t\n  for each (v, w) in E\n    if w is unmarked\n      t = Explore(G, w, t)\n  t = t + 1\n  f[v] = t\n  return t",
+   "o": [
+    "d[u] < d[v] < f[v] < f[u]",
+    "d[v] < d[u] < f[u] < f[v]",
+    "d[v] < f[v] < d[u] < f[u]",
+    "d[u] < d[v] < f[u] < f[v]"
+   ],
+   "a": [
+    1,
+    3
+   ],
+   "src": "GATE CSE 2026 Set 1",
+   "e": "| Option | Edge type | DAG me? |\n|---|---|---|\n| A: v, u ke andar | tree / forward | ho sakta |\n| B: u, v ke andar | back edge → cycle | kabhi nahi |\n| C: v pehle khatam | cross | ho sakta |\n| D: intervals aadhe overlap | possible hi nahi (parenthesis theorem) | kabhi nahi |\nAnswer: **(B), (D)**"
+  },
+  {
+   "q": "A depth-first search is performed on a directed acyclic graph. Let d[u] denote the time at which vertex u is visited for the first time and f[u] the time at which the DFS call to the vertex u terminates. Which of the following statements is always TRUE for all edges (u, v) in the graph?",
+   "o": [
+    "d[u] < d[v]",
+    "d[u] < f[v]",
+    "f[u] < f[v]",
+    "f[u] > f[v]"
+   ],
+   "a": 3,
+   "src": "GATE IT 2007",
+   "e": "DAG me back edge nahi, toh edge (u, v) tree, forward ya cross hai: teeno me v pehle finish hota hai.\nIsliye f[u] > f[v] hamesha. Yahi topological sort ka base hai: finish time ke descending order me likho.\n(A), (B) cross edge pe fail: v pehle hi khatam ho chuka hota hai.\nAnswer: **(D) f[u] > f[v]**"
+  },
+  {
+   "q": "An articulation point in a connected graph is a vertex such that removing the vertex and its incident edges disconnects the graph into two or more connected components.\nLet T be a DFS tree obtained by doing DFS in a connected undirected graph G. Which of the following options is/are correct?",
+   "o": [
+    "If u is an articulation point in G such that x is an ancestor of u in T and y is a descendent of u in T, then all paths from x to y in G must pass through u.",
+    "Root of T is an articulation point in G if and only if it has 2 or more children.",
+    "Root of T can never be an articulation point in G.",
+    "A leaf of T can be an articulation point in G."
+   ],
+   "a": [
+    1
+   ],
+   "src": "GATE CSE 2021 Set 1",
+   "e": "(A) Galat: u ke ek child ka subtree kat sakta hai, jabki y doosre child me ho jahan se back edge upar x tak jaati hai.\n(B) Sahi: undirected DFS me cross edge nahi, toh root ke do children ke subtrees sirf root se jude hain.\n(C) Galat, (B) se.\n(D) Galat: leaf hatao toh baaki tree connected rehta hai.\nAnswer: **(B)**"
+  },
+  {
+   "q": "Consider the following directed graph:\n`Edges: a→b, b→c, c→f, a→d, d→e, e→f`\nThe number of different topological orderings of the vertices of the graph is ______.",
+   "n": 6,
+   "src": "GATE CSE 2016 Set 1",
+   "e": "1. a sabse pehle, f sabse aakhri.\n2. Beech me do chains: b → c aur d → e. In dono ko interleave karo: C(4, 2) = 6.\nOrders: bcde, bdce, bdec, dbce, dbec, debc.\nAnswer: **6**"
+  },
+  {
+   "q": "Suppose depth first search is executed on the graph below starting at some unknown vertex. Assume that a recursive call to visit a vertex is made only after first checking that the vertex has not been visited earlier. Then the maximum possible recursion depth (including the initial call) is _________.\nGraph (21 vertices): do 3 × 3 grids (har grid me 9 vertices, upar-neeche aur left-right wale jude). Left grid ka bottom-right corner vertex X se juda, X right grid ke bottom-left corner se juda. X se ek leaf Y latki hai. Right grid ke middle row ke rightmost vertex se ek leaf Z latki hai.\n(Original me figure tha.)",
+   "n": 19,
+   "src": "GATE CSE 2014 Set 3",
+   "e": "Max recursion depth = sabse lamba simple path (vertices me).\n1. Left grid: kisi vertex se shuru karke saare 9 cover karke bottom-right corner pe khatam ho sakte hain: 9.\n2. X: 1.\n3. Right grid bottom-left corner se, aur aakhir me Z tak jaana: middle-right vertex pe khatam hone wala path max 8 vertices leta hai (3 × 3 chessboard parity) aur phir Z: 8 + 1 = 9; ya Z chhod ke poore 9.\n4. Total 9 + 1 + 9 = 19 (program se longest path bhi 19).\nAnswer: **19**"
+  },
+  {
+   "q": "Let T be a depth first search tree in an undirected graph G. Vertices u and v are leaves of this tree T. The degrees of both u and v in G are at least 2. Which one of the following statements is true?",
+   "o": [
+    "There must exist a vertex w adjacent to both u and v in G",
+    "There must exist a vertex w whose removal disconnects u and v in G",
+    "There must exist a cycle in G containing u and v",
+    "There must exist a cycle in G containing u and all its neighbours in G"
+   ],
+   "a": 3,
+   "src": "GATE CSE 2006",
+   "e": "1. u leaf hai, undirected DFS me cross edge nahi → u ke saare neighbours uske ancestors hain (ek hi root-to-u path pe).\n2. Sabse upar wale neighbour x se tree path x → ... → u, phir edge u-x: cycle me u ke saare neighbours aa gaye → (D).\n3. (C) fail: do triangles jo sirf root pe judte hain, u aur v alag triangles me.\nAnswer: **(D) There must exist a cycle in G containing u and all its neighbours in G**"
+  },
+  {
+   "q": "Let G be an undirected graph. Consider a depth-first traversal of G, and let T be the resulting depth-first search tree. Let u be a vertex in G and let v be the first new (unvisited) vertex visited after visiting u in the traversal. Which of the following statements is always true?",
+   "o": [
+    "{u, v} must be an edge in G, and u is a descendant of v in T",
+    "{u, v} must be an edge in G, and v is a descendant of u in T",
+    "If {u, v} is not an edge in G then u is a leaf in T",
+    "If {u, v} is not an edge in G then u and v must have the same parent in T"
+   ],
+   "a": 2,
+   "src": "GATE CSE 2000",
+   "e": "1. u ka koi unvisited neighbour hota toh DFS turant wahi jaata, aur v wahi hota → edge {u, v}.\n2. Edge nahi hai → u ka koi unvisited neighbour nahi tha → u leaf hai.\n3. v kisi bhi ancestor ka child ho sakta hai, zaroori nahi same parent (D galat).\nAnswer: **(C) If {u, v} is not an edge in G then u is a leaf in T**"
+  },
+  {
+   "q": "Six characters have frequencies 5, 9, 12, 13, 16 and 45 (in thousands). Fixed length code ke mukable Huffman code se kitne thousand bits bachte hain?",
+   "n": 76,
+   "e": "Huffman bits = 14 + 25 + 30 + 55 + 100 = 224 (internal nodes ka sum).\nFixed: 6 symbols → 3 bits, 3 × 100 = 300.\nBachat = 300 − 224 = 76.\nAnswer: **76**"
+  },
+  {
+   "q": "Activities (start, finish): `(1, 4), (3, 5), (0, 6), (5, 7), (3, 9), (5, 9), (6, 10), (8, 11), (8, 12), (2, 14), (12, 16)`. Ek room me maximum kitni non-overlapping activities ho sakti hain? (finish = agli ka start chalega)",
+   "n": 4,
+   "e": "Finish time se sorted hi hain.\n\n| Li | Kyun |\n|---|---|\n| (1, 4) | pehli |\n| (5, 7) | 5 ≥ 4 |\n| (8, 11) | 8 ≥ 7 |\n| (12, 16) | 12 ≥ 11 |\n\nAnswer: **4**"
+  },
+  {
+   "q": "Fractional knapsack, capacity 15. Items (value, weight): `(10, 2), (5, 3), (15, 5), (7, 7), (6, 1), (18, 4), (3, 1)`. Maximum total value ka decimal (2 places) batao.",
+   "n": 55.33,
+   "tol": 0.01,
+   "e": "Ratios: 5, 1.67, 3, 1, 6, 4.5, 3.\n\n| Order | Weight | Value | Bacha |\n|---|---|---|---|\n| (6, 1) | 1 | 6 | 14 |\n| (10, 2) | 2 | 10 | 12 |\n| (18, 4) | 4 | 18 | 8 |\n| (15, 5) | 5 | 15 | 3 |\n| (3, 1) | 1 | 3 | 2 |\n| (5, 3) ka 2/3 | 2 | 3.33 | 0 |\n\n6 + 10 + 18 + 15 + 3 + 3.33 = 55.33.\nAnswer: **55.33**"
+  },
+  {
+   "q": "Consider DFS on a directed graph G. Which of the following is/are TRUE?",
+   "o": [
+    "G has a cycle if and only if DFS finds a back edge",
+    "If G is a DAG, then for every edge u → v, the finish time of u is greater than that of v",
+    "The vertex that finishes first in a DFS of a DAG must be a sink (no outgoing edges)",
+    "For every edge u → v, the discovery time of u is less than that of v"
+   ],
+   "a": [
+    0,
+    1,
+    2
+   ],
+   "e": "(A) ✓ standard result.\n(B) ✓ DAG me back edge nahi, toh v pehle khatam.\n(C) ✓ first finisher ki koi outgoing edge hoti toh uska end usse pehle khatam hota.\n(D) ✗ cross edge me v pehle discover ho chuka hota hai.\nAnswer: **(A), (B), (C)**"
+  },
+  {
+   "q": "A DAG has vertices {1, 2, 3, 4, 5} and edges `1→2, 1→3, 2→4, 3→4, 3→5`. The number of topological orderings is ____.",
+   "n": 5,
+   "e": "1 hamesha pehle. Phir 2, 3, 4, 5 ke orders jisme 2, 3 < 4 aur 3 < 5.\n\n| 2, 3 ka order | Orders |\n|---|---|\n| 2 pehle | 2 3 4 5, 2 3 5 4 |\n| 3 pehle | 3 2 4 5, 3 2 5 4, 3 5 2 4 |\n\nAnswer: **5**"
+  },
+  {
+   "q": "An undirected graph has 20 vertices, 25 edges and 3 connected components. DFS ke baad kitni back edges hongi?",
+   "n": 8,
+   "e": "Tree edges = n − k = 20 − 3 = 17.\nUndirected DFS me baaki sab back edges: 25 − 17 = 8.\nAnswer: **8**"
+  }
+ ]
+}

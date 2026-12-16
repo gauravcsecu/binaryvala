@@ -1,0 +1,27 @@
+{
+ "day": 6,
+ "date_label": "Thu 17 Dec 2026",
+ "subtitle": "Groups",
+ "out": "content/files/day06-dm-grp.pdf",
+ "meta": [
+  [
+   "Subject",
+   "Discrete Maths"
+  ],
+  [
+   "PYQs",
+   "17"
+  ],
+  [
+   "Practice",
+   "6"
+  ]
+ ],
+ "order": "Block C (Maths): structure ladder, Cayley tables, Lagrange; Demo tab, phir 17 PYQs + 6 practice.",
+ "topics": [
+  {
+   "id": "dm-grp",
+   "label": "Discrete Maths · Groups"
+  }
+ ]
+}

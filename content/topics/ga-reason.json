@@ -1,8 +1,8 @@
 {
  "topic": "ga-reason",
- "v": 3,
+ "v": 4,
  "title": "Logical reasoning",
- "body": "## GATE me baar-baar aane wale patterns\n- **Statement → conclusion / assumption**: kaunsa conclusion pakka follow hota hai (sirf jo zaroor sach ho).\n- **Syllogism**: \"All / Some / No\" wale do statements se conclusion.\n- **Seating / ordering puzzle**: 4-6 log, line ya circle, kuch clues.\n- **Truth-teller / liar** aur \"kaun jhooth bol raha\" type.\n- **If-then statement**: \"When A, B\" diya hai — kya \"necessarily true\" hai (contrapositive). GATE 2026 dono sets me aaya.\n- **Counterfactual**: \"Even if I had known X, I would not have ...\" → X pata nahi tha (GATE 2025).\n- **Coding-decoding**: IMAGE → FHBNJ jaisa (reverse + shift).\n- **Blood relation** (tree banao), **\"for all primes\" wale statements**, **constraint max/min** (credits), **round-wise ranking** (javelin).\n- **Direction** (kabhi-kabhi).\n\n## Logical reasoning\nDEF: A conclusion follows from statements only if it must be true in every situation where all the statements are true.\n- Apni knowledge mat lagao; sirf diye gaye statements maano, chahe wo ajeeb hon.\n- **Syllogism rules**: All A are B + All B are C → All A are C. Some A are B + All B are C → Some A are C. All A are B + Some B are C → kuch pakka nahi (Venn me alag kar sakte ho).\n- \"Some A are not B\" aur \"Some A are B\" — ek doosre ko imply nahi karte.\n- Either-or case: do conclusions me se exactly ek sahi aur wo ek doosre ke complement hon (jaise \"Some A are B\" / \"No A is B\") → \"either I or II follows\".\n- Direction: N-E-S-W clockwise. Right turn = clockwise 90°. Pythagoras se distance.\nDEF: For \"If A then B\" (A → B), the contrapositive \"If not B then not A\" is always equivalent; the converse (B → A) and the inverse (not A → not B) are not.\n- \"When it is raining, peacocks dance\" = Rain → Dance. Pakka sach: \"Not dancing → not raining\". Converse \"Dance → rain\" aur \"only when raining\" pakke nahi.\n- \"All students stand silently (jab teacher ho)\" = Teacher → (stand ∧ silent). Isse \"Teacher → silent\" aur \"Teacher → standing\" dono nikalte hain; \"standing → teacher\" (converse) nahi.\n- **Counterfactual** \"Even if I had known ..., I would not have gone\": \"had known\" past imaginary hai → asal me pata nahi tha.\n- **Coding**: pehle length aur letters compare karo; reverse? +1/−1 shift? IMAGE → reverse EGAMI → har letter +1 → FHBNJ. FIELD → DLEIF → EMFJG ✓. BEACH → HCAEB → IDBFC.\n- **Blood relation**: tree banao (upar parents). Gender na pata ho toh \"son / daughter\" wala statement \"determine nahi\" hota hai.\n- **\"For all\" claims**: ek counterexample se statement khatam. Primes me 2 (akela even prime) se test karo: 2 + 3 = 5 prime, 2 + 3 + 1 = 6 nahi.\nTIP: Syllogism me hamesha Venn diagram ka sabse 'kam overlap' wala case banao. Usme bhi conclusion sach hai tabhi follow karta hai.\n\n## Puzzles\n- Ek grid banao (log × positions). Pehle pakke clues (fixed position) bharo, phir \"neighbour\" wale, last me negative clues.\n- Circle me n log: arrangements (n − 1)!. Line me n!.\n- Truth/lie puzzle: ek-ek aadmi ko liar maan ke contradiction dhoondho.\n- Kisi clue se do case bante hain toh dono case alag likho, aage ke clue se ek kat jaayega.\n- **Constraint max/min**: ek cheez maximize karni ho toh baaki sab ko unke minimum pe rakho aur total ko maximum pe. Credits: max 70 − core 15 − project 20 − specialization 10 = 25 elective.\n- **Round-wise ranking**: har round ke clues se \"kab best hua\" eliminate karo (javelin: rounds 1-2 me medal throw nahi, 6 foul, 4 me doosra best tha → best throw round 3).\nTIP: GA puzzle 2 marks ka hota hai par 3 minute se zyada mat do; grid banao aur options se ulta check karo.",
+ "body": "## GATE me baar-baar aane wale patterns\n- **Statement → conclusion / assumption**: kaunsa conclusion pakka follow hota hai (sirf jo zaroor sach ho).\n- **Syllogism**: \"All / Some / No\" wale do statements se conclusion.\n- **Seating / ordering puzzle**: 4-6 log, line ya circle, kuch clues.\n- **Truth-teller / liar** aur \"kaun jhooth bol raha\" type.\n- **If-then statement**: \"When A, B\" diya hai — kya \"necessarily true\" hai (contrapositive). GATE 2026 dono sets me aaya.\n- **Counterfactual**: \"Even if I had known X, I would not have ...\" → X pata nahi tha (GATE 2025).\n- **Coding-decoding**: IMAGE → FHBNJ jaisa (reverse + shift).\n- **Blood relation** (tree banao), **\"for all primes\" wale statements**, **constraint max/min** (credits), **round-wise ranking** (javelin).\n- **Direction** (kabhi-kabhi).\n\n## Logical reasoning\nDEF: A conclusion follows from statements only if it must be true in every situation where all the statements are true.\n- Apni knowledge mat lagao; sirf diye gaye statements maano, chahe wo ajeeb hon.\n- **Syllogism rules**: All A are B + All B are C → All A are C. Some A are B + All B are C → Some A are C. All A are B + Some B are C → kuch pakka nahi (Venn me alag kar sakte ho).\n- \"Some A are not B\" aur \"Some A are B\" — ek doosre ko imply nahi karte.\n- Either-or case: do conclusions me se exactly ek sahi aur wo ek doosre ke complement hon (jaise \"Some A are B\" / \"No A is B\") → \"either I or II follows\".\n- Direction: N-E-S-W clockwise. Right turn = clockwise 90°. Pythagoras se distance.\nDEF: For \"If A then B\" (A → B), the contrapositive \"If not B then not A\" is always equivalent; the converse (B → A) and the inverse (not A → not B) are not.\n- \"When it is raining, peacocks dance\" = Rain → Dance. Pakka sach: \"Not dancing → not raining\". Converse \"Dance → rain\" aur \"only when raining\" pakke nahi.\n- \"All students stand silently (jab teacher ho)\" = Teacher → (stand ∧ silent). Isse \"Teacher → silent\" aur \"Teacher → standing\" dono nikalte hain; \"standing → teacher\" (converse) nahi.\n- **Counterfactual** \"Even if I had known ..., I would not have gone\": \"had known\" past imaginary hai → asal me pata nahi tha.\n- **Coding**: pehle length aur letters compare karo; reverse? +1/−1 shift? IMAGE → reverse EGAMI → har letter +1 → FHBNJ. FIELD → DLEIF → EMFJG ✓. BEACH → HCAEB → IDBFC.\n- **Blood relation**: tree banao (upar parents). Gender na pata ho toh \"son / daughter\" wala statement \"determine nahi\" hota hai.\n- **\"For all\" claims**: ek counterexample se statement khatam. Primes me 2 (akela even prime) se test karo: 2 + 3 = 5 prime, 2 + 3 + 1 = 6 nahi.\nTIP: Syllogism me hamesha Venn diagram ka sabse 'kam overlap' wala case banao. Usme bhi conclusion sach hai tabhi follow karta hai.\n\n## Puzzles\n- Ek grid banao (log × positions). Pehle pakke clues (fixed position) bharo, phir \"neighbour\" wale, last me negative clues.\n- Circle me n log: arrangements (n − 1)!. Line me n!.\n- Truth/lie puzzle: ek-ek aadmi ko liar maan ke contradiction dhoondho.\n- Kisi clue se do case bante hain toh dono case alag likho, aage ke clue se ek kat jaayega.\n- **Constraint max/min**: ek cheez maximize karni ho toh baaki sab ko unke minimum pe rakho aur total ko maximum pe. Credits: max 70 − core 15 − project 20 − specialization 10 = 25 elective.\n- **Round-wise ranking**: har round ke clues se \"kab best hua\" eliminate karo (javelin: rounds 1-2 me medal throw nahi, 6 foul, 4 me doosra best tha → best throw round 3).\nTIP: GA puzzle 2 marks ka hota hai par 3 minute se zyada mat do; grid banao aur options se ulta check karo.\n\n## Day 6 revisit: syllogism, data sufficiency, seating, directions, networks\n- **Is revisit me**: wo patterns jo GATE CSE 2010-2026 me aaye par Day 2 me nahi the. Pehle notes, phir naye 12 PYQs.\n\nDEF: A syllogism conclusion follows only if it holds in every Venn diagram that satisfies the statements.\n- **Do sets ek teesre ke andar** (All A are M, All B are M): A aur B ka rishta unknown. \"Some A are B\" bhi nahi, \"No A is B\" bhi nahi (GATE 2021 bacteria/pathogens).\n- Conclusion todne ke liye do extreme diagrams banao: alag-alag circles aur ek doosre ke andar.\n\n```\nStatements                Pakka                         Pakka nahi\n---------------------------------------------------------------------------------\nAll A are B               Some B are A (A khaali nahi)  All B are A\nNo A is B                 No B is A                     –\nSome A are B              Some B are A                  Some A are not B\nAll A are M, All B are M  –                             A aur B ka koi bhi rishta\n```\n\n**Data sufficiency** (\"Statement I alone is sufficient...\")\n- Steps: 1. Sirf I se answer nikla? 2. I bhool jao, sirf II se? 3. Dono na chale tabhi saath me.\n- Answer nikaalna zaroori nahi, **unique** nikal sakta hai ya nahi ye dekho. Dono akele kaafi → \"Either I or II alone\" (GATE 2015 Set 2 poles).\n- Irrelevant data pehchaano: step ki width se height nahi milti (GATE 2015 Set 1).\n\n**Coding aur letter series**\n- Letters ko number me likho (A 1, E 5, J 10, O 15, T 20, Y 25). Phir differences.\n- Sabme same shift: ROAD → URDG (+3). Alternate pattern: CADBE −2, +3, −2, +3. Badhta difference: AD CG FK JP → pehle letter +2, +3, +4, +5.\n- Odd one out: har option ka step pattern likho, jo alag wahi answer (GATE 2016: ONPMQ).\n\n**Seating aur ordering**\n- Row: West < East ki tarah inequality chain likho. X < Z < V < W < Y (GATE 2017).\n- **Circle / square table, sab centre ki taraf muh kiye**: aadmi ka RIGHT = anticlockwise agla, LEFT = clockwise agla.\n- 4 log square table: opposite = do seat aage. Pehle padosi jode banao, phir joro (GATE 2017 Set 1).\n- **Umar / rank inequality**: \"fark 1 saal aur beech me koi nahi\" → padosi. Option-wise substitute karo (GATE 2010: SGHI).\n\n**Directions aur distance**\n- Origin lo, north = +y, east = +x. Southeast 1 km = (1/√2, −1/√2) = (0.707, −0.707).\n- Distance = √(Δx² + Δy²). Options me d² bhi trap ke roop me hota hai (GATE 2015: 28.5 vs 5.34).\n- \"A, B ke north-west me\" matlab A ka x chhota, y bada.\n\n**Assignment puzzle (portfolios, boxes)**\n- Options hi sabse tez raasta: har condition ek-ek karke options pe lagao, jo toote kaat do (GATE 2015 Set 3).\n- **Galat labels wale boxes**: mixed label wale box se ek fruit nikaalo. Galat label ka matlab wahan sirf ek type hai (GATE 2017).\n\n**Argument: support ya contradict**\n- Conclusion kisi wajah se nikala gaya ho toh jo option DOOSRI wajah deta hai wo conclusion ko kamzor karta hai. Jo usi wajah ka ek aur saboot de, wo support (GATE 2014 dengue / malaria).\n- **Course of action** follow karta hai jab: samasya se juda, practical, extreme nahi, sab ke liye fair (GATE 2015 water).\n\n**Network aur grid puzzles**\n- Cheapest route: har option ka edge cost + toll jodo. Zero-cost edge dhoondho (GATE 2020: 1-f-b-2 = 500).\n- **n zones jodne ko kam se kam n − 1 bridges**, aur har zone kam se kam ek bridge pe ho (GATE 2025: 5 zones → 4).\n- **Har shehar ek baar ghoom ke wapas** (round trip): har shehar ke exactly 2 raaste use. Do shehron P, Q se hi jude 3 shehar X, Y, Z hon → impossible (GATE 2026).\n- **Minesweeper jaisa count**: har cell ke 8 neighbours me se bina-X gino; kone me 3, edge pe 5 neighbours (GATE 2024: 11).\n- **Row/column shading**: pehle row counts se options kaato, phir columns (GATE 2026).\n- **Overlapping regions (Venn) se %**: us group ki saari regions jodo ÷ total (GATE 2019: 50/160 = 31.25%).\nTIP: Puzzle me options diye hain toh ulta chalo: condition → option kaato. Poora puzzle solve karne se 2-3 guna tez.",
  "formulas": [
   "Circle arrangements = (n − 1)!",
   "Line arrangements = n!",
@@ -10,18 +10,34 @@
   "Some A→B + All B→C ⇒ Some A→C",
   "A → B ≡ ¬B → ¬A (contrapositive)",
   "Converse B → A, inverse ¬A → ¬B: necessarily true NAHI",
-  "Max X = (total max) − (baaki sabke minimum)"
+  "Max X = (total max) − (baaki sabke minimum)",
+  "Sufficiency: I akela? II akela? phir dono",
+  "Centre ki taraf muh: right = anticlockwise agla",
+  "Southeast d km = (d/√2, −d/√2)",
+  "Distance = √(Δx² + Δy²)",
+  "n zones jodne ko minimum n − 1 bridges",
+  "Round trip: har node ke exactly 2 edges"
  ],
  "traps": [
   "All A are B + Some B are C se 'Some A are C' follow NAHI karta",
   "Apni duniya ki knowledge lagana galat — sirf statements maano",
   "\"Only when\" = converse direction; \"When A, B\" se \"B only when A\" nahi nikalta",
-  "Gender na pata ho toh son/daughter count pakka nahi"
+  "Gender na pata ho toh son/daughter count pakka nahi",
+  "All A are M + All B are M se A aur B ka koi rishta nahi nikalta (GATE 2021)",
+  "√ lagana bhoolna: 28.5 nahi, 5.34 (GATE 2015)",
+  "Conclusion ko SUPPORT karne wala option usse contradict nahi karta; sawaal ka \"not\" dhyan se padho (GATE 2014)",
+  "Data sufficiency me poora solve mat karo: bas ye dekho ki UNIQUE answer niklega ya nahi",
+  "\"Apples\" label wala box kholne se pakka pata nahi chalta, mixed label wala kholo (GATE 2017)"
  ],
  "files": [
   {
    "name": "Day 2 · Reasoning notes + 8 PYQs (PDF)",
    "path": "files/day02-ga-reason.pdf",
+   "kind": "pdf"
+  },
+  {
+   "name": "Day 6 · Reasoning revisit notes + PYQs (PDF)",
+   "path": "files/day06-ga-reason.pdf",
    "kind": "pdf"
   }
  ],
@@ -169,6 +185,204 @@
    "a": 3,
    "src": "GATE 2026",
    "e": "Elective maximize: total max 70, baaki minimum pe: core 15 + project 20 + specialization 10 = 45. Elective = 70 − 45 = 25."
+  },
+  {
+   "q": "Figures (i) and (ii) represent intercity highway systems. The black dots represent cities and the line segments between them represent intercity highways.\nFigure (i): 16 cities in a 4 × 4 grid, every horizontally or vertically adjacent pair joined.\nFigure (ii): 5 cities P, Q, X, Y, Z with highways `P-X, P-Y, P-Z, Q-X, Q-Y, Q-Z`.\nA salesperson needs to make a trip. She needs to start from a city, visit each of the remaining cities exactly once, and finally return to the same city from which she started.\nWhich one of the following options is then true?",
+   "o": [
+    "Such a trip is possible for (i), but not for (ii).",
+    "Such a trip is possible for (ii), but not for (i).",
+    "Such a trip is possible for both (i) and (ii).",
+    "Such a trip is possible neither for (i) nor for (ii)."
+   ],
+   "a": 0,
+   "src": "GATE CSE 2026 Set 2",
+   "e": "(i) 4 × 4 grid: upar ki row poori jao, phir baaki columns me upar-neeche (snake) karte hue wapas → possible.\n(ii) X, Y, Z ke paas sirf 2-2 highways (P, Q). Teeno visit karne ke liye P aur Q ko 3-3 highways use karne padenge, jabki round trip me har city ke sirf 2 use hote hain → impossible.\nAnswer: **(A) Such a trip is possible for (i), but not for (ii).**"
+  },
+  {
+   "q": "A river system consists of 7 segments, marked P, Q, R, S, T, U and V. It splits the land into 5 zones, marked Z1, Z2, Z3, Z4 and Z5. Each segment separates two zones:\n`P: Z1-Z2, Q: Z1-Z3, R: Z2-Z3, S: Z1-Z5, T: Z3-Z5, U: Z4-Z5, V: Z3-Z4`\nWe need to connect these zones using the least number of bridges. Out of the following options, which one is correct?\n(Original question me river map ka figure tha.)",
+   "o": [
+    "Bridges on P, Q, and T",
+    "Bridges on P, Q, S, and T",
+    "Bridges on Q, R, T, and V",
+    "Bridges on P, Q, S, U and V"
+   ],
+   "a": 2,
+   "src": "GATE CSE 2025 Set 2",
+   "e": "Zones = vertices, bridges = edges. 5 zones jodne ko kam se kam 4 bridges (spanning tree).\n\n| Option | Bridges | Sab jude? |\n|---|---|---|\n| A | 3 | 3 < 4 ✗ |\n| B | 4 | Z1-Z2, Z1-Z3, Z1-Z5, Z3-Z5: Z4 chhoot gaya ✗ |\n| C | 4 | Z1-Z3, Z2-Z3, Z3-Z5, Z3-Z4: sab ✓ |\n| D | 5 | jude hain par 1 extra ✗ |\nAnswer: **(C) Bridges on Q, R, T, and V**"
+  },
+  {
+   "q": "In the 4 × 4 array shown below, each cell of the first three rows has either a cross (X) or a number.\n\n| 1 | X | 4 | 3 |\n| X | 5 | 5 | 4 |\n| 3 | X | 6 | X |\n| ? | ? | ? | ? |\n\nThe number in a cell represents the count of the immediate neighboring cells (left, right, top, bottom, diagonals) NOT having a cross (X). Given that the last row has no crosses (X), the sum of the four numbers to be filled in the last row is",
+   "o": [
+    "11",
+    "10",
+    "12",
+    "9"
+   ],
+   "a": 0,
+   "src": "GATE CSE 2024 Set 2",
+   "e": "Last row ke har cell ke bina-X wale neighbours:\n\n| Cell | Neighbours | Count |\n|---|---|---|\n| 1 | 3 (upar), X, right | 2 |\n| 2 | 3, X, 6, left, right | 4 |\n| 3 | X, 6, X, left, right | 3 |\n| 4 | 6, X, left | 2 |\n\n2 + 4 + 3 + 2 = 11.\nAnswer: **(A) 11**"
+  },
+  {
+   "q": "Given below are two statements and two conclusions.\nStatements:\nI. All bacteria are microorganisms.\nII. All pathogens are microorganisms.\nConclusions:\nI. Some pathogens are bacteria.\nII. All pathogens are not bacteria.\nBased on the above statements and conclusions, which one of the following options is logically CORRECT?",
+   "o": [
+    "Only conclusion I is correct",
+    "Either conclusion I or II is correct",
+    "Only conclusion II is correct",
+    "Neither conclusion I nor II is correct"
+   ],
+   "a": 3,
+   "src": "GATE CSE 2021 Set 1",
+   "e": "Dono sets microorganisms ke andar hain; aapas me kaise hain, ye nahi bataya.\n1. Alag-alag circles → conclusion I false.\n2. Pathogens poore bacteria ke andar → conclusion II false.\nKoi bhi pakka nahi. Apni biology ki knowledge mat lagao.\nAnswer: **(D) Neither conclusion I nor II is correct**"
+  },
+  {
+   "q": "There are three boxes. One contains apples, another contains oranges and the last one contains both apples and oranges. All three are known to be incorrectly labelled. If you are permitted to open just one box and then pull out and inspect only one fruit, which box would you open to determine the contents of all three boxes?",
+   "o": [
+    "The box labelled 'Apples'",
+    "The box labelled 'Apples and Oranges'",
+    "The box labelled 'Oranges'",
+    "Cannot be determined"
+   ],
+   "a": 1,
+   "src": "GATE CSE 2017 Set 2",
+   "e": "Saare labels galat → 'Apples and Oranges' wale box me sirf EK type ka fruit hai. Maano apple nikla:\n\n| Label | Asli content |\n|---|---|\n| Apples and Oranges | Apples |\n| Oranges | Oranges nahi, Apples le liye → dono |\n| Apples | bacha → Oranges |\n\n'Apples' label kholo aur orange nikle toh pata nahi sirf oranges hai ya mixed.\nAnswer: **(B) The box labelled 'Apples and Oranges'**"
+  },
+  {
+   "q": "Rahul, Murali, Srinivas and Arul are seated around a square table. Rahul is sitting to the left of Murali. Srinivas is sitting to the right of Arul. Which of the following pairs are seated opposite each other?",
+   "o": [
+    "Rahul and Murali",
+    "Srinivas and Arul",
+    "Srinivas and Murali",
+    "Srinivas and Rahul"
+   ],
+   "a": 2,
+   "src": "GATE CSE 2017 Set 1",
+   "e": "Anticlockwise order me right wala agla hota hai (sab centre ki taraf dekh rahe).\n1. Rahul, Murali ke left → Rahul ka right = Murali. Order: Rahul → Murali.\n2. Arul ka right = Srinivas. Order: Arul → Srinivas.\n3. Circle: Rahul → Murali → Arul → Srinivas → Rahul.\nOpposite: Rahul-Arul aur Murali-Srinivas.\nAnswer: **(C) Srinivas and Murali**"
+  },
+  {
+   "q": "Pick the odd one from the following options.",
+   "o": [
+    "CADBE",
+    "JHKIL",
+    "XVYWZ",
+    "ONPMQ"
+   ],
+   "a": 3,
+   "src": "GATE CSE 2016 Set 2",
+   "e": "| Word | Steps |\n|---|---|\n| CADBE | −2, +3, −2, +3 |\n| JHKIL | −2, +3, −2, +3 |\n| XVYWZ | −2, +3, −2, +3 |\n| ONPMQ | −1, +2, −3, +4 ✗ |\nAnswer: **(D) ONPMQ**"
+  },
+  {
+   "q": "Based on the given statements, select the most appropriate option to solve the given question.\nWhat will be the total weight of 10 poles each of same weight?\nStatements:\n(I) One fourth of the weight of a pole is 5 kg.\n(II) The total weight of these poles is 160 kg more than the total weight of two poles.",
+   "o": [
+    "Statement I alone is not sufficient.",
+    "Statement II alone is not sufficient.",
+    "Either I or II alone is sufficient.",
+    "Both statements I and II together are not sufficient."
+   ],
+   "a": 2,
+   "src": "GATE CSE 2015 Set 2",
+   "e": "(I) w/4 = 5 → w = 20 → 10w = 200 ✓\n(II) 10w = 2w + 160 → w = 20 → 200 ✓\nDono akele kaafi.\nAnswer: **(C) Either I or II alone is sufficient.**"
+  },
+  {
+   "q": "The head of a newly formed government desires to appoint five of the six selected members P, Q, R, S, T, and U to portfolios of Home, Power, Defense, Telecom, and Finance. U does not want any portfolio if S gets one of the five. R wants either Home or Finance or no portfolio. Q says that if S gets either Power or Telecom, then she must get the other one. T insists on a portfolio if P gets one.\nWhich is the valid distribution of portfolios?",
+   "o": [
+    "P-Home, Q-Power, R-Defense, S-Telecom, T-Finance",
+    "R-Home, S-Power, P-Defense, Q-Telecom, T-Finance",
+    "P-Home, Q-Power, T-Defense, S-Telecom, U-Finance",
+    "Q-Home, U-Power, T-Defense, R-Telecom, P-Finance"
+   ],
+   "a": 1,
+   "src": "GATE CSE 2015 Set 3",
+   "e": "Har option pe conditions lagao:\n\n| Option | Check |\n|---|---|\n| A | R-Defense: R sirf Home/Finance ✗ |\n| B | U nahi, R-Home, S-Power ↔ Q-Telecom, P aur T dono ✓ |\n| C | S hai phir bhi U ko mila ✗ |\n| D | R-Telecom ✗ |\nAnswer: **(B) R-Home, S-Power, P-Defense, Q-Telecom, T-Finance**"
+  },
+  {
+   "q": "The number of people diagnosed with dengue fever (contracted from the bite of a mosquito) in north India is twice the number diagnosed last year. Municipal authorities have concluded that measures to control the mosquito population have failed in this region.\nWhich one of the following statements, if true, does not contradict this conclusion?",
+   "o": [
+    "A high proportion of the affected population has returned from neighbouring countries where dengue is prevalent",
+    "More cases of dengue are now reported because of an increase in the Municipal Office's administrative efficiency",
+    "Many more cases of dengue are being diagnosed this year since the introduction of a new and effective diagnostic test",
+    "The number of people with malarial fever (also contracted from mosquito bites) has increased this year"
+   ],
+   "a": 3,
+   "src": "GATE CSE 2014 Set 2",
+   "e": "Conclusion: machhar control fail. (A), (B), (C) cases badhne ki DOOSRI wajah dete hain (bahar se infection, behtar reporting, behtar test) → conclusion kamzor.\n(D) malaria bhi badha → machhar badhe → conclusion ko support karta hai.\nAnswer: **(D) The number of people with malarial fever (also contracted from mosquito bites) has increased this year**"
+  },
+  {
+   "q": "Given the sequence of terms, AD CG FK JP, the next term is",
+   "o": [
+    "OV",
+    "OW",
+    "PV",
+    "PW"
+   ],
+   "a": 0,
+   "src": "GATE CSE 2012",
+   "e": "| | 1 | 2 | 3 | 4 | 5 |\n|---|---|---|---|---|---|\n| Pehla letter | A 1 | C 3 | F 6 | J 10 | O 15 |\n| Doosra letter | D 4 | G 7 | K 11 | P 16 | V 22 |\n\nPehle me +2, +3, +4, +5; doosre me +3, +4, +5, +6 → OV.\nAnswer: **(A) OV**"
+  },
+  {
+   "q": "Hari (H), Gita (G), Irfan (I) and Saira (S) are siblings (i.e. brothers and sisters). All were born on 1st January. The age difference between any two successive siblings (that is born one after another) is less than 3 years. Given the following facts:\ni. Hari's age + Gita's age > Irfan's age + Saira's age.\nii. The age difference between Gita and Saira is 1 year. However, Gita is not the oldest and Saira is not the youngest.\niii. There are no twins.\nIn what order were they born (oldest first)?",
+   "o": [
+    "HSIG",
+    "SGHI",
+    "IGSH",
+    "IHSG"
+   ],
+   "a": 1,
+   "src": "GATE CSE 2010",
+   "e": "1. G aur S padosi hone chahiye (1 saal ka fark, koi beech me nahi) → HSIG out.\n2. IGSH: G > S 1 se; H sabse chhota, I sabse bada. H + G > I + S → H + 1 > I ✗.\n3. IHSG: S = G + 1 → H > I + 1 ✗ (I bada hai).\n4. SGHI: S = G + 1 → H > I + 1. Ages 6, 5, 4, 2: 4 + 5 = 9 > 2 + 6 = 8 ✓, gaps 1, 1, 2 ✓.\nAnswer: **(B) SGHI**"
+  },
+  {
+   "q": "Statements:\nI. All managers are graduates.\nII. Some graduates are players.\nConclusions:\nI. Some managers are players.\nII. Some players are graduates.\nWhich of the conclusions follow?",
+   "o": [
+    "Only I",
+    "Only II",
+    "Both I and II",
+    "Neither I nor II"
+   ],
+   "a": 1,
+   "e": "Players graduates ke us hisse me ho sakte hain jahan managers nahi → I pakka nahi.\n\"Some graduates are players\" ulta bhi sach: some players are graduates → II ✓.\nAnswer: **(B) Only II**"
+  },
+  {
+   "q": "Is integer x even?\nStatements:\n(I) x² is even.\n(II) x + 3 is odd.",
+   "o": [
+    "Statement I alone is sufficient, but II alone is not",
+    "Statement II alone is sufficient, but I alone is not",
+    "Either statement alone is sufficient",
+    "Both together are not sufficient"
+   ],
+   "a": 2,
+   "e": "(I) x² even → x even ✓\n(II) x + 3 odd → x even ✓\nAnswer: **(C) Either statement alone is sufficient**"
+  },
+  {
+   "q": "Six friends A, B, C, D, E, F ek gol mez pe centre ki taraf muh karke baithe hain. B, A ke turant right me hai. D, A ke theek saamne hai. C, B aur D ke beech me hai. E, D ke turant right me hai. F ke turant right me kaun hai?",
+   "o": [
+    "A",
+    "B",
+    "D",
+    "E"
+   ],
+   "a": 0,
+   "e": "Right = anticlockwise agla. Seats anticlockwise 1 se 6, A = 1.\n\n| Seat | 1 | 2 | 3 | 4 | 5 | 6 |\n|---|---|---|---|---|---|---|\n| Kaun | A | B | C | D | E | F |\n\nD seat 4 (saamne), E = 5, bacha F = 6. F ka right = seat 1 = A.\nAnswer: **(A) A**"
+  },
+  {
+   "q": "Ek aadmi 12 km east jaata hai, phir 5 km north, phir 4 km west, phir 1 km north. Start se seedhi doori kitne km hai?",
+   "n": 10,
+   "e": "x = 12 − 4 = 8, y = 5 + 1 = 6.\n√(64 + 36) = 10.\nAnswer: **10**"
+  },
+  {
+   "q": "Find the next term: `BE, DH, GL, KQ, ____`",
+   "o": [
+    "PV",
+    "PW",
+    "OW",
+    "QW"
+   ],
+   "a": 1,
+   "e": "| Pehla | B 2 | D 4 | G 7 | K 11 | P 16 |\n|---|---|---|---|---|---|\n| Doosra | E 5 | H 8 | L 12 | Q 17 | W 23 |\n\nPehla: +2, +3, +4, +5. Doosra: +3, +4, +5, +6.\nAnswer: **(B) PW**"
+  },
+  {
+   "q": "8 islands ko jodna hai taaki kisi bhi island se kisi bhi island tak pahucha ja sake. Pehle se 3 bridges hain jo A-B, B-C aur D-E jodte hain. Kam se kam kitne aur bridges chahiye?",
+   "n": 4,
+   "e": "Components abhi: {A, B, C}, {D, E} aur 3 akele islands → 5.\n5 components jodne ko 5 − 1 = 4 bridges. (Ya 8 − 1 − 3 = 4.)\nAnswer: **4**"
   }
  ]
 }

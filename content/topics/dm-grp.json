@@ -1,0 +1,271 @@
+{
+ "topic": "dm-grp",
+ "v": 1,
+ "title": "Groups",
+ "body": "## GATE me baar-baar aane wale patterns\n- **Lagrange se subgroup size** (GATE 2020: 7, 2018: 42, 2014: 5, 2021): sabse bada proper subgroup = n / (n ka sabse chhota prime factor), agar wo exist kare.\n- **Structure pehchaano**: semigroup / monoid / group / Abelian (GATE 2025: functions ka monoid, GATE 2003: strings, GATE 1997: max on Z, GATE 2005: matrices).\n- **Modulo n groups** me inverse aur closure (GATE 2005: 4⁻¹, 7⁻¹ mod 15; GATE 2006: mod 10).\n- **Apna inverse wale elements** (GATE 2024 Set 2: 4; GATE 2023: XOR of sets).\n- **Cayley table** bharna, generator nikaalna (GATE 2009, 2004).\n- **Binary operation ki property**: commutative, associative, identity, distributive (GATE 2024, 2013, 2006).\n- **Commutative kab pakka** (GATE 2022 MSQ), conjugacy ek equivalence relation (GATE 2019).\nTIP: Har \"ye group hai?\" sawaal me isi order me check karo: closure → associative → identity → inverse. Aksar closure ya inverse pe toot jaata hai.\n\n## Semigroups, monoids\nDEF: A binary operation ∗ on a set A is a function from A × A to A; A is then said to be closed under ∗.\nDEF: A semigroup (A, ∗) is a non-empty set with an associative binary operation: (a ∗ b) ∗ c = a ∗ (b ∗ c) for all a, b, c in A.\nDEF: A monoid is a semigroup with an identity element e, that is, e ∗ a = a ∗ e = a for every a in A.\n\n```\nStructure         Closed  Associative  Identity  Inverse  Commutative\n---------------------------------------------------------------------\nGroupoid (magma)  ✓\nSemigroup         ✓       ✓\nMonoid            ✓       ✓            ✓\nGroup             ✓       ✓            ✓         ✓\nAbelian group     ✓       ✓            ✓         ✓        ✓\n```\n\n- **Examples**:\n\n```\nSet, operation                 Kya hai                   Kyun\n----------------------------------------------------------------------------------\n(Z⁺, +)                        semigroup                 0 nahi\n(N with 0, +)                  monoid                    −1 nahi\n(Z, +)                         Abelian group\n(Z, ×)                         monoid                    2 ka inverse nahi\n(Z, −)                         semigroup bhi nahi        (a − b) − c ≠ a − (b − c)\n(Z, max)                       semigroup                 sabse chhota integer nahi\n(Σ*, concatenation)            monoid, commutative nahi  identity ε\n(Σ⁺, concatenation)            semigroup                 ε hataya\n(P(A), ∪)                      monoid                    identity ∅, inverse nahi\n(P(A), ∩)                      monoid                    identity A\n(P(A), Δ)                      Abelian group             har set apna inverse\nA → A functions, composition   monoid                    identity function\nA → A bijections, composition  group                     symmetric group\nn × n matrices, ×              monoid                    singular ka inverse nahi\n```\n\n- **Identity unique hoti hai**. Sirf left identity ya sirf right identity ho sakti hai: x^y me 1 right identity hai, left nahi (GATE 2006).\n- **Associative test**: ek chhota counterexample kaafi. x ⊕ y = x² + y²: (1 ⊕ 1) ⊕ 2 = 8, 1 ⊕ (1 ⊕ 2) = 26 (GATE 2013).\n- **Identity nikaalna**: a ∗ z = a solve karo, z a pe depend nahi karna chahiye. a ∗ b = a + b + ab: z + az = 0 → z = 0.\n- **n elements pe binary operations**: n^(n²). **Commutative**: n^(n(n + 1)/2). Identity element (fixed) ke saath: n^((n − 1)²).\nDEF: A submonoid is a subset of a monoid that is closed under the operation and contains the identity of the monoid.\n- Table me dekhna: **commutative ⟺ table diagonal ke aar-paar symmetric**. Identity ki row aur column header jaisi hoti hai.\nDEF: Operation □ distributes over ⋄ if a □ (b ⋄ c) = (a □ b) ⋄ (a □ c) (and similarly from the right).\n\n## Groups, subgroups\nDEF: A group (G, ∗) is a monoid in which every element a has an inverse a⁻¹ with a ∗ a⁻¹ = a⁻¹ ∗ a = e.\nDEF: A group is Abelian (commutative) if a ∗ b = b ∗ a for all a, b in G.\n- **Basic results**: identity unique, inverse unique, (a⁻¹)⁻¹ = a, **(ab)⁻¹ = b⁻¹a⁻¹**, cancellation: ab = ac → b = c. ax = b ka unique solution x = a⁻¹b.\n- Cancellation ki wajah se **Cayley table ki har row aur column me har element exactly ek baar** (Latin square). Adhoori table isi se bharo (GATE 2004).\n- **Zₙ = ({0, ..., n − 1}, + mod n)**: cyclic, Abelian, inverse of a = n − a.\n- **Uₙ (ya Zₙ*) = {a : 1 ≤ a < n, gcd(a, n) = 1}, × mod n**: Abelian group, size **φ(n)**. U₁₅ = {1, 2, 4, 7, 8, 11, 13, 14}. ({1, ..., p − 1}, × mod p) group ⟺ p prime.\n- **Inverse mod n**: ax ≡ 1 (mod n) (extended Euclid). gcd(a, n) ≠ 1 → inverse nahi.\n- **Commutative pakka jab**: har x² = e; (xy)² = x²y² har x, y; order prime; order p²; cyclic; order ≤ 5. Sabse chhota non-Abelian group S₃ (order 6).\nDEF: The symmetric group Sₙ is the group of all permutations of n elements under composition; it has n! elements and is non-Abelian for n ≥ 3.\n- Permutation ko disjoint cycles me likho; **order = cycle lengths ka LCM**. (1 2 3)(4 5) ka order 6. Even permutations ka group Aₙ, size n!/2.\nDEF: A non-empty subset H of a group G is a subgroup if H is itself a group under the operation of G.\n- **One-step test**: a, b ∈ H → a ∗ b⁻¹ ∈ H. **Finite H**: sirf closure kaafi.\n- G₁ ∩ G₂ hamesha subgroup. **G₁ ∪ G₂ subgroup ⟺ ek doosre ke andar ho**. Z me 2Z ∪ 3Z: 2 + 3 = 5 nahi.\n- {e} aur G trivial subgroups. Centre Z(G) = jo sab se commute karein, subgroup hai.\nDEF: Elements a and b are conjugate if a = g⁻¹bg for some g in G; conjugacy is an equivalence relation.\nDEF: A homomorphism from (G, ∗) to (H, ·) is a function f with f(a ∗ b) = f(a) · f(b). A bijective homomorphism is an isomorphism.\n- Homomorphism me f(e) = e, f(a⁻¹) = f(a)⁻¹, o(f(a)) divides o(a). log: (R⁺, ×) → (R, +) isomorphism hai.\n\n## Order, Lagrange\nDEF: The order of a finite group is its number of elements; the order of an element a, written o(a), is the least positive integer k with aᵏ = e.\n- o(e) = 1, o(a) = o(a⁻¹), aᵐ = e ⟺ o(a) divides m. **o(aᵏ) = o(a) / gcd(o(a), k)**.\n- (Zₙ, +) me o(a) = n / gcd(n, a). Z₁₂ me o(8) = 12/4 = 3.\nDEF: Lagrange's theorem: if H is a subgroup of a finite group G, then |H| divides |G|.\n- **Nateeje**: o(a) divides |G|; a^|G| = e; **prime order → cyclic**, sirf trivial subgroups, har non-identity element generator.\n- **Ulta sach nahi**: |G| ka har divisor subgroup deta hi ho, zaroori nahi (A₄: order 12, order 6 ka subgroup nahi). Cyclic / Abelian me har divisor ka subgroup hota hai.\n- Cauchy: prime p divides |G| → order p ka element hai.\n- Fermat: a^(p−1) ≡ 1 (mod p). Euler: a^φ(n) ≡ 1 (mod n) jab gcd(a, n) = 1.\nDEF: For a subgroup H and an element a, the left coset is aH = {ah : h ∈ H}. Distinct left cosets partition G and all have |H| elements, so their number is |G| / |H| (the index).\nDEF: A group is cyclic if every element is a power of a single element g, called a generator.\n- Order n wala cyclic group: **φ(n) generators**; har divisor d ke liye exactly ek subgroup order d ka, toh subgroups = n ke divisors ki ginti; order d ke **φ(d)** elements.\n- Z₁₂: generators 1, 5, 7, 11 (φ(12) = 4), subgroups 6.\n- Cyclic → Abelian, ulta nahi (Z₂ × Z₂).\n- **Z_m × Z_n cyclic ⟺ gcd(m, n) = 1**. Order (a, b) = LCM(o(a), o(b)).\n- **Abelian groups ki ginti**: n = p₁^k₁ · p₂^k₂ ... → p(k₁) · p(k₂) ..., jahan p(k) = partitions of k: 1, 2, 3, 5, 7. Order 4 → 2, order 8 → 3, order 16 → 5, order 72 = 2³·3² → 6.\n- **Saare groups**: order 1 se 8: 1, 1, 1, 2, 1, 2, 1, 5.\n- **Self-inverse elements** (x² = e): Zₙ me n odd → 1, even → 2. Product me multiply: Z₂ × Z₃ × Z₄ → 2·1·2 = 4 (GATE 2024).\n- Even order group me e ke alawa kam se kam ek element apna inverse hota hai (e ko hata ke pairs banao, ek bachega) (GATE 1992).\n```\nCayley table, Klein group (Z2 x Z2)      Z4 (+ mod 4)\n   e a b c                               0 1 2 3\ne  e a b c                            0  0 1 2 3\na  a e c b                            1  1 2 3 0\nb  b c e a                            2  2 3 0 1\nc  c b a e                            3  3 0 1 2\ndiagonal sab e → har x² = e           order 4 ka element → cyclic\n```\nTIP: Order 4 ki table ka diagonal dekho: sab e → Klein (generator nahi); do e → Z₄ (2 generators, GATE 2009: c, d).",
+ "formulas": [
+  "Group = closure + associative + identity + inverse",
+  "(ab)⁻¹ = b⁻¹a⁻¹",
+  "Lagrange: |H| divides |G|; o(a) divides |G|",
+  "Cyclic order n: φ(n) generators, har divisor d ka ek subgroup",
+  "o(aᵏ) = o(a)/gcd(o(a), k); Zₙ me o(a) = n/gcd(n, a)",
+  "|Uₙ| = φ(n); φ(n) = n ∏(1 − 1/p)",
+  "Permutation order = LCM(cycle lengths); |Sₙ| = n!, |Aₙ| = n!/2",
+  "Z_m × Z_n cyclic ⟺ gcd(m, n) = 1",
+  "Abelian groups of order p^k = partitions of k (1, 2, 3, 5, 7)",
+  "Binary operations n^(n²); commutative n^(n(n + 1)/2)",
+  "Cosets ki ginti = |G|/|H|",
+  "Subgroup test: a, b ∈ H → ab⁻¹ ∈ H"
+ ],
+ "traps": [
+  "Strings concatenation: monoid, group nahi (GATE 2003, 1996)",
+  "(Z, max) me identity nahi; (N, max) me hai (GATE 1997)",
+  "Non-negative values wale functions me −f nahi → monoid (GATE 2025)",
+  "Q under × group nahi, 0 ki wajah se (GATE 1996)",
+  "Ek taraf ki identity kaafi nahi: 1^a ≠ a (GATE 2006)",
+  "Order 6 → cyclic zaroori nahi (S₃); order 2, 3, 5 → cyclic pakka (GATE 2021)",
+  "Symmetric difference me A ka inverse A hai, complement nahi (GATE 2023)",
+  "Lagrange ka ulta sach nahi: divisor hone se subgroup milna zaroori nahi (A₄)",
+  "\"Proper subgroup\" me G khud nahi ginte; 35 → 7, 35 nahi",
+  "G₁ ∪ G₂ aam taur pe subgroup nahi, ∩ hamesha"
+ ],
+ "files": [
+  {
+   "name": "Day 6 · Groups notes + PYQs (PDF)",
+   "path": "files/day06-dm-grp.pdf",
+   "kind": "pdf"
+  },
+  {
+   "name": "Day 6 · Groups cheat sheet",
+   "path": "files/dm-grp-cheatsheet.png",
+   "kind": "img"
+  }
+ ],
+ "mcqs": [
+  {
+   "q": "A = {0, 1, 2, 3, ...} is the set of non-negative integers. Let F be the set of functions from A to itself. For any two functions f₁, f₂ ∈ F we define\n`(f₁ ⊙ f₂)(n) = f₁(n) + f₂(n)`\nfor every number n in A. Which of the following is/are CORRECT about the mathematical structure (F, ⊙)?",
+   "o": [
+    "(F, ⊙) is an Abelian group.",
+    "(F, ⊙) is an Abelian monoid.",
+    "(F, ⊙) is a non-Abelian group.",
+    "(F, ⊙) is a non-Abelian monoid."
+   ],
+   "a": [
+    1
+   ],
+   "src": "GATE CSE 2025 Set 1",
+   "e": "| Property | Check |\n|---|---|\n| Closure, associative | + se milte hain ✓ |\n| Identity | zero function z(n) = 0 ✓ |\n| Inverse | f(n) = 1 ka inverse −1 deta, jo A me nahi ✗ |\n| Commutative | f₁ + f₂ = f₂ + f₁ ✓ |\n\nInverse nahi → monoid, commutative → Abelian monoid.\nAnswer: **(B)**"
+  },
+  {
+   "q": "Let Zₙ be the group of integers {0, 1, 2, ..., n − 1} with addition modulo n as the group operation. The number of elements in the group Z₂ × Z₃ × Z₄ that are their own inverses is __________.",
+   "n": 4,
+   "src": "GATE CSE 2024 Set 2",
+   "e": "x apna inverse ⟺ 2x = 0, har component me alag-alag.\n\n| Group | 2x = 0 ke solutions |\n|---|---|\n| Z₂ | 0, 1 → 2 |\n| Z₃ | 0 → 1 |\n| Z₄ | 0, 2 → 2 |\n\n2 × 1 × 2 = 4 (identity bhi ginti me hai).\nAnswer: **4**"
+  },
+  {
+   "q": "Let X be a set and 2^X denote the powerset of X. Define a binary operation Δ on 2^X as follows:\n`A Δ B = (A − B) ∪ (B − A)`\nLet H = (2^X, Δ). Which of the following statements about H is/are correct?",
+   "o": [
+    "H is a group.",
+    "Every element in H has an inverse, but H is NOT a group.",
+    "For every A ∈ 2^X, the inverse of A is the complement of A.",
+    "For every A ∈ 2^X, the inverse of A is A."
+   ],
+   "a": [
+    0,
+    3
+   ],
+   "src": "GATE CSE 2023",
+   "e": "1. Closed, associative (bitwise XOR jaisa hai).\n2. Identity: A Δ ∅ = A → ∅.\n3. Inverse: A Δ A = ∅ → har set apna inverse.\nIsliye (A), (D) sahi. A Δ A' = X, ∅ nahi → (C) galat.\nAnswer: **(A), (D)**"
+  },
+  {
+   "q": "Let G be a group of order 6, and H be a subgroup of G such that 1 < |H| < 6. Which one of the following options is correct?",
+   "o": [
+    "G is always cyclic, but H may not be cyclic.",
+    "G may not be cyclic, but H is always cyclic.",
+    "Both G and H are always cyclic.",
+    "Both G and H may not be cyclic."
+   ],
+   "a": 1,
+   "src": "GATE CSE 2021 Set 1",
+   "e": "Lagrange: |H| divides 6 → |H| = 2 ya 3, dono prime → H cyclic.\nG: Z₆ cyclic hai, par S₃ (order 6) cyclic nahi (non-abelian).\nAnswer: **(B) G may not be cyclic, but H is always cyclic.**"
+  },
+  {
+   "q": "Let G be a group of 35 elements. Then the largest possible size of a subgroup of G other than G itself is ______.",
+   "n": 7,
+   "src": "GATE CSE 2020",
+   "e": "Lagrange: subgroup ki size 35 ko divide karegi: 1, 5, 7, 35. G ke alawa sabse bada = 7.\nAnswer: **7**"
+  },
+  {
+   "q": "Let G be an arbitrary group. Consider the following relations on G:\nR₁: ∀ a, b ∈ G, a R₁ b if and only if ∃ g ∈ G such that a = g⁻¹bg\nR₂: ∀ a, b ∈ G, a R₂ b if and only if a = b⁻¹\nWhich of the above is/are equivalence relation/relations?",
+   "o": [
+    "R₁ only",
+    "Neither R₁ nor R₂",
+    "R₁ and R₂",
+    "R₂ only"
+   ],
+   "a": 0,
+   "src": "GATE CSE 2019",
+   "e": "| | Reflexive | Symmetric | Transitive |\n|---|---|---|---|\n| R₁ (conjugacy) | g = e ✓ | b = gag⁻¹ ✓ | (hg)⁻¹c(hg) ✓ |\n| R₂ | a = a⁻¹ hamesha nahi ✗ | ✓ | ✗ |\n\nZ₃ me 1 ≠ −1 = 2, toh R₂ reflexive nahi.\nAnswer: **(A) R₁ only**"
+  },
+  {
+   "q": "Let G be a finite group on 84 elements. The size of a largest possible proper subgroup of G is ________.",
+   "n": 42,
+   "src": "GATE CSE 2018",
+   "e": "84 ka sabse bada proper divisor = 84/2 = 42 (Z₈₄ me order 42 ka subgroup hai bhi).\nAnswer: **42**"
+  },
+  {
+   "q": "Let G be a group with 15 elements. Let L be a subgroup of G. It is known that L ≠ G and that the size of L is at least 4. The size of L is ______.",
+   "n": 5,
+   "src": "GATE CSE 2014 Set 3",
+   "e": "15 ke divisors: 1, 3, 5, 15. L ≠ G → 15 nahi. ≥ 4 → sirf 5.\nAnswer: **5**"
+  },
+  {
+   "q": "There are two elements x, y in a group (G, ∗) such that every element in the group can be written as a product of some number of x's and y's in some order. It is known that\n`x ∗ x = y ∗ y = x ∗ y ∗ x ∗ y = y ∗ x ∗ y ∗ x = e`\nwhere e is the identity element. The maximum number of elements in such a group is ______.",
+   "n": 4,
+   "src": "GATE CSE 2014 Set 3",
+   "e": "1. x² = e → x = x⁻¹, y = y⁻¹.\n2. xyxy = e → xy = (xy)⁻¹ = y⁻¹x⁻¹ = yx → commutative.\n3. Har product me x, y alag karke x^i y^j, i, j ∈ {0, 1} → e, x, y, xy.\nMax 4 (Klein four-group).\nAnswer: **4**"
+  },
+  {
+   "q": "Consider the set S = {1, ω, ω²}, where ω and ω² are cube roots of unity. If ∗ denotes the multiplication operation, the structure (S, ∗) forms",
+   "o": [
+    "A group",
+    "A ring",
+    "An integral domain",
+    "A field"
+   ],
+   "a": 0,
+   "src": "GATE CSE 2010",
+   "e": "| ∗ | 1 | ω | ω² |\n|---|---|---|---|\n| 1 | 1 | ω | ω² |\n| ω | ω | ω² | 1 |\n| ω² | ω² | 1 | ω |\n\nClosed, associative, identity 1, inverses ω ↔ ω² → group (cyclic, order 3). Ring / field ke liye do operations chahiye.\nAnswer: **(A) A group**"
+  },
+  {
+   "q": "For the composition table of a cyclic group shown below\n\n| ∗ | a | b | c | d |\n|---|---|---|---|---|\n| a | a | b | c | d |\n| b | b | a | d | c |\n| c | c | d | b | a |\n| d | d | c | a | b |\n\nWhich one of the following choices is correct?",
+   "o": [
+    "a, b are generators",
+    "b, c are generators",
+    "c, d are generators",
+    "d, a are generators"
+   ],
+   "a": 2,
+   "src": "GATE CSE 2009",
+   "e": "a identity hai. Generator = order 4.\n\n| Element | Powers | Order |\n|---|---|---|\n| b | b² = a | 2 |\n| c | c² = b, c³ = d, c⁴ = a | 4 ✓ |\n| d | d² = b, d³ = c, d⁴ = a | 4 ✓ |\nAnswer: **(C) c, d are generators**"
+  },
+  {
+   "q": "How many different non-isomorphic Abelian groups of order 4 are there?",
+   "o": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "a": 0,
+   "src": "GATE CSE 2007",
+   "e": "Order p^k ke abelian groups = k ke partitions. 4 = 2², partitions of 2: {2}, {1, 1} → Z₄ aur Z₂ × Z₂.\nAnswer: **(A) 2**"
+  },
+  {
+   "q": "For the set N of natural numbers and a binary operation f : N × N → N, an element z ∈ N is called an identity for f, if f(a, z) = a = f(z, a), for all a ∈ N. Which of the following binary operations have an identity?\nI. f(x, y) = x + y − 3\nII. f(x, y) = max(x, y)\nIII. f(x, y) = x^y",
+   "o": [
+    "I and II only",
+    "II and III only",
+    "I and III only",
+    "None of these"
+   ],
+   "a": 0,
+   "src": "GATE CSE 2006",
+   "e": "| f | Identity |\n|---|---|\n| x + y − 3 | a + z − 3 = a → z = 3 ✓ |\n| max(x, y) | z = sabse chhota natural number ✓ |\n| x^y | a^z = a → z = 1, par 1^a = 1 ≠ a ✗ (sirf right identity) |\nAnswer: **(A) I and II only**"
+  },
+  {
+   "q": "The set {1, 2, 4, 7, 8, 11, 13, 14} is a group under multiplication modulo 15. The inverse of 4 and 7 are respectively:",
+   "o": [
+    "3 and 13",
+    "2 and 11",
+    "4 and 13",
+    "8 and 14"
+   ],
+   "a": 2,
+   "src": "GATE CSE 2005",
+   "e": "4 × 4 = 16 ≡ 1 → 4⁻¹ = 4.\n7 × 13 = 91 = 6 × 15 + 1 ≡ 1 → 7⁻¹ = 13.\nAnswer: **(C) 4 and 13**"
+  },
+  {
+   "q": "The following is the incomplete operation table of a 4-element group.\n\n| ∗ | e | a | b | c |\n|---|---|---|---|---|\n| e | e | a | b | c |\n| a | a | b | c | e |\n| b | | | | |\n| c | | | | |\n\nThe last row of the table is",
+   "o": [
+    "c a e b",
+    "c b a e",
+    "c b e a",
+    "c e a b"
+   ],
+   "a": 3,
+   "src": "GATE CSE 2004",
+   "e": "1. a² = b, a³ = a ∗ b = c, a⁴ = a ∗ c = e → cyclic, generator a.\n2. c = a³: c∗e = c, c∗a = a⁴ = e, c∗b = a⁵ = a, c∗c = a⁶ = a² = b.\nLast row: c e a b. (Har row/column me har element ek hi baar aata hai, ye bhi check hai.)\nAnswer: **(D) c e a b**"
+  },
+  {
+   "q": "Consider the set Σ* of all strings over the alphabet Σ = {0, 1}. Σ* with the concatenation operator for strings",
+   "o": [
+    "does not form a group",
+    "forms a non-commutative group",
+    "does not have a right identity element",
+    "forms a group if the empty string is removed from Σ*"
+   ],
+   "a": 0,
+   "src": "GATE CSE 2003",
+   "e": "Closed, associative, identity ε → monoid. \"01\" me kuch jodke ε nahi bana sakte → inverse nahi → group nahi.\nε hata do toh identity bhi gayi → sirf semigroup.\nAnswer: **(A) does not form a group**"
+  },
+  {
+   "q": "Let (Z, ∗) be an algebraic structure where Z is the set of integers and the operation ∗ is defined by n ∗ m = maximum(n, m). Which of the following statements is true for (Z, ∗)?",
+   "o": [
+    "(Z, ∗) is a monoid",
+    "(Z, ∗) is an Abelian group",
+    "(Z, ∗) is a group",
+    "None of the above"
+   ],
+   "a": 3,
+   "src": "GATE CSE 1997",
+   "e": "Closed aur associative → semigroup. Identity z chahiye jisme max(n, z) = n har n ke liye, yaani sabse chhota integer; Z me hai hi nahi → monoid bhi nahi.\n(N, max) me 0 ya 1 identity hota, wahan monoid.\nAnswer: **(D) None of the above**"
+  },
+  {
+   "q": "The number of generators of the cyclic group (Z₂₀, +) is ____.",
+   "n": 8,
+   "e": "Generators = a jisme gcd(a, 20) = 1: 1, 3, 7, 9, 11, 13, 17, 19.\nφ(20) = 20 · (1/2) · (4/5) = 8.\nAnswer: **8**"
+  },
+  {
+   "q": "In the symmetric group S₇, the order of the permutation `(1 2 3 4)(5 6 7)` is ____.",
+   "n": 12,
+   "e": "Disjoint cycles → order = LCM(4, 3) = 12.\nAnswer: **12**"
+  },
+  {
+   "q": "How many non-isomorphic Abelian groups of order 72 are there?",
+   "o": [
+    "4",
+    "5",
+    "6",
+    "9"
+   ],
+   "a": 2,
+   "e": "72 = 2³ · 3².\nPartitions of 3 = 3, partitions of 2 = 2.\n3 × 2 = 6.\nAnswer: **(C) 6**"
+  },
+  {
+   "q": "On the set of real numbers R − {−1}, define a ∗ b = a + b + ab. Which of the following is/are TRUE?",
+   "o": [
+    "0 is the identity element",
+    "∗ is commutative",
+    "The inverse of a is −a/(1 + a)",
+    "(R − {−1}, ∗) is not a group because it is not closed"
+   ],
+   "a": [
+    0,
+    1,
+    2
+   ],
+   "e": "(a ∗ b) + 1 = (a + 1)(b + 1), toh ye asal me non-zero reals ka multiplication hi hai.\n(A) a ∗ 0 = a ✓ (B) symmetric ✓\n(C) a + b + ab = 0 → b = −a/(1 + a) ✓\n(D) (a + 1)(b + 1) ≠ 0 → a ∗ b ≠ −1 → closed ✗\nAnswer: **(A), (B), (C)**"
+  },
+  {
+   "q": "Let G be a group of order 30 and a ∈ G with a ≠ e, a⁶ = e and a¹⁵ = e. The order of a is ____.",
+   "n": 3,
+   "e": "o(a) divides 6 aur 15 → divides gcd(6, 15) = 3.\na ≠ e → o(a) = 3.\nAnswer: **3**"
+  },
+  {
+   "q": "The number of elements of order 2 in the group Z₂ × Z₄ is ____.",
+   "n": 3,
+   "e": "2(a, b) = (0, 0) ke solutions: a ∈ {0, 1}, b ∈ {0, 2} → 4.\n(0, 0) ka order 1 hai, use hatao → 3: (1, 0), (0, 2), (1, 2).\nAnswer: **3**"
+  }
+ ]
+}
