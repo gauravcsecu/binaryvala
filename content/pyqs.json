@@ -1,5 +1,5 @@
 {
- "v": 6,
+ "v": 7,
  "source": "Official GATE papers (IIT). Topic list cross-checked with practicepaper.in topic-wise PYQs; question text from official papers / examside.com / GATE Overflow. C answers compiled with gcc; logic by truth tables; trees/heaps/hashing/relations/functions verified by simulation or brute force in Python. GA: CS papers, plus a few common-GA spatial items from other papers (paper named).",
  "qs": [
   {
@@ -1757,25 +1757,25 @@
   },
   {
    "id": "s24b",
-   "topic": "dm-sets",
+   "topic": "dm-grp",
    "sub": "dm",
-   "sec": "Functions",
+   "sec": "Semigroups, monoids",
    "paper": "GATE CSE 2024 Set 1",
    "yr": 2024,
    "src": "GATE CSE 2024 Set 1",
    "marks": 2,
-   "q": "Consider the operators ◊ and □ defined by a ◊ b = a + 2b, a □ b = ab, for positive integers a and b. Which of the following statements is/are TRUE?",
+   "q": "Consider the operators ⋄ and □ defined by a ⋄ b = a + 2b, a □ b = ab, for positive integers. Which of the following statements is/are TRUE?",
    "o": [
-    "Operator ◊ obeys the associative law",
+    "Operator ⋄ obeys the associative law",
     "Operator □ obeys the associative law",
-    "Operator ◊ over the operator □ obeys the distributive law",
-    "Operator □ over the operator ◊ obeys the distributive law"
+    "Operator ⋄ over the operator □ obeys the distributive law",
+    "Operator □ over the operator ⋄ obeys the distributive law"
    ],
    "a": [
     1,
     3
    ],
-   "e": "Har law ko dono taraf expand karke compare karo.\n\n1. ◊ associative? (a ◊ b) ◊ c = (a + 2b) + 2c = a + 2b + 2c. a ◊ (b ◊ c) = a + 2(b + 2c) = a + 2b + 4c. Barabar nahi.\n2. □ associative? (ab)c = a(bc). Haan.\n3. ◊ over □: a ◊ (b □ c) = a + 2bc. (a ◊ b) □ (a ◊ c) = (a + 2b)(a + 2c). a = b = c = 1 pe 3 ≠ 9. Nahi.\n4. □ over ◊: a □ (b ◊ c) = a(b + 2c) = ab + 2ac. (a □ b) ◊ (a □ c) = ab + 2ac. Haan.\n\n| Statement | LHS | RHS | True? |\n|---|---|---|---|\n| ◊ associative | a + 2b + 2c | a + 2b + 4c | No |\n| □ associative | abc | abc | Yes |\n| ◊ over □ | a + 2bc | (a + 2b)(a + 2c) | No |\n| □ over ◊ | ab + 2ac | ab + 2ac | Yes |\n\n**Answer: B and D**"
+   "e": "(A) (a ⋄ b) ⋄ c = a + 2b + 2c, a ⋄ (b ⋄ c) = a + 2b + 4c ✗\n(B) (ab)c = a(bc) ✓\n(C) a ⋄ (b □ c) = a + 2bc, (a ⋄ b) □ (a ⋄ c) = (a + 2b)(a + 2c) ✗\n(D) a □ (b ⋄ c) = ab + 2ac = (a □ b) ⋄ (a □ c) ✓\nAnswer: **(B), (D)**"
   },
   {
    "id": "s23a",
@@ -2128,9 +2128,9 @@
   },
   {
    "id": "s13a",
-   "topic": "dm-sets",
+   "topic": "dm-grp",
    "sub": "dm",
-   "sec": "Functions",
+   "sec": "Semigroups, monoids",
    "paper": "GATE CSE 2013",
    "yr": 2013,
    "src": "GATE CSE 2013",
@@ -2143,7 +2143,7 @@
     "Neither commutative nor associative"
    ],
    "a": 0,
-   "e": "1. Commutative: x² + y² = y² + x². Haan.\n2. Associative: (x ⊕ y) ⊕ z = (x² + y²)² + z². x ⊕ (y ⊕ z) = x² + (y² + z²)².\n3. x = 1, y = 1, z = 2: LHS = (1 + 1)² + 4 = 8. RHS = 1 + (1 + 4)² = 26. Barabar nahi.\n\n| Law | Check | Holds? |\n|---|---|---|\n| Commutative | x² + y² = y² + x² | Yes |\n| Associative | 8 vs 26 for (1,1,2) | No |\n\n**Answer: Commutative but not associative**"
+   "e": "Commutative: x² + y² = y² + x² ✓\nAssociative: (1 ⊕ 1) ⊕ 2 = 2² + 2² = 8, par 1 ⊕ (1 ⊕ 2) = 1 + 5² = 26 ✗\nAnswer: **(A) Commutative but not associative**"
   },
   {
    "id": "s12a",
@@ -16672,28 +16672,6 @@
    "e": "x apna inverse ⟺ 2x = 0, har component me alag-alag.\n\n| Group | 2x = 0 ke solutions |\n|---|---|\n| Z₂ | 0, 1 → 2 |\n| Z₃ | 0 → 1 |\n| Z₄ | 0, 2 → 2 |\n\n2 × 1 × 2 = 4 (identity bhi ginti me hai).\nAnswer: **4**"
   },
   {
-   "id": "gp24s1a",
-   "topic": "dm-grp",
-   "sub": "dm",
-   "sec": "Semigroups, monoids",
-   "paper": "GATE CSE 2024 Set 1",
-   "yr": 2024,
-   "src": "GATE CSE 2024 Set 1",
-   "marks": 2,
-   "q": "Consider the operators ⋄ and □ defined by a ⋄ b = a + 2b, a □ b = ab, for positive integers. Which of the following statements is/are TRUE?",
-   "o": [
-    "Operator ⋄ obeys the associative law",
-    "Operator □ obeys the associative law",
-    "Operator ⋄ over the operator □ obeys the distributive law",
-    "Operator □ over the operator ⋄ obeys the distributive law"
-   ],
-   "a": [
-    1,
-    3
-   ],
-   "e": "(A) (a ⋄ b) ⋄ c = a + 2b + 2c, a ⋄ (b ⋄ c) = a + 2b + 4c ✗\n(B) (ab)c = a(bc) ✓\n(C) a ⋄ (b □ c) = a + 2bc, (a ⋄ b) □ (a ⋄ c) = (a + 2b)(a + 2c) ✗\n(D) a □ (b ⋄ c) = ab + 2ac = (a □ b) ⋄ (a □ c) ✓\nAnswer: **(B), (D)**"
-  },
-  {
    "id": "gp23a",
    "topic": "dm-grp",
    "sub": "dm",
@@ -16827,25 +16805,6 @@
    "q": "There are two elements x, y in a group (G, ∗) such that every element in the group can be written as a product of some number of x's and y's in some order. It is known that\n`x ∗ x = y ∗ y = x ∗ y ∗ x ∗ y = y ∗ x ∗ y ∗ x = e`\nwhere e is the identity element. The maximum number of elements in such a group is ______.",
    "n": 4,
    "e": "1. x² = e → x = x⁻¹, y = y⁻¹.\n2. xyxy = e → xy = (xy)⁻¹ = y⁻¹x⁻¹ = yx → commutative.\n3. Har product me x, y alag karke x^i y^j, i, j ∈ {0, 1} → e, x, y, xy.\nMax 4 (Klein four-group).\nAnswer: **4**"
-  },
-  {
-   "id": "gp13a",
-   "topic": "dm-grp",
-   "sub": "dm",
-   "sec": "Semigroups, monoids",
-   "paper": "GATE CSE 2013",
-   "yr": 2013,
-   "src": "GATE CSE 2013",
-   "marks": 1,
-   "q": "A binary operation ⊕ on a set of integers is defined as x ⊕ y = x² + y². Which one of the following statements is TRUE about ⊕?",
-   "o": [
-    "Commutative but not associative",
-    "Both commutative and associative",
-    "Associative but not commutative",
-    "Neither commutative nor associative"
-   ],
-   "a": 0,
-   "e": "Commutative: x² + y² = y² + x² ✓\nAssociative: (1 ⊕ 1) ⊕ 2 = 2² + 2² = 8, par 1 ⊕ (1 ⊕ 2) = 1 + 5² = 26 ✗\nAnswer: **(A) Commutative but not associative**"
   },
   {
    "id": "gp10a",
