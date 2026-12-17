@@ -1,0 +1,46 @@
+{
+ "day": 7,
+ "date_label": "Fri 18 Dec 2026",
+ "subtitle": "Logic (revisit)",
+ "out": "content/files/day07-dm-logic.pdf",
+ "meta": [
+  [
+   "Subject",
+   "Discrete Maths"
+  ],
+  [
+   "PYQs",
+   "16"
+  ],
+  [
+   "Practice",
+   "6"
+  ]
+ ],
+ "order": "Block C (Maths track): Day 1 aur 2 PDF skim, Demo tab ke Day 7 wale demos, phir 16 PYQs + 6 practice timed.",
+ "topics": [
+  {
+   "id": "dm-logic",
+   "label": "Discrete Maths · Logic (Day 7 revisit)",
+   "heading": "Logic: Day 7 revisit",
+   "body_from": "## Day 7 revisit",
+   "q_from": 20,
+   "formulas": [
+    "k alag literals wali clause 1/2ᵏ assignments pe false",
+    "Complete sets: {¬,∧}, {¬,∨}, {¬,→}, {→,F}, {NAND}, {NOR}; complete nahi: {∧,∨,→}, {¬,↔}, {⊕,∧}",
+    "∃!x P(x) ≡ ∃x (P(x) ∧ ∀y (P(y) → y = x))",
+    "¬∀x∃y (P(x) → Q(x,y)) ≡ ∃x∀y (P(x) ∧ ¬Q(x,y))",
+    "Interpretations: unary 2ⁿ, binary 2^(n²); ∀x∃y R true: (2ⁿ − 1)ⁿ",
+    "∃…∃∀…∀ sentence (k existentials) ka model hai ⇒ ≤ k elements wala model bhi",
+    "Resolution: (P ∨ R), (Q ∨ ¬R) ⊢ (P ∨ Q)"
+   ],
+   "traps": [
+    "{→} akela functionally complete nahi; {→, ¬} ya {→, F} hai",
+    "\"Exactly one\" me uniqueness wala hissa bhoolna: ∃y mother(y, x) sirf \"kam se kam ek\" hai",
+    "Resolvent (P ∨ Q) se original clauses wapas nahi aati (GATE 2003)",
+    "Induction me base 0 chahiye; P(1000) + upar ki taraf step se ∀x nahi milta (GATE 2025)",
+    "Valid nahi ka matlab unsatisfiable nahi: ek counter-model se sirf validity tooti hai"
+   ]
+  }
+ ]
+}

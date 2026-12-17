@@ -1,6 +1,6 @@
 /* demos for ga-spatial */
 (function({S,B,A,L,G,K,P,X,row,TT,VALID,tf}){
-/* groups: [["Paper folding",0,4],["Cube net & dice",4,7],["Rotation & mirror",7,11],["2D → 3D, cubes",11,17],["Patterns & counting",17,22]] */
+/* groups: [["Paper folding",0,4],["Cube net & dice",4,7],["Rotation & mirror",7,11],["2D → 3D, cubes",11,17],["Patterns & counting",17,22],["Day 7 revisit",22,37]] */
 /* Day 3 · GA Spatial demos */
 const DGS=[];
 const cel=(k,x,y,v,o)=>B(k,x,y,v,Object.assign({w:44,h:44},o||{}));
@@ -208,5 +208,102 @@ DGS.push({title:'GATE 2025: ST ∥ QR, beech ki height → area ratio',H:260,cod
  S(3,[0,1,2].map(j=>P(tk(pre,1,j),{t:'ok'})),'SQRT = 3'),
  S(4,L('r',420,130,'1 : 3',{fs:22,t:'ok'}),'1/3')]})}
 
-BVD.add("ga-spatial",[["Paper folding", 0, 4], ["Cube net & dice", 4, 7], ["Rotation & mirror", 7, 11], ["2D → 3D, cubes", 11, 17], ["Patterns & counting", 17, 22]],DGS);
+/* ===== Day 7 revisit ===== */
+const T9=(k,y,s,t,fs,x,an)=>L(k,x||260,y,s,{t:t||'b',fs:fs||14,an:an||'middle'});
+const cir=(k,x,y,r,o)=>B(k,x-r,y-r,'',Object.assign({w:2*r,h:2*r,rx:r},o||{}));
+/* 23 creases */{const x0=20,W=480,st=[S(0,B('s',x0,60,'',{w:W,h:90}),'32 cm width')];const nm=['','hi','ok','bad','gh','fr'];let tot=0;
+ for(let k=1;k<=5;k++){const n=1<<(k-1);tot+=n;st.push(S(k<3?k-1:1,[[...Array(n)].map((_,i)=>B('l'+k+'_'+i,Math.round(x0+W*(2*i+1)/(2*n))-1,60,'',{w:2,h:90,rx:1,t:k===1?'ok':k%2?'ok':'bad'})),T9('m',190,`fold ${k}: ${n} naye creases, total ${tot}`)],`${tot}`))}
+ st.push(S(3,[T9('m2',222,'2⁵ − 1 = 31 (32 strips ke beech)','ok',16)],'31'));
+ DGS.push({title:'GATE 2023 EC: 5 folds → 31 creases',H:240,code:['fold 1: 1 crease','fold k: 2^(k−1) layers → utne naye creases','1 + 2 + 4 + 8 + 16','total = 2ᵏ − 1'],steps:st})}
+/* 24 FO1 FO2 */{const s=8;DGS.push({title:'GATE 2024 EC: FO1 vs FO2 → 14 : 11',H:270,code:['24 × 16 dono sheets','A: axis ∥ long edge → 16 wali side aadhi','B: axis ∥ short edge → 24 wali side aadhi','perimeters 56 : 44 = 14 : 11'],steps:[
+ S(0,[B('a',30,40,'',{w:24*s,h:16*s}),B('b',290,40,'',{w:24*s,h:16*s}),L('la',126,28,'A: 24 × 16',{t:'b'}),L('lb',386,28,'B: 24 × 16',{t:'b'})]),
+ S(1,[P('a',{h:8*s,t:'hi'}),P('la',{s:'A: 24 × 8'})]),
+ S(1,[P('a',{h:4*s}),P('la',{s:'A: 24 × 4'}),L('pa',126,200,'P = 2(24 + 4) = 56',{t:'ok'})],'56'),
+ S(2,[P('b',{w:12*s,t:'hi'}),P('lb',{s:'B: 12 × 16'})]),
+ S(2,[P('b',{w:6*s}),P('lb',{s:'B: 6 × 16'}),L('pb',386,200,'P = 2(6 + 16) = 44',{t:'ok'})],'44'),
+ S(3,T9('r',244,'56 : 44 = 14 : 11 → (A)','ok',17),'14 : 11')]})}
+/* 25 body diagonal */{const cx0=150,cy0=130,R=90,pt=(k)=>[cx0+R*Math.sin(Math.PI/3*k),cy0-R*Math.cos(Math.PI/3*k)],st=[];const nodes=o=>[0,1,2,3,4,5].map(k=>{const [x,y]=pt(k+(o||0));return cir('v'+k,Math.round(x),Math.round(y),13,{t:k%2?'fr':'hi',v:k%2?'':'●',fs:11})});
+ DGS.push({title:'GATE 2024 CE: cube body diagonal pe → 120°',H:262,code:['body diagonal ke along dekho: hexagon outline','corner se 3 edges, har 120° pe','60°: upar wali edges neeche wali ki jagah ✗','120°: bilkul same ✓'],steps:[
+ S(0,[cir('c',cx0,cy0,13,{t:'ok'}),nodes(0),[0,1,2,3,4,5].map(k=>A('h'+k,'v'+k,'v'+(k+1)%6,{st:1,c:'mu nm'}))]),
+ S(1,[[0,2,4].map(k=>A('s'+k,'c','v'+k,{st:1,c:'y nm'})),T9('m',70,'3 edges: 0°, 120°, 240°','b',14,390)]),
+ S(2,[nodes(1),T9('m1',110,'60°: edges badal gayi ✗','bad',14,390)]),
+ S(3,[nodes(2),T9('m2',150,'120°: same view ✓','ok',14,390),T9('m3',200,'face axis 90°, edge axis 180°','b',13,390)],'120°')]})}
+/* 26 XYZZ */{const ps=[[60,50],[160,50],[160,150],[60,150]],pl=(o)=>['P','Q','R','S'].map(n=>{const i=o.indexOf(n);return P(n,{x:ps[i][0],y:ps[i][1]})});
+ DGS.push({title:'GATE 2022 EC: XYZZ = ZZZZ',H:260,code:['X: S-Q diagonal pe flip → P ↔ R','Y: P-R diagonal line pe flip → baaki do swap','XY = 180° rotation','+ ZZ (180°) = 360° = start'],steps:[
+ S(0,[B('sq',82,70,'',{w:100,h:100,t:'gh'}),['P','Q','R','S'].map((n,i)=>B(n,ps[i][0],ps[i][1],n,{w:44,h:40,fs:16}))],'P Q R S'),
+ S(0,[pl(['R','Q','P','S']),P('P',{t:'hi'}),P('R',{t:'hi'}),T9('m',70,'X: P ↔ R','b',15,370)]),
+ S(1,[pl(['R','S','P','Q']),P('P',{t:''}),P('R',{t:''}),P('Q',{t:'hi'}),P('S',{t:'hi'}),P('m',{s:'Y: Q ↔ S'})]),
+ S(2,[P('Q',{t:''}),P('S',{t:''}),P('m',{s:'XY = 180° rotation'})],'(2) XY'),
+ S(3,[pl(['Q','R','S','P']),P('m',{s:'Z: 90° clockwise'})]),
+ S(3,[pl(['P','Q','R','S']),['P','Q','R','S'].map(n=>P(n,{t:'ok'})),P('m',{s:'Z: phir 90° → start ✓',t:'ok'}),T9('m2',120,'ZZZZ = 360° = start','ok',15,370),T9('m3',220,'(1) aur (3) equivalent → (B)','ok',15)],'(B)')]})}
+/* 27 4-fold */{const plus=(pre,x,y,dots)=>{const c=44;return [[0,-1,'t'],[1,0,'r'],[0,1,'b'],[-1,0,'l'],[0,0,'m']].map(([a,b,n])=>B(pre+n,x+a*c,y+b*c,'',{w:c,h:c,rx:2,t:'fr'})).concat(dots.map(([a,b],i)=>cir(pre+'d'+i,x+a*c,y+b*c,7,{t:'ok'})))};
+ /* corner coords in cell units from the centre cell's top-left */
+ const good=[[.82,-.82],[1.82,.82],[.18,1.82],[-.82,.18]],badd=[[.82,-.82],[1.82,.18],[.18,1.82],[-.82,.18]];
+ DGS.push({title:'GATE 2025 CE: 4-fold rotational symmetry',H:270,code:['90° pe figure same dikhni chahiye','top arm ka right corner → right arm ka bottom corner','→ bottom ka left → left ka top','option B ke dots isi chakkar me hain'],steps:[
+ S(0,[plus('a',110,100,badd),plus('b',360,100,good),L('la',132,40,'A',{t:'b',fs:16}),L('lb',382,40,'B',{t:'b',fs:16})]),
+ S(1,[P('ad0',{t:'hi'}),P('bd0',{t:'hi'}),T9('m',226,'top arm ka dot 90° clockwise ghumao')]),
+ S(1,[P('ad1',{t:'bad'}),P('bd1',{t:'hi'}),P('m',{s:'A: right arm pe dot galat corner pe ✗'})]),
+ S(3,[[0,1,2,3].map(i=>P('bd'+i,{t:'ok'})),P('m',{s:'B: chaaron dots clockwise side pe ✓',t:'ok'})],'(B)')]})}
+/* 28 shadow */DGS.push({title:'GATE 2023 IN: cylinder ki shadow',H:290,code:['axis beam ke along → circle (P)','axis tirchha → seedhi sides + gol ends (Q)','axis screen ke parallel → rectangle (R)','tirche seedhe ends (S): kabhi nahi'],steps:[
+ S(0,[cir('p',80,90,42,{t:'ok'}),L('lp',80,160,'P ✓',{t:'ok'})]),
+ S(1,[B('q',150,48,'',{w:130,h:84,rx:40,t:'ok'}),L('lq',215,160,'Q ✓',{t:'ok'})]),
+ S(2,[B('r',310,48,'',{w:170,h:84,rx:2,t:'ok'}),L('lr',395,160,'R ✓',{t:'ok'})]),
+ S(3,[T9('s',206,'S: parallelogram','bad',15),T9('s2',232,'end ka circle side se dekhne pe hi seedhi line dikhta hai,','b',13),T9('s3',252,'aur tab wo axis ke perpendicular hota hai','b',13),T9('s4',278,'S possible nahi → (D)','ok',15)],'(D)')]});
+/* 29 tape */{const r=40,c=[[110,80],[190,80],[190,160],[110,160]];
+ DGS.push({title:'GATE 2024 EC: 4 chalk-sticks pe tape = 10(4 + π)',H:250,code:['4 circles, r = 0.5','seedhe hisse: 4 × 2r = 4','4 corner arcs = ek poora circle = 2πr = π','length × width = (4 + π) × 10'],steps:[
+ S(0,[c.map(([x,y],i)=>cir('c'+i,x,y,r))]),
+ S(1,[B('tp',110,36,'',{w:80,h:4,rx:2,t:'hi'}),B('bt',110,200,'',{w:80,h:4,rx:2,t:'hi'}),B('lf',66,80,'',{w:4,h:80,rx:2,t:'hi'}),B('rt',230,80,'',{w:4,h:80,rx:2,t:'hi'}),T9('m',80,'4 seedhe hisse: 4 × 1 = 4','b',14,390)],'4'),
+ S(2,[T9('m1',112,'4 arcs × 90° = 2π(0.5) = π','b',14,390)],'4 + π'),
+ S(3,[T9('m2',156,'area = 10(4 + π)','ok',16,390),T9('m3',230,'3 rods: 6r + 2πr, 4 rods: 8r + 2πr')],'10(4 + π)')]})}
+/* 30 seven rods */{const r=26,X0=130,Y0=120;DGS.push({title:'GATE 2024 CE: 7 rods container me → 7 : 2',H:250,code:['1 beech me, 6 around','diameter pe 3 circles: 2R = 6r','container 9πr², rods 7πr²','bhara : khaali = 7 : 2'],steps:[
+ S(0,[cir('R',X0,Y0,78,{t:'gh'}),cir('c',X0,Y0,r,{t:'hi'}),[0,1,2,3,4,5].map(k=>cir('r'+k,Math.round(X0+2*r*Math.cos(Math.PI/3*k)),Math.round(Y0+2*r*Math.sin(Math.PI/3*k)),r))]),
+ S(1,[P('r0',{t:'hi'}),P('r3',{t:'hi'}),T9('m',70,'R = 3r','b',16,380)]),
+ S(2,[[1,2,4,5].map(k=>P('r'+k,{t:'hi'})),T9('m1',108,'9πr² − 7πr² = 2πr² khaali','b',14,380)]),
+ S(3,[T9('m2',156,'7 : 2 → (B)','ok',20,380)],'7/2')]})}
+/* 31 wire cube */{const p={0:[50,50],1:[230,50],2:[230,230],3:[50,230],4:[105,105],5:[175,105],6:[175,175],7:[105,175]};const E_=['01','12','23','30','45','56','67','74','04','15','26','37'],nm=e=>'e'+e;
+ const t1=['01','12','23','30','04','45','56','67','74'];
+ DGS.push({title:'GATE 2025 CE: cube ka wire frame, 3 cuts',H:280,code:['12 edges = 12 m → koi edge do baar nahi','8 corners, har ek pe 3 edges (odd)','odd corner = kisi tukde ka end → ≥ 8/2 = 4 tukde','4 tukde = 3 cuts'],steps:[
+ S(0,[Object.keys(p).map(k=>cir('n'+k,p[k][0],p[k][1],11,{v:'3',fs:12})),E_.map(e=>A(nm(e),'n'+e[0],'n'+e[1],{st:1,c:'mu nm'}))],'cube ka graph'),
+ S(1,[Object.keys(p).map(k=>P('n'+k,{t:'hi'})),T9('m',60,'sab 8 corners odd','b',14,390)]),
+ S(2,[t1.map(e=>P(nm(e),{c:'ok nm'})),T9('m1',96,'tukda 1: 9 edges','ok',14,390)],'1'),
+ S(2,[['15','26','37'].map(e=>P(nm(e),{c:'bad nm'})),T9('m2',126,'tukde 2, 3, 4: 1-1 edge','bad',14,390)],'4 tukde'),
+ S(3,[T9('m3',180,'4 tukde → 3 cuts (A)','ok',17,390)],'3')]})}
+/* 32 dice nets */{const N=[['I',[5,1,4,6,2,3],'1–6, 4–2, 5–3'],['II',[5,1,4,2,6,3],'1–2, 4–6, 5–3'],['III',[5,1,3,2,4,6],'1–2, 3–4, 5–6'],['IV',[5,1,4,6,3,2],'1–6, 4–3, 5–2']],c=30,pos=[[0,0],[1,0],[1,1],[1,2],[1,3],[2,3]];
+ DGS.push({title:'GATE 2024 DA: dice ka sahi net',H:312,code:['views: {5,4,1}, {4,6,3}, {2,6,5}','4 ki line: 1st–3rd, 2nd–4th opposite; bache do opposite','opposite pair kisi view me saath → net out','sirf Net I bacha'],steps:[
+ S(0,[N.map(([n,v],q)=>[L('l'+n,60+q*125,24,'Net '+n,{t:'b'}),pos.map(([x,y],i)=>B('c'+q+i,15+q*125+x*c,40+y*c,v[i],{w:c,h:c,rx:3,fs:14}))]),T9('v',190,'views: 5-4-1 · 4-6-3 · 2-6-5')]),
+ S(1,N.map(([n,v,o],q)=>L('o'+n,60+q*125,222,o,{fs:12,t:'b'}))),
+ S(2,[[1,2,3].map(q=>{const bad=[null,[4,6],[3,4],[4,3]][q];return pos.map((_,i)=>bad.includes(N[q][1][i])?P('c'+q+i,{t:'bad'}):null)}),T9('m',256,'II: 4, 6 view 2 me · III, IV: 3, 4 view 2 me ✗','bad',13)]),
+ S(3,[pos.map((_,i)=>P('c0'+i,{t:'ok'})),T9('m2',290,'Net I: koi opposite pair saath nahi dikha ✓ (A)','ok',15)],'(A)')]})}
+/* 33 net 2025 */{const c=46,q=(k,x,y,v)=>B(k,30+x*c,30+y*c,v,{w:c,h:c,rx:3,fs:18});
+ DGS.push({title:'GATE 2025 Set 2: plus net → cube',H:280,code:['row: blank, △, blank, ▲ → △ opp ▲, blank opp blank','column: ● opp ○','△ front: upar ●, side me blank','top aur right dono blank nahi ho sakte'],steps:[
+ S(0,[q('t',1,0,'●'),q('a',0,1,''),q('f',1,1,'△'),q('b',2,1,''),q('k',3,1,'▲'),q('o',1,2,'○')]),
+ S(0,[P('f',{t:'hi'}),P('k',{t:'hi'}),T9('m',60,'△ ↔ ▲ opposite','b',14,390)]),
+ S(1,[P('f',{t:''}),P('k',{t:''}),P('t',{t:'hi'}),P('o',{t:'hi'}),T9('m1',90,'● ↔ ○ opposite','b',14,390)]),
+ S(2,[P('o',{t:''}),P('f',{t:'ok'}),P('t',{t:'ok'}),P('b',{t:'ok'}),T9('m2',120,'front △, top ●, right blank','ok',14,390)]),
+ S(3,[T9('m3',210,'B, D: ▲ front ke saath ✗  ·  C: do blank saath ✗','bad',13),T9('m4',244,'answer (A)','ok',16)],'(A)')]})}
+/* 34 clock */{const hand=(k,cx1,cy1,h,r,t)=>{const a=Math.PI*2*h/12;return cir(k,Math.round(cx1+r*Math.sin(a)),Math.round(cy1-r*Math.cos(a)),t==='h'?10:8,{t:t==='h'?'hi':'ok'})};const clk=(pre,x,h,m)=>[cir(pre+'f',x,120,72,{t:'gh'}),cir(pre+'c',x,120,4,{}),hand(pre+'h',x,120,h+m/60,34,'h'),hand(pre+'m',x,120,m/5,58,'m'),A(pre+'ah',pre+'c',pre+'h',{st:1,c:'y nm'}),A(pre+'am',pre+'c',pre+'m',{st:1,c:'ok nm'})];
+ DGS.push({title:'GATE 2016 EC: mirror clock + 2 h 15 min',H:262,code:['mirror me 1:30 dikha','asal = 11:60 − 1:30 = 10:30','2 h 15 min pehle ki baat thi','10:30 + 2:15 = 12:45'],steps:[
+ S(0,[clk('a',90,1,30),L('la',90,220,'mirror: 1:30',{t:'b'})]),
+ S(1,[clk('b',260,10,30),L('lb',260,220,'asal: 10:30',{t:'b'})],'10:30'),
+ S(2,[clk('d',430,12,45),L('ld',430,220,'ab: 12:45',{t:'ok'})],'12:45'),
+ S(3,[T9('m',252,'answer (D) 12:45','ok',16)],'(D)')]})}
+/* 35 cone */DGS.push({title:'GATE 2015 EC: 90% sector → cone, r/h ≈ 2.06',H:270,code:['sheet ka radius = slant height l = 30','bachi arc 0.9·2π·30 = 2πr → r = 27','h = √(30² − 27²) = √171 ≈ 13.08','r/h = 27/13.08 ≈ 2.06'],steps:[
+ S(0,[cir('s',100,110,76,{t:'fr',v:'90%',fs:18}),L('l1',100,212,'R = 30, arc = 54π',{t:'b'})]),
+ S(1,[B('A0',250,60,'apex',{w:54,h:26,fs:12,t:'hd'}),B('O',262,170,'O',{w:30,h:26,fs:13,t:'hd'}),B('E',450,170,'edge',{w:50,h:26,fs:12,t:'hd'}),A('r','O','E',{hz:1,c:'y nm'}),L('lr',370,206,'r = 27',{t:'b'})],'r = 27'),
+ S(2,[A('hh','A0','O',{v:1,c:'ok nm'}),A('ll','A0','E',{st:1,c:'mu nm'}),L('lh',262,132,'h ≈ 13.08',{an:'end',t:'ok',fs:13}),L('l2',396,108,'l = 30',{t:'b'})],'h ≈ 13.08'),
+ S(3,[T9('m',250,'27 / 13.08 ≈ 2.06','ok',17)],'2.06')]});
+/* 36 symmetry grid */{const G0=['a##b','#cd#','efgh','#i##','j##k'],c=38,k=(r,q)=>'g'+r+q;
+ DGS.push({title:'GATE 2023 CE: do lines of symmetry ke liye c, d, i',H:262,code:['# = pehle se kaala','vertical line: columns 1–4, 2–3 mirror → i','horizontal line: rows 1–5, 2–4 mirror → c, d','minimum 3 boxes'],steps:[
+ S(0,[G0.map((r,i)=>[...r].map((z,j)=>B(k(i,j),60+j*c,24+i*c,z==='#'?'':z,{w:c,h:c,rx:2,fs:14,t:z==='#'?'hi':''})))]),
+ S(1,[B('vl',60+2*c-1,14,'',{w:2,h:5*c+20,rx:1,t:'ok'}),P(k(3,1),{t:'ok'}),P(k(3,2),{s:1}),T9('m',70,'i ka mirror kaala → i','b',14,380)],'i'),
+ S(2,[P(k(3,2),{s:0}),B('hl',50,24+2.5*c-1,'',{w:4*c+20,h:2,rx:1,t:'bad'}),P(k(1,1),{t:'ok'}),P(k(1,2),{t:'ok'}),T9('m1',110,'row 4 full → row 2: c, d','b',14,380)],'c, d, i'),
+ S(3,[T9('m2',160,'answer (B) c, d, i','ok',16,380)],'(B)')]})}
+/* 37 lattice */{const g=70,p=(i,j)=>[70+i*g,50+j*g];
+ DGS.push({title:'GATE 2025 EE: nearest 1, next nearest √2',H:262,code:['centres har integer point pe','nearest: ek coordinate me 1 → x = 1','next: do coordinates me 1 → y = √2','y/x = √2 → option (C)'],steps:[
+ S(0,[[0,1,2].flatMap(i=>[0,1,2].map(j=>cir('n'+i+j,...p(i,j),18,{t:i===1&&j===1?'hi':''}))),T9('h',240,'ek layer (n fixed)','b',13,140)]),
+ S(1,[['01','21','10','12'].map(k=>P('n'+k,{t:'ok'})),A('a','n11','n21',{st:1,c:'ok'}),T9('m',70,'x = 1 (6 aise, 3-D me)','ok',14,390)]),
+ S(2,[['00','20','02','22'].map(k=>P('n'+k,{t:'bad'})),A('b','n11','n20',{st:1,c:'bad'}),T9('m1',106,'y = √(1² + 1²) = √2','bad',14,390)]),
+ S(3,[T9('m2',156,'y/x = √2','ok',20,390)],'√2')]})}
+
+BVD.add("ga-spatial",[["Paper folding", 0, 4], ["Cube net & dice", 4, 7], ["Rotation & mirror", 7, 11], ["2D → 3D, cubes", 11, 17], ["Patterns & counting", 17, 22], ["Day 7 revisit", 22, 37]],DGS);
 })(BVD.h);

@@ -1,0 +1,27 @@
+{
+ "day": 7,
+ "date_label": "Fri 18 Dec 2026",
+ "subtitle": "Subject Test 02 (Algorithms) solutions",
+ "out": "content/files/st02-solutions.pdf",
+ "meta": [
+  [
+   "Test",
+   "Subject Test 02: Algorithms"
+  ],
+  [
+   "Sawaal",
+   "25"
+  ],
+  [
+   "Marks",
+   "40"
+  ],
+  [
+   "Time",
+   "60 min"
+  ]
+ ],
+ "order": "Test Sat 19 Dec ko hai. Pehle app ke Tests me timed do, submit ke baad ye solutions dekho.",
+ "topics": [],
+ "test": "st02"
+}

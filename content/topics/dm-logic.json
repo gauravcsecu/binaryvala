@@ -1,8 +1,8 @@
 {
  "topic": "dm-logic",
- "v": 5,
+ "v": 6,
  "title": "Logic",
- "body": "## GATE me baar-baar aane wale patterns\n- **Tautology / equivalence check**: kaunsa formula tautology hai, kaunsa equivalent nahi hai.\n- **English → first-order logic**: \"not all\", \"only if\", \"unless\", \"none\".\n- **Quantifier rules**: negation, ∀ / ∃ kis operator pe distribute hote hain, ∀∃ vs ∃∀.\n- **Valid argument / inference**: premises se conclusion follow karta hai ya nahi.\n- **Counting**: truth table rows, satisfying assignments.\n\n## Propositional logic, tautology\nDEF: A tautology is true under every truth assignment, a contradiction is false under every assignment, and a contingency is neither.\nDEF: A formula is satisfiable if at least one assignment makes it true; it is valid if it is a tautology.\n- n variables → truth table me 2^n rows.\n- p → q sirf ek case me false: p = T, q = F. Isliye \"false premise se kuch bhi true\".\n- p ↔ q true jab dono same hon. ⊕ (XOR) iska ulta.\n- Tautology check karne ka shortcut: maan lo formula false hai, aur contradiction dhoondo.\n\n## Logical equivalences\n- p → q ≡ ¬p ∨ q ≡ ¬q → ¬p (contrapositive).\n- Converse q → p aur inverse ¬p → ¬q original ke equivalent nahi, par aapas me equivalent hain.\n- De Morgan: ¬(p ∧ q) ≡ ¬p ∨ ¬q, ¬(p ∨ q) ≡ ¬p ∧ ¬q.\n- p ↔ q ≡ (p → q) ∧ (q → p) ≡ (p ∧ q) ∨ (¬p ∧ ¬q).\n- Absorption: p ∨ (p ∧ q) ≡ p, p ∧ (p ∨ q) ≡ p.\n- (p → q) ∧ (p → r) ≡ p → (q ∧ r); (p → r) ∧ (q → r) ≡ (p ∨ q) → r.\n\n## First-order logic, quantifiers\nDEF: A predicate becomes a proposition when its variables are bound by quantifiers (∀, ∃) or replaced by values.\n- Negation: ¬∀x P(x) ≡ ∃x ¬P(x), ¬∃x P(x) ≡ ∀x ¬P(x).\n- ∀ ∧ pe distribute hota hai: ∀x(P ∧ Q) ≡ ∀xP ∧ ∀xQ. ∃ ∨ pe: ∃x(P ∨ Q) ≡ ∃xP ∨ ∃xQ.\n- Ulta sirf ek taraf: ∀xP ∨ ∀xQ → ∀x(P ∨ Q), aur ∃x(P ∧ Q) → ∃xP ∧ ∃xQ.\n- ∃y∀x R(x, y) → ∀x∃y R(x, y) valid hai, ulta nahi.\n- English → logic: \"All A are B\" = ∀x(A(x) → B(x)). \"Some A are B\" = ∃x(A(x) ∧ B(x)).\nTIP: ∀ ke saath → aur ∃ ke saath ∧. Ulta likhna GATE ka sabse common trap hai.\n\n## Inference\n- Modus ponens: p, p → q ⊢ q. Modus tollens: ¬q, p → q ⊢ ¬p.\n- Hypothetical syllogism: p → q, q → r ⊢ p → r.\n- Disjunctive syllogism: p ∨ q, ¬p ⊢ q. Resolution: p ∨ q, ¬p ∨ r ⊢ q ∨ r.\n- Argument valid hai agar (premises ka AND) → conclusion tautology ho.\n\n## English ke tricky words\n- \"p only if q\" → p → q. \"p if q\" → q → p. \"p if and only if q\" → p ↔ q.\n- \"p unless q\" → ¬q → p ≡ p ∨ q.\n- \"q is necessary for p\" → p → q. \"q is sufficient for p\" → q → p.\n- \"None of the A are B\" → ∀x(A(x) → ¬B(x)) ≡ ¬∃x(A(x) ∧ B(x)).\n\n## Day 2 revision: PYQ solve karne ka tareeka\n- **Equivalence check (2 variables)**: 4 rows ka truth table 30 second me. Har option ka column likho, target se milao.\n- **\"Exactly k true\" type**: har option me ek galat row dhoondho (counter-example). Ek row fail = option out.\n- **Tautology check**: consequent ko false maano, antecedent true banane ki koshish karo. Ban gaya → tautology nahi.\n- **Implied by (P ⊨ X)**: jahan P true hai sirf wahi rows dekho; un sab me X true hona chahiye.\n- **Knights & knaves (truth-teller / liar)**: dono cases (Type 1, Type 2) alag lo; jo conclusion dono me same aaye wahi pakka hai.\n- **Quantifier ke saath free variable W**: ∀x(p(x) → W) ≡ ∃x p(x) → W (∀ ulta ho ke ∃ banta hai kyunki p(x) antecedent me hai). ∃x(p(x) → W) ≡ ∀x p(x) → W.\nTIP: Antecedent me quantifier bahar nikalo toh ∀ ↔ ∃ flip hota hai. Consequent me ya ∧/∨ me same rehta hai.\n",
+ "body": "## GATE me baar-baar aane wale patterns\n- **Tautology / equivalence check**: kaunsa formula tautology hai, kaunsa equivalent nahi hai.\n- **English → first-order logic**: \"not all\", \"only if\", \"unless\", \"none\".\n- **Quantifier rules**: negation, ∀ / ∃ kis operator pe distribute hote hain, ∀∃ vs ∃∀.\n- **Valid argument / inference**: premises se conclusion follow karta hai ya nahi.\n- **Counting**: truth table rows, satisfying assignments.\n\n## Propositional logic, tautology\nDEF: A tautology is true under every truth assignment, a contradiction is false under every assignment, and a contingency is neither.\nDEF: A formula is satisfiable if at least one assignment makes it true; it is valid if it is a tautology.\n- n variables → truth table me 2^n rows.\n- p → q sirf ek case me false: p = T, q = F. Isliye \"false premise se kuch bhi true\".\n- p ↔ q true jab dono same hon. ⊕ (XOR) iska ulta.\n- Tautology check karne ka shortcut: maan lo formula false hai, aur contradiction dhoondo.\n\n## Logical equivalences\n- p → q ≡ ¬p ∨ q ≡ ¬q → ¬p (contrapositive).\n- Converse q → p aur inverse ¬p → ¬q original ke equivalent nahi, par aapas me equivalent hain.\n- De Morgan: ¬(p ∧ q) ≡ ¬p ∨ ¬q, ¬(p ∨ q) ≡ ¬p ∧ ¬q.\n- p ↔ q ≡ (p → q) ∧ (q → p) ≡ (p ∧ q) ∨ (¬p ∧ ¬q).\n- Absorption: p ∨ (p ∧ q) ≡ p, p ∧ (p ∨ q) ≡ p.\n- (p → q) ∧ (p → r) ≡ p → (q ∧ r); (p → r) ∧ (q → r) ≡ (p ∨ q) → r.\n\n## First-order logic, quantifiers\nDEF: A predicate becomes a proposition when its variables are bound by quantifiers (∀, ∃) or replaced by values.\n- Negation: ¬∀x P(x) ≡ ∃x ¬P(x), ¬∃x P(x) ≡ ∀x ¬P(x).\n- ∀ ∧ pe distribute hota hai: ∀x(P ∧ Q) ≡ ∀xP ∧ ∀xQ. ∃ ∨ pe: ∃x(P ∨ Q) ≡ ∃xP ∨ ∃xQ.\n- Ulta sirf ek taraf: ∀xP ∨ ∀xQ → ∀x(P ∨ Q), aur ∃x(P ∧ Q) → ∃xP ∧ ∃xQ.\n- ∃y∀x R(x, y) → ∀x∃y R(x, y) valid hai, ulta nahi.\n- English → logic: \"All A are B\" = ∀x(A(x) → B(x)). \"Some A are B\" = ∃x(A(x) ∧ B(x)).\nTIP: ∀ ke saath → aur ∃ ke saath ∧. Ulta likhna GATE ka sabse common trap hai.\n\n## Inference\n- Modus ponens: p, p → q ⊢ q. Modus tollens: ¬q, p → q ⊢ ¬p.\n- Hypothetical syllogism: p → q, q → r ⊢ p → r.\n- Disjunctive syllogism: p ∨ q, ¬p ⊢ q. Resolution: p ∨ q, ¬p ∨ r ⊢ q ∨ r.\n- Argument valid hai agar (premises ka AND) → conclusion tautology ho.\n\n## English ke tricky words\n- \"p only if q\" → p → q. \"p if q\" → q → p. \"p if and only if q\" → p ↔ q.\n- \"p unless q\" → ¬q → p ≡ p ∨ q.\n- \"q is necessary for p\" → p → q. \"q is sufficient for p\" → q → p.\n- \"None of the A are B\" → ∀x(A(x) → ¬B(x)) ≡ ¬∃x(A(x) ∧ B(x)).\n\n## Day 2 revision: PYQ solve karne ka tareeka\n- **Equivalence check (2 variables)**: 4 rows ka truth table 30 second me. Har option ka column likho, target se milao.\n- **\"Exactly k true\" type**: har option me ek galat row dhoondho (counter-example). Ek row fail = option out.\n- **Tautology check**: consequent ko false maano, antecedent true banane ki koshish karo. Ban gaya → tautology nahi.\n- **Implied by (P ⊨ X)**: jahan P true hai sirf wahi rows dekho; un sab me X true hona chahiye.\n- **Knights & knaves (truth-teller / liar)**: dono cases (Type 1, Type 2) alag lo; jo conclusion dono me same aaye wahi pakka hai.\n- **Quantifier ke saath free variable W**: ∀x(p(x) → W) ≡ ∃x p(x) → W (∀ ulta ho ke ∃ banta hai kyunki p(x) antecedent me hai). ∃x(p(x) → W) ≡ ∀x p(x) → W.\nTIP: Antecedent me quantifier bahar nikalo toh ∀ ↔ ∃ flip hota hai. Consequent me ya ∧/∨ me same rehta hai.\n\n## Day 7 revisit\nDay 1 aur 2 ke notes ek baar skim karo, phir ye naya hissa: CNF/DNF, functionally complete sets, nested quantifiers (\"exactly one\"), models aur chhote domain, aur argument ko resolution se check karna.\n\n## Day 7 · CNF, DNF aur satisfying assignments ginna\nDEF: A literal is a variable or its negation; a clause is a disjunction (OR) of literals.\nDEF: A formula is in conjunctive normal form (CNF) if it is an AND of clauses, and in disjunctive normal form (DNF) if it is an OR of conjunctions of literals.\n- **Convert karne ke steps**: (1) ↔ aur → hatao (p → q = ¬p ∨ q), (2) ¬ ko De Morgan se andar le jao, (3) distribute karo.\n- Example: (p → q) → r = ¬(¬p ∨ q) ∨ r = (p ∧ ¬q) ∨ r → **DNF**. Distribute: (p ∨ r) ∧ (¬q ∨ r) → **CNF**.\n- Truth table se: DNF = T wali rows ke minterms ka OR; CNF = F wali rows ke maxterms ka AND.\n- k alag variables wali clause sirf **1 assignment pattern** pe false hoti hai, yaani 1/2ᵏ rows me false, (1 − 1/2ᵏ) me true.\n- **GATE 2007**: random assignment pe har clause ≥ 1/2 chance se true hai. Average ≥ aadhi clauses → koi ek assignment aisi zaroor hai jo kam se kam aadhi clauses true kare.\n- **Ginti ka tareeka**: ek variable ke dono cases (T, F) lo, formula chhota karo, baaki ginte jao. (p ∨ q) ∧ (¬p ∨ r) ∧ (¬q ∨ ¬r): p = T → r = T, q = F (1); p = F → q = T, r = F (1). Total **2**.\nTIP: CNF me ek bhi clause F toh poora F. DNF me ek bhi term T toh poora T. Isliye CNF ki validity aasan check hoti hai, DNF ki satisfiability aasan.\n\n## Day 7 · Functionally complete connectives\nDEF: A set of connectives is functionally complete if every truth function can be expressed using only connectives from that set.\n- 2 variables pe kul 2⁴ = **16** alag connectives possible hain.\n\n```\nComplete                          Complete nahi (kyun)\n-----------------------------------------------------------------------\n{¬, ∧}, {¬, ∨}, {¬, →}            {∧, ∨}, {→}, {∧, ∨, →}: sab T daalo toh T hi aata hai\n{→, F}                            {¬, ↔}, {⊕, ¬}: sirf 8 functions bante hain\n{NAND}, {NOR} akele               {⊕, ∧}: sab F daalo toh F hi aata hai\n{⊕, ∧, T}\n```\n- **Test**: (1) kya set sab-T input pe T se bahar nikal sakta hai, (2) sab-F input pe F se bahar, (3) ¬ aur ∧/∨ ban jaate hain? ¬ + (∧ ya ∨) bana liya toh complete.\n- NAND se: ¬p = p NAND p; p ∧ q = ¬(p NAND q); p ∨ q = (¬p) NAND (¬q).\n- **GATE 2009 ka ◻**: P ◻ Q sirf (F, T) pe false → P ◻ Q = P ∨ ¬Q. Toh P ∨ Q = P ◻ ¬Q. Naya operator aaye toh pehle uski **false wali rows** dekho.\n\n## Day 7 · Nested quantifiers, \"exactly one\"\nDEF: ∃!x P(x) means exactly one x satisfies P: ∃x (P(x) ∧ ∀y (P(y) → y = x)).\n- **Kam se kam ek**: ∃x P(x). **Zyada se zyada ek**: ∀x ∀y ((P(x) ∧ P(y)) → x = y). **Exactly ek** = dono ka ∧.\n- **Kam se kam do**: ∃x ∃y (x ≠ y ∧ P(x) ∧ P(y)).\n- \"Everyone has exactly one mother\" (GATE 2025): ∀x ∃y [mother(y, x) ∧ ¬∃z (z ≠ y ∧ mother(z, x))]. Andar ka hissa ∀z (z ≠ y → ¬mother(z, x)) bhi likh sakte ho, same hai.\n- **Order**: \"Ek aisa insaan hai jise sab jaante hain\" = ∃y ∀x K(x, y). \"Har ek kisi na kisi ko jaanta hai\" = ∀x ∃y K(x, y). Pehla wala doosre tarah ke statement se strong hai.\n- **Nested negation**: ¬ har quantifier ko flip karta jaata hai. ¬∀x ∃y (P(x) → Q(x, y)) ≡ ∃x ∀y (P(x) ∧ ¬Q(x, y)).\n- ¬∃x ∀y ∃z R ≡ ∀x ∃y ∀z ¬R. GATE 2010: ∀x ∃y ∃t ¬F(x, y, t) ≡ ¬∃x ∀y ∀t F → \"No one can fool everyone all the time\".\nTIP: English se logic me: pehle sabse bahar wala \"kaun\" likho, phir → ya ∧ choose karo (∀ ke saath →, ∃ ke saath ∧), phir x ≠ y ki zaroorat dekho.\n\n## Day 7 · Models aur chhota domain\nDEF: An interpretation gives a non-empty domain and a meaning to every predicate; it is a model of a formula if the formula is true in it. A formula is valid if every interpretation is a model, and satisfiable if at least one is.\n- **Valid nahi** dikhane ke liye ek hi counter-model kaafi: domain {1, 2}, P(1) = T, P(2) = F, Q ulta. ∀x(P ∨ Q) true hai par ∀xP ∨ ∀xQ false (GATE 2016).\n- Finite domain {a, b} pe ∀x P(x) = P(a) ∧ P(b), ∃x P(x) = P(a) ∨ P(b).\n- **Interpretations ki ginti** domain size n pe: unary predicate 2ⁿ, binary predicate 2^(n²). ∀x ∃y R(x, y) true wali: har row non-zero → (2ⁿ − 1)ⁿ; n = 2: **9** of 16.\n- **Pehle saare ∃, phir saare ∀ wali sentence** (function symbols nahi): k existential variables wali sentence ka model hai toh **k ya kam** elements wala model bhi hai (GATE 2018: ∃s∃t∃u → ≤ 3). Wajah: ∃ ke chune hue elements rakho, baaki hata do; ∀ chhote set pe bhi true rehta hai.\n- **Induction** = valid formula on N: (P(0) ∧ ∀x[P(x) → P(x + 1)]) → ∀x P(x) (GATE 2025). Base 1000 ho toh 0 se 999 prove nahi hota.\n\n## Day 7 · Argument valid hai ya nahi: resolution\nDEF: Resolution rule: from (P ∨ R) and (Q ∨ ¬R) derive (P ∨ Q).\n- **Refutation**: premises ki clauses + ¬conclusion ki clauses likho, resolve karte jao. Empty clause (contradiction) mila → argument **valid**.\n```\nArgument: p → q, r → s, p ∨ r  ⊢  ¬s → q        (GATE 2004, P)\nClauses:  ¬p ∨ q,  ¬r ∨ s,  p ∨ r\n¬conclusion: ¬s, ¬q\n¬p ∨ q,  ¬q   → ¬p\np ∨ r,   ¬p   → r\n¬r ∨ s,  r    → s\ns,       ¬s   → empty clause  ⇒ valid\n```\n- Resolution ka result premises se **kamzor** hai: premises ⇒ (P ∨ Q) valid, ulta valid nahi (GATE 2003).\n- **Fast method**: conclusion false maano, premises ko true karne ki koshish karo. Ho gaya → invalid; contradiction aaya → valid.\n- **Fallacies**: p → q, q ⊢ p (affirming the consequent) aur p → q, ¬p ⊢ ¬q (denying the antecedent). GATE 2012 ka I2 yahi tha.\nTIP: \"Corrupt → not elected, kind → elected\" jaise sawaal me contrapositive chain banao: kind → elected → not corrupt (GATE 2015).",
  "formulas": [
   "p → q ≡ ¬p ∨ q ≡ ¬q → ¬p",
   "p ↔ q ≡ (p ∧ q) ∨ (¬p ∧ ¬q)",
@@ -10,7 +10,14 @@
   "n variables → 2^n rows, 2^(2^n) distinct Boolean functions",
   "∀x(p(x) → W) ≡ ∃x p(x) → W (W me x free nahi)",
   "∃x(p(x) → W) ≡ ∀x p(x) → W",
-  "P ⊨ X ⇔ P → X tautology"
+  "P ⊨ X ⇔ P → X tautology",
+  "k alag literals wali clause 1/2ᵏ assignments pe false",
+  "Complete sets: {¬,∧}, {¬,∨}, {¬,→}, {→,F}, {NAND}, {NOR}; complete nahi: {∧,∨,→}, {¬,↔}, {⊕,∧}",
+  "∃!x P(x) ≡ ∃x (P(x) ∧ ∀y (P(y) → y = x))",
+  "¬∀x∃y (P(x) → Q(x,y)) ≡ ∃x∀y (P(x) ∧ ¬Q(x,y))",
+  "Interpretations: unary 2ⁿ, binary 2^(n²); ∀x∃y R true: (2ⁿ − 1)ⁿ",
+  "∃…∃∀…∀ sentence (k existentials) ka model hai ⇒ ≤ k elements wala model bhi",
+  "Resolution: (P ∨ R), (Q ∨ ¬R) ⊢ (P ∨ Q)"
  ],
  "traps": [
   "\"Every student is not smart\" ka matlab ¬∀, na ki ∀¬",
@@ -19,7 +26,12 @@
   "∀x∃y aur ∃y∀x same nahi hain",
   "\"p unless q\" ka matlab p ∨ q hai",
   "\"Not all A are B\" = ∃x(A(x) ∧ ¬B(x)), ∀x(A → ¬B) nahi",
-  "\"p only if q\" = p → q (only if ke baad wala consequent)"
+  "\"p only if q\" = p → q (only if ke baad wala consequent)",
+  "{→} akela functionally complete nahi; {→, ¬} ya {→, F} hai",
+  "\"Exactly one\" me uniqueness wala hissa bhoolna: ∃y mother(y, x) sirf \"kam se kam ek\" hai",
+  "Resolvent (P ∨ Q) se original clauses wapas nahi aati (GATE 2003)",
+  "Induction me base 0 chahiye; P(1000) + upar ki taraf step se ∀x nahi milta (GATE 2025)",
+  "Valid nahi ka matlab unsatisfiable nahi: ek counter-model se sirf validity tooti hai"
  ],
  "files": [
   {
@@ -35,6 +47,11 @@
   {
    "name": "Day 2 · Logic revisit + 8 naye PYQs (PDF)",
    "path": "files/day02-dm-logic.pdf",
+   "kind": "pdf"
+  },
+  {
+   "name": "Day 7 · Logic revisit (PDF)",
+   "path": "files/day07-dm-logic.pdf",
    "kind": "pdf"
   }
  ],
@@ -264,6 +281,259 @@
    ],
    "a": 0,
    "e": "Type 1: statement sach, 'sach bol raha' true → head true. Type 2: statement jhooth; 'sach bol raha' false hai, toh H ↔ F jhooth hona chahiye → H ↔ F false → H true. Dono case me head."
+  },
+  {
+   "q": "For two different persons x and y, the predicate M(x, y) denotes that x knows y. Consider the following statement.\nThere is a person who does not know anyone else, but that person is known by everyone else.\nWhich one of the following expressions represents the above statement?",
+   "o": [
+    "(∃y)(∀x)((x ≠ y) → (M(x, y) ∧ ¬M(y, x)))",
+    "(∀y)(∃x)((x ≠ y) → (M(x, y) ∧ ¬M(y, x)))",
+    "(∃y)(∃x)((x ≠ y) → (M(x, y) ∧ ¬M(y, x)))",
+    "(∀y)(∀x)((x ≠ y) → (M(x, y) ∧ ¬M(y, x)))"
+   ],
+   "a": 0,
+   "e": "1. \"There is a person\" → ek hi y, toh shuru me ∃y.\n2. \"known by everyone else, does not know anyone else\" → har dusre x ke liye: x knows y yaani M(x, y), aur y doesn't know x yaani ¬M(y, x). Toh ∀x((x ≠ y) → (M(x, y) ∧ ¬M(y, x))).\n3. Combine: (∃y)(∀x)((x ≠ y) → (M(x, y) ∧ ¬M(y, x))).\n\n| Option | Kya kehta hai | Sahi? |\n|---|---|---|\n| A | ek y jise sab jaante, wo kisi ko nahi jaanta | Haan |\n| B | ∀y: har person ke liye koi x | Nahi, 'there is a person' ∀ nahi |\n| C | ∃x: sirf ek x kaafi | Nahi, 'everyone else' chahiye |\n| D | har y aisa hai | Nahi, bahut strong |\n\n4. Domain size 1–3 pe saare M relations brute force karke check kiya: B, C, D teeno A se alag hain (counter-models milte hain).\nAnswer: **(A)**",
+   "src": "GATE CSE 2026 Set 2"
+  },
+  {
+   "q": "Let P(x) be an arbitrary predicate over the domain of natural numbers. Which ONE of the following statements is TRUE?",
+   "o": [
+    "(P(0) ∧ (∀x[P(x) ⇒ P(x + 1)])) ⇒ (∀x P(x))",
+    "(P(0) ∧ (∀x[P(x) ⇒ P(x − 1)])) ⇒ (∀x P(x))",
+    "(P(1000) ∧ (∀x[P(x) ⇒ P(x − 1)])) ⇒ (∀x P(x))",
+    "(P(1000) ∧ (∀x[P(x) ⇒ P(x + 1)])) ⇒ (∀x P(x))"
+   ],
+   "a": 0,
+   "e": "1. Option A = mathematical induction: base P(0) aur step P(x) ⇒ P(x + 1) se P(0), P(1), P(2), ... sab true. Toh har P ke liye valid.\n2. Baaki options ke liye ek P dhoondo jisme left side true ho par ∀x P(x) false:\n\n| Option | Counter P(x) | Left side | ∀x P(x) |\n|---|---|---|---|\n| B | x ≤ 5 | P(0) true, neeche jaana safe | False (P(6) false) |\n| C | x ≤ 1000 | P(1000) true, neeche saare true | False (P(1001) false) |\n| D | x ≥ 1000 | P(1000) true, upar saare true | False (P(0) false) |\n\n3. Toh B, C, D valid nahi; sirf A hamesha true.\nAnswer: **(A)**",
+   "src": "GATE CSE 2025 Set 2"
+  },
+  {
+   "q": "Which of the following predicate logic formulae/formula is/are CORRECT representation(s) of the statement: \"Everyone has exactly one mother\"?\nThe meanings of the predicates used are:\nmother(y, x): y is the mother of x\nnoteq(x, y): x and y are not equal",
+   "o": [
+    "∀x ∃y ∃z (mother(y, x) ∧ ¬mother(z, x))",
+    "∀x ∃y [mother(y, x) ∧ ∀z (noteq(z, y) → ¬mother(z, x))]",
+    "∀x ∀y [mother(y, x) → ∃z (mother(z, x) ∧ ¬noteq(z, y))]",
+    "∀x ∃y [mother(y, x) ∧ ¬∃z (noteq(z, y) ∧ mother(z, x))]"
+   ],
+   "a": [
+    1,
+    3
+   ],
+   "e": "1. \"Exactly one mother\" = har x ke liye koi y mother hai (existence), aur y ke alawa koi z mother nahi (uniqueness).\n2. Har option ko check:\n\n| Option | Matlab | Sahi? |\n|---|---|---|\n| A | koi mother y hai aur koi z jo mother nahi | Nahi, do mothers ko rokta nahi |\n| B | mother y hai, aur har z ≠ y mother nahi | Haan |\n| C | agar y mother hai toh z = y bhi mother (trivial) | Nahi, kuch nahi kehta, existence bhi nahi |\n| D | mother y hai, aur aisa koi z ≠ y nahi jo mother ho | Haan (B ka ¬∃ form) |\n\n3. Python me domain size 1–3 aur saare mother relations pe brute force kiya (noteq = ≠): B aur D har model me reference formula ke barabar, A aur C ke counter-models mile.\nAnswer: **B, D**",
+   "src": "GATE CSE 2025 Set 1"
+  },
+  {
+   "q": "Let p and q be the following propositions:\np: Fail grade can be given.\nq: Student scores more than 50% marks.\nConsider the statement: \"Fail grade cannot be given when student scores more than 50% marks.\"\nWhich one of the following is the CORRECT representation of the above statement in propositional logic?",
+   "o": [
+    "q → ¬p",
+    "q → p",
+    "p → q",
+    "¬p → q"
+   ],
+   "a": 0,
+   "e": "1. \"A when B\" ka matlab: B → A.\n2. Yahan B = student ke 50% se zyada marks = q, aur A = fail grade nahi diya ja sakta = ¬p.\n3. Toh statement: q → ¬p.\n\n| Option | Matlab | Sahi? |\n|---|---|---|\n| q → ¬p | marks > 50% toh fail nahi | Haan |\n| q → p | marks > 50% toh fail de sakte | Nahi |\n| p → q | ulta direction | Nahi |\n| ¬p → q | fail nahi toh marks > 50% (converse) | Nahi |\n\nAnswer: **(A) q → ¬p**",
+   "src": "GATE CSE 2024 Set 2"
+  },
+  {
+   "q": "Geetha has a conjecture about integers, which is of the form\n`∀x (P(x) ⇒ ∃y Q(x, y))`\nwhere P is a statement about integers, and Q is a statement about pairs of integers. Which of the following (one or more) option(s) would imply Geetha's conjecture?",
+   "o": [
+    "∃x (P(x) ∧ ∀y Q(x, y))",
+    "∀x ∀y Q(x, y)",
+    "∃y ∀x (P(x) ⇒ Q(x, y))",
+    "∃x (P(x) ∧ ∃y Q(x, y))"
+   ],
+   "a": [
+    1,
+    2
+   ],
+   "e": "1. Conjecture G: har x jiske liye P(x) true hai, uske liye koi y hai jisse Q(x, y).\n2. Option ⇒ G valid hai ya nahi, check:\n\n| Option | Implies G? | Reason |\n|---|---|---|\n| A | Nahi | sirf ek x ke baare me; doosre x jahan P true ho par koi Q nahi, G fail |\n| B | Haan | Q sab pairs pe true, toh har x ke liye koi bhi y chalega |\n| C | Haan | wahi ek y har x ke liye kaam karta hai, toh ∃y bhi |\n| D | Nahi | phir se sirf ek x ke baare me |\n\n3. A aur D ka counter-model (domain {0, 1}):\n\n| x | P(x) | Q(x, 0) | Q(x, 1) |\n|---|---|---|---|\n| 0 | T | F | F |\n| 1 | T | T | T |\n\nYahan x = 1 se A aur D true, par x = 0 pe P true aur koi y nahi, toh G false.\n4. Domain size 1–3 pe saare P, Q ke liye brute force: B ⇒ G aur C ⇒ G hamesha true.\nAnswer: **B, C**",
+   "src": "GATE CSE 2023"
+  },
+  {
+   "q": "Consider the first-order logic sentence\n`φ ≡ ∃s ∃t ∃u ∀v ∀w ∀x ∀y ψ(s, t, u, v, w, x, y)`\nwhere ψ(s, t, u, v, w, x, y) is a quantifier-free first-order logic formula using only predicate symbols, and possibly equality, but no function symbols. Suppose φ has a model with a universe containing 7 elements.\nWhich one of the following statements is necessarily true?",
+   "o": [
+    "There exists at least one model of φ with universe of size less than or equal to 3.",
+    "There exists no model of φ with universe of size less than or equal to 3.",
+    "There exists no model of φ with universe of size greater than 7.",
+    "Every model of φ has a universe of size equal to 7."
+   ],
+   "a": 0,
+   "e": "1. 7-element model M me witnesses a, b, c hain (s, t, u ke liye) jinke liye ψ(a, b, c, v, w, x, y) har v, w, x, y ∈ M pe true hai.\n2. Ab chhota universe M′ = {a, b, c} lo (size ≤ 3) aur predicates ko M se restrict karo.\n3. ψ quantifier-free hai aur function symbols nahi, toh M′ ke elements pe ψ ki value wahi rahegi jo M me thi. ∀ ab sirf M′ ke elements pe chalega, jo M ka subset hai, toh ψ wahan bhi true.\n4. Toh M′ bhi φ ka model hai: option A necessarily true.\n\n| Option | Status |\n|---|---|\n| A | True (upar ka substructure argument) |\n| B | A ka ulta, false |\n| C | ψ ≡ (s = s) lo, har size ka model hai, false |\n| D | same example, false |\n\n5. Python se check: random ψ (binary R aur =) ke 172 models (size 4) liye, har baar witnesses wala ≤ 3 size ka substructure bhi model nikla.\nAnswer: **(A)**",
+   "src": "GATE CSE 2018"
+  },
+  {
+   "q": "Let p, q, and r be propositions and the expression (p → q) → r be a contradiction. Then, the expression (r → p) → q is",
+   "o": [
+    "a tautology.",
+    "a contradiction.",
+    "always TRUE when p is FALSE.",
+    "always TRUE when q is TRUE."
+   ],
+   "a": 3,
+   "e": "1. (p → q) → r false tabhi hoga jab r = F aur p → q = T.\n2. Un cases me (r → p) → q evaluate karo (r = F toh r → p = T, toh expression = q):\n\n| p | q | r | p → q | (r → p) → q |\n|---|---|---|---|---|\n| T | T | F | T | T |\n| F | T | F | T | T |\n| F | F | F | T | F |\n\n3. Ek case F, do case T: tautology nahi, contradiction nahi.\n4. p = F pe (F, F, F) case me False aata hai, toh C galat.\n5. q = T wale saare cases me True: D sahi.\nAnswer: **(D) always TRUE when q is TRUE.**",
+   "src": "GATE CSE 2017 Set 1"
+  },
+  {
+   "q": "Let p, q, r, s represent the following propositions.\np: x ∈ {8, 9, 10, 11, 12}\nq: x is a composite number\nr: x is a perfect square\ns: x is a prime number\nThe integer x ≥ 2 which satisfies ¬((p ⇒ q) ∧ (¬r ∨ ¬s)) is ______________.",
+   "n": 11,
+   "e": "1. ¬((p ⇒ q) ∧ (¬r ∨ ¬s)) = ¬(p ⇒ q) ∨ ¬(¬r ∨ ¬s) = (p ∧ ¬q) ∨ (r ∧ s).\n2. r ∧ s: perfect square aur prime ek saath impossible (m² ka divisor m hota hai).\n3. Toh p ∧ ¬q chahiye: x ∈ {8, ..., 12} aur composite nahi.\n\n| x | composite? | p ∧ ¬q |\n|---|---|---|\n| 8 | Haan | F |\n| 9 | Haan | F |\n| 10 | Haan | F |\n| 11 | Nahi (prime) | T |\n| 12 | Haan | F |\n\n4. Python se x = 2..999 check kiya: sirf 11 satisfy karta hai.\nAnswer: **11**",
+   "src": "GATE CSE 2016 Set 1"
+  },
+  {
+   "q": "Which one of the following well-formed formulae in predicate calculus is NOT valid?",
+   "o": [
+    "(∀x p(x) ⇒ ∀x q(x)) ⇒ (∃x ¬p(x) ∨ ∀x q(x))",
+    "(∃x p(x) ∨ ∃x q(x)) ⇒ ∃x (p(x) ∨ q(x))",
+    "∃x (p(x) ∧ q(x)) ⇒ (∃x p(x) ∧ ∃x q(x))",
+    "∀x (p(x) ∨ q(x)) ⇒ (∀x p(x) ∨ ∀x q(x))"
+   ],
+   "a": 3,
+   "e": "1. A: ∀x p(x) ⇒ ∀x q(x) = ¬∀x p(x) ∨ ∀x q(x) = ∃x ¬p(x) ∨ ∀x q(x). Same cheez, valid.\n2. B: jo witness p ya q ko satisfy kare wahi p(x) ∨ q(x) ko. Valid.\n3. C: ek x pe p aur q dono, toh wahi x dono ∃ ke liye witness. Valid.\n4. D: ∀ ∨ ke upar distribute nahi hota. Counter-model:\n\n| x | p(x) | q(x) | p(x) ∨ q(x) |\n|---|---|---|---|\n| 0 | F | T | T |\n| 1 | T | F | T |\n\nLeft ∀x(p ∨ q) = T, par ∀x p = F aur ∀x q = F. Toh T ⇒ F = F.\n5. Domain 1–3 brute force: A, B, C hamesha true; D upar wale model pe fail.\nAnswer: **(D)**",
+   "src": "GATE CSE 2016 Set 2"
+  },
+  {
+   "q": "Consider the following two statements.\nS1: If a candidate is known to be corrupt, then he will not be elected\nS2: If a candidate is kind, he will be elected\nWhich one of the following statements follows from S1 and S2 as per sound inference rules of logic?",
+   "o": [
+    "If a person is known to be corrupt, he is kind",
+    "If a person is not known to be corrupt, he is not kind",
+    "If a person is kind, he is not known to be corrupt",
+    "If a person is not kind, he is not known to be corrupt"
+   ],
+   "a": 2,
+   "e": "1. C = corrupt, E = elected, K = kind. S1: C → ¬E, S2: K → E.\n2. S1 ka contrapositive: E → ¬C.\n3. Hypothetical syllogism: K → E aur E → ¬C se K → ¬C.\n\n| Option | Formula | (S1 ∧ S2) → option tautology? |\n|---|---|---|\n| A | C → K | Nahi |\n| B | ¬C → ¬K | Nahi |\n| C | K → ¬C | Haan |\n| D | ¬K → ¬C | Nahi |\n\n4. Truth table (C, K, E ke 8 rows) se check kiya: sirf C follow karta hai.\nAnswer: **(C)**",
+   "src": "GATE CSE 2015 Set 2"
+  },
+  {
+   "q": "Consider the following logical inferences.\nI1: If it rains then the cricket match will not be played.\nThe cricket match was played.\nInference: There was no rain.\nI2: If it rains then the cricket match will not be played.\nIt did not rain.\nInference: The cricket match was played.\nWhich of the following is TRUE?",
+   "o": [
+    "Both I1 and I2 are correct inferences",
+    "I1 is correct but I2 is not a correct inference",
+    "I1 is not correct but I2 is a correct inference",
+    "Both I1 and I2 are not correct inferences"
+   ],
+   "a": 1,
+   "e": "1. r = rains, m = match played. Premise: r → ¬m.\n2. I1: (r → ¬m) ∧ m ⇒ ¬r. Ye modus tollens hai, tautology. Correct.\n3. I2: (r → ¬m) ∧ ¬r ⇒ m. Ye \"denying the antecedent\" fallacy hai.\n\n| r | m | r → ¬m | ¬r | premises true? | conclusion m |\n|---|---|---|---|---|---|\n| F | F | T | T | Haan | F |\n\n4. Is row me I2 ke premises true par conclusion false, toh I2 galat.\nAnswer: **(B) I1 is correct but I2 is not a correct inference**",
+   "src": "GATE CSE 2012"
+  },
+  {
+   "q": "Which one of the following options is correct given three positive integers x, y and z, and a predicate\n`P(x) = ¬(x = 1) ∧ ∀y (∃z (x = y ∗ z) ⇒ (y = x) ∨ (y = 1))`",
+   "o": [
+    "P(x) being true means that x is a prime number",
+    "P(x) being true means that x is a number other than 1",
+    "P(x) is always true irrespective of the value of x",
+    "P(x) being true means that x has exactly two factors other than 1 and x"
+   ],
+   "a": 0,
+   "e": "1. ∃z (x = y ∗ z) ka matlab y divides x.\n2. Toh P(x): x ≠ 1, aur x ka har divisor y ya toh x hai ya 1. Ye prime ki definition hai.\n\n| x | x ≠ 1 | divisors | P(x) |\n|---|---|---|---|\n| 1 | F | 1 | F |\n| 2 | T | 1, 2 | T |\n| 4 | T | 1, 2, 4 | F |\n| 6 | T | 1, 2, 3, 6 | F |\n| 7 | T | 1, 7 | T |\n\n3. B galat (x = 4 pe false), C galat (x = 1, 4), D galat (6 jaise numbers ko P reject karta hai).\n4. Python se x = 1..99 check kiya: P(x) true ⇔ x prime.\nAnswer: **(A)**",
+   "src": "GATE CSE 2011"
+  },
+  {
+   "q": "Suppose the predicate F(x, y, t) is used to represent the statement that person x can fool person y at time t. Which one of the statements below expresses best the meaning of the formula ∀x ∃y ∃t (¬F(x, y, t))?",
+   "o": [
+    "Everyone can fool some person at some time.",
+    "No one can fool everyone all the time.",
+    "Everyone cannot fool some person all the time.",
+    "No one can fool some person at some time."
+   ],
+   "a": 1,
+   "e": "1. ∀x ∃y ∃t ¬F(x, y, t) = ∀x ¬∀y ∀t F(x, y, t) = ¬∃x ∀y ∀t F(x, y, t).\n2. Yaani aisa koi x nahi jo har y ko har time t pe fool kar sake: \"No one can fool everyone all the time\".\n\n| Option | Formula | Same? |\n|---|---|---|\n| A | ∀x ∃y ∃t F | Nahi (negation hi nahi) |\n| B | ¬∃x ∀y ∀t F | Haan |\n| C | ∀x ∃y ∀t ¬F | Nahi, stronger |\n| D | ¬∃x ∃y ∃t F | Nahi, stronger |\n\n3. Domain size 1–2 pe saare ternary F ke liye brute force: sirf B equivalent.\nAnswer: **(B)**",
+   "src": "GATE CSE 2010"
+  },
+  {
+   "q": "The binary operation ◻ is defined as follows:\nP = T, Q = T: P ◻ Q = T\nP = T, Q = F: P ◻ Q = T\nP = F, Q = T: P ◻ Q = F\nP = F, Q = F: P ◻ Q = T\nWhich one of the following is equivalent to P ∨ Q?",
+   "o": [
+    "¬Q ◻ ¬P",
+    "P ◻ ¬Q",
+    "¬P ◻ Q",
+    "¬P ◻ ¬Q"
+   ],
+   "a": 1,
+   "e": "1. P ◻ Q sirf (F, T) pe false. Ye wahi hai jo P ∨ ¬Q (ya Q → P).\n2. Har option me substitute:\n\n| Option | Simplify | Result |\n|---|---|---|\n| ¬Q ◻ ¬P | ¬Q ∨ ¬¬P | P ∨ ¬Q |\n| P ◻ ¬Q | P ∨ ¬¬Q | P ∨ Q |\n| ¬P ◻ Q | ¬P ∨ ¬Q | ¬P ∨ ¬Q |\n| ¬P ◻ ¬Q | ¬P ∨ Q | ¬P ∨ Q |\n\n3. Truth table se verify kiya: sirf P ◻ ¬Q, P ∨ Q ke barabar.\nAnswer: **(B) P ◻ ¬Q**",
+   "src": "GATE CSE 2009"
+  },
+  {
+   "q": "Which of the following is TRUE about formulae in Conjunctive Normal Form?",
+   "o": [
+    "For any formula, there is a truth assignment for which at least half the clauses evaluate to true.",
+    "For any formula, there is a truth assignment for which all the clauses evaluate to true.",
+    "There is a formula such that for each truth assignment, at most one-fourth of the clauses evaluate to true.",
+    "None of the above."
+   ],
+   "a": 0,
+   "e": "1. Koi bhi assignment τ lo aur uska complement τ′ (har variable flip).\n2. Agar koi clause τ me false hai toh uske saare literals false hain, toh τ′ me saare true, clause true. Yaani har clause τ ya τ′ me se kam se kam ek me true.\n3. m clauses hain toh τ aur τ′ milke ≥ m true-counts dete hain, toh ek me ≥ m/2.\n\n| Option | Status |\n|---|---|\n| A | True (upar ka argument) |\n| B | False, x ∧ ¬x unsatisfiable |\n| C | False, A ke against |\n| D | False, A true hai |\n\n4. Python me 3000 random CNF (1–4 vars) pe check: best assignment hamesha ≥ half clauses satisfy karta hai.\nAnswer: **(A)**",
+   "src": "GATE CSE 2007"
+  },
+  {
+   "q": "Let p, q, r and s be four primitive statements. Consider the following arguments:\nP: [(¬p ∨ q) ∧ (r → s) ∧ (p ∨ r)] → (¬s → q)\nQ: [(¬p ∧ q) ∧ [q → (p → r)]] → ¬r\nR: [[(q ∧ r) → p] ∧ (¬q ∨ p)] → r\nS: [p ∧ (p → r) ∧ (q ∨ ¬r)] → q\nWhich of the above arguments are valid?",
+   "o": [
+    "P and Q only",
+    "P and R only",
+    "P and S only",
+    "P, Q, R and S"
+   ],
+   "a": 2,
+   "e": "1. P: ¬p ∨ q = p → q. p ∨ r aur ¬s maano: r → s se ¬r, toh p, toh q. Valid (constructive dilemma jaisa).\n2. S: p, phir p → r se r, phir q ∨ ¬r se q. Valid.\n3. Q aur R ke counter rows:\n\n| Arg | p | q | r | s | Premises | Conclusion |\n|---|---|---|---|---|---|---|\n| Q | F | T | T | - | T | ¬r = F |\n| R | F | F | F | - | T | r = F |\n\n4. Q me ¬p ∧ q true, aur q → (p → r) = T → (F → T) = T, par ¬r false. R me dono premises true par r false.\n5. 16-row truth table se check: sirf P aur S tautology.\nAnswer: **(C) P and S only**",
+   "src": "GATE CSE 2004"
+  },
+  {
+   "q": "(p ∨ q) ∧ (¬p ∨ r) ∧ (¬q ∨ ¬r) ko kitne truth assignments (p, q, r) true banate hain? ______",
+   "n": 2,
+   "e": "p pe cases:\n\n| p | Clause 1 | Clause 2 | Clause 3 | Assignments |\n|---|---|---|---|---|\n| T | true | r = T | q = F | (T, F, T) |\n| F | q = T | true | r = F | (F, T, F) |\n\nTotal 2.\nAnswer: **2**"
+  },
+  {
+   "q": "Inme se kaun se connective sets functionally complete hain? (MSQ)",
+   "o": [
+    "{¬, →}",
+    "{∧, ∨, →}",
+    "{→, F} (F = constant false)",
+    "{¬, ↔}"
+   ],
+   "a": [
+    0,
+    2
+   ],
+   "e": "1. {¬, →}: p ∨ q = ¬p → q. ¬ aur ∨ mil gaye → complete ✓.\n2. {∧, ∨, →}: sab inputs T ho toh result hamesha T → ¬ ban hi nahi sakta ✗.\n3. {→, F}: ¬p = p → F, phir pehle jaisa → complete ✓.\n4. {¬, ↔}: 2 variables pe sirf 8 functions bante hain (∧ nahi banta) ✗.\nAnswer: **A, C**"
+  },
+  {
+   "q": "S(x): x ne sawaal solve kiya. \"Exactly ek student ne sawaal solve kiya\" ka sahi formula kaunsa hai?",
+   "o": [
+    "∃x S(x)",
+    "∃x (S(x) ∧ ∀y (S(y) → y = x))",
+    "∀x ∀y ((S(x) ∧ S(y)) → x = y)",
+    "∃x (S(x) → ∀y (y = x))"
+   ],
+   "a": 1,
+   "e": "| Option | Matlab |\n|---|---|\n| A | kam se kam ek |\n| B | ek hai, aur jo bhi solve kare wo wahi hai → exactly ek ✓ |\n| C | zyada se zyada ek (zero bhi chalega) |\n| D | ∃ ke saath →: S(x) false wala koi bhi x ise true kar deta hai |\n\nAnswer: **(B)**"
+  },
+  {
+   "q": "Domain {a, b} pe binary predicate R ke 2⁴ = 16 interpretations hain. Kitno me ∀x ∃y R(x, y) true hai? ______",
+   "n": 9,
+   "e": "R ko 2 × 2 matrix socho. ∀x ∃y R(x, y) = har row me kam se kam ek 1.\nEk row ke 2² = 4 options, all-zero hatao → 3.\n2 rows: 3 × 3 = 9.\nAnswer: **9**"
+  },
+  {
+   "q": "¬∀x ∃y (P(x) → Q(x, y)) kiske equivalent hai?",
+   "o": [
+    "∃x ∀y (P(x) ∧ ¬Q(x, y))",
+    "∃x ∀y (¬P(x) → ¬Q(x, y))",
+    "∀x ∃y (P(x) ∧ ¬Q(x, y))",
+    "∃x ∃y (P(x) ∧ ¬Q(x, y))"
+   ],
+   "a": 0,
+   "e": "1. ¬∀x → ∃x ¬\n2. ¬∃y → ∀y ¬\n3. ¬(P → Q) = P ∧ ¬Q\nJodo: ∃x ∀y (P(x) ∧ ¬Q(x, y)).\nOption D me y ka quantifier flip nahi hua, wo kamzor statement hai.\nAnswer: **(A)**"
+  },
+  {
+   "q": "Inme se kaun se arguments valid hain? (MSQ)",
+   "o": [
+    "p → q, r → ¬q, r ⊢ ¬p",
+    "p → q, q → r, r ⊢ p",
+    "p ∨ q, p → r, q → r ⊢ r",
+    "p → (q ∨ r), ¬q ⊢ p → r"
+   ],
+   "a": [
+    0,
+    2,
+    3
+   ],
+   "e": "| Argument | Check |\n|---|---|\n| A | r → ¬q se ¬q, phir modus tollens se ¬p ✓ |\n| B | p = F, q = T, r = T: premises true, conclusion false ✗ |\n| C | dono cases me r ✓ (proof by cases) |\n| D | p true maano → q ∨ r, ¬q → r ✓ |\n\nAnswer: **A, C, D**"
   }
  ]
 }

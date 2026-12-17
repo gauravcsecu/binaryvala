@@ -1,0 +1,38 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}body{font-family:Inter,sans-serif;color:#15171c;background:#fff;width:1080px;padding:52px}
+.h{display:flex;align-items:center;gap:18px;margin-bottom:28px}.h img{width:56px;height:56px;border-radius:14px}
+.h h1{font-size:38px;letter-spacing:-1px}.h p{color:#6b7080;font-size:17px;margin-top:2px}
+.c{border:1px solid #e6e7eb;border-radius:20px;padding:22px 24px;margin-bottom:18px}
+.c h2{font-size:21px;display:flex;align-items:center;gap:10px;margin-bottom:12px}.c h2:before{content:"";width:10px;height:10px;border-radius:3px;background:#f2b705}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:18px}.g .c{margin:0}.row{margin-bottom:18px}
+.m{font-family:"DejaVu Sans Mono",monospace;font-size:15px;line-height:1.75}.m b{color:#b58500;font-weight:400}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid #eceef1}th{color:#6b7080;font-weight:600;font-size:13px}
+.f{color:#8a8f9c;font-size:14px;margin-top:8px}.k{font-size:15px;line-height:1.7}
+.p{white-space:pre;font-size:14px;line-height:1.55}
+.t td,.t th{font-family:"DejaVu Sans Mono",monospace;text-align:center;border:1px solid #e6e7eb;padding:6px 4px;font-size:15px}.t .y{background:#fff7d6;border-color:#f2b705}</style></head><body>
+<div class="h"><img src="../icon-192.png"><div><h1>Dynamic programming</h1><p>LCS, 0/1 knapsack, matrix chain, coin change, subset sum · cheat sheet</p></div></div>
+<div class="c"><h2>Recurrence, time, answer kahan</h2><table><tr><th>Problem</th><th>Recurrence</th><th>Time</th><th>Answer</th></tr>
+<tr><td>LCS</td><td>match: L[i−1][j−1] + 1 · warna max(upar, left)</td><td>mn</td><td>last cell</td></tr>
+<tr><td>Edit distance</td><td>match: diagonal · warna 1 + min(upar, left, diagonal)</td><td>mn</td><td>last cell</td></tr>
+<tr><td>Common substring</td><td>match: diagonal + 1 · warna <b>0</b></td><td>mn</td><td>table ka max</td></tr>
+<tr><td>LIS</td><td>1 + max L[j], j &lt; i, A[j] &lt; A[i]</td><td>n² (n log n)</td><td>max L[i]</td></tr>
+<tr><td>0/1 knapsack</td><td>max(K[<b>i−1</b>][j], vᵢ + K[<b>i−1</b>][j−wᵢ])</td><td>nW (pseudo-poly)</td><td>K[n][W]</td></tr>
+<tr><td>Subset sum</td><td>X[<b>i−1</b>][j] ∨ X[<b>i−1</b>][j−aᵢ]</td><td>nW (pseudo-poly)</td><td>X[n][W]</td></tr>
+<tr><td>Matrix chain</td><td>min over k: m[i][k] + m[k+1][j] + p(i−1)·p(k)·p(j)</td><td><b>n³</b>, space n²</td><td>m[1][n]</td></tr>
+<tr><td>Min coins</td><td>1 + min C[a − c]</td><td>kA</td><td>C[A]</td></tr>
+<tr><td>Rod cutting</td><td>max(p[i] + R[n−i])</td><td>n²</td><td>R[n]</td></tr></table></div>
+<div class="g row"><div class="c"><h2>LCS: AGCAT, GAC</h2><table class="t"><tr><th></th><th>-</th><th>G</th><th>A</th><th>C</th></tr><tr><th>-</th><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th>A</th><td>0</td><td>0</td><td class="y">1</td><td>1</td></tr><tr><th>G</th><td>0</td><td class="y">1</td><td>1</td><td>1</td></tr><tr><th>C</th><td>0</td><td>1</td><td>1</td><td class="y">2</td></tr><tr><th>A</th><td>0</td><td>1</td><td class="y">2</td><td>2</td></tr><tr><th>T</th><td>0</td><td>1</td><td>2</td><td>2</td></tr></table><div class="f">Pili cell = match (diagonal + 1). Length 2; alag LCS: GA, GC, AC · GATE 2014: x = 4, y = 3 → 34</div></div>
+<div class="c"><h2>0/1 knapsack, W = 7</h2><table class="t"><tr><th>(w, v)</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr><tr><th>(1,1)</th><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><th>(3,4)</th><td>0</td><td>1</td><td>1</td><td class="y">4</td><td>5</td><td>5</td><td>5</td><td>5</td></tr><tr><th>(4,5)</th><td>0</td><td>1</td><td>1</td><td>4</td><td>5</td><td>6</td><td>6</td><td class="y">9</td></tr><tr><th>(5,7)</th><td>0</td><td>1</td><td>1</td><td>4</td><td>5</td><td>7</td><td>8</td><td class="y">9</td></tr></table><div class="f">9 = (3,4) + (4,5). Upar wali se alag value → item liya · 1-D array: j W se neeche (0/1), upar ki taraf (unbounded)</div></div></div>
+<div class="g row"><div class="c"><h2>MCM (GATE 2016): 10, 5, 20, 10, 5</h2><table class="t"><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><th>1</th><td>0</td><td>1000</td><td>1500</td><td class="y">1500</td></tr><tr><th>2</th><td></td><td>0</td><td>1000</td><td>1250</td></tr><tr><th>3</th><td></td><td></td><td>0</td><td>1000</td></tr><tr><th>4</th><td></td><td></td><td></td><td>0</td></tr></table><div class="f">A₁((A₂A₃)A₄) · diagonal by diagonal bharo</div></div>
+<div class="c"><h2>Matrix chain facts</h2><div class="k">p × q aur q × r → cost <b>pqr</b><br>3 matrices: (AB)C = pqr + prs · A(BC) = qrs + pqs<br>Brackets: n = 2, 3, 4, 5, 6 → 1, 2, 5, 14, <b>42</b><br>Subproblems n(n+1)/2 · splits (n³ − n)/6<br>GATE 2011: 10, 100, 20, 5, 80 → <b>19000</b><br>GATE 2018: best me sirf <b>F₃F₄</b> seedha multiply</div></div></div>
+<div class="g row"><div class="c"><h2>Coins aur rod</h2><div class="m p">coins {1, 3, 4}, amount 6
+a:    0 1 2 3 4 5 6
+C[a]: 0 1 2 1 1 2 <b>2</b>   (greedy 3 ✗)
+
+ways {1, 2, 5}, amount 5 = <b>4</b>
+(coin loop bahar)
+
+p: 1 5 8 9 10 17 18
+R: 1 5 8 10 13 17 <b>18</b>  (3 tarike)</div></div>
+<div class="c"><h2>Sach ya jhooth</h2><table><tr><td>Knapsack Θ(nW) polynomial hai</td><td>✗</td></tr><tr><td>LCS row-major ya column-major dono chalte</td><td>✓</td></tr><tr><td>LCS me poori table 0 karna zaroori</td><td>✗</td></tr><tr><td>X[i][j − aᵢ] (same row) sahi hai</td><td>✗</td></tr><tr><td>LCS length O(min(m, n)) space me</td><td>✓</td></tr><tr><td>Longest simple path (general) DP se</td><td>✗</td></tr><tr><td>Floyd-Warshall = DP</td><td>✓</td></tr></table></div></div>
+<div class="f" style="margin-top:6px">Binary Vala · GATE CSE 2027</div></body></html>

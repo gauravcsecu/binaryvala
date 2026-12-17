@@ -1,0 +1,249 @@
+{
+ "topic": "alg-dp",
+ "v": 1,
+ "title": "Dynamic programming",
+ "body": "## GATE me baar-baar aane wale patterns\n- **Matrix chain multiplication**: minimum scalar multiplications ka NAT/MCQ (GATE 2016 Set 2: 1500, GATE 2011: 19000), kaunsa pair seedha multiply hota hai (GATE 2018: F₃F₄).\n- **LCS**: length + kitni alag LCS hain (GATE 2014 Set 2: x + 10y = 34), recurrence aur table fill karne ka order (GATE 2009, do linked sawaal).\n- **Subset sum**: recurrence kaunsi sahi hai, answer kaunse cell me (GATE 2008, do linked sawaal).\n- **Recurrence khud banana**: weighted subsequence (GATE 2010), number line + shortcut (GATE 2014 Set 3: 150), rod cutting (GATE 2021 Set 1).\n- **Table ka evaluation order**: row-wise, column-wise ya diagonal-wise, sab tab sahi hain jab dependency pehle ban jaaye (GATE 2026 Set 2, GATE 2009).\n- **Paradigm pehchaanna**: Floyd-Warshall, LIS, LCS, MCM = DP (GATE 2011, 2015, 2016).\nTIP: DP ke NAT me formula ratne se kaam nahi banta. Chhoti table rough sheet pe bharo: MCM 4 matrices = 6 cells, 3 minute.\n\n## DP ki basics\nDEF: Dynamic programming solves a problem by breaking it into overlapping subproblems, solving each subproblem only once, and storing its result for later use.\n- DP lagane ke liye do cheezein chahiye: **optimal substructure** (best answer ke andar subproblems ke bhi best answers hain) aur **overlapping subproblems** (wahi subproblem baar-baar aata hai).\nDEF: Memoization is the top-down form of dynamic programming (recursion plus a table of stored answers); tabulation is the bottom-up form that fills the table in an order where dependencies come first.\n- **Time = (subproblems ki ginti) × (ek subproblem ka kaam)**. Har DP ki complexity isi se nikaalo.\n- fib(n) seedhi recursion: Θ(φⁿ). Memoization ke saath Θ(n).\n- **Evaluation order**: cell bharne se pehle uski saari dependencies bhari honi chahiye. T[i][j] agar T[i−1][j] aur T[i][j−1] pe depend kare toh row-major, column-major aur anti-diagonal (i + j = s) teeno chalte hain.\n\n```\n              Divide & conquer      Greedy               DP\n-----------------------------------------------------------------------\nSubproblems   alag-alag (disjoint)  ek hi bachta hai     overlapping\nChoice        nahi                  pehle choose, phir   saari choices try,\n                                    subproblem           best rakho\nOptimal?      -                     proof chahiye        haan (sahi recurrence pe)\nExample       merge sort            Huffman, Kruskal     LCS, MCM, Floyd-Warshall\n```\n- **Optimal substructure har jagah nahi**: general graph me longest simple path DP se nahi hota (subpaths vertices share kar lete hain). DAG me ho jaata hai.\n\n## LCS\nDEF: A subsequence of a string is obtained by deleting zero or more characters without changing the order of the rest. The longest common subsequence (LCS) of two strings is a longest string that is a subsequence of both.\n- Subsequence me characters saath-saath hona zaroori nahi; substring me zaroori hai. n length ki string ke 2ⁿ subsequences (positions ke hisaab se).\n- **Recurrence** (L[i][j] = X ke pehle i aur Y ke pehle j characters ka LCS):\n```\nL[i][j] = 0                              i = 0 ya j = 0\n        = L[i-1][j-1] + 1                X[i] = Y[j]\n        = max(L[i-1][j], L[i][j-1])      X[i] ≠ Y[j]\n```\n- **Time Θ(mn)**, space Θ(mn). Sirf length chahiye toh do rows: O(min(m, n)) space. Brute force: O(n·2ᵐ).\n- **Example** X = AGCAT, Y = GAC:\n```\n        -  G  A  C\n   -    0  0  0  0\n   A    0  0  1  1\n   G    0  1  1  1\n   C    0  1  1  2\n   A    0  1  2  2\n   T    0  1  2  2        LCS length = 2 (GA, GC, AC: teen alag LCS)\n```\n- **LCS string nikaalna**: last cell se peeche chalo. Match ho toh character likho aur diagonal jao; nahi toh bade neighbour ki taraf. O(m + n).\n- **Kitni alag LCS?** (GATE 2014): chhoti string ke us length ke saare subsequences likho, doosri string me check karo, duplicate ek hi baar gino.\n- LCS(X, X) = |X|; LCS(X, Y) ≤ min(m, n). Longest palindromic subsequence = LCS(X, reverse X).\n- Shortest common supersequence ki length = m + n − LCS.\nDEF: The edit distance between two strings is the minimum number of insertions, deletions and replacements that change one string into the other.\n- Edit: match ho toh D[i−1][j−1], warna 1 + min(D[i−1][j], D[i][j−1], D[i−1][j−1]). Time Θ(mn). kitten → sitting = 3.\n- **Longest common substring**: match pe L[i−1][j−1] + 1, mismatch pe **0**; answer poori table ka max.\n- **LIS** (longest increasing subsequence): L[i] = 1 + max L[j], j < i aur A[j] < A[i]. Θ(n²); binary search se O(n log n).\nTIP: \"Contiguous\" likha ho toh substring/subarray, \"not necessarily contiguous\" likha ho toh subsequence. Pehle yahi dekho.\n\n## 0/1 knapsack\nDEF: 0/1 knapsack: given n items with weights wᵢ and values vᵢ and a capacity W, choose a subset of whole items with total weight at most W and maximum total value.\n- **Recurrence** (K[i][j] = pehle i items, capacity j):\n```\nK[i][j] = 0                                          i = 0 ya j = 0\n        = K[i-1][j]                                  w[i] > j\n        = max(K[i-1][j], v[i] + K[i-1][j - w[i]])    warna\n```\n- Matlab: item i chhodo, ya lo aur bachi capacity me **pehle ke i − 1 items** se best banao.\n- **Example** W = 7, items (w, v) = (1, 1), (3, 4), (4, 5), (5, 7):\n```\n item \\ j   0  1  2  3  4  5  6  7\n (1,1)      0  1  1  1  1  1  1  1\n (3,4)      0  1  1  4  5  5  5  5\n (4,5)      0  1  1  4  5  6  6  9\n (5,7)      0  1  1  4  5  7  8  9      answer 9 = items (3,4) + (4,5)\n```\n- **Time Θ(nW), space Θ(nW)** ya ek row se Θ(W). Ye **pseudo-polynomial** hai: W ko likhne me sirf log₂ W bits lagte hain, toh nW input size me exponential hai. 0/1 knapsack NP-hard hai.\n- **Brute force** 2ⁿ subsets. 2ⁿ < nW ho toh brute force bhi theek.\n- **1-D array wala version**: capacity j ko **W se neeche** chalao toh har item ek hi baar (0/1). **Upar ki taraf** chalao toh item baar-baar lag sakta hai (unbounded knapsack).\n- Items nikaalna: K[n][W] se shuru; K[i][j] ≠ K[i−1][j] ho toh item i liya, j −= wᵢ.\n- Ratio greedy 0/1 me fail ho sakti hai (GATE 2018), fractional me sahi hai.\n\n## Matrix chain multiplication\nDEF: Matrix chain multiplication finds the order of multiplying A₁A₂…Aₙ that uses the fewest scalar multiplications, where Aᵢ has dimensions p(i−1) × pᵢ.\n- p × q aur q × r ko multiply karne me **pqr** scalar multiplications, result p × r. Order badalne se answer same, cost alag (associative hai, commutative nahi).\n- **Recurrence**:\n```\nm[i][i] = 0\nm[i][j] = min over i ≤ k < j of  m[i][k] + m[k+1][j] + p[i-1]·p[k]·p[j]\n```\n- **Table length-wise bharo**: pehle length 2 ki chains, phir 3, ... (diagonal by diagonal). Answer m[1][n].\n- **Time Θ(n³), space Θ(n²)**. Subproblems n(n+1)/2; split checks kul (n³ − n)/6.\n- **Example (GATE 2016)** dimensions 10, 5, 20, 10, 5:\n```\nm[1,2] = 1000   m[2,3] = 1000   m[3,4] = 1000\nm[1,3] = min(0 + 1000 + 10·5·10,  1000 + 0 + 10·20·10) = 1500   (k = 1)\nm[2,4] = min(0 + 1000 + 5·20·5,   1000 + 0 + 5·10·5)   = 1250   (k = 3)\nm[1,4] = min(1250 + 10·5·5, 1000 + 1000 + 10·20·5, 1500 + 10·10·5)\n       = min(1500, 3000, 2000) = 1500      order: A1((A2A3)A4)\n```\n- **Kitne tareeke se bracket laga sakte hain**: n matrices ke liye Catalan C(n−1): n = 2, 3, 4, 5, 6 → 1, 2, 5, 14, 42.\n- **Explicitly computed pair** (GATE 2018): do padosi original matrices jo seedha multiply hue. Best bracket banao, phir (FᵢFᵢ₊₁) dhoondo.\n- **3 matrices ka shortcut** (p, q, r, s): (AB)C = pqr + prs; A(BC) = qrs + pqs.\n- Jaldi guess: sabse **chhoti andar wali dimension** ko aakhir tak bachao, sabse badi dimension pehle khatam karo. Ye sirf guess hai, exam me table se confirm karo.\n- **Optimal BST** bhi isi shape ka DP hai: har key ko root try karo. Θ(n³) (Knuth trick se Θ(n²)). 3 keys, sab probability 1/3: balanced tree, average comparisons (1 + 2 + 2)/3 = 5/3.\n\n## Coin change, subset sum\nDEF: Subset sum: given positive integers a₁, …, aₙ and a target W, decide whether some subset of them adds up to exactly W.\n- **Recurrence** (X[i][j] = pehle i elements se sum j banta hai ya nahi):\n```\nX[i][0] = TRUE\nX[i][j] = X[i-1][j]                         a[i] > j\n        = X[i-1][j]  OR  X[i-1][j - a[i]]   warna\n```\n- Answer **X[n][W]** (GATE 2008). Time Θ(nW), pseudo-polynomial; problem NP-complete.\n- **Trap**: X[i][j − aᵢ] likhoge (same row) toh aᵢ dobara use ho jaayega. 0/1 wale DP me hamesha pichli row i − 1.\n- **Partition problem**: total sum S even ho aur subset sum S/2 mile. {1, 5, 11, 5}: S = 22, 11 = {11} ✓.\nDEF: Coin change (minimum coins): given coin values with unlimited supply, find the fewest coins that add up to amount A.\n- **Minimum coins**: C[0] = 0, C[a] = 1 + min over coins c ≤ a of C[a − c]. Time Θ(kA), k = coin types.\n- {1, 3, 4}, amount 6: C = 0, 1, 2, 1, 1, 2, **2** (3 + 3). Greedy 4 + 1 + 1 = 3 coins deta hai, galat.\n- **Kitne tareeke (combinations)**: coins bahar wale loop me, amount andar: ways[a] += ways[a − c]. {1, 2, 5}, amount 5 → **4**. Loops ulte kar do toh order wale (permutations) gine jaayenge.\nDEF: Rod cutting: given a price p[i] for a piece of length i, cut a rod of length n into pieces so that the total price is maximum.\n- R[0] = 0, R[n] = max over 1 ≤ i ≤ n of p[i] + R[n − i]. Time Θ(n²). Ye unbounded knapsack hi hai.\n- GATE 2021: p = 1, 5, 8, 9, 10, 17, 18 → R = 1, 5, 8, 10, 13, 17, **18**.\n\n```\nProblem                Table          Time          Answer kahan\n----------------------------------------------------------------------\nLCS / edit distance    m × n          Θ(mn)         last cell\nLIS                    n              Θ(n²)         max of all\n0/1 knapsack           n × W          Θ(nW)         K[n][W]\nSubset sum             n × W          Θ(nW)         X[n][W]\nCoin change            A              Θ(kA)         C[A]\nRod cutting            n              Θ(n²)         R[n]\nMatrix chain, OBST     n × n (half)   Θ(n³)         m[1][n]\nFloyd-Warshall         V × V          Θ(V³)         poori matrix\n```",
+ "formulas": [
+  "DP time = subproblems × kaam per subproblem",
+  "LCS: match → diagonal + 1; mismatch → max(upar, left); Θ(mn)",
+  "0/1 knapsack: K[i][j] = max(K[i−1][j], vᵢ + K[i−1][j − wᵢ]); Θ(nW) pseudo-polynomial",
+  "MCM: m[i][j] = min over k of m[i][k] + m[k+1][j] + p(i−1)·p(k)·p(j); Θ(n³) time, Θ(n²) space",
+  "3 matrices p, q, r, s: (AB)C = pqr + prs; A(BC) = qrs + pqs",
+  "n matrices ke brackets = Catalan C(n−1): 1, 2, 5, 14, 42 (n = 2..6)",
+  "MCM subproblems n(n+1)/2; split checks (n³ − n)/6",
+  "Subset sum: X[i][j] = X[i−1][j] ∨ X[i−1][j − aᵢ]; answer X[n][W]",
+  "Coin change: C[a] = 1 + min C[a − c]; ways[a] += ways[a − c] (coin loop bahar)",
+  "Rod cutting: R[n] = max(p[i] + R[n − i]); Θ(n²)",
+  "LIS Θ(n²), binary search se O(n log n); supersequence length = m + n − LCS"
+ ],
+ "traps": [
+  "0/1 knapsack aur subset sum me i − 1 wali row use hoti hai; same row i = item dobara use (GATE 2008 ka galat option)",
+  "Θ(nW) polynomial time nahi hai: W ki value pe depend karta hai, bits pe nahi",
+  "Subsequence contiguous hona zaroori nahi; substring contiguous hoti hai",
+  "LCS count karte waqt DISTINCT strings gino, positions nahi (GATE 2014: y = 3)",
+  "MCM me sirf minimum cost nahi, kabhi kabhi kaunsa pair pehle multiply hua ye poochte hain (GATE 2018)",
+  "MCM me beech wali dimension p(k) bhi multiply hoti hai: p(i−1)·p(k)·p(j), p(i) nahi",
+  "LCS table me sirf row 0 aur column 0 ko 0 karna zaroori hai, poori table ko nahi (GATE 2009)",
+  "Greedy coin change har coin set pe sahi nahi ({1, 3, 4}, amount 6)",
+  "1-D knapsack me capacity loop upar ki taraf chalaya toh unbounded ban jaata hai",
+  "Matrix multiplication associative hai, commutative nahi: order of matrices kabhi mat badlo"
+ ],
+ "files": [
+  {
+   "name": "Day 7 · Dynamic programming notes + PYQs (PDF)",
+   "path": "files/day07-alg-dp.pdf",
+   "kind": "pdf"
+  },
+  {
+   "name": "Day 7 · Dynamic programming cheat sheet",
+   "path": "files/alg-dp-cheatsheet.png",
+   "kind": "img"
+  }
+ ],
+ "mcqs": [
+  {
+   "src": "GATE CSE 2026 Set 2",
+   "q": "Consider a table T, where the elements T[i][j], 0 ≤ i, j ≤ n, represent the cost of the optimal solutions of different subproblems of a problem that is being solved using a dynamic programming algorithm. The recursive formulation to compute the table entries is as follows:\n`T[0][k] = T[k][0] = 1 for k = 0, 1, 2, ..., n`\n`T[i][j] = 2T[i−1][j] + 3T[i][j−1] for 1 ≤ i, j ≤ n`\nConsider the following two algorithms to compute entries of T. Assume that for both the algorithms, for all 0 ≤ i, j ≤ n, T[i][j] has been initialized to 1.\nAlgorithm Bₖ, k ∈ {1, 2} is said to be correct if and only if it calculates the correct values of T[i][j], for all 0 ≤ i, j ≤ n (as per the recursive formulation) at the end of the execution of the algorithm Bₖ.\nWhich one of the following statements is true?",
+   "code": "Algorithm B1:\nFor i = 1, 2, ..., n\n  For j = 1, 2, ..., n\n    T[i][j] = 2T[i-1][j] + 3T[i][j-1]\n\nAlgorithm B2:\nFor s = 2, 3, ..., 2n\n  For i = 1, 2, ..., n\n    For j = 1, 2, ..., n\n      If (i + j == s)\n        T[i][j] = 2T[i-1][j] + 3T[i][j-1]",
+   "o": [
+    "Both algorithms B₁ and B₂ are correct",
+    "Algorithm B₁ is correct, but algorithm B₂ is incorrect",
+    "Algorithm B₂ is correct, but algorithm B₁ is incorrect",
+    "Both algorithms B₁ and B₂ are incorrect"
+   ],
+   "a": 0,
+   "e": "Sirf ek baat check karo: T[i][j] bharte waqt T[i−1][j] aur T[i][j−1] final ho chuke hain ya nahi.\n\n| Algorithm | Order | T[i−1][j] | T[i][j−1] |\n|---|---|---|---|\n| B₁ | row by row | pichli row me ✓ | same row, pehle ✓ |\n| B₂ | i + j = s wali anti-diagonals | diagonal s − 1 ✓ | diagonal s − 1 ✓ |\n\n1. B₂ me i + j = s wale cells sirf s − 1 pe depend karte hain, aur s badhta jaata hai.\n2. Har cell ek hi baar update hota hai (s = i + j exactly ek baar aata hai).\nn = 3 pe dono se same table aayi, jaise T[3][3] = 1349.\nAnswer: **(A) Dono algorithms sahi hain**"
+  },
+  {
+   "src": "GATE CSE 2021 Set 1",
+   "q": "Define Rₙ to be the maximum amount earned by cutting a rod of length n meters into one or more pieces of integer length and selling them. For i > 0, let p[i] denote the selling price of a rod whose length is i meters. Consider the array of prices:\n`p[1] = 1, p[2] = 5, p[3] = 8, p[4] = 9, p[5] = 10, p[6] = 17, p[7] = 18`\nWhich of the following statements is/are correct about R₇?",
+   "o": [
+    "R₇ cannot be achieved by a solution consisting of three pieces.",
+    "R₇ = 19",
+    "R₇ = 18",
+    "R₇ is achieved by three different solutions."
+   ],
+   "a": [
+    2,
+    3
+   ],
+   "e": "R[n] = max(p[i] + R[n − i]), R[0] = 0.\n\n| n | 1 | 2 | 3 | 4 | 5 | 6 | 7 |\n|---|---|---|---|---|---|---|---|\n| R[n] | 1 | 5 | 8 | 10 | 13 | 17 | 18 |\n\nR₇ = 18 wale saare cuts:\n1. 7 → 18\n2. 6 + 1 → 17 + 1 = 18\n3. 3 + 2 + 2 → 8 + 5 + 5 = 18\n(5 + 2 = 15 aur 4 + 3 = 17 kam hain.)\nTeen pieces wala solution hai → A galat. Kul teen solutions → D sahi.\nAnswer: **C, D**"
+  },
+  {
+   "src": "GATE CSE 2018",
+   "q": "Assume that multiplying a matrix G₁ of dimension p × q with another matrix G₂ of dimension q × r requires pqr scalar multiplications. Computing the product of n matrices G₁G₂G₃...Gₙ can be done by parenthesizing in different ways. Define GᵢGᵢ₊₁ as an explicitly computed pair for a given parenthesization if they are directly multiplied. For example, in the matrix multiplication chain G₁G₂G₃G₄G₅G₆ using parenthesization (G₁(G₂G₃))(G₄(G₅G₆)), G₂G₃ and G₅G₆ are the only explicitly computed pairs.\nConsider a matrix multiplication chain F₁F₂F₃F₄F₅, where matrices F₁, F₂, F₃, F₄ and F₅ are of dimensions 2 × 25, 25 × 3, 3 × 16, 16 × 1 and 1 × 1000, respectively. In the parenthesization of F₁F₂F₃F₄F₅ that minimizes the total number of scalar multiplications, the explicitly computed pairs is/are",
+   "o": [
+    "F₁F₂ and F₃F₄ only",
+    "F₂F₃ only",
+    "F₃F₄ only",
+    "F₁F₂ and F₄F₅ only"
+   ],
+   "a": 2,
+   "e": "p = 2, 25, 3, 16, 1, 1000. Dimension 1 sabse chhoti hai, toh F₁..F₄ ko pehle 2 × 1 banao, F₅ (1000) sabse aakhir me.\n\n| Chain | Minimum cost | Best split |\n|---|---|---|\n| F₃F₄ | 3·16·1 = 48 | – |\n| F₂..F₄ | 48 + 25·3·1 = 123 | F₂(F₃F₄) |\n| F₁..F₄ | 123 + 2·25·1 = 173 | F₁(F₂(F₃F₄)) |\n| F₁..F₅ | 173 + 2·1·1000 = 2173 | (...)F₅ |\n\nF₁F₂ pehle karte: 150 + 48 + 6 = 204 > 173.\nBest: ((F₁(F₂(F₃F₄)))F₅). Do original padosi matrices sirf F₃ aur F₄ seedha multiply hue.\nAnswer: **(C) F₃F₄ only**"
+  },
+  {
+   "src": "GATE CSE 2016 Set 2",
+   "q": "Let A₁, A₂, A₃ and A₄ be four matrices of dimensions 10 × 5, 5 × 20, 20 × 10 and 10 × 5, respectively. The minimum number of scalar multiplications required to find the product A₁A₂A₃A₄ using the basic matrix multiplication method is ______.",
+   "n": 1500,
+   "e": "p = 10, 5, 20, 10, 5.\n\n| Cell | Options | Minimum |\n|---|---|---|\n| m[1,2] | 10·5·20 | 1000 |\n| m[2,3] | 5·20·10 | 1000 |\n| m[3,4] | 20·10·5 | 1000 |\n| m[1,3] | 1000 + 500; 1000 + 2000 | 1500 |\n| m[2,4] | 1000 + 500; 1000 + 250 | 1250 |\n| m[1,4] | 1250 + 250; 1000 + 1000 + 1000; 1500 + 500 | 1500 |\n\nOrder: A₁((A₂A₃)A₄) = 1000 + 250 + 250.\nAnswer: **1500**"
+  },
+  {
+   "src": "GATE CSE 2014 Set 3",
+   "q": "Suppose you want to move from 0 to 100 on the number line. In each step, you either move right by a unit distance or you take a shortcut. A shortcut is simply a pre-specified pair of integers i, j with i < j. Given a shortcut i, j if you are at position i on the number line, you may directly move to j. Suppose T(k) denotes the smallest number of steps needed to move from k to 100. Suppose further that there is at most 1 shortcut involving any number, and in particular from 9 there is a shortcut to 15. Let y and z be such that T(9) = 1 + min(T(y), T(z)). Then the value of the product yz is ______.",
+   "n": 150,
+   "e": "9 se ek step me sirf do jagah ja sakte ho:\n1. Unit move: 9 → 10\n2. Shortcut: 9 → 15\nToh T(9) = 1 + min(T(10), T(15)), yaani {y, z} = {10, 15}.\nyz = 10 × 15 = 150.\nAnswer: **150**"
+  },
+  {
+   "src": "GATE CSE 2011",
+   "q": "Four matrices M₁, M₂, M₃ and M₄ of dimensions p × q, q × r, r × s and s × t respectively can be multiplied in several ways with different number of total scalar multiplications. For example, when multiplied as ((M₁ × M₂) × (M₃ × M₄)), the total number of scalar multiplications is pqr + rst + prt. When multiplied as (((M₁ × M₂) × M₃) × M₄), the total number of scalar multiplications is pqr + prs + pst.\nIf p = 10, q = 100, r = 20, s = 5 and t = 80, then the minimum number of scalar multiplications needed is",
+   "o": [
+    "248000",
+    "44000",
+    "19000",
+    "25000"
+   ],
+   "a": 2,
+   "e": "Dimensions: 10, 100, 20, 5, 80.\n\n| Cell | Minimum | Split |\n|---|---|---|\n| m[1,2], m[2,3], m[3,4] | 20000, 10000, 8000 | – |\n| m[1,3] | min(10000 + 5000, 20000 + 1000) = 15000 | M₁(M₂M₃) |\n| m[2,4] | min(8000 + 160000, 10000 + 40000) = 50000 | (M₂M₃)M₄ |\n| m[1,4] | min(50000 + 80000, 28000 + 16000, 15000 + 4000) = 19000 | (M₁(M₂M₃))M₄ |\n\n44000 wala option pehla example order hai, minimum nahi.\nAnswer: **(C) 19000**"
+  },
+  {
+   "src": "GATE CSE 2011",
+   "q": "An algorithm to find the length of the longest monotonically increasing sequence of numbers in an array A[0 : n − 1] is given below.\nLet Lᵢ denote the length of the longest monotonically increasing sequence starting at index i in the array.\nInitialize Lₙ₋₁ = 1.\nFor all i such that 0 ≤ i ≤ n − 2:\n`Lᵢ = 1 + Lᵢ₊₁ if A[i] < A[i + 1], otherwise Lᵢ = 1`\nFinally, the length of the longest monotonically increasing sequence is max(L₀, L₁, …, Lₙ₋₁).\nWhich of the following statements is TRUE?",
+   "o": [
+    "The algorithm uses dynamic programming paradigm",
+    "The algorithm has a linear complexity and uses branch and bound paradigm",
+    "The algorithm has a non-linear polynomial complexity and uses branch and bound paradigm",
+    "The algorithm uses divide and conquer paradigm"
+   ],
+   "a": 0,
+   "e": "1. Lᵢ chhote subproblem Lᵢ₊₁ ke stored answer se banta hai, right se left. Yahi DP hai.\n2. Time: ek pass L bharne ka + ek pass max ka = Θ(n), linear.\n3. Branch and bound me search tree aur pruning hota hai, yahan nahi. Divide and conquer me array ke independent tukde hote, wo bhi nahi.\nDhyan do: yahan sequence contiguous (run) hai, isliye linear. General LIS ka simple DP Θ(n²) hota hai.\nAnswer: **(A) The algorithm uses dynamic programming paradigm**"
+  },
+  {
+   "src": "GATE CSE 2010",
+   "q": "The weight of a sequence a₀, a₁, ..., aₙ₋₁ of real numbers is defined as\n`a₀ + a₁/2 + ... + aₙ₋₁/2ⁿ⁻¹`\nA subsequence of a sequence is obtained by deleting some elements from the sequence, keeping the order of the remaining elements the same. Let X denote the maximum possible weight of a subsequence of a₀, a₁, ..., aₙ₋₁ and Y the maximum possible weight of a subsequence of a₁, a₂, ..., aₙ₋₁. Then X is equal to",
+   "o": [
+    "max(Y, a₀ + Y)",
+    "max(Y, a₀ + Y/2)",
+    "max(Y, a₀ + 2Y)",
+    "a₀ + Y/2"
+   ],
+   "a": 1,
+   "e": "0/1 knapsack jaisa \"lo ya chhodo\" choice a₀ pe:\n1. **a₀ chhodo**: baaki sequence ka best = Y.\n2. **a₀ lo**: a₀ ka weight 1. Uske baad wale elements ek position aage khisak jaate hain, har ek ka weight aadha ho jaata hai → a₀ + Y/2.\nX = max(Y, a₀ + Y/2).\nCheck: sequence (−1, 4): Y = 4, a₀ + Y/2 = 1 → X = 4 ✓ (option D 1 deta, galat).\nAnswer: **(B) max(Y, a₀ + Y/2)**"
+  },
+  {
+   "src": "GATE CSE 2009",
+   "q": "A sub-sequence of a given sequence is just the given sequence with some elements (possibly none or all) left out. We are given two sequences X[m] and Y[n] of lengths m and n, respectively, with indexes of X and Y starting from 0.\nWe wish to find the length of the longest common sub-sequence (LCS) of X[m] and Y[n] as l(m, n), where an incomplete recursive definition for the function l(i, j) to compute the length of the LCS of X[m] and Y[n] is given below:\n`l(i, j) = 0, if either i = 0 or j = 0`\n`l(i, j) = expr1, if i, j > 0 and X[i − 1] = Y[j − 1]`\n`l(i, j) = expr2, if i, j > 0 and X[i − 1] ≠ Y[j − 1]`\nWhich one of the following options is correct?",
+   "o": [
+    "expr1 ≡ l(i − 1, j) + 1",
+    "expr1 ≡ l(i, j − 1)",
+    "expr2 ≡ max(l(i − 1, j), l(i, j − 1))",
+    "expr2 ≡ max(l(i − 1, j − 1), l(i, j))"
+   ],
+   "a": 2,
+   "e": "l(i, j) = X ke pehle i aur Y ke pehle j characters ka LCS.\n1. Last characters match: dono ko LCS me lo → expr1 = l(i − 1, j − 1) + 1. Options A, B ye nahi hain.\n2. Match nahi: kam se kam ek last character bekaar hai, ek-ek hata ke best lo → expr2 = max(l(i − 1, j), l(i, j − 1)).\n3. Option D me l(i, j) khud pe depend kar raha hai, galat.\nAnswer: **(C) expr2 ≡ max(l(i − 1, j), l(i, j − 1))**"
+  },
+  {
+   "src": "GATE CSE 2009",
+   "q": "A sub-sequence of a given sequence is just the given sequence with some elements (possibly none or all) left out. We are given two sequences X[m] and Y[n] of lengths m and n, respectively, with indexes of X and Y starting from 0.\nWe wish to find the length of the longest common sub-sequence (LCS) of X[m] and Y[n] as l(m, n), where an incomplete recursive definition for the function l(i, j) to compute the length of the LCS of X[m] and Y[n] is given below:\n`l(i, j) = 0, if either i = 0 or j = 0`\n`l(i, j) = expr1, if i, j > 0 and X[i − 1] = Y[j − 1]`\n`l(i, j) = expr2, if i, j > 0 and X[i − 1] ≠ Y[j − 1]`\nThe values of l(i, j) could be obtained by dynamic programming based on the correct recursive definition of l(i, j) of the form given above, using an array L[M, N], where M = m + 1 and N = n + 1, such that L[i, j] = l(i, j).\nWhich one of the following statements would be TRUE regarding the dynamic programming solution for the recursive definition of l(i, j)?",
+   "o": [
+    "All elements of L should be initialized to 0 for the values of l(i, j) to be properly computed.",
+    "The values of l(i, j) may be computed in a row major order or column major order of L[M, N].",
+    "The values of l(i, j) cannot be computed in either row major order or column major order of L[M, N].",
+    "L[p, q] needs to be computed before L[r, s] if either p < r or q < s."
+   ],
+   "a": 1,
+   "e": "L[i, j] ko chahiye: L[i−1, j−1], L[i−1, j], L[i, j−1].\n\n| Order | Teeno pehle se ready? |\n|---|---|\n| Row major | haan: do pichli row me, ek same row me pehle |\n| Column major | haan: do pichle column me, ek same column me pehle |\n\n1. A galat: sirf row 0 aur column 0 ka 0 hona zaroori hai, baaki overwrite hote hain.\n2. D galat: L[1, 3] (p < r) ko L[2, 1] se pehle banana zaroori nahi.\nAnswer: **(B) Row major ya column major, dono order me compute ho sakta hai**"
+  },
+  {
+   "src": "GATE CSE 2008",
+   "q": "The subset-sum problem is defined as follows. Given a set of n positive integers, S = {a₁, a₂, a₃, ..., aₙ}, and a positive integer W, is there a subset of S whose elements sum to W? A dynamic program for solving this problem uses a 2-dimensional Boolean array, X, with n rows and W + 1 columns. X[i, j], 1 ≤ i ≤ n, 0 ≤ j ≤ W, is TRUE if and only if there is a subset of {a₁, a₂, ..., aᵢ} whose elements sum to j.\nWhich of the following is valid for 2 ≤ i ≤ n and aᵢ ≤ j ≤ W?",
+   "o": [
+    "X[i, j] = X[i − 1, j] ∨ X[i, j − aᵢ]",
+    "X[i, j] = X[i − 1, j] ∨ X[i − 1, j − aᵢ]",
+    "X[i, j] = X[i − 1, j] ∧ X[i, j − aᵢ]",
+    "X[i, j] = X[i − 1, j] ∧ X[i − 1, j − aᵢ]"
+   ],
+   "a": 1,
+   "e": "aᵢ ke do options:\n1. aᵢ **chhodo**: sum j pehle i − 1 elements se bane → X[i−1, j].\n2. aᵢ **lo**: baaki j − aᵢ pehle i − 1 elements se bane → X[i−1, j − aᵢ].\nKoi ek kaafi hai → OR (∨).\nOption A me X[i, j − aᵢ] hai: usme aᵢ pehle hi use ho sakta hai, toh aᵢ do baar gin jaayega. S = {3, 5}, j = 6: A se 3 + 3 = 6 TRUE aata, jo galat hai.\nAnswer: **(B) X[i, j] = X[i−1, j] ∨ X[i−1, j − aᵢ]**"
+  },
+  {
+   "src": "GATE CSE 2008",
+   "q": "The subset-sum problem is defined as follows. Given a set of n positive integers, S = {a₁, a₂, a₃, ..., aₙ}, and a positive integer W, is there a subset of S whose elements sum to W? A dynamic program for solving this problem uses a 2-dimensional Boolean array, X, with n rows and W + 1 columns. X[i, j], 1 ≤ i ≤ n, 0 ≤ j ≤ W, is TRUE if and only if there is a subset of {a₁, a₂, ..., aᵢ} whose elements sum to j.\nWhich entry of the array X, if TRUE, implies that there is a subset whose elements sum to W?",
+   "o": [
+    "X[1, W]",
+    "X[n, 0]",
+    "X[n, W]",
+    "X[n − 1, n]"
+   ],
+   "a": 2,
+   "e": "Definition seedha padho: X[i, j] = pehle i elements se sum j.\nPoora set = pehle n elements, target = W → X[n, W].\n1. X[1, W] sirf a₁ dekhta hai.\n2. X[n, 0] hamesha TRUE (empty subset).\n3. X[n − 1, n] sum n ke baare me hai, W ke nahi.\nAnswer: **(C) X[n, W]**"
+  },
+  {
+   "q": "Matrices A₁, A₂, A₃, A₄ ke dimensions 5 × 10, 10 × 3, 3 × 12 aur 12 × 5 hain. A₁A₂A₃A₄ ke liye minimum scalar multiplications ______.",
+   "n": 405,
+   "e": "p = 5, 10, 3, 12, 5.\n\n| Cell | Options | Minimum |\n|---|---|---|\n| m[1,2], m[2,3], m[3,4] | 150, 360, 180 | – |\n| m[1,3] | 360 + 5·10·12 = 960; 150 + 5·3·12 = 330 | 330 |\n| m[2,4] | 180 + 10·3·5 = 330; 360 + 10·12·5 = 960 | 330 |\n| m[1,4] | 330 + 250 = 580; 150 + 180 + 75 = 405; 330 + 300 = 630 | 405 |\n\nOrder: (A₁A₂)(A₃A₄).\nAnswer: **405**"
+  },
+  {
+   "q": "0/1 knapsack, capacity W = 10. Items (weight, value):\n`(5, 30), (4, 25), (6, 40), (3, 18)`\nMaximum total value ______.",
+   "n": 65,
+   "e": "Capacity 10 me aane wale achhe combinations:\n\n| Items (weights) | Weight | Value |\n|---|---|---|\n| 6 + 4 | 10 | 65 |\n| 5 + 4 | 9 | 55 |\n| 6 + 3 | 9 | 58 |\n| 4 + 3 | 7 | 43 |\n| 5 + 3 | 8 | 48 |\n\n5 + 4 + 3 = 12 > 10, teen items koi nahi aate.\nAnswer: **65**"
+  },
+  {
+   "q": "X = \"XMJYAUZ\" aur Y = \"MZJAWXU\" ka longest common subsequence kitna lamba hai? (NAT) ______",
+   "n": 4,
+   "e": "MJAU dono me order me hai:\n1. X: X **M J** Y **A U** Z\n2. Y: **M** Z **J A** W X **U**\n5 nahi ho sakta: common letters X, M, J, A, U, Z hain. Z lo toh max 2 (M, Z), kyunki X string me Z aakhir me hai. Letter X lo toh max 2 (X, U). Dono chhodo toh sirf M, J, A, U = 4.\nAnswer: **4**"
+  },
+  {
+   "q": "Neeche ka C program kya print karega?",
+   "code": "#include <stdio.h>\nint main() {\n  int w[2] = {3, 4}, v[2] = {5, 6}, dp[10] = {0};\n  for (int i = 0; i < 2; i++)\n    for (int j = w[i]; j <= 9; j++)\n      if (dp[j - w[i]] + v[i] > dp[j])\n        dp[j] = dp[j - w[i]] + v[i];\n  printf(\"%d\", dp[9]);\n}",
+   "o": [
+    "11",
+    "15",
+    "12",
+    "16"
+   ],
+   "a": 1,
+   "e": "Capacity loop **upar ki taraf** chal raha hai, toh dp[j − w] me item i pehle hi lag chuka ho sakta hai → unbounded knapsack.\n1. Item (3, 5) teen baar: 9 kg, value 15.\n2. (4, 6) do baar = 8 kg, 12; mix (3 + 4) = 7 kg, 11.\nMaximum 15. Loop 9 se neeche chalta toh 0/1 answer 11 aata (option A ka trap).\nAnswer: **(B) 15**"
+  },
+  {
+   "q": "6 matrices ki chain A₁A₂A₃A₄A₅A₆ ko kitne alag tareekon se completely parenthesize kar sakte hain? ______",
+   "n": 42,
+   "e": "n matrices → Catalan C(n − 1) = C(5).\n\n| n | 2 | 3 | 4 | 5 | 6 |\n|---|---|---|---|---|---|\n| Tareeke | 1 | 2 | 5 | 14 | 42 |\n\nC(5) = (1/6)·¹⁰C₅ = 252/6 = 42.\nAnswer: **42**"
+  },
+  {
+   "q": "Coins {2, 3, 5} unlimited hain. Amount 10 kitne tareekon se ban sakta hai (order matter nahi karta)? ______",
+   "n": 4,
+   "e": "5 ke coins ki ginti pe cases:\n\n| 5 ke coins | Bacha | 2 aur 3 se tareeke |\n|---|---|---|\n| 2 | 0 | 1 (kuch nahi) |\n| 1 | 5 | 1 (2 + 3) |\n| 0 | 10 | 2 (2×5; 2 + 2 + 3 + 3) |\n\nTotal = 1 + 1 + 2 = 4.\nAnswer: **4**"
+  },
+  {
+   "q": "Dynamic programming ke baare me kaun se statements TRUE hain? (MSQ)",
+   "o": [
+    "0/1 knapsack ka Θ(nW) algorithm pseudo-polynomial hai.",
+    "LCS ki sirf length chahiye toh O(min(m, n)) space kaafi hai.",
+    "Matrix chain DP ka time Θ(n²) hai.",
+    "LCS table ko row-major ya column-major kisi bhi order me bhar sakte hain."
+   ],
+   "a": [
+    0,
+    1,
+    3
+   ],
+   "e": "1. A ✓: W ki value bits me exponential hoti hai.\n2. B ✓: har row ko sirf pichli row chahiye, chhoti string ko columns banao.\n3. C ✗: Θ(n²) subproblems × Θ(n) splits = Θ(n³). Space Θ(n²) hai.\n4. D ✓: dono me dependencies pehle ban jaati hain (GATE 2009).\nAnswer: **A, B, D**"
+  },
+  {
+   "q": "Sequence `3, 10, 2, 1, 20, 4, 6, 15` ki longest (strictly) increasing subsequence ki length ______.",
+   "n": 4,
+   "e": "L[i] = i pe khatam hone wali LIS.\n\n| A[i] | 3 | 10 | 2 | 1 | 20 | 4 | 6 | 15 |\n|---|---|---|---|---|---|---|---|---|\n| L[i] | 1 | 2 | 1 | 1 | 3 | 2 | 3 | 4 |\n\nMaximum 4, jaise 3, 4, 6, 15.\nAnswer: **4**"
+  },
+  {
+   "q": "Kaunsi problem ke liye natural DP recurrence me har subproblem ko Θ(n) choices try karni padti hain (constant nahi)?",
+   "o": [
+    "Longest common subsequence",
+    "0/1 knapsack",
+    "Matrix chain multiplication",
+    "Edit distance"
+   ],
+   "a": 2,
+   "e": "| Problem | Ek cell ki choices |\n|---|---|\n| LCS | 2 ya 1 |\n| 0/1 knapsack | 2 (lo / chhodo) |\n| Edit distance | 3 |\n| Matrix chain | j − i splits, yaani Θ(n) |\n\nIsiliye MCM Θ(n²) cells ke saath bhi Θ(n³) hai.\nAnswer: **(C) Matrix chain multiplication**"
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 {
- "v": 7,
+ "v": 8,
  "source": "Official GATE papers (IIT). Topic list cross-checked with practicepaper.in topic-wise PYQs; question text from official papers / examside.com / GATE Overflow. C answers compiled with gcc; logic by truth tables; trees/heaps/hashing/relations/functions verified by simulation or brute force in Python. GA: CS papers, plus a few common-GA spatial items from other papers (paper named).",
  "qs": [
   {
@@ -728,25 +728,6 @@
    "sub": "dm",
    "yr": 2006,
    "src": "GATE CSE 2006"
-  },
-  {
-   "id": "g08",
-   "topic": "dm-logic",
-   "sec": "Logical equivalences",
-   "paper": "GATE CSE 2008",
-   "marks": 2,
-   "q": "Consider the following propositional statements:\nP1: ((A ∧ B) → C) ≡ ((A → C) ∧ (B → C))\nP2: ((A ∨ B) → C) ≡ ((A → C) ∧ (B → C))\nWhich one of the following is true?",
-   "o": [
-    "P1 is a tautology, but not P2",
-    "P2 is a tautology, but not P1",
-    "P1 and P2 are both tautologies",
-    "Both P1 and P2 are not tautologies"
-   ],
-   "a": 1,
-   "e": "1. (A ∨ B) → C = ∼(A ∨ B) ∨ C = (∼A ∧ ∼B) ∨ C = (∼A ∨ C) ∧ (∼B ∨ C) = (A → C) ∧ (B → C). Toh P2 tautology.\n2. (A ∧ B) → C = ∼A ∨ ∼B ∨ C = (A → C) ∨ (B → C). Isme ∨ hai, ∧ nahi.\n\nP1 ka counter-example:\n| A | B | C | (A ∧ B) → C | (A → C) ∧ (B → C) |\n|---|---|---|---|---|\n| T | F | F | T | F |\n\nAnswer: **P2 is a tautology, but not P1**.",
-   "sub": "dm",
-   "yr": 2008,
-   "src": "GATE CSE 2008"
   },
   {
    "id": "g15s1",
@@ -17565,6 +17546,649 @@
    ],
    "a": 0,
    "e": "Exterior angle do baar:\n1. Triangle ADF, E line AD ke aage: ∠EDC = ∠BAD + ∠BFC.\n2. Triangle EDC, B line EC ke aage: ∠BCD = ∠DEC + ∠EDC.\nDono se: ∠DEC + ∠BFC = ∠BCD − ∠BAD.\nAnswer: **(A) ∠BCD − ∠BAD**"
+  },
+  {
+   "id": "dp26s2a",
+   "topic": "alg-dp",
+   "sub": "alg",
+   "sec": "LCS",
+   "paper": "GATE CSE 2026 Set 2",
+   "yr": 2026,
+   "src": "GATE CSE 2026 Set 2",
+   "marks": 2,
+   "q": "Consider a table T, where the elements T[i][j], 0 ≤ i, j ≤ n, represent the cost of the optimal solutions of different subproblems of a problem that is being solved using a dynamic programming algorithm. The recursive formulation to compute the table entries is as follows:\n`T[0][k] = T[k][0] = 1 for k = 0, 1, 2, ..., n`\n`T[i][j] = 2T[i−1][j] + 3T[i][j−1] for 1 ≤ i, j ≤ n`\nConsider the following two algorithms to compute entries of T. Assume that for both the algorithms, for all 0 ≤ i, j ≤ n, T[i][j] has been initialized to 1.\nAlgorithm Bₖ, k ∈ {1, 2} is said to be correct if and only if it calculates the correct values of T[i][j], for all 0 ≤ i, j ≤ n (as per the recursive formulation) at the end of the execution of the algorithm Bₖ.\nWhich one of the following statements is true?",
+   "code": "Algorithm B1:\nFor i = 1, 2, ..., n\n  For j = 1, 2, ..., n\n    T[i][j] = 2T[i-1][j] + 3T[i][j-1]\n\nAlgorithm B2:\nFor s = 2, 3, ..., 2n\n  For i = 1, 2, ..., n\n    For j = 1, 2, ..., n\n      If (i + j == s)\n        T[i][j] = 2T[i-1][j] + 3T[i][j-1]",
+   "o": [
+    "Both algorithms B₁ and B₂ are correct",
+    "Algorithm B₁ is correct, but algorithm B₂ is incorrect",
+    "Algorithm B₂ is correct, but algorithm B₁ is incorrect",
+    "Both algorithms B₁ and B₂ are incorrect"
+   ],
+   "a": 0,
+   "e": "Sirf ek baat check karo: T[i][j] bharte waqt T[i−1][j] aur T[i][j−1] final ho chuke hain ya nahi.\n\n| Algorithm | Order | T[i−1][j] | T[i][j−1] |\n|---|---|---|---|\n| B₁ | row by row | pichli row me ✓ | same row, pehle ✓ |\n| B₂ | i + j = s wali anti-diagonals | diagonal s − 1 ✓ | diagonal s − 1 ✓ |\n\n1. B₂ me i + j = s wale cells sirf s − 1 pe depend karte hain, aur s badhta jaata hai.\n2. Har cell ek hi baar update hota hai (s = i + j exactly ek baar aata hai).\nn = 3 pe dono se same table aayi, jaise T[3][3] = 1349.\nAnswer: **(A) Dono algorithms sahi hain**"
+  },
+  {
+   "id": "dp21s1a",
+   "topic": "alg-dp",
+   "sub": "alg",
+   "sec": "Coin change, subset sum",
+   "paper": "GATE CSE 2021 Set 1",
+   "yr": 2021,
+   "src": "GATE CSE 2021 Set 1",
+   "marks": 2,
+   "q": "Define Rₙ to be the maximum amount earned by cutting a rod of length n meters into one or more pieces of integer length and selling them. For i > 0, let p[i] denote the selling price of a rod whose length is i meters. Consider the array of prices:\n`p[1] = 1, p[2] = 5, p[3] = 8, p[4] = 9, p[5] = 10, p[6] = 17, p[7] = 18`\nWhich of the following statements is/are correct about R₇?",
+   "o": [
+    "R₇ cannot be achieved by a solution consisting of three pieces.",
+    "R₇ = 19",
+    "R₇ = 18",
+    "R₇ is achieved by three different solutions."
+   ],
+   "a": [
+    2,
+    3
+   ],
+   "e": "R[n] = max(p[i] + R[n − i]), R[0] = 0.\n\n| n | 1 | 2 | 3 | 4 | 5 | 6 | 7 |\n|---|---|---|---|---|---|---|---|\n| R[n] | 1 | 5 | 8 | 10 | 13 | 17 | 18 |\n\nR₇ = 18 wale saare cuts:\n1. 7 → 18\n2. 6 + 1 → 17 + 1 = 18\n3. 3 + 2 + 2 → 8 + 5 + 5 = 18\n(5 + 2 = 15 aur 4 + 3 = 17 kam hain.)\nTeen pieces wala solution hai → A galat. Kul teen solutions → D sahi.\nAnswer: **C, D**"
+  },
+  {
+   "id": "dp18a",
+   "topic": "alg-dp",
+   "sub": "alg",
+   "sec": "Matrix chain multiplication",
+   "paper": "GATE CSE 2018",
+   "yr": 2018,
+   "src": "GATE CSE 2018",
+   "marks": 2,
+   "q": "Assume that multiplying a matrix G₁ of dimension p × q with another matrix G₂ of dimension q × r requires pqr scalar multiplications. Computing the product of n matrices G₁G₂G₃...Gₙ can be done by parenthesizing in different ways. Define GᵢGᵢ₊₁ as an explicitly computed pair for a given parenthesization if they are directly multiplied. For example, in the matrix multiplication chain G₁G₂G₃G₄G₅G₆ using parenthesization (G₁(G₂G₃))(G₄(G₅G₆)), G₂G₃ and G₅G₆ are the only explicitly computed pairs.\nConsider a matrix multiplication chain F₁F₂F₃F₄F₅, where matrices F₁, F₂, F₃, F₄ and F₅ are of dimensions 2 × 25, 25 × 3, 3 × 16, 16 × 1 and 1 × 1000, respectively. In the parenthesization of F₁F₂F₃F₄F₅ that minimizes the total number of scalar multiplications, the explicitly computed pairs is/are",
+   "o": [
+    "F₁F₂ and F₃F₄ only",
+    "F₂F₃ only",
+    "F₃F₄ only",
+    "F₁F₂ and F₄F₅ only"
+   ],
+   "a": 2,
+   "e": "p = 2, 25, 3, 16, 1, 1000. Dimension 1 sabse chhoti hai, toh F₁..F₄ ko pehle 2 × 1 banao, F₅ (1000) sabse aakhir me.\n\n| Chain | Minimum cost | Best split |\n|---|---|---|\n| F₃F₄ | 3·16·1 = 48 | – |\n| F₂..F₄ | 48 + 25·3·1 = 123 | F₂(F₃F₄) |\n| F₁..F₄ | 123 + 2·25·1 = 173 | F₁(F₂(F₃F₄)) |\n| F₁..F₅ | 173 + 2·1·1000 = 2173 | (...)F₅ |\n\nF₁F₂ pehle karte: 150 + 48 + 6 = 204 > 173.\nBest: ((F₁(F₂(F₃F₄)))F₅). Do original padosi matrices sirf F₃ aur F₄ seedha multiply hue.\nAnswer: **(C) F₃F₄ only**"
+  },
+  {
+   "id": "dp16s2a",
+   "topic": "alg-dp",
+   "sub": "alg",
+   "sec": "Matrix chain multiplication",
+   "paper": "GATE CSE 2016 Set 2",
+   "yr": 2016,
+   "src": "GATE CSE 2016 Set 2",
+   "marks": 2,
+   "q": "Let A₁, A₂, A₃ and A₄ be four matrices of dimensions 10 × 5, 5 × 20, 20 × 10 and 10 × 5, respectively. The minimum number of scalar multiplications required to find the product A₁A₂A₃A₄ using the basic matrix multiplication method is ______.",
+   "n": 1500,
+   "e": "p = 10, 5, 20, 10, 5.\n\n| Cell | Options | Minimum |\n|---|---|---|\n| m[1,2] | 10·5·20 | 1000 |\n| m[2,3] | 5·20·10 | 1000 |\n| m[3,4] | 20·10·5 | 1000 |\n| m[1,3] | 1000 + 500; 1000 + 2000 | 1500 |\n| m[2,4] | 1000 + 500; 1000 + 250 | 1250 |\n| m[1,4] | 1250 + 250; 1000 + 1000 + 1000; 1500 + 500 | 1500 |\n\nOrder: A₁((A₂A₃)A₄) = 1000 + 250 + 250.\nAnswer: **1500**"
+  },
+  {
+   "id": "dp14s3a",
+   "topic": "alg-dp",
+   "sub": "alg",
+   "sec": "Coin change, subset sum",
+   "paper": "GATE CSE 2014 Set 3",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 3",
+   "marks": 2,
+   "q": "Suppose you want to move from 0 to 100 on the number line. In each step, you either move right by a unit distance or you take a shortcut. A shortcut is simply a pre-specified pair of integers i, j with i < j. Given a shortcut i, j if you are at position i on the number line, you may directly move to j. Suppose T(k) denotes the smallest number of steps needed to move from k to 100. Suppose further that there is at most 1 shortcut involving any number, and in particular from 9 there is a shortcut to 15. Let y and z be such that T(9) = 1 + min(T(y), T(z)). Then the value of the product yz is ______.",
+   "n": 150,
+   "e": "9 se ek step me sirf do jagah ja sakte ho:\n1. Unit move: 9 → 10\n2. Shortcut: 9 → 15\nToh T(9) = 1 + min(T(10), T(15)), yaani {y, z} = {10, 15}.\nyz = 10 × 15 = 150.\nAnswer: **150**"
+  },
+  {
+   "id": "dp14s2a",
+   "topic": "alg-dp",
+   "sub": "alg",
+   "sec": "LCS",
+   "paper": "GATE CSE 2014 Set 2",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 2",
+   "marks": 2,
+   "q": "Consider two strings A = \"qpqrr\" and B = \"pqprqrp\". Let x be the length of the longest common subsequence (not necessarily contiguous) between A and B and let y be the number of such longest common subsequences between A and B. Then x + 10y = ______.",
+   "n": 34,
+   "e": "A (length 5) poori B me nahi milti: q, p, q, r ke baad doosra r nahi bachta. Toh x ≤ 4.\nA se ek character hata ke 4-length wale candidates:\n\n| Candidate | B = p q p r q r p me? |\n|---|---|\n| pqrr | haan |\n| qqrr | nahi (doosre q ke baad ek hi r) |\n| qprr | haan |\n| qpqr | haan |\n\nx = 4, y = 3 → 4 + 30 = 34.\nAnswer: **34**"
+  },
+  {
+   "id": "dp11a",
+   "topic": "alg-dp",
+   "sub": "alg",
+   "sec": "Matrix chain multiplication",
+   "paper": "GATE CSE 2011",
+   "yr": 2011,
+   "src": "GATE CSE 2011",
+   "marks": 2,
+   "q": "Four matrices M₁, M₂, M₃ and M₄ of dimensions p × q, q × r, r × s and s × t respectively can be multiplied in several ways with different number of total scalar multiplications. For example, when multiplied as ((M₁ × M₂) × (M₃ × M₄)), the total number of scalar multiplications is pqr + rst + prt. When multiplied as (((M₁ × M₂) × M₃) × M₄), the total number of scalar multiplications is pqr + prs + pst.\nIf p = 10, q = 100, r = 20, s = 5 and t = 80, then the minimum number of scalar multiplications needed is",
+   "o": [
+    "248000",
+    "44000",
+    "19000",
+    "25000"
+   ],
+   "a": 2,
+   "e": "Dimensions: 10, 100, 20, 5, 80.\n\n| Cell | Minimum | Split |\n|---|---|---|\n| m[1,2], m[2,3], m[3,4] | 20000, 10000, 8000 | – |\n| m[1,3] | min(10000 + 5000, 20000 + 1000) = 15000 | M₁(M₂M₃) |\n| m[2,4] | min(8000 + 160000, 10000 + 40000) = 50000 | (M₂M₃)M₄ |\n| m[1,4] | min(50000 + 80000, 28000 + 16000, 15000 + 4000) = 19000 | (M₁(M₂M₃))M₄ |\n\n44000 wala option pehla example order hai, minimum nahi.\nAnswer: **(C) 19000**"
+  },
+  {
+   "id": "dp11b",
+   "topic": "alg-dp",
+   "sub": "alg",
+   "sec": "LCS",
+   "paper": "GATE CSE 2011",
+   "yr": 2011,
+   "src": "GATE CSE 2011",
+   "marks": 1,
+   "q": "An algorithm to find the length of the longest monotonically increasing sequence of numbers in an array A[0 : n − 1] is given below.\nLet Lᵢ denote the length of the longest monotonically increasing sequence starting at index i in the array.\nInitialize Lₙ₋₁ = 1.\nFor all i such that 0 ≤ i ≤ n − 2:\n`Lᵢ = 1 + Lᵢ₊₁ if A[i] < A[i + 1], otherwise Lᵢ = 1`\nFinally, the length of the longest monotonically increasing sequence is max(L₀, L₁, …, Lₙ₋₁).\nWhich of the following statements is TRUE?",
+   "o": [
+    "The algorithm uses dynamic programming paradigm",
+    "The algorithm has a linear complexity and uses branch and bound paradigm",
+    "The algorithm has a non-linear polynomial complexity and uses branch and bound paradigm",
+    "The algorithm uses divide and conquer paradigm"
+   ],
+   "a": 0,
+   "e": "1. Lᵢ chhote subproblem Lᵢ₊₁ ke stored answer se banta hai, right se left. Yahi DP hai.\n2. Time: ek pass L bharne ka + ek pass max ka = Θ(n), linear.\n3. Branch and bound me search tree aur pruning hota hai, yahan nahi. Divide and conquer me array ke independent tukde hote, wo bhi nahi.\nDhyan do: yahan sequence contiguous (run) hai, isliye linear. General LIS ka simple DP Θ(n²) hota hai.\nAnswer: **(A) The algorithm uses dynamic programming paradigm**"
+  },
+  {
+   "id": "dp10a",
+   "topic": "alg-dp",
+   "sub": "alg",
+   "sec": "0/1 knapsack",
+   "paper": "GATE CSE 2010",
+   "yr": 2010,
+   "src": "GATE CSE 2010",
+   "marks": 2,
+   "q": "The weight of a sequence a₀, a₁, ..., aₙ₋₁ of real numbers is defined as\n`a₀ + a₁/2 + ... + aₙ₋₁/2ⁿ⁻¹`\nA subsequence of a sequence is obtained by deleting some elements from the sequence, keeping the order of the remaining elements the same. Let X denote the maximum possible weight of a subsequence of a₀, a₁, ..., aₙ₋₁ and Y the maximum possible weight of a subsequence of a₁, a₂, ..., aₙ₋₁. Then X is equal to",
+   "o": [
+    "max(Y, a₀ + Y)",
+    "max(Y, a₀ + Y/2)",
+    "max(Y, a₀ + 2Y)",
+    "a₀ + Y/2"
+   ],
+   "a": 1,
+   "e": "0/1 knapsack jaisa \"lo ya chhodo\" choice a₀ pe:\n1. **a₀ chhodo**: baaki sequence ka best = Y.\n2. **a₀ lo**: a₀ ka weight 1. Uske baad wale elements ek position aage khisak jaate hain, har ek ka weight aadha ho jaata hai → a₀ + Y/2.\nX = max(Y, a₀ + Y/2).\nCheck: sequence (−1, 4): Y = 4, a₀ + Y/2 = 1 → X = 4 ✓ (option D 1 deta, galat).\nAnswer: **(B) max(Y, a₀ + Y/2)**"
+  },
+  {
+   "id": "dp09a",
+   "topic": "alg-dp",
+   "sub": "alg",
+   "sec": "LCS",
+   "paper": "GATE CSE 2009",
+   "yr": 2009,
+   "src": "GATE CSE 2009",
+   "marks": 2,
+   "q": "A sub-sequence of a given sequence is just the given sequence with some elements (possibly none or all) left out. We are given two sequences X[m] and Y[n] of lengths m and n, respectively, with indexes of X and Y starting from 0.\nWe wish to find the length of the longest common sub-sequence (LCS) of X[m] and Y[n] as l(m, n), where an incomplete recursive definition for the function l(i, j) to compute the length of the LCS of X[m] and Y[n] is given below:\n`l(i, j) = 0, if either i = 0 or j = 0`\n`l(i, j) = expr1, if i, j > 0 and X[i − 1] = Y[j − 1]`\n`l(i, j) = expr2, if i, j > 0 and X[i − 1] ≠ Y[j − 1]`\nWhich one of the following options is correct?",
+   "o": [
+    "expr1 ≡ l(i − 1, j) + 1",
+    "expr1 ≡ l(i, j − 1)",
+    "expr2 ≡ max(l(i − 1, j), l(i, j − 1))",
+    "expr2 ≡ max(l(i − 1, j − 1), l(i, j))"
+   ],
+   "a": 2,
+   "e": "l(i, j) = X ke pehle i aur Y ke pehle j characters ka LCS.\n1. Last characters match: dono ko LCS me lo → expr1 = l(i − 1, j − 1) + 1. Options A, B ye nahi hain.\n2. Match nahi: kam se kam ek last character bekaar hai, ek-ek hata ke best lo → expr2 = max(l(i − 1, j), l(i, j − 1)).\n3. Option D me l(i, j) khud pe depend kar raha hai, galat.\nAnswer: **(C) expr2 ≡ max(l(i − 1, j), l(i, j − 1))**"
+  },
+  {
+   "id": "dp09b",
+   "topic": "alg-dp",
+   "sub": "alg",
+   "sec": "LCS",
+   "paper": "GATE CSE 2009",
+   "yr": 2009,
+   "src": "GATE CSE 2009",
+   "marks": 2,
+   "q": "A sub-sequence of a given sequence is just the given sequence with some elements (possibly none or all) left out. We are given two sequences X[m] and Y[n] of lengths m and n, respectively, with indexes of X and Y starting from 0.\nWe wish to find the length of the longest common sub-sequence (LCS) of X[m] and Y[n] as l(m, n), where an incomplete recursive definition for the function l(i, j) to compute the length of the LCS of X[m] and Y[n] is given below:\n`l(i, j) = 0, if either i = 0 or j = 0`\n`l(i, j) = expr1, if i, j > 0 and X[i − 1] = Y[j − 1]`\n`l(i, j) = expr2, if i, j > 0 and X[i − 1] ≠ Y[j − 1]`\nThe values of l(i, j) could be obtained by dynamic programming based on the correct recursive definition of l(i, j) of the form given above, using an array L[M, N], where M = m + 1 and N = n + 1, such that L[i, j] = l(i, j).\nWhich one of the following statements would be TRUE regarding the dynamic programming solution for the recursive definition of l(i, j)?",
+   "o": [
+    "All elements of L should be initialized to 0 for the values of l(i, j) to be properly computed.",
+    "The values of l(i, j) may be computed in a row major order or column major order of L[M, N].",
+    "The values of l(i, j) cannot be computed in either row major order or column major order of L[M, N].",
+    "L[p, q] needs to be computed before L[r, s] if either p < r or q < s."
+   ],
+   "a": 1,
+   "e": "L[i, j] ko chahiye: L[i−1, j−1], L[i−1, j], L[i, j−1].\n\n| Order | Teeno pehle se ready? |\n|---|---|\n| Row major | haan: do pichli row me, ek same row me pehle |\n| Column major | haan: do pichle column me, ek same column me pehle |\n\n1. A galat: sirf row 0 aur column 0 ka 0 hona zaroori hai, baaki overwrite hote hain.\n2. D galat: L[1, 3] (p < r) ko L[2, 1] se pehle banana zaroori nahi.\nAnswer: **(B) Row major ya column major, dono order me compute ho sakta hai**"
+  },
+  {
+   "id": "dp08a",
+   "topic": "alg-dp",
+   "sub": "alg",
+   "sec": "Coin change, subset sum",
+   "paper": "GATE CSE 2008",
+   "yr": 2008,
+   "src": "GATE CSE 2008",
+   "marks": 2,
+   "q": "The subset-sum problem is defined as follows. Given a set of n positive integers, S = {a₁, a₂, a₃, ..., aₙ}, and a positive integer W, is there a subset of S whose elements sum to W? A dynamic program for solving this problem uses a 2-dimensional Boolean array, X, with n rows and W + 1 columns. X[i, j], 1 ≤ i ≤ n, 0 ≤ j ≤ W, is TRUE if and only if there is a subset of {a₁, a₂, ..., aᵢ} whose elements sum to j.\nWhich of the following is valid for 2 ≤ i ≤ n and aᵢ ≤ j ≤ W?",
+   "o": [
+    "X[i, j] = X[i − 1, j] ∨ X[i, j − aᵢ]",
+    "X[i, j] = X[i − 1, j] ∨ X[i − 1, j − aᵢ]",
+    "X[i, j] = X[i − 1, j] ∧ X[i, j − aᵢ]",
+    "X[i, j] = X[i − 1, j] ∧ X[i − 1, j − aᵢ]"
+   ],
+   "a": 1,
+   "e": "aᵢ ke do options:\n1. aᵢ **chhodo**: sum j pehle i − 1 elements se bane → X[i−1, j].\n2. aᵢ **lo**: baaki j − aᵢ pehle i − 1 elements se bane → X[i−1, j − aᵢ].\nKoi ek kaafi hai → OR (∨).\nOption A me X[i, j − aᵢ] hai: usme aᵢ pehle hi use ho sakta hai, toh aᵢ do baar gin jaayega. S = {3, 5}, j = 6: A se 3 + 3 = 6 TRUE aata, jo galat hai.\nAnswer: **(B) X[i, j] = X[i−1, j] ∨ X[i−1, j − aᵢ]**"
+  },
+  {
+   "id": "dp08b",
+   "topic": "alg-dp",
+   "sub": "alg",
+   "sec": "Coin change, subset sum",
+   "paper": "GATE CSE 2008",
+   "yr": 2008,
+   "src": "GATE CSE 2008",
+   "marks": 2,
+   "q": "The subset-sum problem is defined as follows. Given a set of n positive integers, S = {a₁, a₂, a₃, ..., aₙ}, and a positive integer W, is there a subset of S whose elements sum to W? A dynamic program for solving this problem uses a 2-dimensional Boolean array, X, with n rows and W + 1 columns. X[i, j], 1 ≤ i ≤ n, 0 ≤ j ≤ W, is TRUE if and only if there is a subset of {a₁, a₂, ..., aᵢ} whose elements sum to j.\nWhich entry of the array X, if TRUE, implies that there is a subset whose elements sum to W?",
+   "o": [
+    "X[1, W]",
+    "X[n, 0]",
+    "X[n, W]",
+    "X[n − 1, n]"
+   ],
+   "a": 2,
+   "e": "Definition seedha padho: X[i, j] = pehle i elements se sum j.\nPoora set = pehle n elements, target = W → X[n, W].\n1. X[1, W] sirf a₁ dekhta hai.\n2. X[n, 0] hamesha TRUE (empty subset).\n3. X[n − 1, n] sum n ke baare me hai, W ke nahi.\nAnswer: **(C) X[n, W]**"
+  },
+  {
+   "id": "gs23ecq9",
+   "topic": "ga-spatial",
+   "sub": "ga",
+   "sec": "Folding, rotation",
+   "paper": "GATE 2023 EC",
+   "yr": 2023,
+   "src": "GATE 2023 EC",
+   "marks": 2,
+   "q": "A 100 cm × 32 cm rectangular sheet is folded 5 times. Each time the sheet is folded, the long edge aligns with its opposite side. Eventually, the folded sheet is a rectangle of dimensions 100 cm × 1 cm.\nThe total number of creases visible when the sheet is unfolded is ______.",
+   "o": [
+    "32",
+    "5",
+    "31",
+    "63"
+   ],
+   "a": 2,
+   "e": "Har fold saari layers pe crease banata hai.\n\n| Fold | Width ke baad | Naye creases |\n|---|---|---|\n| 1 | 16 | 1 |\n| 2 | 8 | 2 |\n| 3 | 4 | 4 |\n| 4 | 2 | 8 |\n| 5 | 1 | 16 |\n\nTotal = 1 + 2 + 4 + 8 + 16 = 31. Check: 32 strips ke beech 31 lines ✓.\nAnswer: **(C) 31**"
+  },
+  {
+   "id": "gs24ecq9",
+   "topic": "ga-spatial",
+   "sub": "ga",
+   "sec": "Folding, rotation",
+   "paper": "GATE 2024 EC",
+   "yr": 2024,
+   "src": "GATE 2024 EC",
+   "marks": 2,
+   "q": "Two identical sheets A and B, of dimensions 24 cm × 16 cm, can be folded into half using two distinct operations, FO1 or FO2.\nIn FO1, the axis of folding remains parallel to the initial long edge, and in FO2, the axis of folding remains parallel to the initial short edge.\nIf sheet A is folded twice using FO1, and sheet B is folded twice using FO2, the ratio of the perimeters of the final shapes of A and B is",
+   "o": [
+    "14:11",
+    "11:14",
+    "18:11",
+    "11:18"
+   ],
+   "a": 0,
+   "e": "Axis long edge ke parallel → chhoti side aadhi hoti hai, aur ulta.\n\n| Sheet | Start | Fold 1 | Fold 2 | Perimeter |\n|---|---|---|---|---|\n| A (FO1) | 24 × 16 | 24 × 8 | 24 × 4 | 56 |\n| B (FO2) | 24 × 16 | 12 × 16 | 6 × 16 | 44 |\n\n56 : 44 = 14 : 11.\nDhyan do: \"initial\" edge likha hai, toh B ke doosre fold me bhi 12 wali side hi aadhi hoti hai.\nAnswer: **(A) 14:11**"
+  },
+  {
+   "id": "gs24ecq8",
+   "topic": "ga-spatial",
+   "sub": "ga",
+   "sec": "Patterns",
+   "paper": "GATE 2024 EC",
+   "yr": 2024,
+   "src": "GATE 2024 EC",
+   "marks": 2,
+   "q": "Four identical cylindrical chalk-sticks, each of radius r = 0.5 cm and length l = 10 cm, are bound tightly together using a duct tape. (Figure: end view me chaaron circles 2 × 2 square arrangement me ek doosre ko touch karte hain, tape bahar se lipti hai.)\nThe width of the duct tape is equal to the length of the chalk-stick. The area (in cm²) of the duct tape required to wrap the bundle of chalk-sticks once, is",
+   "o": [
+    "20(4 + π)",
+    "20(8 + π)",
+    "10(8 + π)",
+    "10(4 + π)"
+   ],
+   "a": 3,
+   "e": "Tape ki length = 4 seedhe hisse + 4 corners ke arc.\n1. Har seedha hissa = do centres ki doori = 2r. Chaar hisse: 8r = 4 cm.\n2. Har corner pe 90° arc; chaar milke poora circle: 2πr = π cm.\n3. Length = 4 + π, width = 10.\nArea = 10(4 + π) cm².\nAnswer: **(D) 10(4 + π)**"
+  },
+  {
+   "id": "gs24ce2q9",
+   "topic": "ga-spatial",
+   "sub": "ga",
+   "sec": "Patterns",
+   "paper": "GATE 2024 CE Set 2",
+   "yr": 2024,
+   "src": "GATE 2024 CE Set 2",
+   "marks": 2,
+   "q": "Seven identical cylindrical chalk-sticks are fitted tightly in a cylindrical container. (Figure: end view me ek chalk-stick beech me hai aur baaki chhe uske around, har ek beech wali ko aur container ko touch karti hai.)\nThe length of the container is equal to the length of the chalk-sticks. The ratio of the occupied space to the empty space of the container is",
+   "o": [
+    "5/2",
+    "7/2",
+    "9/2",
+    "3"
+   ],
+   "a": 1,
+   "e": "Diameter pe 3 circles line me: 2R = 6r → R = 3r.\nLength same hai, toh areas compare karo:\n\n| | Area |\n|---|---|\n| Container | 9πr² |\n| 7 chalk-sticks | 7πr² |\n| Khaali | 2πr² |\n\nRatio = 7/2.\nAnswer: **(B) 7/2**"
+  },
+  {
+   "id": "gs16ec2q9",
+   "topic": "ga-spatial",
+   "sub": "ga",
+   "sec": "Folding, rotation",
+   "paper": "GATE 2016 EC Set 2",
+   "yr": 2016,
+   "src": "GATE 2016 EC Set 2",
+   "marks": 2,
+   "q": "Two and a quarter hours back, when seen in a mirror, the reflection of a wall clock without number markings seemed to show 1:30. What is the actual current time shown by the clock?",
+   "o": [
+    "8:15",
+    "11:15",
+    "12:15",
+    "12:45"
+   ],
+   "a": 3,
+   "e": "1. Mirror hatao: asal time = 11:60 − 1:30 = 10:30.\n2. Ye 2 ghante 15 minute pehle ki baat hai: 10:30 + 2:15 = 12:45.\nOption B (11:15) tab aata hai jab mirror bhool ke time ghata do.\nAnswer: **(D) 12:45**"
+  },
+  {
+   "id": "gs22ecq9",
+   "topic": "ga-spatial",
+   "sub": "ga",
+   "sec": "Folding, rotation",
+   "paper": "GATE 2022 EC",
+   "yr": 2022,
+   "src": "GATE 2022 EC",
+   "marks": 2,
+   "q": "Consider a square with the four corners marked P, Q, R and S (P top-left, Q top-right, R bottom-right, S bottom-left) and the center marked T.\nLet X, Y and Z represent the following operations:\nX: rotation of the square by 180 degree with respect to the S-Q axis.\nY: rotation of the square by 180 degree with respect to the P-R axis.\nZ: rotation of the square by 90 degree clockwise with respect to the axis perpendicular, going into the screen and passing through the point T.\nConsider the following three distinct sequences of operation (which are applied in the left to right order).\n(1) XYZZ\n(2) XY\n(3) ZZZZ\nWhich one of the following statements is correct as per the information provided above?",
+   "o": [
+    "The sequence of operations (1) and (2) are equivalent",
+    "The sequence of operations (1) and (3) are equivalent",
+    "The sequence of operations (2) and (3) are equivalent",
+    "The sequence of operations (1), (2) and (3) are equivalent"
+   ],
+   "a": 1,
+   "e": "Positions (top-left, top-right, bottom-right, bottom-left) track karo:\n\n| Operation | TL | TR | BR | BL |\n|---|---|---|---|---|\n| start | P | Q | R | S |\n| X (S-Q fixed, P ↔ R) | R | Q | P | S |\n| Y (P-R line fixed, baaki do swap) | R | S | P | Q |\n\n1. XY = 180° rotation.\n2. ZZ = 90° + 90° = 180°. Toh XYZZ = 360° = start.\n3. ZZZZ = 360° = start.\n(1) aur (3) barabar; (2) alag.\nAnswer: **(B) Sequences (1) and (3) are equivalent**"
+  },
+  {
+   "id": "gs15ec3q9",
+   "topic": "ga-spatial",
+   "sub": "ga",
+   "sec": "Folding, rotation",
+   "paper": "GATE 2015 EC Set 3",
+   "yr": 2015,
+   "src": "GATE 2015 EC Set 3",
+   "marks": 2,
+   "q": "From a circular sheet of paper of radius 30 cm, a sector of 10% area is removed. If the remaining part is used to make a conical surface, then the ratio of the radius and height of the cone is ______.",
+   "n": 2.06,
+   "tol": 0.15,
+   "e": "1. Sheet ka radius cone ki slant height banta hai: l = 30.\n2. Bachi arc = 90% of 2π(30) = base circumference → r = 27.\n3. h = √(30² − 27²) = √171 ≈ 13.08.\n4. r/h = 27/13.08 ≈ 2.06.\nAnswer: **2.06** (official range 1.9 to 2.2)"
+  },
+  {
+   "id": "gs25eeq9",
+   "topic": "ga-spatial",
+   "sub": "ga",
+   "sec": "Patterns",
+   "paper": "GATE 2025 EE",
+   "yr": 2025,
+   "src": "GATE 2025 EE",
+   "marks": 2,
+   "q": "Spheres of unit diameter are centered at (l, m, n) where l, m and n take every possible integer value.\nThe distance between two spheres is computed from the center of one sphere to the center of the other sphere. For a given sphere, x is the distance to its nearest sphere and y is the distance to its next nearest sphere. The value of y/x is:",
+   "o": [
+    "2√2",
+    "1/√2",
+    "√2",
+    "2"
+   ],
+   "a": 2,
+   "e": "(0, 0, 0) se:\n\n| Neighbour | Distance |\n|---|---|\n| (1, 0, 0) jaise | 1 ← nearest, x |\n| (1, 1, 0) jaise | √2 ← next, y |\n| (1, 1, 1) jaise | √3 |\n\ny/x = √2.\nAnswer: **(C) √2**"
+  },
+  {
+   "id": "gs25meq9",
+   "topic": "ga-spatial",
+   "sub": "ga",
+   "sec": "Patterns",
+   "paper": "GATE 2025 ME",
+   "yr": 2025,
+   "src": "GATE 2025 ME",
+   "marks": 2,
+   "q": "Which one of the following options has the correct sequence of objects arranged in the increasing number of mirror lines (lines of symmetry)?",
+   "o": [
+    "Circle; Square; Equilateral triangle; Isosceles triangle",
+    "Isosceles triangle; Equilateral triangle; Square; Circle",
+    "Equilateral triangle; Isosceles triangle; Square; Circle",
+    "Isosceles triangle; Square; Equilateral triangle; Circle"
+   ],
+   "a": 1,
+   "e": "| Figure | Lines of symmetry |\n|---|---|\n| Isosceles triangle | 1 |\n| Equilateral triangle | 3 |\n| Square | 4 |\n| Circle | anant |\n\nAnswer: **(B) Isosceles triangle; Equilateral triangle; Square; Circle**"
+  },
+  {
+   "id": "gs25ce1w",
+   "topic": "ga-spatial",
+   "sub": "ga",
+   "sec": "Patterns",
+   "paper": "GATE 2025 CE Set 1",
+   "yr": 2025,
+   "src": "GATE 2025 CE Set 1",
+   "marks": 1,
+   "q": "A thin wire is used to construct all the edges of a cube of 1 m side by bending, cutting and soldering the wire. If the wire is 12 m long, what is the minimum number of cuts required to construct the wire frame to form the cube?",
+   "o": [
+    "3",
+    "4",
+    "6",
+    "12"
+   ],
+   "a": 0,
+   "e": "Cube me 12 edges = 12 m, yaani koi edge dohra nahi sakte. Har tukda ek continuous raasta hai.\n1. Har corner pe 3 edges (odd) milti hain. Odd corner pe kisi na kisi tukde ka end hona hi padega.\n2. 8 odd corners, ek tukde ke 2 ends → kam se kam 4 tukde.\n3. 4 tukde = 3 cuts.\nAnswer: **(A) 3**"
+  },
+  {
+   "id": "gs24ce2c",
+   "topic": "ga-spatial",
+   "sub": "ga",
+   "sec": "Folding, rotation",
+   "paper": "GATE 2024 CE Set 2",
+   "yr": 2024,
+   "src": "GATE 2024 CE Set 2",
+   "marks": 2,
+   "q": "Visualize a cube that is held with one of the four body diagonals aligned to the vertical axis. Rotate the cube about this axis such that its view remains unchanged. The magnitude of the minimum angle of rotation is",
+   "o": [
+    "120°",
+    "60°",
+    "90°",
+    "180°"
+   ],
+   "a": 0,
+   "e": "Body diagonal ke end wale corner pe 3 edges milti hain, barabar angle pe.\nUpar se dekho: 3 edges 120° ke gap pe. 360°/3 = 120° ghumane pe hi edges edges pe aati hain.\n60° pe upar wali edges neeche wali edges ki jagah aati hain, view badal jaata hai.\nAnswer: **(A) 120°**"
+  },
+  {
+   "id": "gs23ce2g",
+   "topic": "ga-spatial",
+   "sub": "ga",
+   "sec": "Folding, rotation",
+   "paper": "GATE 2023 CE Set 2",
+   "yr": 2023,
+   "src": "GATE 2023 CE Set 2",
+   "marks": 2,
+   "q": "Consider a spherical globe rotating about an axis passing through its poles. There are three points P, Q, and R situated respectively on the equator, the north pole, and midway between the equator and the north pole in the northern hemisphere. Let P, Q, and R move with speeds v_P, v_Q, and v_R, respectively.\nWhich one of the following options is CORRECT?",
+   "o": [
+    "v_P < v_R < v_Q",
+    "v_P < v_Q < v_R",
+    "v_P > v_R > v_Q",
+    "v_P = v_R ≠ v_Q"
+   ],
+   "a": 2,
+   "e": "v = ω × (axis se doori), ω sabka same.\n\n| Point | Axis se doori |\n|---|---|\n| P (equator) | R (sabse zyada) |\n| R (45° latitude) | R cos 45° ≈ 0.71R |\n| Q (pole) | 0 |\n\nAnswer: **(C) v_P > v_R > v_Q**"
+  },
+  {
+   "id": "gs23inq9",
+   "topic": "ga-spatial",
+   "sub": "ga",
+   "sec": "Folding, rotation",
+   "paper": "GATE 2023 IN",
+   "yr": 2023,
+   "src": "GATE 2023 IN",
+   "marks": 2,
+   "q": "An opaque cylinder is suspended in the path of a parallel beam of light, such that its shadow is cast on a screen oriented perpendicular to the direction of the light beam. The cylinder can be reoriented in any direction within the light beam. Under these conditions, which one of the shadows P, Q, R, and S is NOT possible?\nP: circle\nQ: do seedhi parallel sides aur gol (elliptical) ends wala shape\nR: rectangle\nS: parallelogram jiske ends seedhe par tirche hain\n(Original question me shadows figure me the.)",
+   "o": [
+    "P",
+    "Q",
+    "R",
+    "S"
+   ],
+   "a": 3,
+   "e": "| Cylinder ka axis | Shadow |\n|---|---|\n| beam ke along | circle (P) |\n| beam se tirchha | seedhi sides + elliptical ends (Q) |\n| screen ke parallel | rectangle (R) |\n\nEnds seedhe tabhi dikhte hain jab axis screen ke parallel ho, aur tab wo sides ke perpendicular hote hain. Tirche seedhe ends kabhi nahi.\nAnswer: **(D) S**"
+  },
+  {
+   "id": "gs24daq9",
+   "topic": "ga-spatial",
+   "sub": "ga",
+   "sec": "Folding, rotation",
+   "paper": "GATE 2024 DA",
+   "yr": 2024,
+   "src": "GATE 2024 DA",
+   "marks": 2,
+   "q": "Three different views of a dice show the following three visible faces:\nView 1: 5 (top), 4 (left), 1 (right)\nView 2: 4 (top), 6 (left), 3 (right)\nView 3: 2 (top), 6 (left), 5 (right)\nWhich one of the following pieces of paper (nets I to IV) can be folded to make this dice?\n(Figure ko numbers ke grid me likha hai.)",
+   "code": "Net I     Net II    Net III   Net IV\n\n5 1       5 1       5 1       5 1\n  4         4         3         4\n  6         2         2         6\n  2 3       6 3       4 6       3 2",
+   "o": [
+    "Net I",
+    "Net II",
+    "Net III",
+    "Net IV"
+   ],
+   "a": 0,
+   "e": "4 ki seedhi line me 1st–3rd aur 2nd–4th opposite; bache hue do bhi opposite.\n\n| Net | Opposite pairs | Kisi view me saath? |\n|---|---|---|\n| I | 1–6, 4–2, 5–3 | nahi ✓ |\n| II | 1–2, 4–6, 5–3 | 4 aur 6 view 2 me ✗ |\n| III | 1–2, 3–4, 5–6 | 3 aur 4 view 2 me ✗ |\n| IV | 1–6, 4–3, 5–2 | 4 aur 3 view 2 me ✗ |\n\nAnswer: **(A) Net I**"
+  },
+  {
+   "id": "gs25s2q5",
+   "topic": "ga-spatial",
+   "sub": "ga",
+   "sec": "Folding, rotation",
+   "paper": "GATE CSE 2025 Set 2",
+   "yr": 2025,
+   "src": "GATE CSE 2025 Set 2",
+   "marks": 1,
+   "q": "The paper shown below (a plus-shaped net of six squares) is folded to make a cube where each square corresponds to a particular face of the cube. Which one of the following options correctly represents the cube?\n(Figure aur options ko text me likha hai; teeno dikhne wale faces front, top aur right hain.)",
+   "code": "        [black dot]\n[blank] [open tri.] [blank] [black tri.]\n        [open circ.]",
+   "o": [
+    "Front: open triangle, top: black dot, right: blank",
+    "Front: open triangle, top: blank, right: black triangle",
+    "Front: open triangle, top: blank, right: blank",
+    "Front: open triangle, top: black triangle, right: black dot"
+   ],
+   "a": 0,
+   "e": "Net ki row: blank, open triangle, blank, black triangle → open triangle aur black triangle opposite, dono blank opposite. Column: black dot aur open circle opposite.\nFront = open triangle ho toh uske 4 neighbours: upar black dot, neeche open circle, dono side blank.\n\n| Option | Check |\n|---|---|\n| A | top black dot, right blank ✓ |\n| B | black triangle front ke bagal me nahi ho sakta (opposite hai) ✗ |\n| C | top aur right dono blank, par blank–blank opposite hain ✗ |\n| D | black triangle top pe, front ke saath ✗ |\n\nAnswer: **(A)**"
+  },
+  {
+   "id": "gs25ce1r",
+   "topic": "ga-spatial",
+   "sub": "ga",
+   "sec": "Folding, rotation",
+   "paper": "GATE 2025 CE Set 1",
+   "yr": 2025,
+   "src": "GATE 2025 CE Set 1",
+   "marks": 2,
+   "q": "An object is said to have an n-fold rotational symmetry if the object, rotated by an angle of 2π/n, is identical to the original.\nWhich one of the following objects exhibits 4-fold rotational symmetry about an axis perpendicular to the plane of the screen?\n(Har object ek plus sign hai jiske chaaron arms ke bahari kone pe ek dot hai. Options me likha hai dot arm ke kaunse corner pe hai; original me figure tha.)",
+   "o": [
+    "Top arm: right, right arm: top, bottom arm: left, left arm: top",
+    "Top arm: right, right arm: bottom, bottom arm: left, left arm: top",
+    "Top arm: right, right arm: top, bottom arm: right, left arm: top",
+    "Top arm: left, right arm: top, bottom arm: right, left arm: top"
+   ],
+   "a": 1,
+   "e": "90° clockwise ghumao: top arm → right arm → bottom arm → left arm. Corners: top arm ka right corner → right arm ka bottom corner → bottom arm ka left corner → left arm ka top corner.\n\n| Option | Top | Right | Bottom | Left | 4-fold? |\n|---|---|---|---|---|---|\n| Chahiye | right | bottom | left | top | – |\n| A | right | top | left | top | ✗ |\n| B | right | bottom | left | top | ✓ |\n| C | right | top | right | top | ✗ |\n| D | left | top | right | top | ✗ (left arm pe bottom chahiye tha) |\n\nAnswer: **(B)**"
+  },
+  {
+   "id": "gs23ce1s",
+   "topic": "ga-spatial",
+   "sub": "ga",
+   "sec": "Patterns",
+   "paper": "GATE 2023 CE Set 1",
+   "yr": 2023,
+   "src": "GATE 2023 CE Set 1",
+   "marks": 1,
+   "q": "A line of symmetry is defined as a line that divides a figure into two parts in a way such that each part is a mirror image of the other part about that line.\nThe figure below consists of 20 unit squares arranged as shown. In addition to the given black squares (#), upto 5 more may be coloured black. Which one among the following options depicts the minimum number of boxes that must be coloured black to achieve two lines of symmetry?",
+   "code": "a # # b\n# c d #\ne f g h\n# i # #\nj # # k",
+   "o": [
+    "d",
+    "c, d, i",
+    "c, i",
+    "c, d, i, f, g"
+   ],
+   "a": 1,
+   "e": "5 rows × 4 columns: vertical line beech me (column 1–4, 2–3 mirror), horizontal line row 3 se (row 1–5, 2–4 mirror).\n1. Vertical: row 4 = # i # # → i kaala karo.\n2. Horizontal: row 4 ab poori kaali → row 2 bhi poori kaali: c, d karo.\n3. Row 1 aur 5 pehle se same; row 3 poori khaali, theek.\nMinimum = c, d, i.\nAnswer: **(B) c, d, i**"
+  },
+  {
+   "id": "gs22eeq9",
+   "topic": "ga-spatial",
+   "sub": "ga",
+   "sec": "Patterns",
+   "paper": "GATE 2022 EE",
+   "yr": 2022,
+   "src": "GATE 2022 EE",
+   "marks": 2,
+   "q": "The letters P, Q, R, S, T and U are to be placed one per vertex on a regular convex hexagon, but not necessarily in the same order.\nConsider the following statements:\n• The line segment joining R and S is longer than the line segment joining P and Q.\n• The line segment joining R and S is perpendicular to the line segment joining P and Q.\n• The line segment joining R and U is parallel to the line segment joining T and Q.\nBased on the above statements, which one of the following options is CORRECT?",
+   "o": [
+    "The line segment joining R and T is parallel to the line segment joining Q and S.",
+    "The line segment joining T and Q is parallel to the line joining P and U.",
+    "The line segment joining R and P is perpendicular to the line segment joining U and Q.",
+    "The line segment joining Q and S is perpendicular to the line segment joining R and P."
+   ],
+   "a": 0,
+   "e": "Vertices ko 0 se 5 number do (clockwise). Hexagon me teen tarah ki lines: side (1), short diagonal (√3), main diagonal (2).\n1. R = 0, S = 3 (main diagonal) lo. Iske perpendicular short diagonals: 1–5 aur 2–4. Toh {P, Q} = {1, 5} ya {2, 4}.\n2. RU ∥ TQ check karo: {1, 5} me nahi banta; {2, 4} me banta hai.\n3. Ek valid order (clockwise): R, T, P, S, Q, U. RU (0–5) ∥ TQ (1–4) ✓.\n4. Is order me RT (0–1) aur QS (4–3) aamne-saamne ki sides hain → parallel.\nSaari 720 placements computer se check ki: 12 valid, sab me yahi sach, baaki options sab me galat.\nAnswer: **(A) RT is parallel to QS**"
+  },
+  {
+   "id": "gs16ce2p",
+   "topic": "ga-spatial",
+   "sub": "ga",
+   "sec": "Patterns",
+   "paper": "GATE 2016 CE Set 2",
+   "yr": 2016,
+   "src": "GATE 2016 CE Set 2",
+   "marks": 2,
+   "q": "A square pyramid has a base perimeter x and the slant height is half of the perimeter. What is the lateral surface area of the pyramid?",
+   "o": [
+    "x²",
+    "0.75x²",
+    "0.50x²",
+    "0.25x²"
+   ],
+   "a": 3,
+   "e": "Lateral area = 4 triangles = ½ × base perimeter × slant height.\n= ½ × x × x/2 = x²/4.\nAnswer: **(D) 0.25x²**"
+  },
+  {
+   "id": "gs22ins",
+   "topic": "ga-spatial",
+   "sub": "ga",
+   "sec": "Patterns",
+   "paper": "GATE 2022 IN",
+   "yr": 2022,
+   "src": "GATE 2022 IN",
+   "marks": 1,
+   "q": "A sphere of radius r cm is packed in a box of cubical shape.\nWhat should be the minimum volume (in cm³) of the box that can enclose the sphere?",
+   "o": [
+    "r³/8",
+    "r³",
+    "2r³",
+    "8r³"
+   ],
+   "a": 3,
+   "e": "Cube ki side = sphere ka diameter = 2r.\nVolume = (2r)³ = 8r³.\nAnswer: **(D) 8r³**"
+  },
+  {
+   "id": "gs18inv",
+   "topic": "ga-spatial",
+   "sub": "ga",
+   "sec": "Patterns",
+   "paper": "GATE 2018 IN",
+   "yr": 2018,
+   "src": "GATE 2018 IN",
+   "marks": 1,
+   "q": "Arrange the following three-dimensional objects in the descending order of their volumes:\n(i) A cuboid with dimensions 10 cm, 8 cm and 6 cm\n(ii) A cube of side 8 cm\n(iii) A cylinder with base radius 7 cm and height 7 cm\n(iv) A sphere of radius 7 cm",
+   "o": [
+    "(i), (ii), (iii), (iv)",
+    "(ii), (i), (iv), (iii)",
+    "(iii), (ii), (i), (iv)",
+    "(iv), (iii), (ii), (i)"
+   ],
+   "a": 3,
+   "e": "| Object | Volume (cm³) |\n|---|---|\n| (i) cuboid | 480 |\n| (ii) cube | 512 |\n| (iii) cylinder | (22/7)·49·7 = 1078 |\n| (iv) sphere | (4/3)·(22/7)·343 ≈ 1437 |\n\nAnswer: **(D) (iv), (iii), (ii), (i)**"
+  },
+  {
+   "id": "t15s2y",
+   "topic": "pds-tree",
+   "sub": "pds",
+   "sec": "Binary heap, build-heap",
+   "paper": "GATE CSE 2015 Set 2",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 2",
+   "marks": 2,
+   "q": "A Young tableau is a 2D array of integers increasing from left to right and from top to bottom. Any unfilled entries are marked with ∞, and hence there cannot be any entry to the right of, or below a ∞. The following Young tableau consists of unique entries.\n\n| 1 | 2 | 5 | 14 |\n| 3 | 4 | 6 | 23 |\n| 10 | 12 | 18 | 25 |\n| 31 | ∞ | ∞ | ∞ |\n\nWhen an element is removed from a Young tableau, other elements should be moved into its place so that the resulting table is still a Young tableau (unfilled entries may be filled in with a ∞). The minimum number of entries (other than 1) to be shifted, to remove 1 from the given Young tableau is ______.",
+   "n": 5,
+   "e": "Heap ke delete-min jaisa: khaali jagah me right aur neeche me se **chhota** lao.\n\n| Khaali jagah | Right | Neeche | Shift hua |\n|---|---|---|---|\n| (1,1) | 2 | 3 | 2 |\n| (1,2) | 5 | 4 | 4 |\n| (2,2) | 6 | 12 | 6 |\n| (2,3) | 23 | 18 | 18 |\n| (3,3) | 25 | ∞ | 25 |\n| (3,4) | – | ∞ | ∞ bharo, khatam |\n\nShift hue: 2, 4, 6, 18, 25 = 5.\nAnswer: **5**"
   }
  ]
 }

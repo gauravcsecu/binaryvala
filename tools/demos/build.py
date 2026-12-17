@@ -78,7 +78,7 @@ bundle = ("/* Binary Vala demo engine + player. Loaded only when a Demo tab open
 
 topics = {
  'pds-c': ('demos-c.js','DC',[['Pointers & arrays',0,15],['Recursion, storage, passing',15,23],['PYQ',23,24]]),
- 'dm-logic': ('demos-logic.js','DL',[['Truth tables & equivalences',0,9],['Fast method',9,10],['Inference',10,17],['English → logic',17,18]]),
+ 'dm-logic': ('demos-logic.js','DL',[['Truth tables & equivalences',0,9],['Fast method',9,10],['Inference',10,17],['English → logic',17,18],['Day 7 revisit',18,32]]),
  'pds-lin': ('demos-lin.js','DLN',[['Array address',0,3],['Linked lists',3,11],['Stack',11,16],['Queue',16,19]]),
  # Day 3 onwards: groups come from the source's first line: /* groups: [["Name",from,to],...] */
  'pds-tree': ('demos-tree.js','DTR',None),
@@ -94,6 +94,7 @@ topics = {
  'alg-greedy': ('demos-greedy.js','DGY',None),
  'alg-mst': ('demos-mst.js','DMS',None),
  'dm-grp': ('demos-group.js','DGP',None),
+ 'alg-dp': ('demos-dp.js','DDP',None),
 }
 for tid,(f,var,groups) in topics.items():
     if not (SRC/f).exists():

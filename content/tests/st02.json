@@ -1,0 +1,316 @@
+{
+ "id": "st02",
+ "title": "Subject Test: Algorithms",
+ "minutes": 60,
+ "v": 1,
+ "questions": [
+  {
+   "src": "GATE CSE 2023",
+   "q": "Let f and g be functions of natural numbers given by f(n) = n and g(n) = n². Which of the following statements is/are TRUE?",
+   "o": [
+    "f ∈ O(g)",
+    "f ∈ Ω(g)",
+    "f ∈ o(g)",
+    "f ∈ Θ(g)"
+   ],
+   "a": [
+    0,
+    2
+   ],
+   "e": "lim f/g = n/n² = 1/n → 0.\n\n| Statement | Matlab | |\n|---|---|---|\n| f ∈ O(g) | f ≤ c·g | ✓ |\n| f ∈ Ω(g) | f ≥ c·g | ✗ |\n| f ∈ o(g) | limit 0 | ✓ |\n| f ∈ Θ(g) | dono side bound | ✗ |\nAnswer: **(A), (C)**",
+   "marks": 1,
+   "sub": "alg",
+   "topic": "alg-basics"
+  },
+  {
+   "q": "`T(n) = 4T(n/2) + n² log n`, T(1) = 1. T(n) ka tight bound kya hai?",
+   "o": [
+    "Θ(n²)",
+    "Θ(n² log n)",
+    "Θ(n² log² n)",
+    "Θ(n³)"
+   ],
+   "a": 2,
+   "e": "a = 4, b = 2 → n^(log₂4) = n².\nf(n) = n² log n = n²·(log n)¹ → extended case 2: ek log aur badhta hai.\nT(n) = Θ(n² log² n).\nMaster theorem ka case 3 nahi lagta: f(n) sirf log factor se bada hai, polynomial factor se nahi.\nAnswer: **(C) Θ(n² log² n)**",
+   "marks": 1,
+   "sub": "alg",
+   "topic": "alg-basics"
+  },
+  {
+   "src": "GATE CSE 2015 Set 1",
+   "q": "Which one of the following is the recurrence equation for the worst case time complexity of the Quicksort algorithm for sorting n (≥ 2) numbers? In the recurrence equations given in the options below, c is a constant.",
+   "o": [
+    "T(n) = 2T(n/2) + cn",
+    "T(n) = T(n − 1) + T(1) + cn",
+    "T(n) = 2T(n − 1) + cn",
+    "T(n) = T(n/2) + cn"
+   ],
+   "a": 1,
+   "e": "1. Worst case: pivot smallest/largest → ek taraf n − 1 elements, doosri taraf (almost) khaali.\n2. Partition cost cn → T(n) = T(n − 1) + T(1) + cn = Θ(n²).\n3. A best case hai (Θ(n log n)).\nAnswer: **(B) T(n) = T(n − 1) + T(1) + cn**",
+   "marks": 1,
+   "sub": "alg",
+   "topic": "alg-sort"
+  },
+  {
+   "src": "GATE CSE 2013",
+   "q": "Which one of the following is the tightest upper bound that represents the number of swaps required to sort n numbers using selection sort?",
+   "o": [
+    "O(log n)",
+    "O(n)",
+    "O(n log n)",
+    "O(n²)"
+   ],
+   "a": 1,
+   "e": "1. Har pass me min dhoondo, phir zyada se zyada EK swap.\n2. n − 1 passes → ≤ n − 1 swaps → O(n).\nComparisons n(n − 1)/2 hain, swaps nahi.\nAnswer: **(B) O(n)**",
+   "marks": 1,
+   "sub": "alg",
+   "topic": "alg-sort"
+  },
+  {
+   "q": "Ek connected undirected simple graph me 12 vertices aur 20 edges hain. Ispe DFS chalane pe kitni back edges (non-tree edges) milengi? ______",
+   "n": 9,
+   "e": "Connected hai → DFS tree me n − 1 = 11 tree edges.\nUndirected DFS me baaki saari edges back edges hoti hain: 20 − 11 = 9.\nAnswer: **9**",
+   "marks": 1,
+   "sub": "alg",
+   "topic": "alg-greedy"
+  },
+  {
+   "src": "GATE CSE 2025 Set 2",
+   "q": "Which of the following statements regarding Breadth First Search (BFS) and Depth First Search (DFS) on an undirected simple graph G is/are TRUE?",
+   "o": [
+    "A DFS tree of G is a Shortest Path tree of G.",
+    "Every non-tree edge of G with respect to a DFS tree is a forward/back edge.",
+    "If (u, v) is a non-tree edge of G with respect to a BFS tree, then the distances from the source vertex s to u and v in the BFS tree are within ±1 of each other.",
+    "Both BFS and DFS can be used to find the connected components of G."
+   ],
+   "a": [
+    1,
+    2,
+    3
+   ],
+   "e": "(A) Galat: triangle me DFS tree path a-b-c banata hai, jabki a se c ki distance 1 hai. Shortest path tree BFS deta hai.\n(B) Sahi: undirected DFS me cross edge nahi hoti, har non-tree edge ancestor-descendant ko jodti hai.\n(C) Sahi: BFS me kisi bhi edge ke ends same level ya padosi level pe hote hain.\n(D) Sahi: har unvisited vertex se dobara chalao, har run = ek component.\nAnswer: **(B), (C), (D)**",
+   "marks": 1,
+   "sub": "alg",
+   "topic": "alg-greedy"
+  },
+  {
+   "src": "GATE CSE 2021 Set 1",
+   "q": "Consider the following undirected graph with edge weights as shown (9 vertices, 3 × 3 grid; vertex rc = row r, column c):\n`Horizontal: 11-12 0.1, 12-13 0.1, 21-22 0.1, 22-23 0.9, 31-32 0.9, 32-33 0.1`\n`Vertical: 11-21 0.9, 12-22 0.9, 13-23 0.9, 21-31 0.1, 22-32 0.1, 23-33 0.1`\nThe number of minimum-weight spanning trees of the graph is ______.",
+   "n": 3,
+   "e": "1. 0.1 wali 7 edges cycle nahi banati: upar ki row {11, 12, 13} ek component, baaki 6 vertices {21, 22, 23, 31, 32, 33} doosra.\n2. 8 edges chahiye → ek 0.9 wali edge, jo dono components ko jode: 11-21, 12-22, 13-23 → 3 choices.\nAnswer: **3**",
+   "marks": 1,
+   "sub": "alg",
+   "topic": "alg-mst"
+  },
+  {
+   "src": "GATE CSE 2016 Set 1",
+   "q": "Let G be a weighted connected undirected graph with distinct positive edge weights. If every edge weight is increased by the same value, then which of the following statements is/are TRUE?\nP: Minimum spanning tree of G does not change\nQ: Shortest path between any pair of vertices does not change",
+   "o": [
+    "P only",
+    "Q only",
+    "Neither P nor Q",
+    "Both P and Q"
+   ],
+   "a": 0,
+   "e": "P sahi: order of weights same → Kruskal same edges lega.\nQ galat: AB = 1, BC = 2, AC = 4: A-B-C = 3 shortest. Sab me 2 jodo: A-B-C = 7, AC = 6 → badal gaya.\nAnswer: **(A) P only**",
+   "marks": 1,
+   "sub": "alg",
+   "topic": "alg-mst"
+  },
+  {
+   "q": "Matrix chain multiplication ke DP me 10 matrices hain. m[i][j], 1 ≤ i ≤ j ≤ 10, ke kitne subproblems solve hote hain (i = j wale bhi gino)? ______",
+   "n": 55,
+   "e": "i ≤ j wale pairs = n(n + 1)/2 = 10·11/2 = 55.\n\n| Chain length | Subproblems |\n|---|---|\n| 1 | 10 |\n| 2 | 9 |\n| ... | ... |\n| 10 | 1 |\n\nAnswer: **55**",
+   "marks": 1,
+   "sub": "alg",
+   "topic": "alg-dp"
+  },
+  {
+   "q": "n items aur capacity W wale 0/1 knapsack ka DP algorithm Θ(nW) time leta hai. Ye polynomial time algorithm kyun NAHI mana jaata?",
+   "o": [
+    "Kyunki har cell me Θ(n) choices try karni padti hain",
+    "Kyunki W input ke bits ki ginti me exponential ho sakta hai",
+    "Kyunki space bhi Θ(nW) lagta hai",
+    "Kyunki wo sirf approximate answer deta hai"
+   ],
+   "a": 1,
+   "e": "W ko likhne me sirf b = log₂ W bits lagte hain, toh nW = n·2ᵇ: input ke size me exponential.\nAise algorithm ko **pseudo-polynomial** kehte hain.\nOption A galat: table ke har cell me O(1) kaam hai. Option D galat: DP optimal answer deta hai.\nAnswer: **(B)**",
+   "marks": 1,
+   "sub": "alg",
+   "topic": "alg-dp"
+  },
+  {
+   "src": "GATE CSE 2021 Set 2",
+   "q": "For constants a ≥ 1 and b > 1, consider the following recurrence defined on the non-negative integers:\n`T(n) = a·T(n/b) + f(n)`\nWhich one of the following options is correct about the recurrence T(n)?",
+   "o": [
+    "If f(n) is n/log₂(n), then T(n) is Θ(log₂(n)).",
+    "If f(n) is n log₂(n), then T(n) is Θ(n log₂(n)).",
+    "If f(n) is O(n^(log_b(a) − ε)) for some ε > 0, then T(n) is Θ(n^(log_b(a))).",
+    "If f(n) is Θ(n^(log_b(a))), then T(n) is Θ(n^(log_b(a)))."
+   ],
+   "a": 2,
+   "e": "1. C seedha master theorem ka case 1 hai ✓.\n2. D case 2 hai: sahi result Θ(n^(log_b a) · log n), log n missing ✗.\n3. A: T(n) ≥ f(n) = n/log n, jo log n se bada hai ✗.\n4. B: a = b = 2 lo → T(n) = Θ(n log² n) ✗.\nAnswer: **(C) If f(n) is O(n^(log_b(a) − ε)) for some ε > 0, then T(n) is Θ(n^(log_b(a))).**",
+   "marks": 2,
+   "sub": "alg",
+   "topic": "alg-basics"
+  },
+  {
+   "src": "GATE CSE 2015 Set 3",
+   "q": "Suppose c = ⟨c[0], …, c[k − 1]⟩ is an array of length k, where all the entries are from the set {0, 1}. For any positive integers a and n, consider the following pseudocode.\nIf k = 4, c = ⟨1, 0, 1, 1⟩, a = 2 and n = 8, then the output of DOSOMETHING(c, a, n) is ________.",
+   "code": "DOSOMETHING(c, a, n)\n  z = 1\n  for i = 0 to k - 1\n      do z = z^2 mod n\n      if c[i] = 1\n          then z = (z * a) mod n\n  return z",
+   "n": 0,
+   "e": "| i | c[i] | z² mod 8 | × 2 (agar c[i] = 1) |\n|---|---|---|---|\n| 0 | 1 | 1 | 2 |\n| 1 | 0 | 4 | 4 |\n| 2 | 1 | 16 mod 8 = 0 | 0 |\n| 3 | 1 | 0 | 0 |\n\nYe a^((1011)₂) mod n = 2¹¹ mod 8 = 2048 mod 8 = 0 nikaal raha hai (modular exponentiation).\nAnswer: **0**",
+   "marks": 2,
+   "sub": "alg",
+   "topic": "alg-basics"
+  },
+  {
+   "src": "GATE CSE 2013",
+   "q": "Consider the following function:\nThe return value of the function is",
+   "code": "int unknown(int n) {\n    int i, j, k = 0;\n    for (i = n/2; i <= n; i++)\n        for (j = 2; j <= n; j = j * 2)\n            k = k + n/2;\n    return (k);\n}",
+   "o": [
+    "Θ(n²)",
+    "Θ(n² log n)",
+    "Θ(n³)",
+    "Θ(n³ log n)"
+   ],
+   "a": 1,
+   "e": "1. Outer loop: n/2 se n → n/2 + 1 baar.\n2. Inner loop: 2, 4, 8, … ≤ n → log₂ n baar.\n3. Har baar k me n/2 judta hai → k = (n/2)·(log n)·(n/2) = Θ(n² log n).\nTrap: return VALUE poocha hai. Time complexity sirf Θ(n log n) hai.\nAnswer: **(B) Θ(n² log n)**",
+   "marks": 2,
+   "sub": "alg",
+   "topic": "alg-basics"
+  },
+  {
+   "src": "GATE CSE 2014 Set 3",
+   "q": "Consider the C function given below. Assume that the array listA contains n (> 0) elements, sorted in ascending order.\nWhich one of the following statements about the function ProcessArray is CORRECT?",
+   "code": "int ProcessArray(int *listA, int x, int n) {\n    int i, j, k;\n    i = 0;\n    j = n - 1;\n    do {\n        k = (i + j) / 2;\n        if (x <= listA[k])\n            j = k - 1;\n        if (listA[k] <= x)\n            i = k + 1;\n    } while (i <= j);\n    if (listA[k] == x)\n        return (k);\n    else\n        return -1;\n}",
+   "o": [
+    "It will run into an infinite loop when x is not in listA",
+    "It is an implementation of binary search.",
+    "It will always find the maximum element in listA.",
+    "It will return −1 even when x is present in listA."
+   ],
+   "a": 1,
+   "e": "1. x < listA[k] → j = k − 1. x > listA[k] → i = k + 1. Ye binary search hai.\n2. x == listA[k] → dono if chalte hain: j = k − 1, i = k + 1 → i > j → loop khatam, listA[k] == x → k return.\n3. Har step me range chhoti hoti hai → infinite loop nahi.\nAnswer: **(B) It is an implementation of binary search.**",
+   "marks": 2,
+   "sub": "alg",
+   "topic": "alg-sort"
+  },
+  {
+   "q": "Array `6, 2, 9, 1, 5, 8, 3, 7` ko insertion sort se ascending order me sort kiya. Kul kitne element shifts (right move) honge? ______",
+   "n": 13,
+   "e": "Shifts = inversions (i < j par A[i] > A[j]).\n\n| Element | Uske left me usse bade | Ginti |\n|---|---|---|\n| 2 | 6 | 1 |\n| 9 | – | 0 |\n| 1 | 6, 2, 9 | 3 |\n| 5 | 6, 9 | 2 |\n| 8 | 9 | 1 |\n| 3 | 6, 9, 5, 8 | 4 |\n| 7 | 9, 8 | 2 |\n\nTotal = 1 + 0 + 3 + 2 + 1 + 4 + 2 = 13.\nAnswer: **13**",
+   "marks": 2,
+   "sub": "alg",
+   "topic": "alg-sort"
+  },
+  {
+   "src": "GATE CSE 2025 Set 2",
+   "q": "Consider the following algorithm someAlgo that takes an undirected graph G as input.\nsomeAlgo(G)\n1. Let v be any vertex in G. Run BFS on G starting at v. Let u be a vertex in G at maximum distance from v as given by the BFS.\n2. Run BFS on G again with u as the starting vertex. Let z be the vertex at maximum distance from u as given by the BFS.\n3. Output the distance between u and z in G.\nThe output of someAlgo(T) for the tree T with the following edges is ________. (Answer in integer)\n`a-b, b-c, b-d, b-e, c-f, c-g, e-h, d-i, d-j, d-k, k-l, k-m, m-n`\n(Original question me tree figure me tha; yahan wahi tree edges me likha hai.)",
+   "n": 6,
+   "e": "Tree me double BFS hamesha diameter (longest path) deta hai.\n1. b se door: n tak `b-d-k-m-n` = 4.\n2. u = n se BFS: sabse door f, g ya h → `n-m-k-d-b-c-f` = 6 edges.\nOutput = diameter = 6.\nAnswer: **6**",
+   "marks": 2,
+   "sub": "alg",
+   "topic": "alg-greedy"
+  },
+  {
+   "src": "GATE CSE 2023",
+   "q": "Let U = {1, 2, 3}. Let 2^U denote the powerset of U. Consider an undirected graph G whose vertex set is 2^U. For any A, B ∈ 2^U, (A, B) is an edge in G if and only if\n(i) A ≠ B, and\n(ii) either A ⊆ B or B ⊆ A.\nFor any vertex A in G, the set of all possible orderings in which the vertices of G can be visited in a Breadth First Search (BFS) starting from A is denoted by B(A).\nIf ∅ denotes the empty set, then the cardinality of B(∅) is ____.",
+   "n": 5040,
+   "e": "1. 2³ = 8 vertices.\n2. ∅ har set ka subset hai → ∅ baaki saaton se juda.\n3. BFS me ∅ ke baad saaton neighbours kisi bhi order me aa sakte hain → 7! = 5040.\nAnswer: **5040**",
+   "marks": 2,
+   "sub": "alg",
+   "topic": "alg-greedy"
+  },
+  {
+   "src": "GATE CSE 2026 Set 1",
+   "q": "An undirected, unweighted, simple graph G(V, E) is said to be 2-colorable if there exists a function c : V → {0, 1} such that for every (u, v) ∈ E, c(u) ≠ c(v).\nWhich of the following statements about 2-colorable graphs is/are true?",
+   "o": [
+    "If G is 2-colorable, then G may contain cycles of odd length",
+    "If G is 2-colorable, then G may contain cycles of even length",
+    "An optimal algorithm for testing whether G is 2-colorable runs in time Θ(|V| + |E|), if G is represented as an adjacency list",
+    "An optimal algorithm for testing whether G is 2-colorable runs in time Θ(|E| log |V|), if G is represented as an adjacency list"
+   ],
+   "a": [
+    1,
+    2
+   ],
+   "e": "2-colorable = bipartite ⟺ odd cycle nahi.\n(A) Galat, (B) sahi (4-cycle).\n(C) Sahi: BFS karo, level even → 0, odd → 1; har edge check. Θ(V + E).\n(D) Galat: log factor ki zaroorat nahi.\nAnswer: **(B), (C)**",
+   "marks": 2,
+   "sub": "alg",
+   "topic": "alg-greedy"
+  },
+  {
+   "src": "GATE CSE 2021 Set 2",
+   "q": "In a directed acyclic graph with a source vertex s, the quality-score of a directed path is defined to be the product of the weights of the edges on the path. Further, for a vertex v other than s, the quality-score of v is defined to be the maximum among the quality-scores of all the paths from s to v. The quality-score of s is assumed to be 1.\nThe weighted edges are:\n`s→a 9, s→c 1, a→b 1, a→d 1, c→d 1, c→f 9, b→e 1, d→e 9, d→g 9, f→g 1, e→t 9, g→t 1`\nThe sum of the quality-scores of all the vertices in the graph shown above is ______.",
+   "n": 929,
+   "e": "Topological order me har vertex ka max nikaalo (incoming edges se).\n\n| Vertex | Calculation | Score |\n|---|---|---|\n| s | – | 1 |\n| a | 1·9 | 9 |\n| c | 1·1 | 1 |\n| b | 9·1 | 9 |\n| d | max(9·1, 1·1) | 9 |\n| f | 1·9 | 9 |\n| e | max(9·1, 9·9) | 81 |\n| g | max(9·9, 9·1) | 81 |\n| t | max(81·9, 81·1) | 729 |\n\nSum = 1 + 9 + 1 + 9 + 9 + 9 + 81 + 81 + 729 = 929.\nAnswer: **929**",
+   "marks": 2,
+   "sub": "alg",
+   "topic": "alg-greedy"
+  },
+  {
+   "src": "GATE CSE 2026 Set 2",
+   "q": "Consider a complete graph Kₙ with n vertices (n > 4). Note that multiple spanning trees can be constructed over Kₙ. Each of these spanning trees is represented as a set of edges. The Jaccard coefficient between any two sets is defined as the ratio of the size of the intersection of the two sets to the size of the union of the two sets. Which one of the following options gives the lowest possible value for the Jaccard coefficient between any two spanning trees of Kₙ?",
+   "o": [
+    "1/n",
+    "1/(2n − 3)",
+    "0",
+    "1/(n − 1)"
+   ],
+   "a": 2,
+   "e": "Do edge-disjoint spanning trees mil jaayein toh intersection = 0 → Jaccard = 0.\nn ≥ 4 pe Kₙ me aise do trees hote hain. Example n = 5: star se kaam nahi chalega (uske baad vertex isolated), do paths lo: `1-2-3-4-5` aur `1-3-5-2-4`, koi edge common nahi.\nAnswer: **(C) 0**",
+   "marks": 2,
+   "sub": "alg",
+   "topic": "alg-mst"
+  },
+  {
+   "src": "GATE CSE 2014 Set 2",
+   "q": "The number of distinct minimum spanning trees for the weighted graph below is ________.\n`Edges: a-b 2, a-c 2, a-d 1, b-d 2, b-e 1, c-d 2, d-e 2, c-f 1, d-f 1, f-g 2, g-h 2, g-i 2, h-i 1`",
+   "n": 6,
+   "e": "1. Weight 1 ki edges (cycle nahi): a-d, b-e, c-f, d-f, h-i → components {a, d, f, c}, {b, e}, {g}, {h, i}.\n2. Weight 2 se jodna:\n\n| Kisko | Choices |\n|---|---|\n| {b, e} ko bade component se | a-b, b-d, d-e → 3 |\n| g ko | f-g → 1 |\n| {h, i} ko g se | g-h, g-i → 2 |\n\n3 × 1 × 2 = 6 (brute force se bhi 6).\nAnswer: **6**",
+   "marks": 2,
+   "sub": "alg",
+   "topic": "alg-mst"
+  },
+  {
+   "src": "GATE CSE 2020",
+   "q": "Consider a graph G = (V, E), where V = {v₁, v₂, ..., v₁₀₀}, E = {(vᵢ, vⱼ) | 1 ≤ i < j ≤ 100}, and weight of the edge (vᵢ, vⱼ) is |i − j|. The weight of the minimum spanning tree of G is ______.",
+   "n": 99,
+   "e": "Sabse chhota weight 1: edges vᵢ-vᵢ₊₁. Ye 99 edges ek path banati hain = spanning tree. Weight 99 × 1 = 99. Isse kam ho nahi sakta.\nAnswer: **99**",
+   "marks": 2,
+   "sub": "alg",
+   "topic": "alg-mst"
+  },
+  {
+   "q": "Dimensions 4 × 10, 10 × 3, 3 × 12, 12 × 20 aur 20 × 7 wali paanch matrices A₁A₂A₃A₄A₅ ka product nikaalna hai. Minimum scalar multiplications ______.",
+   "n": 1344,
+   "e": "p = 4, 10, 3, 12, 20, 7. Chhoti andar wali dimension 3 pe split sochlo: (A₁A₂)(A₃A₄A₅).\n\n| Hissa | Cost |\n|---|---|\n| A₁A₂ | 4·10·3 = 120 |\n| (A₃A₄)A₅ | 3·12·20 + 3·20·7 = 720 + 420 = 1140 |\n| A₃(A₄A₅) | 1680 + 252 = 1932 (bada) |\n| Dono jodna | 4·3·7 = 84 |\n\nTotal = 120 + 1140 + 84 = 1344. Poori DP table bhi m[1,5] = 1344 deti hai.\nAnswer: **1344**",
+   "marks": 2,
+   "sub": "alg",
+   "topic": "alg-dp"
+  },
+  {
+   "q": "X = \"PQRQSPQ\" aur Y = \"QSRPQP\". LCS ki length x hai aur alag-alag (distinct) LCS strings ki ginti y hai. 10x + y = ______",
+   "n": 43,
+   "e": "DP table ka last cell: x = 4.\nLength 4 ke common subsequences (distinct):\n1. QRPQ\n2. QRQP\n3. QSPQ\n\n| String | X me | Y me |\n|---|---|---|\n| QRPQ | Q₂ R₃ P₆ Q₇ | Q₁ R₃ P₄ Q₅ |\n| QRQP | Q₂ R₃ Q₄ P₆ | Q₁ R₃ Q₅ P₆ |\n| QSPQ | Q₂ S₅ P₆ Q₇ | Q₁ S₂ P₄ Q₅ |\n\ny = 3 → 40 + 3 = 43.\nAnswer: **43**",
+   "marks": 2,
+   "sub": "alg",
+   "topic": "alg-dp"
+  },
+  {
+   "q": "Coins {1, 5, 6, 9} unlimited hain, amount 11. g = greedy (hamesha sabse bada coin jo fit ho) ke coins, d = DP ka minimum. (g, d) kya hai?",
+   "o": [
+    "(3, 2)",
+    "(2, 2)",
+    "(3, 3)",
+    "(4, 2)"
+   ],
+   "a": 0,
+   "e": "Greedy: 9, bacha 2 → 1, 1. Total g = 3.\nDP: C[11] = 1 + min(C[10], C[6], C[5], C[2]) = 1 + min(2, 1, 1, 2) = 2, yaani 6 + 5.\nAnswer: **(A) (3, 2)**",
+   "marks": 2,
+   "sub": "alg",
+   "topic": "alg-dp"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "day": 7,
+ "date_label": "Fri 18 Dec 2026",
+ "subtitle": "Sets, relations, functions (revisit)",
+ "out": "content/files/day07-dm-sets.pdf",
+ "meta": [
+  [
+   "Subject",
+   "Discrete Maths"
+  ],
+  [
+   "PYQs",
+   "12"
+  ],
+  [
+   "Practice",
+   "6"
+  ]
+ ],
+ "order": "Block C (Maths track): Day 3 aur 4 PDF skim, Day 7 demos, phir 12 PYQs + 6 practice timed.",
+ "topics": [
+  {
+   "id": "dm-sets",
+   "label": "Discrete Maths · Sets, relations, functions (Day 7 revisit)",
+   "heading": "Sets, relations, functions: Day 7 revisit",
+   "body_from": "## Day 7 revisit",
+   "q_from": 51,
+   "formulas": [
+    "|A Δ B| = |A| + |B| − 2|A ∩ B|; teen sets: Σ|A| − 2Σ|A ∩ B| + 4|A ∩ B ∩ C|",
+    "A ∩ (B Δ C) = (A ∩ B) Δ (A ∩ C); (P(S), Δ) abelian group",
+    "(A,B,C) with A∩B∩C = ∅ → 7ⁿ; A ⊆ B ⊆ C → 4ⁿ",
+    "Functions Z → P(X × Y) = 2^(xyz)",
+    "Strictly increasing m → n: C(n, m); non-decreasing: C(n + m − 1, m)",
+    "Idempotent functions Σ C(n,k)·k^(n−k): 1, 3, 10, 41",
+    "Symmetric + transitive relations = Bell(n + 1): 2, 5, 15"
+   ],
+   "traps": [
+    "Symmetric + transitive se reflexive nahi aata (∅ relation)",
+    "A Δ (B ∩ C) distribute nahi hota; A ∩ (B Δ C) hota hai",
+    "A Δ B Δ C me teeno sets wale elements bhi aate hain (odd count)",
+    "Equivalence + partial order = sirf identity relation"
+   ]
+  }
+ ]
+}

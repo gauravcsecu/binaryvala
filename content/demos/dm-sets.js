@@ -1,6 +1,6 @@
 /* demos for dm-sets */
 (function({S,B,A,L,G,K,P,X,row,TT,VALID,tf}){
-/* groups: [["Sets",0,7],["Relations",7,14],["Equivalence relations",14,18],["Functions",18,25],["Day 4 revisit",25,38]] */
+/* groups: [["Sets",0,7],["Relations",7,14],["Equivalence relations",14,18],["Functions",18,25],["Day 4 revisit",25,38],["Day 7 revisit",38,50]] */
 /* Day 3 · Sets, relations, functions demos */
 const DST=[];
 const sb=(k,x,y,v,o)=>B(k,x,y,v,Object.assign({w:44,h:36},o||{}));
@@ -303,5 +303,77 @@ DST.push({title:'Day 4: S(5,3) = 25 equivalence relations with 3 classes',H:270,
  S(2,[P('s43',{t:''}),P('s42',{t:''}),L('c1',420,cy(2)+22,'3+1+1: 10',{an:'start'})]),
  S(3,[L('c2',420,cy(3)+22,'2+2+1: 15',{an:'start'}),L('c3',420,cy(4)+22,'total 25',{an:'start',t:'ok'})],'25')]})}
 
-BVD.add("dm-sets",[["Sets", 0, 7], ["Relations", 7, 14], ["Equivalence relations", 14, 18], ["Functions", 18, 25], ["Day 4 revisit", 25, 38]],DST);
+/* ===== Day 7 revisit ===== */
+const T8=(k,y,s,t,fs,x,an)=>L(k,x||260,y,s,{t:t||'b',fs:fs||14,an:an||'middle'});
+/* 8 region strip: membership rows for A, B, C */
+const RG=['–','C','B','BC','A','AC','AB','ABC'];
+const reg=(y)=>RG.map((s,i)=>B('rg'+i,14+i*62,y,s,{w:56,h:34,fs:14}));
+const mark=(f,t)=>RG.map((s,i)=>P('rg'+i,{t:f(s==='–'?'':s)?t:'',dm:f(s==='–'?'':s)?0:1}));
+/* 39 */DST.push({title:'Day 7: A Δ B Δ C = odd sets wale elements',H:210,code:['har element 8 me se ek region me hota hai','A Δ B: exactly ek (A ya B)','(A Δ B) Δ C: us pe C ka XOR','result: 1 ya 3 sets wale regions'],steps:[
+ S(0,[reg(60),T8('h',36,'region = element kaun-kaun se sets me hai')]),
+ S(1,[mark(s=>s.includes('A')!==s.includes('B'),'hi'),T8('m',130,'A Δ B: A, AC, B, BC')]),
+ S(2,[mark(s=>(s.includes('A')!==s.includes('B'))!==s.includes('C'),'ok'),P('m',{s:'+ C ka XOR: A, B, C, ABC',t:'ok'})]),
+ S(3,[T8('m2',166,'isliye Δ associative hai, aur A Δ A = ∅'),T8('m3',192,'(P(S), Δ) abelian group')],'odd count')]});
+/* 40 */DST.push({title:'Day 7: |A Δ B Δ C| region wise = 20',H:230,code:['|A| = 10, |B| = 12, |C| = 14','AB 4, BC 5, AC 3, ABC 2','sirf A = 10 − 4 − 3 + 2 = 5','odd regions jodo'],steps:[
+ S(1,[reg(60),B('v7',14+7*62,104,2,{w:56,h:34,t:'fr'})],'beech se shuru'),
+ S(1,[B('v6',14+6*62,104,2,{w:56,h:34,t:'fr'}),B('v5',14+5*62,104,1,{w:56,h:34,t:'fr'}),B('v3',14+3*62,104,3,{w:56,h:34,t:'fr'}),T8('m',36,'sirf do sets: 4 − 2, 3 − 2, 5 − 2')]),
+ S(2,[B('v4',14+4*62,104,5,{w:56,h:34,t:'fr'}),B('v2',14+2*62,104,5,{w:56,h:34,t:'fr'}),B('v1',14+62,104,8,{w:56,h:34,t:'fr'}),P('m',{s:'sirf ek set: 5, 5, 8'})]),
+ S(3,[[1,2,4,7].map(i=>[P('rg'+i,{t:'ok'}),P('v'+i,{t:'fr ok'})]),T8('r',176,'8 + 5 + 5 + 2 = 20','ok',17),T8('r2',206,'formula: 36 − 2·12 + 4·2 = 20 ✓')],'20')]});
+/* 41 */DST.push({title:'Day 7: (A, B, C) ki ginti = (allowed regions)ⁿ',H:230,code:['har element apna region khud chunta hai','A ∩ B ∩ C = ∅ → ABC mana → 7ⁿ','A ⊆ B ⊆ C → sirf –, C, BC, ABC → 4ⁿ','pairwise disjoint → –, A, B, C → 4ⁿ'],steps:[
+ S(0,[reg(50),T8('m',120,'koi condition nahi: 8ⁿ')],'8ⁿ'),
+ S(1,[mark(s=>s!=='ABC','ok'),P('rg7',{t:'bad',dm:0}),P('m',{s:'7 allowed → n = 3: 7³ = 343'})],'343'),
+ S(2,[mark(s=>['','C','BC','ABC'].includes(s),'ok'),P('m',{s:'4 allowed → n = 3: 4³ = 64'})],'64'),
+ S(3,[mark(s=>s.length<2,'ok'),P('m',{s:'4 allowed → 4ⁿ'})],'4ⁿ')]});
+/* 42 */{const r=[[0,0,0],[0,0,1],[0,1,0],[0,1,1],[1,0,0],[1,0,1],[1,1,0],[1,1,1]],X=[70,118,166,250,370],hd_=['A','B','C','(A−B)−C','(A−C)−(B−C)'],w=[42,42,42,104,130];
+ DST.push({title:'GATE 2005: (A − B) − C = (A − C) − (B − C)',H:330,code:['0/1 = element set me hai ya nahi','X = A AND NOT B AND NOT C','Y = (A AND NOT C) AND NOT (B AND NOT C)','aathon rows same → X = Y (A)'],steps:[
+ S(0,[hd_.map((s,j)=>B('h'+j,X[j],14,s,{w:w[j],h:28,t:'hd',fs:13})),r.map((v,i)=>v.map((z,j)=>B('c'+i+j,X[j],46+i*33,z,{w:42,h:28,fs:14})))]),
+ S(1,r.map(([a,b,c],i)=>{const z=+(a&&!b&&!c);return B('x'+i,X[3],46+i*33,z,{w:104,h:28,fs:14,t:z?'ok':'fr'})})),
+ S(2,r.map(([a,b,c],i)=>{const z=+((a&&!c)&&!(b&&!c));return B('y'+i,X[4],46+i*33,z,{w:130,h:28,fs:14,t:z?'ok':'fr'})})),
+ S(3,[T8('m',322,'har row me X = Y','ok')],'(A) X = Y')]})}
+/* 43 */DST.push({title:"GATE 2008: (P∩Q∩R) ∪ (P'∩Q∩R) ∪ Q' ∪ R' = U",H:220,code:['regions: kaun P, Q, R me hai',"P∩Q∩R aur P'∩Q∩R milke = Q∩R","Q' ∪ R' = (Q∩R)'",'union = U → option (D)'],steps:[
+ S(0,[['–','R','Q','QR','P','PR','PQ','PQR'].map((s,i)=>B('rg'+i,14+i*62,60,s,{w:56,h:34,fs:14}))]),
+ S(1,[P('rg7',{t:'hi'}),P('rg3',{t:'hi'}),T8('m',130,'Q ∩ R: PQR aur QR')]),
+ S(2,[[0,1,2,4,5,6].map(i=>P('rg'+i,{t:'ok'})),P('m',{s:"Q' ∪ R': baaki saare regions",t:'ok'})]),
+ S(3,[T8('m2',170,'8 ke 8 regions aa gaye → U','ok',16)],'U (D)')]});
+/* 44 */DST.push({title:'GATE 2006: functions Z → E, E = P(X × Y)',H:262,code:['|W| = |X × Y| = xy','|E| = 2^(xy)','functions Z → E = |E|^|Z|','= 2^(xyz) → option (D)'],steps:[
+ S(0,[[0,1].flatMap(i=>[0,1,2].map(j=>B('w'+i+j,40+j*50,50+i*44,['x₁','x₂'][i]+'y'+'₁₂₃'[j],{w:46,h:36,fs:12}))),L('lw',112,34,'x = 2, y = 3: 6 pairs',{t:'b',fs:13})]),
+ S(1,[B('e',230,62,'2⁶ = 64 subsets',{w:150,h:44,fs:15,t:'hi'}),A('a1','w12','e',{hz:1})]),
+ S(2,[[0,1].map(i=>[B('z'+i,60+i*200,170,'z'+'₁₂'[i],{w:50,h:36}),B('f'+i,130+i*200,170,'64',{w:60,h:36,t:'fr'}),A('g'+i,'z'+i,'f'+i,{hz:1})]),T8('m',232,'z = 2: 64 × 64 = 2¹²')]),
+ S(3,[P('m',{s:'2^(xyz) = 2^(2·3·2) = 2¹² ✓',t:'ok'})],'(D)')]});
+/* 45 */DST.push({title:'Day 7: f(f(x)) = f(x) wale functions (n = 3) = 10',H:270,code:['range ke elements fixed points hote hain','baaki elements range me kahin bhi','k fixed: C(3, k) · k^(3−k)','3 + 6 + 1 = 10'],steps:[
+ S(0,[[1,2,3].map(i=>B('n'+i,90+i*90,90,i,{w:46,h:46,rx:23})),P('n2',{t:'ok'}),A('l2','n2','n2',{arc:34,c:'ok',ox:-12,tx:12}),T8('m',180,'example: range = {2}')]),
+ S(1,[A('a1','n1','n2',{c:'y',hz:1}),A('a3','n3','n2',{c:'y',hz:1}),P('m',{s:'k = 1: range choose 3 tareeke, baaki forced → 3'})],'3'),
+ S(2,[X('a1'),P('n1',{t:'ok'}),A('l1','n1','n1',{arc:34,c:'ok',ox:-12,tx:12}),P('m',{s:'k = 2: C(3,2) = 3, bacha element 2 jagah → 6'})],'3 + 6'),
+ S(2,[X('a3'),P('n3',{t:'ok'}),A('l3','n3','n3',{arc:34,c:'ok',ox:-12,tx:12}),P('m',{s:'k = 3: identity → 1'})],'3 + 6 + 1'),
+ S(3,[T8('r',226,'total 10','ok',17)],'10')]});
+/* 46 */{const v=[1,1,2,3,3,3,4,5];DST.push({title:'Day 7: non-decreasing functions = stars and bars',H:240,code:['f(1) ≤ f(2) ≤ f(3) ≤ f(4), values 1..5','sirf kitni baar kaunsi value aayi ye matter karta hai','4 stars, 4 bars (5 dabbe)','C(8, 4) = 70'],steps:[
+ S(0,[[2,2,3,5].map((z,i)=>B('f'+i,120+i*74,30,z,{w:60,h:38,a:'f('+(i+1)+')'}))]),
+ S(1,[[1,2,3,4,5].map((z,i)=>B('b'+i,40+i*90,120,['','★★','★','','★'][i],{w:80,h:38,a:'value '+z,t:'fr'}))]),
+ S(2,[T8('m',206,'| ★★ | ★ | | ★  → 8 jagah me 4 stars')]),
+ S(3,[T8('r',232,'C(8, 4) = 70 (strict: C(5, 4) = 5)','ok',15)],'70')]})}
+/* 47 */{const m=(M,t)=>M.map((r,i)=>r.map((z,j)=>cell('m'+i+j,70+j*50,50+i*42,z,{t:z?(t||'ok'):'fr'})));
+DST.push({title:'GATE 1995: symmetric + transitive ⇏ reflexive',H:232,code:['R = {(1,1), (1,2), (2,1), (2,2)} on {1, 2, 3}','symmetric ✓, transitive ✓','(3, 3) nahi hai → reflexive ✗','ginti: B(n + 1) = 2, 5, 15'],steps:[
+ S(0,[m([[1,1,0],[1,1,0],[0,0,0]]),[1,2,3].map(i=>[L('r'+i,56,50+(i-1)*42+22,i,{t:'b'}),L('c'+i,92+(i-1)*50,40,i,{t:'b'})])]),
+ S(1,[T8('m1',80,'symmetric ✓','ok',14,380),T8('m2',106,'transitive ✓','ok',14,380)]),
+ S(2,[P('m22',{t:'bad',sh:1}),T8('m3',132,'3 akela hai → (3,3) nahi','bad',13,370)]),
+ S(3,[T8('m4',206,'3 "bahar" + {1, 2} pe equivalence. n = 3 → 5 + 6 + 3 + 1 = 15','ok',13)],'(D) None')]})}
+/* 48 */{const pm=[[1,2,3],[1,3,2],[2,1,3],[2,3,1],[3,1,2],[3,2,1]];
+DST.push({title:'GATE 2006: min(π(A)) = min(π(B)) ki ginti',H:300,code:['n = 3, A = {1, 2}, B = {2, 3}, A ∩ B = {2}','A ∪ B me sabse chhoti image kis element ki?','wo A ∩ B me ho tabhi dono min barabar','n! · |A ∩ B| / |A ∪ B| = 6 · 1/3 = 2'],steps:[
+ S(0,[['π(1)','π(2)','π(3)','min A','min B'].map((s,j)=>B('h'+j,90+j*70,12,s,{w:62,h:28,t:'hd',fs:13})),pm.map((p,i)=>p.map((z,j)=>B('p'+i+j,90+j*70,44+i*36,z,{w:62,h:30,fs:14})))]),
+ S(1,pm.map((p,i)=>[B('a'+i,300,44+i*36,Math.min(p[0],p[1]),{w:62,h:30,fs:14,t:'fr'}),B('b'+i,370,44+i*36,Math.min(p[1],p[2]),{w:62,h:30,fs:14,t:'fr'})])),
+ S(2,pm.map((p,i)=>{const ok=Math.min(p[0],p[1])===Math.min(p[1],p[2]);return [P('a'+i,{t:ok?'ok':'bad'}),P('b'+i,{t:ok?'ok':'bad'}),ok?P('p'+i+'1',{t:'hi'}):null]}),'π(2) = 1 hona chahiye'),
+ S(3,[T8('m',284,'2 permutations = 3!·1/3 → option (C)','ok',15)],'(C)')]})}
+/* 49 */{const nd=(k,x,y,s)=>B(k,x,y,s,{w:60,h:36,fs:15});
+DST.push({title:'GATE 2025 Set 2: f ≼ g (pointwise ≤) = lattice',H:290,code:['n = 2: functions 00, 01, 10, 11','f ≼ g ⇔ har x pe f(x) ≤ g(x)','partial order: reflexive, antisymmetric, transitive ✓','meet = min, join = max → lattice ✓; symmetric ✗'],steps:[
+ S(0,[nd('b',230,220,'00'),nd('l',110,130,'01'),nd('r',350,130,'10'),nd('t',230,40,'11')]),
+ S(1,[['b','l'],['b','r'],['l','t'],['r','t']].map(([u,v])=>A('e'+u+v,u,v,{v:1,c:'mu nm'}))),
+ S(2,[P('l',{t:'hi'}),P('r',{t:'hi'}),T8('m',280,'01 aur 10 comparable nahi: partial order, total nahi')]),
+ S(3,[P('t',{t:'ok'}),P('b',{t:'ok'}),P('m',{s:'join(01, 10) = 11, meet = 00 → lattice'})],'B, C')]})}
+/* 50 */{const x=i=>20+i*41;DST.push({title:'Day 7: R₁ ∩ R₂ ke classes (mod 2 aur mod 3)',H:240,code:['R₁: a ≡ b (mod 2) → 2 classes','R₂: a ≡ b (mod 3) → 3 classes','R₁ ∩ R₂: dono same → a ≡ b (mod 6)','classes = non-empty intersections = 6'],steps:[
+ S(0,[[...Array(12)].map((_,i)=>B('n'+i,x(i),40,i,{w:37,h:34,fs:14,t:i%2?'hi':''})),L('l1',20,30,'mod 2',{an:'start',fs:12})]),
+ S(1,[[...Array(12)].map((_,i)=>B('m'+i,x(i),96,i,{w:37,h:34,fs:14,t:['','hi','ok'][i%3]})),L('l2',20,90,'mod 3',{an:'start',fs:12})]),
+ S(2,[[...Array(12)].map((_,i)=>P('n'+i,{t:i%6===1?'ok':''})),[...Array(12)].map((_,i)=>P('m'+i,{t:i%6===1?'ok':''})),T8('m',160,'1 aur 7: dono me saath → ek class {1, 7}')]),
+ S(3,[T8('r',200,'{0,6} {1,7} {2,8} {3,9} {4,10} {5,11} → 6 classes','ok')],'6')]})}
+
+BVD.add("dm-sets",[["Sets", 0, 7], ["Relations", 7, 14], ["Equivalence relations", 14, 18], ["Functions", 18, 25], ["Day 4 revisit", 25, 38], ["Day 7 revisit", 38, 50]],DST);
 })(BVD.h);

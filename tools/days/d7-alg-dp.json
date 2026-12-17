@@ -1,0 +1,27 @@
+{
+ "day": 7,
+ "date_label": "Fri 18 Dec 2026",
+ "subtitle": "Dynamic programming",
+ "out": "content/files/day07-alg-dp.pdf",
+ "meta": [
+  [
+   "Subject",
+   "Algorithms"
+  ],
+  [
+   "PYQs",
+   "12"
+  ],
+  [
+   "Practice",
+   "9"
+  ]
+ ],
+ "order": "Block A (Concept): LCS, knapsack aur MCM ki tables khud bharo, saath me demos. Block B: 12 PYQs + 9 practice. Kal (19 Dec) Subject Test 02: Algorithms hai.",
+ "topics": [
+  {
+   "id": "alg-dp",
+   "label": "Algorithms · Dynamic programming"
+  }
+ ]
+}

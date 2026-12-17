@@ -1,0 +1,45 @@
+{
+ "day": 7,
+ "date_label": "Fri 18 Dec 2026",
+ "subtitle": "Spatial aptitude (revisit)",
+ "out": "content/files/day07-ga-spatial.pdf",
+ "meta": [
+  [
+   "Subject",
+   "General Aptitude"
+  ],
+  [
+   "PYQs",
+   "17"
+  ],
+  [
+   "Practice",
+   "5"
+  ]
+ ],
+ "order": "Block D (GA): Day 3 PDF skim, Day 7 demos, phir 17 PYQs + 5 practice, har sawaal 2 minute me.",
+ "topics": [
+  {
+   "id": "ga-spatial",
+   "label": "General Aptitude · Spatial (Day 7 revisit)",
+   "heading": "Spatial: Day 7 revisit",
+   "body_from": "## Day 7 revisit",
+   "q_from": 23,
+   "formulas": [
+    "k folds ek direction me: 2ᵏ strips, 2ᵏ − 1 creases",
+    "Cube axes: face 90° (3), body diagonal 120° (4), edge 180° (6)",
+    "Bundle tape = centres ka perimeter + 2πr",
+    "Wire frame cuts = (odd degree corners)/2 − 1 (koi odd corner nahi → 0)",
+    "Sector → cone: l = sheet radius, 2πr = bachi hui arc",
+    "Cube ka unit lattice: nearest 1, next √2, phir √3"
+   ],
+   "traps": [
+    "\"Axis parallel to initial long edge\" me chhoti side aadhi hoti hai, lambi nahi",
+    "Creases 2ᵏ − 1 hain, 2ᵏ (strips) ya k (folds) nahi",
+    "Tetrahedron ka face angle 60° nahi, lagbhag 70.5° hai",
+    "Cube body diagonal pe 90° nahi, 120° rotation se wahi dikhta hai",
+    "Cylinder ki tirchhi shadow ke ends gol hote hain, seedhe tirche nahi"
+   ]
+  }
+ ]
+}
