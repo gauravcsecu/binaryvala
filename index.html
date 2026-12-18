@@ -42,9 +42,9 @@ sup{font-size:.74em;line-height:0;vertical-align:baseline;position:relative;top:
 .pqf select{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 10px;font-size:15px;min-height:42px;outline:0}
 .pqf select:disabled{opacity:.55}
 @media(max-width:720px){.pqf{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.pq .hist{margin-left:auto;display:inline-flex;gap:4px;align-items:center}.pq .hist small{font-size:11px;color:var(--mute);margin-right:2px}
-.pq .hist i{font-style:normal;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-size:11px;font-weight:700}
-.pq .hist i.c{background:var(--goods);color:var(--good)}.pq .hist i.w{background:var(--weaks,#fde8ef);color:var(--weak)}
+.pq .hist,.qcard .hist{margin-left:auto;display:inline-flex;gap:4px;align-items:center}.pq .hist small,.qcard .hist small{font-size:11px;color:var(--mute);margin-right:2px}
+.pq .hist i,.qcard .hist i{font-style:normal;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-size:11px;font-weight:700}
+.pq .hist i.c,.qcard .hist i.c{background:var(--goods);color:var(--good)}.pq .hist i.w,.qcard .hist i.w{background:var(--weaks,#fde8ef);color:var(--weak)}
 </style>
 </head>
 <body>
@@ -165,10 +165,15 @@ main{margin-left:288px;min-height:100vh}
 .trap{display:flex;gap:10px;margin:8px 0}.trap::before{content:"!";flex:none;width:20px;height:20px;border-radius:50%;background:var(--weaks);color:var(--weak);font:700 12px/20px Inter;text-align:center}
 /* apne notes (Read / Edit mode) */
 .tabs .npen{display:grid;place-items:center;width:36px;height:36px;padding:0;margin-left:-10px;border-radius:50%;color:var(--mute);transition:background .25s,color .25s}.npen svg{width:18px;height:18px}.tabs .npen:hover{background:var(--soft);color:var(--ink)}
+.rtb{display:grid;place-items:center;flex:none;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:var(--soft);color:var(--mute);cursor:pointer;transition:background .25s,color .25s}.rtb svg{width:18px;height:18px}.rtb:hover{color:var(--ink)}
+.rtb[aria-checked=true]{background:var(--good);color:var(--onink);animation:pop .35s var(--e)}
+.tabs .rtb{background:none;margin-left:-10px}.tabs .rtb:hover{background:var(--soft)}.tabs .rtb[aria-checked=true]{background:var(--good)}
+.qdots i[data-qj]{position:relative;cursor:pointer}.qdots i[data-qj]::after{content:"";position:absolute;inset:-12px 0}
 .tabs .npen[aria-checked=true]{background:var(--good);color:var(--onink);animation:pop .35s var(--e)}
 .toast.g{background:var(--good);color:var(--onink);font-weight:600}
-@media(max-width:900px){.tabs{top:57px;gap:4px;justify-content:space-between}.tabs button{padding:12px 6px}.tabs .npen{margin-left:-6px;margin-right:auto}.tabs .npen+button{margin-left:4px}}
-@media(max-width:345px){.tabs{gap:0}.tabs button{padding:12px 4px}}
+@media(max-width:900px){.tabs{top:57px;gap:4px;justify-content:space-between}.tabs button{padding:12px 6px}.tabs .npen{margin-left:-6px;margin-right:auto}.tabs .npen+button,.tabs .rtb+button{margin-left:4px}.tabs .rtb{margin-left:-3px;width:28px;height:28px}.tabs .npen{width:32px;height:32px}}
+@media(max-width:400px){.tabs button{padding:12px 5px}}
+@media(max-width:345px){.tabs{gap:0}.tabs button{padding:12px 4px}.tabs button{padding:12px 3px}.tabs .rtb{margin-left:-2px;width:26px;height:26px}.tabs .rtb svg{width:15px;height:15px}.tabs .npen{width:30px;height:30px}}
 .backbar~.tabs{position:relative;top:0}
 .note.ed .nb{cursor:pointer;border-radius:8px;transition:box-shadow .15s}.note.ed .my:not(.nedit){cursor:pointer}
 .note.ed .nb:focus-visible{outline:2px solid var(--good)}
@@ -327,7 +332,7 @@ const TESTS=[['fm1','Full Mock 1','2026-12-13','m'],['st01','Subject Test: PDS',
 /* ---------- state ---------- */
 const KEY='binaryvala.v2',CKEY='binaryvala.content';
 const ld=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
-let S=Object.assign({cov:{},str:{},mis:{},tests:{},days:{},mcq:{},open:{},read:{},att:{},pyq:{},notes:{}},ld(KEY)||{});
+let S=Object.assign({cov:{},str:{},mis:{},tests:{},days:{},mcq:{},open:{},read:{},att:{},pyq:{},notes:{},mqa:{},re:{}},ld(KEY)||{});
 let C=ld(CKEY)||{v:{},t:{}};
 /* storage full: downloaded content ki copy hata do (dobara sync ho jaati hai), user ka data kabhi nahi */
 const save=()=>{const d=JSON.stringify(S);try{localStorage.setItem(KEY,d);return 1}catch(e){try{localStorage.removeItem(CKEY);localStorage.setItem(KEY,d);return 1}catch(x){return 0}}};
@@ -460,7 +465,7 @@ function pTopic(id){const t=TOP[id],c=C.t[id],p=tPct(id),bk=getBack();
  <div class="seg">${[['weak','Weak','w'],['ok','OK',''],['strong','Strong','s']].map(([k,n,c])=>`<button class="${c} ${S.str[id]===k?'on':''}" data-str="${k}">${n}</button>`).join('')}</div></div>
  <div style="margin-top:16px">${bar(p)}</div>
  <div class="subs">${t.subs.map((s,i)=>`<button class="ck ${S.cov[sk(id,i)]?'on':''}" id="sub-${slug(s)}" data-cov="${i}"><span class="box"></span>${esc(s)}</button>`).join('')}</div>
- <div class="tabs" id="tabs">${TABS.filter(([k])=>k!=='demo'||dN(id)).map(([k,n])=>`<button class="${tab===k?'on':''}" data-tab="${k}"${k==='mis'?' title="Galtiyan" aria-label="EWW, galtiyan"':''}>${n}</button>${k==='notes'&&C.t[id]?nPen():''}`).join('')}<i id="ink"></i></div>
+ <div class="tabs" id="tabs">${TABS.filter(([k])=>k!=='demo'||dN(id)).map(([k,n])=>`<button class="${tab===k?'on':''}" data-tab="${k}"${k==='mis'?' title="Galtiyan" aria-label="EWW, galtiyan"':''}>${n}</button>${k==='notes'&&C.t[id]?nPen():k==='mcq'&&C.t[id]?.mcqs?.length?rtBtn('m'):''}`).join('')}<i id="ink"></i></div>
  <div class="pane" id="pane"></div>`}
 const nNote=c=>`<div class="note">${md(c.body)}${c.formulas?.length?'<h2 id="formulas">Formulas</h2>'+c.formulas.map(f=>`<div class="fx">${ep(f)}</div>`).join(''):''}${c.traps?.length?'<h2>GATE traps</h2>'+c.traps.map(f=>`<div class="trap"><span>${ep(f)}</span></div>`).join(''):''}</div>`;
 async function pane(id){nCommit();const el=$('pane');if(!el)return;const c=C.t[id];el.style.animation='none';el.offsetHeight;el.style.animation='';
@@ -480,6 +485,8 @@ async function pane(id){nCommit();const el=$('pane');if(!el)return;const c=C.t[i
    Original line badal jaye toh note apne section ke end me dikhta hai, khota nahi. */
 let nEd=0,nCur=null,NB=[];
 const nIco={e:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg>'};
+const reOn=k=>!!(S.re&&S.re[k]);
+const rtBtn=k=>`<button type="button" class="rtb" role="switch" aria-checked="${reOn(k)}" aria-label="Re-attempt mode" title="Re-attempt mode" data-rt="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>`;
 const nPen=()=>`<button type="button" class="npen" role="switch" aria-checked="${!!nEd}" aria-label="Edit mode" title="Edit mode" data-nsw>${nIco.e}</button>`;
 /* sirf ye tags bachte hain: b i u ul ol li div br aur size wale span */
 function nClean(h){const w=n=>{if(n.nodeType===3)return esc(n.data.replace(/\u00a0/g,' '));if(n.nodeType!==1||/^(SCRIPT|STYLE|TEMPLATE|IFRAME|OBJECT|SVG)$/i.test(n.tagName))return '';
@@ -525,6 +532,7 @@ document.addEventListener('mousedown',e=>{if(e.target.closest('[data-nf]'))e.pre
 document.addEventListener('click',e=>{const t=e.target,id=tid();if(!id)return;let b;
  if(t.closest('[data-nsw]')){if(nRec)return toast('Pehle recording rok lo');const had=nCur,r=nCommit();if(!r)return toast('Save nahi hua: browser ki storage full hai');nEd=1-nEd;t.closest('[data-nsw]').setAttribute('aria-checked',!!nEd);const say=()=>toast((r===2?'Note save ho gaya · ':'')+(nEd?'Edit mode ON · kisi line pe tap karo':'Edit mode OFF'),1);if(tab!=='notes'){nEd=1;t.closest('[data-nsw]').setAttribute('aria-checked','true');document.querySelector('[data-tab=notes]').click();say();return}if(had)nRender(id);else{document.querySelector('#pane .note').classList.toggle('ed',!!nEd);document.querySelectorAll('#pane .nb,#pane .my').forEach(x=>{if(nEd)x.tabIndex=0;else x.removeAttribute('tabindex')})}say();return}
  if(b=t.closest('[data-nf]')){nFmt(b.dataset.nf);return}
+ if(b=t.closest('[data-qj]')){if(mq){mq.i=+b.dataset.qj;mq.sel=[];pane(id)}return}
  if(t.closest('[data-nsave]')){nSave();return}
  if(b=t.closest('[data-auc]')){auPlay(b.dataset.auc);return}
  if(b=t.closest('[data-aurm]')){nCur.a=nCur.a.filter(x=>x.id!==b.dataset.aurm);auEd();return}
@@ -664,18 +672,22 @@ function qOk(q,a){if(a===undefined)return false;const t=qType(q);if(t==='nat')re
 const qAns=q=>{const t=qType(q);return t==='nat'?String(q.n):t==='msq'?q.a.map(k=>'ABCD'[k]+') '+q.o[k]).join(', '):q.o[q.a]};
 function pqLink(id){const n=pqAll().filter(q=>q.topic===id).length;return n?`<a class="card sc" href="#pyq/${id}" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;max-width:640px"><span><b>Is topic ke ${n} GATE PYQs</b><span class="sm mute" style="display:block">Saal-wise, asli exam ke sawaal</span></span><span class="btn s2">Kholo</span></a>`:''}
 function mcq(id){const qs=C.t[id]?.mcqs||[];if(!qs.length)return pqLink(id)+'<div class="empty">Is topic ke MCQ abhi nahi aaye.</div>';
- if(!mq||mq.id!==id)mq={id,i:0,a:[],sel:[]};const best=S.mcq[id];
- if(mq.i>=qs.length){const sc=qs.filter((q,k)=>qOk(q,mq.a[k])).length;return `<div class="qcard"><h2>${sc} / ${qs.length}</h2><p class="mute">${sc===qs.length?'Perfect. Ye topic pakka hai.':'Galat sawaal Galtiyan tab me chale gaye hain.'}${best?' Best: '+best.best+'/'+qs.length:''}</p><button class="btn" data-mq="again">Dobara karo</button></div>`}
- const q=qs[mq.i],ans=mq.a[mq.i],done=ans!==undefined,t=qType(q),ok=qOk(q,ans);
+ if(!mq||mq.id!==id){mq={id,i:0,a:[],sel:[]};if(!reOn('m')){const f=qs.findIndex(q=>!mqLast(id,q));mq.i=f<0?0:f}}const best=S.mcq[id],A=k=>mqA(id,k);
+ if(mq.i>=qs.length){const sc=qs.filter((q,k)=>qOk(q,A(k))).length;return `<div class="qcard"><div class="qdots">${qs.map((x,k)=>`<i data-qj="${k}" class="${qOk(x,A(k))?'c':A(k)!==undefined?'x':''}"></i>`).join('')}</div><h2>${sc} / ${qs.length}</h2><p class="mute">${sc===qs.length?'Perfect. Ye topic pakka hai.':'Galat sawaal Galtiyan tab me chale gaye hain.'}${best?' Best: '+best.best+'/'+qs.length:''}</p><button class="btn" data-mq="again">Dobara karo</button></div>`}
+ const q=qs[mq.i],ans=A(mq.i),done=ans!==undefined,t=qType(q),ok=qOk(q,ans);
  const tl={mcq:'MCQ',msq:'MSQ · ek se zyada sahi ho sakte hain',nat:'NAT · number likho'}[t];
  let body='';
  if(t==='nat')body=`<form class="form" id="natForm" style="max-width:320px;margin-top:0"><input id="natIn" inputmode="decimal" placeholder="Answer" value="${done?esc(ans):''}" ${done?'disabled':''} required>${done?'':'<button class="btn">Check</button>'}</form>`;
  else body=q.o.map((o,k)=>{let c='';if(done){const right=t==='msq'?q.a.includes(k):k===q.a,picked=t==='msq'?ans.includes(k):k===ans;c=right?'c':picked?'x':''}else if(t==='msq'&&mq.sel.includes(k))c='s';return `<button class="opt ${c}" data-${t==='msq'?'msq':'opt'}="${k}" ${done?'disabled':''}><b>${'ABCD'[k]}</b><span>${ep(o)}</span></button>`}).join('')+(t==='msq'&&!done?`<button class="btn" data-mq="msq" style="margin-top:6px">Submit</button>`:'');
- return `<div class="qcard"><div class="qdots">${qs.map((x,k)=>`<i class="${k<mq.i||(k===mq.i&&done)?(qOk(x,mq.a[k])?'c':'x'):k===mq.i?'n':''}"></i>`).join('')}</div>
- <div class="row sm mute" style="margin-bottom:6px">Q ${mq.i+1}/${qs.length} · ${tl}${q.src?` <span class="tag" style="background:var(--accs);color:var(--tagy)">${esc(q.src)}</span>`:''}</div><div class="qq">${qBody(q)}</div>
+ return `<div class="qcard"><div class="qdots">${qs.map((x,k)=>`<i data-qj="${k}" class="${A(k)!==undefined?(qOk(x,A(k))?'c':'x'):k===mq.i?'n':''}"></i>`).join('')}</div>
+ <div class="row sm mute" style="margin-bottom:6px">Q ${mq.i+1}/${qs.length} · ${tl}${mqHist(id,q)}${q.src?` <span class="tag" style="background:var(--accs);color:var(--tagy)">${esc(q.src)}</span>`:''}</div><div class="qq">${qBody(q)}</div>
  ${body}
  ${done?`<div class="exp"><b>${ok?'Sahi.':'Galat.'}</b> ${t!=='mcq'||!ok?'Sahi answer: <b>'+ep(qAns(q))+'</b>.':''}${rx(q.e)}</div><div class="row" style="margin-top:14px"><button class="btn" data-mq="next">${mq.i+1<qs.length?'Next':'Result'}</button></div>`:''}</div>`}
-function qAnswer(id,val){const q=C.t[id].mcqs[mq.i];mq.a[mq.i]=val;if(!qOk(q,val)&&!mis(id).some(m=>m.q===q.q)){mis(id).unshift({q:q.q,text:(q.code?q.code.split('\n')[0]+' … ':'')+q.q+' → Sahi: '+qAns(q),why:'concept',src:q.src||'MCQ',d:ymd(today)});save()}pane(id)}
+const mqk=q=>{const t=q.q+'|'+(q.o||[]).join('|')+'|'+(q.n??''),h=[5381,52711];for(let i=0;i<t.length;i++){h[0]=(h[0]*33^t.charCodeAt(i))>>>0;h[1]=(h[1]*31+t.charCodeAt(i))>>>0}return h[0].toString(36)+h[1].toString(36)};
+const mqLast=(id,q)=>{const A=S.mqa[id]?.[mqk(q)];return A&&A.length?A[A.length-1]:null};
+function mqA(id,k){if(mq.a[k]!==undefined)return mq.a[k];if(reOn('m')||mq.fresh)return undefined;const q=C.t[id].mcqs[k],l=q&&mqLast(id,q);return l?l.a:undefined}
+const mqHist=(id,q)=>{const A=S.mqa[id]?.[mqk(q)]||[];return A.length?`<span class="hist"><small>Attempts</small>${A.slice(-4).map(x=>`<i class="${x.ok?'c':'w'}" title="${esc(x.d)}">${x.ok?'✓':'✗'}</i>`).join('')}${A.length>4?`<small>+${A.length-4}</small>`:''}</span>`:''};
+function qAnswer(id,val){const q=C.t[id].mcqs[mq.i];mq.a[mq.i]=val;const H=(S.mqa[id]=S.mqa[id]||{}),K=mqk(q);(H[K]=H[K]||[]).push({a:val,ok:qOk(q,val),d:ymd(new Date())});if(H[K].length>12)H[K].splice(0,H[K].length-12);save();if(!qOk(q,val)&&!mis(id).some(m=>m.q===q.q)){mis(id).unshift({q:q.q,text:(q.code?q.code.split('\n')[0]+' … ':'')+q.q+' → Sahi: '+qAns(q),why:'concept',src:q.src||'MCQ',d:ymd(today)});save()}pane(id)}
 
 function pToday(){let i=dayIdx(),pre=i<0;i=Math.max(0,Math.min(PLAN.length-1,i));const d=new Date(pd(START).getTime()+i*DAY),[m,mt,ex]=PLAN[i],key=ymd(d),bs=S.days[key]||{};
  const rows=(ids,tag)=>ids.map(id=>`<a class="card sc" href="#t-${id}" style="margin-top:10px"><header><div><span class="mute sm">${tag} · ${esc(TOP[id].sn)}</span><h3 style="margin-top:2px">${esc(TOP[id].tn)}</h3></div><em>${tPct(id)}%</em></header>${bar(tPct(id))}</a>`).join('');
@@ -695,7 +707,7 @@ async function pLibrary(){const fs=await getFiles();if(cur!=='library')return;co
  Object.entries(C.t).forEach(([id,c])=>(c.files||[]).forEach(f=>(by[id]=by[id]||[]).push({remote:1,...f})));
  v.innerHTML=Object.keys(by).length?Object.entries(by).map(([id,l])=>`<div class="sec"><div class="row" style="justify-content:space-between;margin-bottom:12px"><h2>${esc(TOP[id]?.tn||id)}</h2><a class="mute sm" href="#t-${id}">${esc(TOP[id]?.sn||'')}</a></div><div class="files">${l.map(f=>f.remote?rTile(f):fileTile(f)).join('')}</div></div>`).join(''):'<div class="empty">Abhi koi file nahi. Kisi topic ke "PDF & infographics" tab se add karo.</div>'}
 /* ---------- PYQs: topic-wise GATE previous year questions, attempts feed Galtiyan + Topic Analyzer ---------- */
-let PQ=null,pf={sub:'',topic:'',yr:'',st:'all',sort:'new'},pa={},psel={},plim=20;
+let PQ=null,pf={sub:'',topic:'',yr:'',st:'all',sort:'new'},pa={},psel={},pfresh={},plim=20;
 const pqAll=()=>C.pyq?.qs||[];
 const pqMap=()=>{if(!PQ){PQ={};pqAll().forEach(q=>PQ[q.id]=q)}return PQ};
 const pqLast=id=>{const A=S.pyq[id];return A&&A.length?A[A.length-1]:null};
@@ -703,7 +715,7 @@ const pqSt=q=>{const l=pqLast(q.id);return !l?'n':l.ok?'c':'w'};
 function pqList(){let L=pqAll().filter(q=>TOP[q.topic]&&(!pf.sub||q.sub===pf.sub)&&(!pf.topic||q.topic===pf.topic)&&(!pf.yr||String(q.yr)===pf.yr));
  const base=L;if(pf.st!=='all')L=L.filter(q=>pqSt(q)===pf.st);
  L=L.slice().sort((x,y)=>pf.sort==='old'?x.yr-y.yr:y.yr-x.yr);return{L,base}}
-function pqCard(q){const t=qType(q),ans=pa[q.id],done=ans!==undefined,ok=done&&qOk(q,ans),A=S.pyq[q.id]||[],l=pqLast(q.id),tp=TOP[q.topic];
+function pqCard(q){const t=qType(q),ans=pa[q.id]!==undefined?pa[q.id]:(!reOn('p')&&!pfresh[q.id]&&pqLast(q.id)?pqLast(q.id).a:undefined),done=ans!==undefined,ok=done&&qOk(q,ans),A=S.pyq[q.id]||[],l=pqLast(q.id),tp=TOP[q.topic];
  const tl={mcq:'MCQ',msq:'MSQ · ek se zyada sahi',nat:'NAT · number likho'}[t];
  let body='';
  if(t==='nat')body=`<form class="form pnatf" data-pid="${q.id}" style="max-width:320px;margin-top:0"><input name="v" inputmode="decimal" placeholder="Answer" value="${done?esc(ans):''}" ${done?'disabled':''} required>${done?'':'<button class="btn">Check</button>'}</form>`;
@@ -715,26 +727,27 @@ function pqCard(q){const t=qType(q),ans=pa[q.id],done=ans!==undefined,ok=done&&q
  <div class="sol"><div class="sm" style="font-weight:600;margin-bottom:4px">Solution</div>${rx(q.e)}</div>
  ${tp?`<div class="clink"><span>Concept: <b>${esc(tp.tn)}</b>${q.sec?` › <b>${esc(q.sec)}</b>`:''}</span><a class="btn s2" data-from href="${secHref(q.topic,q.sec)}">Notes padho</a></div>`:''}
  <div class="row" style="margin-top:12px"><button class="btn g s2" data-pre="${q.id}">Dobara try karo</button></div>`:(l?`<div class="sm mute" style="margin-top:4px">Pichhli baar ${l.ok?'sahi':'galat'} kiya tha (${A.length} attempt${A.length>1?'s':''}). Phir se try karo.</div>`:'')}</div>`}
+function pqStat(){const {base}=pqList(),cnt={all:base.length,n:0,c:0,w:0};base.forEach(q=>cnt[pqSt(q)]++);const tried=cnt.c+cnt.w,acc=tried?Math.round(cnt.c/tried*100):0;
+ return ` <div class="azh" style="margin:14px 0"><div><b>${cnt.all}</b><span>is filter me</span></div><div class="s"><b>${cnt.c}</b><span>sahi</span></div><div class="w"><b>${cnt.w}</b><span>galat</span></div><div><b>${tried?acc+'%':'–'}</b><span>accuracy</span></div></div>
+ <div class="seg" style="margin-bottom:14px;flex-wrap:wrap">${[['all','Sab'],['n','Nahi kiye'],['w','Galat'],['c','Sahi']].map(([k,n])=>`<button class="${pf.st===k?'on':''} ${k==='w'?'w':k==='c'?'s':''}" data-pst="${k}">${n} ${cnt[k]}</button>`).join('')}</div>`}
 function pPyq(){const all=pqAll();if(!all.length)return `<h1>PYQs</h1><div class="empty" style="margin-top:20px">PYQs abhi sync nahi hue. Internet ke saath app kholo.</div>`;
  const subs=SY.filter(([s])=>all.some(q=>q.sub===s)),tops=pf.sub?SUB[pf.sub].ids.filter(i=>all.some(q=>q.topic===i)):[];
  const yrs=[...new Set(all.filter(q=>(!pf.sub||q.sub===pf.sub)&&(!pf.topic||q.topic===pf.topic)).map(q=>q.yr))].sort((a,b)=>b-a);
- const {L,base}=pqList(),cnt={all:base.length,n:0,c:0,w:0};base.forEach(q=>cnt[pqSt(q)]++);
- const tried=cnt.c+cnt.w,acc=tried?Math.round(cnt.c/tried*100):0,show=L.slice(0,plim);
+ const {L}=pqList(),show=L.slice(0,plim);
  const opt=(v,n,cur)=>`<option value="${esc(v)}" ${String(cur)===String(v)?'selected':''}>${esc(n)}</option>`;
- return `<h1>PYQs</h1><p class="mute" style="margin:6px 0 16px">GATE CSE ke asli sawaal, topic-wise. Galat hue toh Galtiyan aur Topic Analyzer me apne aap jaate hain.</p>
+ return `<div class="row" style="justify-content:space-between;align-items:center"><h1>PYQs</h1>${rtBtn('p')}</div><p class="mute" style="margin:6px 0 16px">GATE CSE ke asli sawaal, topic-wise. Galat hue toh Galtiyan aur Topic Analyzer me apne aap jaate hain.${reOn('p')?' <b>Re-attempt mode ON:</b> sab sawaal fresh, naya jawab purane ki jagah lega.':''}</p>
  <div class="pqf"><label><span>Subject</span><select data-pf="sub">${opt('','Sab subjects',pf.sub)}${subs.map(([s,sn])=>opt(s,sn,pf.sub)).join('')}</select></label>
  <label><span>Topic</span><select data-pf="topic" ${pf.sub?'':'disabled'}>${opt('',pf.sub?'Sab topics':'Pehle subject chuno',pf.topic)}${tops.map(i=>opt(i,TOP[i].tn+' ('+all.filter(q=>q.topic===i).length+')',pf.topic)).join('')}</select></label>
  <label><span>Saal</span><select data-pf="yr">${opt('','Sab saal',pf.yr)}${yrs.map(y=>opt(y,y,pf.yr)).join('')}</select></label>
  <label><span>Order</span><select data-pf="sort">${opt('new','Naye pehle',pf.sort)}${opt('old','Purane pehle',pf.sort)}</select></label></div>
- <div class="azh" style="margin:14px 0"><div><b>${cnt.all}</b><span>is filter me</span></div><div class="s"><b>${cnt.c}</b><span>sahi</span></div><div class="w"><b>${cnt.w}</b><span>galat</span></div><div><b>${tried?acc+'%':'–'}</b><span>accuracy</span></div></div>
- <div class="seg" style="margin-bottom:14px;flex-wrap:wrap">${[['all','Sab'],['n','Nahi kiye'],['w','Galat'],['c','Sahi']].map(([k,n])=>`<button class="${pf.st===k?'on':''} ${k==='w'?'w':k==='c'?'s':''}" data-pst="${k}">${n} ${cnt[k]}</button>`).join('')}</div>
+ <div id="pqstat">${pqStat()}</div>
  <div id="pqlist">${show.length?show.map(pqCard).join(''):'<div class="empty">Is filter me koi sawaal nahi.</div>'}</div>
  ${L.length>show.length?`<div class="row" style="justify-content:center"><button class="btn g" data-pmore>Aur dikhao (${L.length-show.length} baaki)</button></div>`:''}
  <p class="sm mute" style="margin-top:18px">Source: official GATE CSE papers. Topic-wise list practicepaper.in se mila ke banayi gayi hai. C wale har answer ko code chala ke check kiya gaya hai.</p>`}
 const pqShort=q=>{let t=q.q.replace(/`/g,'').replace(/\s*\n\s*/g,' · ');if(t.length>130){t=t.slice(0,130);t=t.slice(0,t.lastIndexOf(' '))+' …'}return t};
-function pqAnswer(id,val){const q=pqMap()[id];if(!q)return;pa[id]=val;const ok=qOk(q,val);(S.pyq[id]=S.pyq[id]||[]).push({a:val,ok,d:ymd(new Date())});
+function pqAnswer(id,val){const q=pqMap()[id];if(!q)return;pa[id]=val;const ok=qOk(q,val);(S.pyq[id]=S.pyq[id]||[]).push({a:val,ok,d:ymd(new Date())});if(S.pyq[id].length>30)S.pyq[id].splice(0,S.pyq[id].length-30);
  if(!ok&&TOP[q.topic]&&!mis(q.topic).some(m=>m.q===q.q))mis(q.topic).unshift({q:q.q,text:pqShort(q)+' → Sahi: '+qAns(q),why:'concept',src:'PYQ · '+q.paper,d:ymd(new Date())});
- save();pqRe(id);side(cur,'')}
+ save();pqRe(id);const st=$('pqstat');if(st)st.innerHTML=pqStat();side(cur,'')}
 function pqRe(id){const el=$('pq-'+id),q=pqMap()[id];if(el&&q)el.outerHTML=pqCard(q)}
 function pqRefresh(){const y=scrollY;$('view').innerHTML=`<div class="page" style="animation:none">${pPyq()}</div>`;scrollTo({top:y})}
 function pSearch(q){q=q.toLowerCase();const hits=[];
@@ -881,6 +894,9 @@ const tid=()=>cur.startsWith('t-')?cur.slice(2):null;
 function sheet(h){$('panel').innerHTML=h;$('sheet').classList.add('on')}
 const close=()=>$('sheet').classList.remove('on');
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,id=tid();
+ if(d.rt){const k=d.rt;S.re=S.re||{};S.re[k]=S.re[k]?0:1;save();const on=!!S.re[k],say=()=>toast(on?'Re-attempt mode ON · sab sawaal fresh, naya jawab purane ki jagah lega':'Re-attempt mode OFF · pichhle jawab dikh rahe hain',1);
+  if(k==='p'){pa={};psel={};pfresh={};pqRefresh()}else{mq=null;document.querySelectorAll('[data-rt=m]').forEach(x=>x.setAttribute('aria-checked',on));if(tab!=='mcq')document.querySelector('#tabs [data-tab=mcq]')?.click();else pane(id)}
+  say();return}
  if(d.xstart){S.run=S.run||{};S.run[d.xstart]={start:Date.now(),ans:{},mk:{}};delete xNew[d.xstart];xi=0;save();try{document.documentElement.requestFullscreen?.().catch(()=>{})}catch(x){}route();return}
  if(d.xredo){xNew[d.xredo]=1;route();return}
  if(d.xback){delete xNew[d.xback];route();return}
@@ -896,7 +912,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  if(d.po!==undefined&&d.pid){pqAnswer(d.pid,+d.po);return}
  if(d.pm!==undefined&&d.pid){const k=+d.pm,s0=psel[d.pid]||[];psel[d.pid]=s0.includes(k)?s0.filter(x=>x!==k):[...s0,k];pqRe(d.pid);return}
  if(d.pms){const s0=psel[d.pms]||[];if(!s0.length)return toast('Kam se kam ek option chuno');pqAnswer(d.pms,[...s0]);delete psel[d.pms];return}
- if(d.pre){delete pa[d.pre];delete psel[d.pre];pqRe(d.pre);return}
+ if(d.pre){delete pa[d.pre];delete psel[d.pre];pfresh[d.pre]=1;pqRe(d.pre);return}
  if(d.pst){pf.st=d.pst;plim=20;pqRefresh();return}
  if('pmore' in d){plim+=20;pqRefresh();return}
  if('back' in d){const k=getBack();location.hash=k?.h||'analyzer';return}
@@ -914,8 +930,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  if(d.opt!==undefined){qAnswer(id,+d.opt);return}
  if(d.msq!==undefined){const k=+d.msq;mq.sel=mq.sel.includes(k)?mq.sel.filter(x=>x!==k):[...mq.sel,k];pane(id);return}
  if(d.mq==='msq'){if(!mq.sel.length)return toast('Kam se kam ek option chuno');qAnswer(id,[...mq.sel]);mq.sel=[];return}
- if(d.mq==='next'){mq.i++;if(mq.i>=C.t[id].mcqs.length){const sc=C.t[id].mcqs.filter((q,k)=>qOk(q,mq.a[k])).length;S.mcq[id]={last:sc,best:Math.max(sc,S.mcq[id]?.best||0),n:C.t[id].mcqs.length,d:ymd(new Date())};save()}pane(id);return}
- if(d.mq==='again'){mq=null;pane(id);return}
+ if(d.mq==='next'){mq.i++;if(mq.i>=C.t[id].mcqs.length){const sc=C.t[id].mcqs.filter((q,k)=>qOk(q,mqA(id,k))).length;S.mcq[id]={last:sc,best:Math.max(sc,S.mcq[id]?.best||0),n:C.t[id].mcqs.length,d:ymd(new Date())};save()}pane(id);return}
+ if(d.mq==='again'){mq={id,i:0,a:[],sel:[],fresh:1};pane(id);return}
  if(d.delmis!==undefined){mis(id).splice(+d.delmis,1);save();pane(id);return}
  if(d.rimg){$('lbImg').src='content/'+d.rimg;$('lb').classList.add('on');return}
  if(d.file){const f=(await getFiles()||[]).find(x=>x.id===d.file);if(!f)return;if(f.kind==='img'){$('lbImg').src=ou(f);$('lb').classList.add('on')}else{const a=document.createElement('a');a.href=ou(f);a.target='_blank';a.rel='noopener';a.click()}return}
