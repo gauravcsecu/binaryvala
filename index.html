@@ -130,10 +130,10 @@ main{margin-left:288px;min-height:100vh}
 <main><div id="view"></div></main>
 
 <style>
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:24px;position:relative;overflow-x:auto}
-.tabs button{border:0;background:none;padding:10px 12px;font-weight:500;color:var(--mute);white-space:nowrap;transition:color .2s}
+.tabs{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);margin-top:24px;position:sticky;top:0;z-index:7;background:var(--bg);overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{border:0;background:none;padding:12px 10px;flex:none;font-weight:500;color:var(--mute);white-space:nowrap;transition:color .2s}
 .tabs button.on{color:var(--ink)}
-.tabs i{position:absolute;bottom:-1px;height:2px;background:var(--ink);border-radius:2px;transition:left .35s var(--e),width .35s var(--e)}
+.tabs>i{position:absolute;bottom:0;height:2px;background:var(--ink);border-radius:2px;transition:left .35s var(--e),width .35s var(--e)}
 .pane{animation:in .35s var(--e);padding-top:20px}
 .subs{display:grid;gap:6px;margin-top:18px}
 .ck{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:none;text-align:left;width:100%;transition:border-color .2s,background .2s}
@@ -153,11 +153,12 @@ main{margin-left:288px;min-height:100vh}
 .fx{font:500 13.5px ui-monospace,monospace;background:var(--soft);border-radius:10px;padding:10px 14px;margin:6px 0}
 .trap{display:flex;gap:10px;margin:8px 0}.trap::before{content:"!";flex:none;width:20px;height:20px;border-radius:50%;background:var(--weaks);color:var(--weak);font:700 12px/20px Inter;text-align:center}
 /* apne notes (Read / Edit mode) */
-.nbar{position:sticky;top:0;z-index:6;max-width:68ch;display:flex;align-items:center;gap:12px;min-height:52px;margin:-10px 0 10px;background:var(--barbg);backdrop-filter:blur(12px)}
-.nbar p{margin:0;flex:1;font-size:13px;line-height:1.4;color:var(--good);font-weight:500}
-.nsw{margin-left:auto;flex:none;display:flex;align-items:center;gap:9px;min-height:40px;padding:6px 10px;border:0;border-radius:10px;background:none;font-size:14px;font-weight:500;color:var(--ink2);transition:background .2s,color .25s}.nsw:hover{background:var(--soft)}
-.nsw svg{width:17px;height:17px}.nsw .tg,[data-theme=dark] .nsw .tg{background:var(--track);border-color:var(--line)}[data-theme=dark] .nsw .tg i{transform:none;background:var(--mute)}
-.nsw[aria-checked=true]{color:var(--good)}:root .nsw[aria-checked=true] .tg{background:var(--good);border-color:var(--good)}:root .nsw[aria-checked=true] .tg i{transform:translateX(14px);background:var(--card)}
+.tabs .npen{display:grid;place-items:center;width:36px;height:36px;padding:0;margin-left:-10px;border-radius:50%;color:var(--mute);transition:background .25s,color .25s}.npen svg{width:18px;height:18px}.tabs .npen:hover{background:var(--soft);color:var(--ink)}
+.tabs .npen[aria-checked=true]{background:var(--good);color:var(--onink);animation:pop .35s var(--e)}
+.toast.g{background:var(--good);color:var(--onink);font-weight:600}
+@media(max-width:900px){.tabs{top:57px;gap:4px;justify-content:space-between}.tabs button{padding:12px 6px}.tabs .npen{margin-left:-6px;margin-right:auto}.tabs .npen+button{margin-left:4px}}
+@media(max-width:345px){.tabs{gap:0}.tabs button{padding:12px 4px}}
+.backbar~.tabs{position:relative;top:0}
 .note.ed .nb{cursor:pointer;border-radius:8px;transition:box-shadow .15s}.note.ed .my:not(.nedit){cursor:pointer}
 .note.ed .nb:focus-visible{outline:2px solid var(--good)}
 @media(hover:hover){.note.ed .nb:hover{box-shadow:0 2px 0 var(--good)}.note.ed .my:not(.nedit):hover{box-shadow:0 0 0 1.5px var(--good)}}
@@ -186,8 +187,6 @@ main{margin-left:288px;min-height:100vh}
 .aup input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--good);border:3px solid var(--card);box-shadow:0 0 0 1px var(--good)}.aup input::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:var(--good);border:3px solid var(--card)}
 .aup .as{display:flex;gap:6px;margin-top:10px}.aup .as .seg{flex:1}.aup .as .seg button{flex:1;padding:6px 0}.aup .as>button{border:0;background:var(--soft);border-radius:10px;font-size:12.5px;font-weight:600;padding:0 9px;color:var(--ink2)}
 .aup.mini{width:auto;border-radius:30px;padding:6px}.aup.mini .ah span,.aup.mini .as,.aup.mini input{display:none}.aup.mini{display:flex;flex-direction:row-reverse;align-items:center}.aup.mini .am{gap:10px}.aup.mini .pp{width:38px;height:38px}.aup.mini .at span:last-child{display:none}.aup.mini .at span{font-size:13px;color:var(--ink);font-weight:600}
-.backbar~.pane .nbar{top:62px}
-@media(max-width:900px){.nbar{top:57px}.backbar~.pane .nbar{position:static}}
 .empty{padding:28px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
 </style>
 
@@ -266,7 +265,7 @@ a.hero{color:inherit;flex-wrap:wrap;transition:transform .25s var(--e),box-shado
 .sol{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
 .clink{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;padding:8px 10px 8px 12px;border-radius:12px;background:var(--accs)}.clink span{flex:1;font-size:13px}
 .hist{display:inline-flex;gap:4px;flex-wrap:wrap}.hist i{font-style:normal;font-size:11px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--soft);color:var(--mute)}.hist i.c{color:var(--good);background:var(--goods)}.hist i.w{color:var(--weak);background:var(--weaks)}
-#formulas,.note h2[id]{scroll-margin-top:90px}
+#formulas,.note h2[id]{scroll-margin-top:118px}
 /* GATE-style virtual calculator */
 .calc{position:fixed;z-index:60;width:356px;max-width:calc(100vw - 16px);background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px -20px #0b0f1980;user-select:none;outline:none}
 .calc .ch{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);cursor:move;touch-action:none}
@@ -328,7 +327,7 @@ const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
 const DAY=864e5,today=new Date();today.setHours(0,0,0,0);
 const fmt=(d,o={day:'numeric',month:'short'})=>d.toLocaleDateString('en-IN',o);
-function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2400)}
+function toast(m,g){const t=$('toast');t.textContent=m;t.classList.toggle('g',!!g);t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2400)}
 
 /* ---------- progress ---------- */
 const sk=(id,i)=>id+'#'+i;
@@ -439,7 +438,7 @@ function pSubject(sid){const s=SUB[sid],g=agg(s.ids),dn=s.ids.filter(id=>tPct(id
  <div class="sec"><h2>Covered <span class="mute">(${dn.length})</span></h2>${dn.length?`<div class="grid g2">${dn.map(tCard).join('')}</div>`:'<div class="empty">Abhi koi topic poora nahi hua.</div>'}</div>`}
 
 let tab='notes',mq=null;
-const TABS=[['notes','Notes'],['mcq','MCQ'],['files','PDF & infog'],['demo','Demo'],['mis','Galtiyan']];
+const TABS=[['notes','Notes'],['mcq','MCQ'],['files','PDF'],['demo','Demo'],['mis','EWW']];
 const dN=id=>C.dm?.topics?.[id]?.n||0;
 let dLd={};
 const dScript=src=>dLd[src]||(dLd[src]=new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=()=>{delete dLd[src];e.remove();no()};document.head.append(e)}));
@@ -450,11 +449,11 @@ function pTopic(id){const t=TOP[id],c=C.t[id],p=tPct(id),bk=getBack();
  <div class="seg">${[['weak','Weak','w'],['ok','OK',''],['strong','Strong','s']].map(([k,n,c])=>`<button class="${c} ${S.str[id]===k?'on':''}" data-str="${k}">${n}</button>`).join('')}</div></div>
  <div style="margin-top:16px">${bar(p)}</div>
  <div class="subs">${t.subs.map((s,i)=>`<button class="ck ${S.cov[sk(id,i)]?'on':''}" id="sub-${slug(s)}" data-cov="${i}"><span class="box"></span>${esc(s)}</button>`).join('')}</div>
- <div class="tabs" id="tabs">${TABS.filter(([k])=>k!=='demo'||dN(id)).map(([k,n])=>`<button class="${tab===k?'on':''}" data-tab="${k}">${n}${k==='mis'&&mis(id).length?' · '+mis(id).length:''}${k==='demo'?' · '+dN(id):''}</button>`).join('')}<i id="ink"></i></div>
+ <div class="tabs" id="tabs">${TABS.filter(([k])=>k!=='demo'||dN(id)).map(([k,n])=>`<button class="${tab===k?'on':''}" data-tab="${k}"${k==='mis'?' title="Galtiyan" aria-label="EWW, galtiyan"':''}>${n}</button>${k==='notes'&&C.t[id]?nPen():''}`).join('')}<i id="ink"></i></div>
  <div class="pane" id="pane"></div>`}
 const nNote=c=>`<div class="note">${md(c.body)}${c.formulas?.length?'<h2 id="formulas">Formulas</h2>'+c.formulas.map(f=>`<div class="fx">${ep(f)}</div>`).join(''):''}${c.traps?.length?'<h2>GATE traps</h2>'+c.traps.map(f=>`<div class="trap"><span>${ep(f)}</span></div>`).join(''):''}</div>`;
 async function pane(id){nCommit();const el=$('pane');if(!el)return;const c=C.t[id];el.style.animation='none';el.offsetHeight;el.style.animation='';
- if(tab==='notes'){el.innerHTML=c?nBar()+nNote(c):'<div class="soon"><b>Coming soon</b>Is topic ke notes abhi cover nahi hue. Jaise hi notes aayenge, app khud sync kar lega. Tab tak MCQ aur Galtiyan tab use kar sakte ho.</div>';if(c)nMount(id)}
+ if(tab==='notes'){el.innerHTML=c?nNote(c):'<div class="soon"><b>Coming soon</b>Is topic ke notes abhi cover nahi hue. Jaise hi notes aayenge, app khud sync kar lega. Tab tak MCQ aur Galtiyan tab use kar sakte ho.</div>';if(c)nMount(id)}
  if(tab==='mcq')el.innerHTML=(C.t[id]?.mcqs?.length?pqLink(id):'')+mcq(id);
  if(tab==='mis')el.innerHTML=`${mis(id).length?mis(id).map((m,k)=>`<div class="mis">${ep(m.text)}<div class="row sm" style="margin-top:4px"><span class="tag">${esc(m.why)}</span><small>${esc(m.src)} · ${esc(m.d)}</small><button class="btn g" style="min-height:28px;padding:2px 10px;font-size:12px;margin-left:auto" data-delmis="${k}">Hatao</button></div></div>`).join(''):'<div class="empty">Koi galti logged nahi.</div>'}
   <form class="form" id="misForm" style="max-width:560px;margin-top:20px"><textarea id="misText" rows="2" placeholder="Kya galti hui aur fix kya hai" required></textarea><div class="row"><select id="misWhy" style="flex:1"><option value="concept">Concept</option><option value="silly">Silly</option><option value="time">Time</option></select><button class="btn">Add</button></div></form>`;
@@ -470,8 +469,7 @@ async function pane(id){nCommit();const el=$('pane');if(!el)return;const c=C.t[i
    Original line badal jaye toh note apne section ke end me dikhta hai, khota nahi. */
 let nEd=0,nCur=null,NB=[];
 const nIco={e:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg>'};
-const nHint=()=>nEd?'Kisi bhi line pe tap karo: note ya audio jodo':'';
-const nBar=()=>`<div class="nbar"><p id="nhint">${nHint()}</p><button type="button" class="nsw" role="switch" aria-checked="${!!nEd}" aria-label="Edit mode" data-nsw>${nIco.e}<span>Edit mode</span><span class="tg" aria-hidden="true"><i></i></span></button></div>`;
+const nPen=()=>`<button type="button" class="npen" role="switch" aria-checked="${!!nEd}" aria-label="Edit mode" title="Edit mode" data-nsw>${nIco.e}</button>`;
 /* sirf ye tags bachte hain: b i u ul ol li div br aur size wale span */
 function nClean(h){const w=n=>{if(n.nodeType===3)return esc(n.data.replace(/\u00a0/g,' '));if(n.nodeType!==1||/^(SCRIPT|STYLE|TEMPLATE|IFRAME|OBJECT|SVG)$/i.test(n.tagName))return '';
   const t=n.tagName,k=[...n.childNodes].map(w).join('');if(t==='BR')return '<br>';if(!k)return '';
@@ -514,7 +512,7 @@ function nTb(){const t=nCur?.ed.parentNode.querySelector('.ntb');if(!t)return;[[
 document.addEventListener('selectionchange',()=>{if(nCur&&nCur.ed.contains(getSelection().anchorNode))nTb()});
 document.addEventListener('mousedown',e=>{if(e.target.closest('[data-nf]'))e.preventDefault()});
 document.addEventListener('click',e=>{const t=e.target,id=tid();if(!id)return;let b;
- if(t.closest('[data-nsw]')){if(nRec)return toast('Pehle recording rok lo');const had=nCur,r=nCommit();if(!r)return toast('Save nahi hua: browser ki storage full hai');nEd=1-nEd;$('nhint').textContent=nHint();t.closest('[data-nsw]').setAttribute('aria-checked',!!nEd);if(had)nRender(id);else{document.querySelector('#pane .note').classList.toggle('ed',!!nEd);document.querySelectorAll('#pane .nb,#pane .my').forEach(x=>{if(nEd)x.tabIndex=0;else x.removeAttribute('tabindex')})}if(r===2)toast('Note save ho gaya');return}
+ if(t.closest('[data-nsw]')){if(nRec)return toast('Pehle recording rok lo');const had=nCur,r=nCommit();if(!r)return toast('Save nahi hua: browser ki storage full hai');nEd=1-nEd;t.closest('[data-nsw]').setAttribute('aria-checked',!!nEd);const say=()=>toast((r===2?'Note save ho gaya · ':'')+(nEd?'Edit mode ON · kisi line pe tap karo':'Edit mode OFF'),1);if(tab!=='notes'){nEd=1;t.closest('[data-nsw]').setAttribute('aria-checked','true');document.querySelector('[data-tab=notes]').click();say();return}if(had)nRender(id);else{document.querySelector('#pane .note').classList.toggle('ed',!!nEd);document.querySelectorAll('#pane .nb,#pane .my').forEach(x=>{if(nEd)x.tabIndex=0;else x.removeAttribute('tabindex')})}say();return}
  if(b=t.closest('[data-nf]')){nFmt(b.dataset.nf);return}
  if(t.closest('[data-nsave]')){nSave();return}
  if(b=t.closest('[data-auc]')){auPlay(b.dataset.auc);return}
@@ -901,7 +899,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  if(d.cov!==undefined){const k=sk(id,+d.cov);if(S.cov[k])delete S.cov[k];else S.cov[k]=ymd(today);save();b.classList.toggle('on');
   $('tp').textContent=tDone(id)+'/'+TOP[id].subs.length+' subtopics covered';document.querySelector('.page .bar i').style.width=tPct(id)+'%';side(cur,TOP[id].sid);if(tPct(id)===100)toast('Topic complete');return}
  if(d.str){S.str[id]=S.str[id]===d.str?'':d.str;save();b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b&&S.str[id]===d.str));side(cur,TOP[id].sid);return}
- if(d.tab){tab=d.tab;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));pane(id);return}
+ if(d.tab){tab=d.tab;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));pane(id);const tb=$('tabs').getBoundingClientRect().bottom,pt=$('pane').getBoundingClientRect().top;if(pt<tb-1)scrollTo({top:scrollY+pt-tb});return}
  if(d.opt!==undefined){qAnswer(id,+d.opt);return}
  if(d.msq!==undefined){const k=+d.msq;mq.sel=mq.sel.includes(k)?mq.sel.filter(x=>x!==k):[...mq.sel,k];pane(id);return}
  if(d.mq==='msq'){if(!mq.sel.length)return toast('Kam se kam ek option chuno');qAnswer(id,[...mq.sel]);mq.sel=[];return}
