@@ -11,7 +11,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 .nd span{padding:8px 12px}.nd span+span{border-left:2px solid #15171c;color:#6b7080}.ar{color:#f2b705;font-size:22px;font-weight:700}
 .f{color:#8a8f9c;font-size:14px;margin-top:8px}.k{font-size:15px;line-height:1.7}
 .tr{display:flex;gap:26px;align-items:center}.tr svg{flex:0 0 auto}
-</style></head><body>
+sup{font-size:.72em;line-height:0;vertical-align:baseline;position:relative;top:-.5em}</style></head><body>
 <div class="h"><img src="../icon-192.png"><div><h1>Trees, BST, heaps</h1><p>Traversals, node counting, BST, binary heap · cheat sheet</p></div></div>
 <div class="c"><h2>Traversals (tree: A → B, C; B → D, E; C → F, G)</h2>
 <div class="tr"><svg width="230" height="150" viewBox="0 0 230 150" font-family="DejaVu Sans Mono" font-size="15">
@@ -24,9 +24,9 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 <tr><td>Postorder</td><td class="m">L R N</td><td class="m">D E B F G C A</td></tr>
 <tr><td>Level (BFS)</td><td class="m">queue</td><td class="m">A B C D E F G</td></tr></table></div>
 <div class="f">Pre ka pehla = root · Post ka aakhri = root · Inorder + pre/post → unique tree · Pre + post → unique sirf full tree · BST: inorder = sorted</div></div>
-<div class="g row"><div class="c"><h2>Node counting</h2><div class="m"><b>n₀ = n₂ + 1</b> (n₁ ka role nahi)<br>height h: max 2^(h+1) − 1<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;min h + 1<br>n nodes: h ∈ [⌊log₂n⌋, n − 1]<br>k-ary full: n = k·i + 1<br>&nbsp;&nbsp;leaves = (k−1)·i + 1<br>Catalan: 1, 1, 2, 5, 14, 42</div>
+<div class="g row"><div class="c"><h2>Node counting</h2><div class="m"><b>n₀ = n₂ + 1</b> (n₁ ka role nahi)<br>height h: max 2<sup>h+1</sup> − 1<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;min h + 1<br>n nodes: h ∈ [⌊log₂n⌋, n − 1]<br>k-ary full: n = k·i + 1<br>&nbsp;&nbsp;leaves = (k−1)·i + 1<br>Catalan: 1, 1, 2, 5, 14, 42</div>
 <div class="f">15 nodes → h 3 … 14 · 0/3 children → (2n+1)/3 leaves</div></div>
-<div class="c"><h2>BST</h2><div class="k">Search / insert / delete = O(h)<br>balanced log n · skewed <b>n</b><br>Delete: leaf → hatao · 1 child → child upar<br>2 children → <b>inorder successor</b><br>(right ek baar, phir left-left) copy + delete<br>Preorder diya → sort = inorder → tree<br>Chain (height n−1) orders = 2^(n−1)</div>
+<div class="c"><h2>BST</h2><div class="k">Search / insert / delete = O(h)<br>balanced log n · skewed <b>n</b><br>Delete: leaf → hatao · 1 child → child upar<br>2 children → <b>inorder successor</b><br>(right ek baar, phir left-left) copy + delete<br>Preorder diya → sort = inorder → tree<br>Chain (height n−1) orders = 2<sup>n−1</sup></div>
 <div class="f">1..7 height 6 → 64 · 71 65 84 69 67 83 → 67 lowest</div></div></div>
 <div class="c"><h2>Binary heap (array, 1-based)</h2>
 <div class="nodes"><div class="nd"><span>16</span><span>1</span></div><div class="nd"><span>14</span><span>2</span></div><div class="nd"><span>10</span><span>3</span></div><div class="nd"><span>8</span><span>4</span></div><div class="nd"><span>7</span><span>5</span></div><div class="nd"><span>9</span><span>6</span></div><div class="nd"><span>3</span><span>7</span></div><div class="nd"><span>2</span><span>8</span></div><div class="nd"><span>4</span><span>9</span></div><div class="nd"><span>1</span><span>10</span></div></div>

@@ -4,11 +4,12 @@ One PDF per topic per day (Gaurav, 12 Dec 2026): never merge subjects into one P
 config: {day, date_label, out, meta:[[label,value],...], order, topics:[{id, label}], test?: id}
 """
 import json, sys, html, re, subprocess, os, base64
+from powers import pw, pwpre
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 cfg = json.load(open(sys.argv[1]))
 esc = html.escape
 def inl(s):
-    s = esc(s)
+    s = pw(esc(s))
     s = re.sub(r'`([^`]+)`', r'<code>\1</code>', s)
     return re.sub(r'\*\*([^*]+)\*\*', r'<b>\1</b>', s)
 def md(src):
@@ -19,7 +20,7 @@ def md(src):
                 if ul: out.append('</ul>'); ul = False
                 cb = []
             else:
-                out.append('<pre>' + esc('\n'.join(cb)) + '</pre>'); cb = None
+                out.append('<pre>' + '\n'.join(pwpre(esc(z)) for z in cb) + '</pre>'); cb = None
             continue
         if cb is not None: cb.append(x); continue
         if x.startswith('- '):
@@ -75,7 +76,7 @@ def qhtml(i, q, extra=''):
     if extra: h += f'<span class="tg">{extra}</span>'
     h += '</div><div class="qt">' + rx(q['q']) + '</div>'
     if q.get('code'): h += '<pre>' + esc(q['code']) + '</pre>'
-    if q.get('o'): h += '<ol class="op">' + ''.join(f'<li><b>{"ABCD"[k]})</b> {esc(o)}</li>' for k, o in enumerate(q['o'])) + '</ol>'
+    if q.get('o'): h += '<ol class="op">' + ''.join(f'<li><b>{"ABCD"[k]})</b> {pw(esc(o))}</li>' for k, o in enumerate(q['o'])) + '</ol>'
     h += f'<div class="an"><b>Answer: {esc(ans(q))}</b>{rx(q.get("e", ""))}</div></div>'
     return h
 icon = base64.b64encode(open(os.path.join(ROOT, 'icon-192.png'), 'rb').read()).decode()
@@ -117,7 +118,7 @@ pre{{background:#f7f8fa;border:1px solid #eceef1;border-radius:8px;padding:8px 1
 .box{{border:1px solid #e6e7eb;border-radius:10px;padding:8px 14px;margin:10px 0;break-inside:avoid}}.box h4{{margin:0 0 4px}}.box.f{{background:#fffbea}}.box.t{{background:#fff3f1}}
 .q{{border:1px solid #e6e7eb;border-radius:10px;padding:8px 12px;margin:8px 0;break-inside:avoid}}.qh{{font-size:9pt;margin-bottom:4px}}.tg{{background:#f1f2f4;border-radius:5px;padding:1px 6px;margin-left:5px;font-size:8pt}}.tg.y{{background:#fff1bf;color:#8a5d00}}
 .tq{{border-collapse:collapse;margin:4px 0;font-size:9pt}}.tq th,.tq td{{border:1px solid #d9dce2;padding:2px 7px;text-align:left}}.tq th{{background:#f4f5f7}}.op{{list-style:none;padding:0;margin:4px 0;display:grid;grid-template-columns:1fr 1fr;gap:2px 14px}}.an{{margin-top:6px;padding-top:6px;border-top:1px dashed #e0e2e6;font-size:9.5pt;color:#333}}.mute{{color:#6b7080}}
-</style></head><body><div class="hd"><img src="data:image/png;base64,{icon}"><div><h1>Binary<i>Vala</i> · Day {cfg["day"]}{(' · ' + esc(cfg["subtitle"])) if cfg.get("subtitle") else ''}</h1><p>GATE CSE 2027 revision · {esc(cfg["date_label"])}</p></div></div>
+sup{{font-size:.74em;line-height:0;vertical-align:baseline;position:relative;top:-.5em}}</style></head><body><div class="hd"><img src="data:image/png;base64,{icon}"><div><h1>Binary<i>Vala</i> · Day {cfg["day"]}{(' · ' + esc(cfg["subtitle"])) if cfg.get("subtitle") else ''}</h1><p>GATE CSE 2027 revision · {esc(cfg["date_label"])}</p></div></div>
 <div class="meta">{meta}</div>{('<div class="order"><b>Aaj ka order · </b>' + esc(cfg["order"]) + '</div>') if cfg.get("order") else ''}{"".join(parts)}</body></html>'''
 tmp = os.path.join(ROOT, 'tools', '_day.html'); open(tmp, 'w').write(doc)
 out = os.path.join(ROOT, cfg['out'])

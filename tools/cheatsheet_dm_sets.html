@@ -10,7 +10,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 .nodes{display:flex;align-items:center;gap:10px;margin:6px 0 10px}.nd{border:2px solid #15171c;border-radius:10px;display:flex;font-family:"DejaVu Sans Mono",monospace;font-size:15px}
 .nd span{padding:8px 12px}.nd span+span{border-left:2px solid #15171c;color:#6b7080}.ar{color:#f2b705;font-size:22px;font-weight:700}
 .f{color:#8a8f9c;font-size:14px;margin-top:8px}.k{font-size:15px;line-height:1.7}
-</style></head><body>
+sup{font-size:.72em;line-height:0;vertical-align:baseline;position:relative;top:-.5em}</style></head><body>
 <div class="h"><img src="../icon-192.png"><div><h1>Sets, relations, functions</h1><p>Discrete Maths · Day 3 cheat sheet</p></div></div>
 <div class="c"><h2>Sets (har element ke choices gino)</h2>
 <div class="m">|P(A)| = 2ⁿ &nbsp;·&nbsp; |A×B| = mn &nbsp;·&nbsp; A − B = A ∩ B′ = B′ − A′<br>(A, B) with A ⊆ B ⊆ S → <b>3ⁿ</b> &nbsp;·&nbsp; Σ k·C(n,k) = <b>n·2ⁿ⁻¹</b> &nbsp;·&nbsp; max chain = n + 1<br>|A∪B∪C| = Σ|A| − Σ|A∩B| + |A∩B∩C|</div>
@@ -19,12 +19,12 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 <div class="c"><h2>Uncountable</h2><div class="k">R, (0,1), P(N)<br>N → {0,1} functions<br>infinite binary sequences<br>all languages over {0,1}</div></div></div>
 <div class="c"><h2>Relations ginna (|A| = n)</h2>
 <table><tr><th>Type</th><th>Count</th><th>n = 3</th></tr>
-<tr><td>All relations</td><td class="m">2^(n²)</td><td>512</td></tr>
-<tr><td>Reflexive / irreflexive</td><td class="m">2^(n² − n)</td><td>64</td></tr>
-<tr><td>Symmetric</td><td class="m">2^(n(n+1)/2)</td><td>64</td></tr>
-<tr><td>Antisymmetric</td><td class="m">2ⁿ · 3^(n(n−1)/2)</td><td>216</td></tr>
-<tr><td>Asymmetric / reflexive + antisymmetric</td><td class="m">3^(n(n−1)/2)</td><td>27</td></tr>
-<tr><td>Reflexive + symmetric</td><td class="m">2^(n(n−1)/2)</td><td>8</td></tr>
+<tr><td>All relations</td><td class="m">2<sup>n²</sup></td><td>512</td></tr>
+<tr><td>Reflexive / irreflexive</td><td class="m">2<sup>n² − n</sup></td><td>64</td></tr>
+<tr><td>Symmetric</td><td class="m">2<sup>n(n+1)/2</sup></td><td>64</td></tr>
+<tr><td>Antisymmetric</td><td class="m">2ⁿ · 3<sup>n(n−1)/2</sup></td><td>216</td></tr>
+<tr><td>Asymmetric / reflexive + antisymmetric</td><td class="m">3<sup>n(n−1)/2</sup></td><td>27</td></tr>
+<tr><td>Reflexive + symmetric</td><td class="m">2<sup>n(n−1)/2</sup></td><td>8</td></tr>
 <tr><td>Symmetric + antisymmetric</td><td class="m">2ⁿ</td><td>8</td></tr>
 <tr><td>Transitive</td><td>no formula</td><td>171</td></tr></table>
 <div class="f">Empty relation: symmetric, antisymmetric, transitive, irreflexive — reflexive nahi · ∩ sab preserve, ∪ transitive tod sakta hai</div></div>

@@ -24,7 +24,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:2px solid var(--y);outline-offset:2px}
 a{color:inherit;text-decoration:none}
 code{font:500 13px ui-monospace,SFMono-Regular,monospace;background:var(--soft);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
-.mute{color:var(--mute)}.sm{font-size:13px}
+sup{font-size:.74em;line-height:0;vertical-align:baseline;position:relative;top:-.5em;margin-left:.04em}.mute{color:var(--mute)}.sm{font-size:13px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .pqf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .pqf label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mute);font-weight:600}
@@ -152,6 +152,42 @@ main{margin-left:288px;min-height:100vh}
 .tip{background:var(--soft);padding:10px 14px;border-radius:10px;margin:14px 0}
 .fx{font:500 13.5px ui-monospace,monospace;background:var(--soft);border-radius:10px;padding:10px 14px;margin:6px 0}
 .trap{display:flex;gap:10px;margin:8px 0}.trap::before{content:"!";flex:none;width:20px;height:20px;border-radius:50%;background:var(--weaks);color:var(--weak);font:700 12px/20px Inter;text-align:center}
+/* apne notes (Read / Edit mode) */
+.nbar{position:sticky;top:0;z-index:6;max-width:68ch;display:flex;align-items:center;gap:12px;min-height:52px;margin:-10px 0 10px;background:var(--barbg);backdrop-filter:blur(12px)}
+.nbar p{margin:0;flex:1;font-size:13px;line-height:1.4;color:var(--good);font-weight:500}
+.nsw{margin-left:auto;flex:none;display:flex;align-items:center;gap:9px;min-height:40px;padding:6px 10px;border:0;border-radius:10px;background:none;font-size:14px;font-weight:500;color:var(--ink2);transition:background .2s,color .25s}.nsw:hover{background:var(--soft)}
+.nsw svg{width:17px;height:17px}.nsw .tg,[data-theme=dark] .nsw .tg{background:var(--track);border-color:var(--line)}[data-theme=dark] .nsw .tg i{transform:none;background:var(--mute)}
+.nsw[aria-checked=true]{color:var(--good)}:root .nsw[aria-checked=true] .tg{background:var(--good);border-color:var(--good)}:root .nsw[aria-checked=true] .tg i{transform:translateX(14px);background:var(--card)}
+.note.ed .nb{cursor:pointer;border-radius:8px;transition:box-shadow .15s}.note.ed .my:not(.nedit){cursor:pointer}
+.note.ed .nb:focus-visible{outline:2px solid var(--good)}
+@media(hover:hover){.note.ed .nb:hover{box-shadow:0 2px 0 var(--good)}.note.ed .my:not(.nedit):hover{box-shadow:0 0 0 1.5px var(--good)}}
+.my{border-left:2px solid var(--good);background:var(--goods);padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0;overflow-wrap:anywhere}
+.my ul,.my ol{margin:4px 0;padding-left:22px}.my .nst{color:var(--y)}
+.ns2,.ned font[size="2"]{font-size:13px}.ns3,.ned font[size="3"]{font-size:15px}.ns4,.ned font[size="4"]{font-size:18px}.ns5,.ned font[size="5"]{font-size:22px;line-height:1.35}
+.nedit{padding:10px;border-radius:12px;border:1.5px solid var(--good);scroll-margin:130px}
+.ntb{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+.ntb button{border:0;background:none;min-width:38px;height:36px;padding:0 8px;border-radius:9px;font-weight:600;display:grid;place-items:center}.ntb button:hover{background:var(--card)}.ntb button.on{background:var(--good);color:var(--onink)}.ntb svg{width:18px;height:18px}
+.ned{background:var(--card);border-radius:9px;padding:10px 12px;min-height:76px;outline:0;font-size:16px}.ned:empty::before{content:attr(data-ph);color:var(--mute)}
+.nact{display:flex;gap:8px;margin-top:8px}.nact .del{margin-left:auto;color:var(--weak)}
+.aurow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}.aurow:empty{display:none}
+.aubtn{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:6px 13px;border:1px dashed var(--good);border-radius:19px;background:none;color:var(--good);font-size:13px;font-weight:600;cursor:pointer}.aubtn:hover{background:var(--card)}.aubtn svg{width:16px;height:16px}
+.auc{display:inline-flex;align-items:center;gap:10px;max-width:100%;min-height:44px;padding:5px 14px 5px 5px;border:1px solid var(--line);border-radius:22px;background:var(--card);font-size:12.5px;font-weight:600;color:var(--ink2);transition:border-color .2s;vertical-align:middle}.auc:hover,.auc.on{border-color:var(--good)}
+.auc>i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--good);color:var(--onink);display:grid;place-items:center}.auc svg,.aup .pp svg{width:16px;height:16px}
+.auw{display:flex;align-items:center;gap:2px;height:24px;color:var(--good)}.auw u{width:3px;border-radius:2px;background:currentColor;opacity:.75;min-height:3px;text-decoration:none}
+.my .aus{display:flex;gap:8px;flex-wrap:wrap}.my div+.aus,.my ul+.aus,.my ol+.aus,.my .ntx+.aus{margin-top:8px}
+.aurm{border:0;background:none;width:32px;height:32px;border-radius:50%;color:var(--mute);margin-left:-4px}.aurm:hover{color:var(--weak)}
+.aurec{display:flex;align-items:center;gap:12px;flex:1;background:var(--card);border:1px solid var(--weak);border-radius:24px;padding:5px 5px 5px 16px;min-height:48px}.aurec b{font-variant-numeric:tabular-nums;font-size:14px}.aurec .auw{flex:1;overflow:hidden;justify-content:flex-end;color:var(--weak)}
+.aurec em{width:10px;height:10px;border-radius:50%;background:var(--weak);animation:aub 1.1s infinite}@keyframes aub{50%{opacity:.25}}.aurec button{border:0;border-radius:19px;background:var(--weak);color:var(--onink);font-size:13px;font-weight:600;min-height:38px;padding:0 16px}
+.aup{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:24;width:min(316px,calc(100vw - 24px));background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 50px -18px #0b0f1966;padding:10px 14px 14px;animation:aui .3s var(--e)}@keyframes aui{from{opacity:0;transform:translateY(12px)}}
+.aup .ah{display:flex;align-items:center;gap:2px;cursor:grab;touch-action:none;user-select:none}.aup .ah span{flex:1;font-size:12.5px;font-weight:600;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.aup .ah button{border:0;background:none;width:34px;height:34px;border-radius:9px;color:var(--mute);display:grid;place-items:center}.aup .ah button:hover{background:var(--soft);color:var(--ink)}.aup .ah svg{width:16px;height:16px}
+.aup .am{display:flex;align-items:center;gap:10px}.aup .pp{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--good);color:var(--onink);display:grid;place-items:center}
+.aup .at{flex:1}.aup .at div{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.aup input{appearance:none;-webkit-appearance:none;display:block;width:100%;height:24px;margin:0;background:linear-gradient(var(--good),var(--good)) 0/var(--p,0%) 5px no-repeat,linear-gradient(var(--track2),var(--track2)) 0/100% 5px no-repeat;background-position:0 50%;cursor:pointer;touch-action:none}
+.aup input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--good);border:3px solid var(--card);box-shadow:0 0 0 1px var(--good)}.aup input::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:var(--good);border:3px solid var(--card)}
+.aup .as{display:flex;gap:6px;margin-top:10px}.aup .as .seg{flex:1}.aup .as .seg button{flex:1;padding:6px 0}.aup .as>button{border:0;background:var(--soft);border-radius:10px;font-size:12.5px;font-weight:600;padding:0 9px;color:var(--ink2)}
+.aup.mini{width:auto;border-radius:30px;padding:6px}.aup.mini .ah span,.aup.mini .as,.aup.mini input{display:none}.aup.mini{display:flex;flex-direction:row-reverse;align-items:center}.aup.mini .am{gap:10px}.aup.mini .pp{width:38px;height:38px}.aup.mini .at span:last-child{display:none}.aup.mini .at span{font-size:13px;color:var(--ink);font-weight:600}
+.backbar~.pane .nbar{top:62px}
+@media(max-width:900px){.nbar{top:57px}.backbar~.pane .nbar{position:static}}
 .empty{padding:28px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
 </style>
 
@@ -281,9 +317,10 @@ const TESTS=[['fm1','Full Mock 1','2026-12-13','m'],['st01','Subject Test: PDS',
 /* ---------- state ---------- */
 const KEY='binaryvala.v2',CKEY='binaryvala.content';
 const ld=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
-let S=Object.assign({cov:{},str:{},mis:{},tests:{},days:{},mcq:{},open:{},read:{},att:{},pyq:{}},ld(KEY)||{});
+let S=Object.assign({cov:{},str:{},mis:{},tests:{},days:{},mcq:{},open:{},read:{},att:{},pyq:{},notes:{}},ld(KEY)||{});
 let C=ld(CKEY)||{v:{},t:{}};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+/* storage full: downloaded content ki copy hata do (dobara sync ho jaati hai), user ka data kabhi nahi */
+const save=()=>{const d=JSON.stringify(S);try{localStorage.setItem(KEY,d);return 1}catch(e){try{localStorage.removeItem(CKEY);localStorage.setItem(KEY,d);return 1}catch(x){return 0}}};
 const saveC=()=>{try{localStorage.setItem(CKEY,JSON.stringify(C))}catch(e){}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -305,13 +342,24 @@ function ring(p,sz=120,sw=8,label=true){const r=(36-sw/2)*sz/72,c=2*Math.PI*r,h=
 const bar=p=>`<div class="bar"><i data-w="${p}"></i></div>`;
 function animate(){requestAnimationFrame(()=>requestAnimationFrame(()=>{document.querySelectorAll('[data-w]').forEach(e=>e.style.width=e.dataset.w+'%');document.querySelectorAll('[data-h]').forEach(e=>e.style.height=e.dataset.h+'%');document.querySelectorAll('[data-off]').forEach(e=>e.style.strokeDashoffset=e.dataset.off)}))}
 
+/* n^(n−2) → n ke upar chadha hua n−2. Operator wala ^ (postfix/infix sawaal, a ^ b, C code) waise hi rehta hai.
+   Same rules: tools/powers.py (PDF). Demos bhi yahi use karte hain (window.BVpw) */
+const PWS=/\^\s*\^|postfix|infix|associativ|[a-z]\^\(?[a-z]\^/i,PWT=/^(?:[√−+\-]?(?:\d+(?:\.\d+)?|φ\([^()]*\)|\p{L}+[₀-₉ₐ-ₜ]*)|[−+*](?![\p{L}\d_(])|\|[^|]+\|)['′]?/u;
+function pw(s,a='<sup>',b='</sup>'){s=String(s??'');if(!s.includes('^')||PWS.test(s))return s;let o='';
+ for(let i=0;i<s.length;i++){if(s[i]==='^'&&i&&/[\p{L}\p{N})\]|}'′;>⌉⌋*]/u.test(s[i-1])){
+   if(s[i+1]==='('){let d=0,j=i+1;for(;j<s.length;j++){d+=(s[j]==='(')-(s[j]===')');if(!d)break}if(j<s.length){o+=a+pw(s.slice(i+2,j),a,b)+b;i=j;continue}}
+   const m=s.slice(i+1).match(PWT);if(m){o+=a+m[0]+b;i+=m[0].length;continue}}o+=s[i]}return o}
+window.BVpw=pw;const ep=x=>pw(esc(x));
+/* fixed-width block: power ke baad wale columns seedhe rahen, isliye bachi hui jagah agle gap me jodo */
+const pwPre=x=>x.split('\n').map(l=>l.split(/( {2,})/).reduce((c,g)=>{if(/^ {2,}$/.test(g)){c.o+=g+(c.x>.05?`<span style="display:inline-block;width:${c.x.toFixed(2)}ch"></span>`:'');c.x=0;return c}const e=ep(g);if(e.includes('<sup>')){const t=e.replace(/<sup>/g,'').replace(/<\/sup>/g,'').replace(/&[a-z#\d]+;/g,'.'),u=(e.match(/<sup>.*?<\/sup>/g)||[]).join('').replace(/<\/?sup>/g,'');c.x+=g.length-t.length+u.length*.26}c.o+=e;return c},{o:'',x:0}).o).join('\n');
+
 /* ---------- markdown ---------- */
 /* subtopic deep links: ?sec=<slug>#t-<topic>  (slug = name lowercased, non-alphanumerics -> "-") */
 const slug=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 const secHref=(tid,sec)=>(sec?'?sec='+slug(sec):'')+'#t-'+tid;
 let pendSec=(()=>{try{return new URLSearchParams(location.search).get('sec')||null}catch(e){return null}})();
-function md(src){let out=[],ul=false,cb=null;const inl=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');const cl=()=>{if(ul){out.push('</ul>');ul=false}};
- String(src||'').split('\n').forEach(l=>{const x=l.trim();let m;if(x.startsWith('```')){if(cb===null){cl();cb=[]}else{out.push('<pre class="fx" style="white-space:pre;overflow-x:auto">'+esc(cb.join('\n'))+'</pre>');cb=null}return}if(cb!==null){cb.push(l);return}if(!x){cl();return}
+function md(src){let out=[],ul=false,cb=null;const inl=s=>ep(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');const cl=()=>{if(ul){out.push('</ul>');ul=false}};
+ String(src||'').split('\n').forEach(l=>{const x=l.trim();let m;if(x.startsWith('```')){if(cb===null){cl();cb=[]}else{out.push('<pre class="fx" style="white-space:pre;overflow-x:auto">'+pwPre(cb.join('\n'))+'</pre>');cb=null}return}if(cb!==null){cb.push(l);return}if(!x){cl();return}
   if(m=x.match(/^#{1,3}\s+(.*)/)){cl();out.push('<h2 id="sec-'+slug(m[1])+'">'+inl(m[1])+'</h2>');return}
   if(m=x.match(/^[-*]\s+(.*)/)){if(!ul){out.push('<ul>');ul=true}out.push('<li>'+inl(m[1])+'</li>');return}
   cl();if(m=x.match(/^DEF:\s*(.*)/i))return out.push('<div class="def">'+inl(m[1])+'</div>');
@@ -327,7 +375,7 @@ function hlc(src){let o='',m;const re=/(\/\/.*|\/\*.*?\*\/)|("(?:\\.|[^"\\])*"|'
  while((m=re.exec(src))!==null){const t=esc(m[0]);o+=m[1]?`<span class="k-c">${t}</span>`:m[2]?`<span class="k-s">${t}</span>`:m[3]?`<span class="k-p">${t}</span>`:m[4]?(CKW.has(m[4])?`<span class="k-k">${t}</span>`:`<span class="k-f">${t}</span>`):m[5]?(CKW.has(m[5])?`<span class="k-k">${t}</span>`:t):m[6]?`<span class="k-n">${t}</span>`:t}return o}
 const codeBlock=s=>`<pre class="code">${String(s).replace(/\s+$/,'').split('\n').map(l=>`<span class="cl">${hlc(l)||' '}</span>`).join('')}</pre>`;
 function rx(src){const o=[];let tb=null,sep=0,cb=null;
- const inl=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+ const inl=s=>ep(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
  const ft=()=>{if(!tb)return;const hd=sep===1?tb.shift():null;o.push(`<div class="tw"><table class="qt${hd?'':' nh'}">${hd?`<thead><tr>${hd.map(c=>`<th>${inl(c)}</th>`).join('')}</tr></thead>`:''}<tbody>${tb.map(r=>`<tr>${r.map(c=>`<td>${inl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);tb=null;sep=0};
  String(src??'').split('\n').forEach(l=>{const x=l.trim();let m;
   if(x.startsWith('```')){if(cb===null){ft();cb=[]}else{o.push(codeBlock(cb.join('\n')));cb=null}return}
@@ -404,16 +452,137 @@ function pTopic(id){const t=TOP[id],c=C.t[id],p=tPct(id),bk=getBack();
  <div class="subs">${t.subs.map((s,i)=>`<button class="ck ${S.cov[sk(id,i)]?'on':''}" id="sub-${slug(s)}" data-cov="${i}"><span class="box"></span>${esc(s)}</button>`).join('')}</div>
  <div class="tabs" id="tabs">${TABS.filter(([k])=>k!=='demo'||dN(id)).map(([k,n])=>`<button class="${tab===k?'on':''}" data-tab="${k}">${n}${k==='mis'&&mis(id).length?' · '+mis(id).length:''}${k==='demo'?' · '+dN(id):''}</button>`).join('')}<i id="ink"></i></div>
  <div class="pane" id="pane"></div>`}
-async function pane(id){const el=$('pane');if(!el)return;const c=C.t[id];el.style.animation='none';el.offsetHeight;el.style.animation='';
- if(tab==='notes'){el.innerHTML=c?`<div class="note">${md(c.body)}${c.formulas?.length?'<h2 id="formulas">Formulas</h2>'+c.formulas.map(f=>`<div class="fx">${esc(f)}</div>`).join(''):''}${c.traps?.length?'<h2>GATE traps</h2>'+c.traps.map(f=>`<div class="trap">${esc(f)}</div>`).join(''):''}</div>`:'<div class="soon"><b>Coming soon</b>Is topic ke notes abhi cover nahi hue. Jaise hi notes aayenge, app khud sync kar lega. Tab tak MCQ aur Galtiyan tab use kar sakte ho.</div>'}
+const nNote=c=>`<div class="note">${md(c.body)}${c.formulas?.length?'<h2 id="formulas">Formulas</h2>'+c.formulas.map(f=>`<div class="fx">${ep(f)}</div>`).join(''):''}${c.traps?.length?'<h2>GATE traps</h2>'+c.traps.map(f=>`<div class="trap"><span>${ep(f)}</span></div>`).join(''):''}</div>`;
+async function pane(id){nCommit();const el=$('pane');if(!el)return;const c=C.t[id];el.style.animation='none';el.offsetHeight;el.style.animation='';
+ if(tab==='notes'){el.innerHTML=c?nBar()+nNote(c):'<div class="soon"><b>Coming soon</b>Is topic ke notes abhi cover nahi hue. Jaise hi notes aayenge, app khud sync kar lega. Tab tak MCQ aur Galtiyan tab use kar sakte ho.</div>';if(c)nMount(id)}
  if(tab==='mcq')el.innerHTML=(C.t[id]?.mcqs?.length?pqLink(id):'')+mcq(id);
- if(tab==='mis')el.innerHTML=`${mis(id).length?mis(id).map((m,k)=>`<div class="mis">${esc(m.text)}<div class="row sm" style="margin-top:4px"><span class="tag">${esc(m.why)}</span><small>${esc(m.src)} · ${esc(m.d)}</small><button class="btn g" style="min-height:28px;padding:2px 10px;font-size:12px;margin-left:auto" data-delmis="${k}">Hatao</button></div></div>`).join(''):'<div class="empty">Koi galti logged nahi.</div>'}
+ if(tab==='mis')el.innerHTML=`${mis(id).length?mis(id).map((m,k)=>`<div class="mis">${ep(m.text)}<div class="row sm" style="margin-top:4px"><span class="tag">${esc(m.why)}</span><small>${esc(m.src)} · ${esc(m.d)}</small><button class="btn g" style="min-height:28px;padding:2px 10px;font-size:12px;margin-left:auto" data-delmis="${k}">Hatao</button></div></div>`).join(''):'<div class="empty">Koi galti logged nahi.</div>'}
   <form class="form" id="misForm" style="max-width:560px;margin-top:20px"><textarea id="misText" rows="2" placeholder="Kya galti hui aur fix kya hai" required></textarea><div class="row"><select id="misWhy" style="flex:1"><option value="concept">Concept</option><option value="silly">Silly</option><option value="time">Time</option></select><button class="btn">Add</button></div></form>`;
  if(tab==='files'){el.innerHTML='<div class="mute sm">Load ho raha hai…</div>';const fs=await getFiles();if(tab!=='files'||cur!=='t-'+id)return;
   el.innerHTML=`<div class="row" style="margin-bottom:16px"><label class="btn">PDF add karo<input type="file" data-up="pdf" accept="application/pdf" hidden></label><label class="btn g">Infographic add karo<input type="file" data-up="img" accept="image/*" multiple hidden></label></div>`+(()=>{const r=(c&&c.files)||[],m=(fs||[]).filter(f=>f.topic===id);return (r.length?`<h3 style="margin:0 0 10px">Binary Vala notes</h3><div class="files" style="margin-bottom:22px">${r.map(rTile).join('')}</div>`:'')+(m.length?`<h3 style="margin:0 0 10px">Meri files</h3><div class="files">${m.map(fileTile).join('')}</div>`:(r.length?'':'<div class="empty">Is topic ki koi PDF ya infographic nahi.</div>'))})()}
  if(tab==='demo'){el.innerHTML='<div class="mute sm">Demo load ho raha hai…</div>';try{await dLoad(id)}catch(e){if(tab==='demo'&&cur==='t-'+id)el.innerHTML='<div class="empty">Demo load nahi hua. Ek baar internet ke saath ye tab kholo, phir offline bhi chalega.</div>';return}if(tab!=='demo'||cur!=='t-'+id)return;BVD.open(el,id)}
  const b=document.querySelector('#tabs button.on'),ink=$('ink');if(b&&ink){ink.style.left=b.offsetLeft+'px';ink.style.width=b.offsetWidth+'px'}}
 
+
+/* ---------- apne notes: Read / Edit mode ----------
+   Original notes (content/) read-only rehte hain. User ke notes S.notes[topic] = [{id,k,o,s,h,d}]:
+   k = jis line ke neeche likha uska text, o = same text ka kaunsa number, s = section heading, h = saaf HTML.
+   Original line badal jaye toh note apne section ke end me dikhta hai, khota nahi. */
+let nEd=0,nCur=null,NB=[];
+const nIco={e:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg>'};
+const nHint=()=>nEd?'Kisi bhi line pe tap karo: note ya audio jodo':'';
+const nBar=()=>`<div class="nbar"><p id="nhint">${nHint()}</p><button type="button" class="nsw" role="switch" aria-checked="${!!nEd}" aria-label="Edit mode" data-nsw>${nIco.e}<span>Edit mode</span><span class="tg" aria-hidden="true"><i></i></span></button></div>`;
+/* sirf ye tags bachte hain: b i u ul ol li div br aur size wale span */
+function nClean(h){const w=n=>{if(n.nodeType===3)return esc(n.data.replace(/\u00a0/g,' '));if(n.nodeType!==1||/^(SCRIPT|STYLE|TEMPLATE|IFRAME|OBJECT|SVG)$/i.test(n.tagName))return '';
+  const t=n.tagName,k=[...n.childNodes].map(w).join('');if(t==='BR')return '<br>';if(!k)return '';
+  const z=t==='FONT'?n.getAttribute('size'):t==='SPAN'?(n.className.match(/^ns([2-5])$/)||[])[1]:0;if(z)return `<span class="ns${Math.max(2,Math.min(5,+z||3))}">${k}</span>`;
+  const m={B:'b',STRONG:'b',I:'i',EM:'i',U:'u',UL:'ul',OL:'ol',LI:'li',DIV:'div',P:'div',H1:'div',H2:'div',H3:'div'}[t];return m?`<${m}>${k}</${m}>`:k};
+ return [...new DOMParser().parseFromString('<body>'+(h||''),'text/html').body.childNodes].map(w).join('')}
+const nText=h=>new DOMParser().parseFromString(String(h||'').replace(/<(div|li|br)/g,' <$1'),'text/html').body.textContent.replace(/\s+/g,' ').trim();
+const nView=h=>pw(nClean(h)).replace(/★/g,'<span class="nst">★</span>');
+function nMount(id){const root=document.querySelector('#pane .note');if(!root)return;root.classList.toggle('ed',!!nEd);NB=[];const seen={};let sec='';
+ [...root.children].flatMap(e=>e.tagName==='UL'?[...e.children]:[e]).forEach((e,i)=>{const k=e.textContent.replace(/\s+/g,' ').trim().slice(0,160);if(e.tagName==='H2')sec=k;seen[k]=(seen[k]||0)+1;e.classList.add('nb');e.dataset.n=i;if(nEd)e.tabIndex=0;NB.push({el:e,k,o:seen[k],s:sec,id})});
+ (S.notes[id]||[]).forEach(n=>{let i=NB.findIndex(b=>b.k===n.k&&b.o===n.o);if(i<0)i=NB.findIndex(b=>b.k===n.k);if(i<0)i=NB.findLastIndex?.(b=>b.s===n.s)??-1;if(i<0)i=NB.length-1;
+  const d=document.createElement('div');d.className='my';d.dataset.my=n.id;if(nEd)d.tabIndex=0;d.innerHTML=(nText(n.h)?'<div class="ntx">'+nView(n.h)+'</div>':'')+(n.a?.length?`<div class="aus">${n.a.map(a=>auChip(a)).join('')}</div>`:'');nPut(i,d)});auMark()}
+/* line ke theek neeche rakho; list ke beech me ho toh list ko do hisson me baanto */
+function nPut(i,d){let a=NB[i].el;if(a.tagName==='LI'){const u=a.parentNode;if(a.nextElementSibling){const v=document.createElement('ul');while(a.nextElementSibling)v.append(a.nextElementSibling);u.after(v)}a=u}
+ while(a.nextElementSibling?.classList.contains('my'))a=a.nextElementSibling;a.after(d)}
+function nRender(id){if(tab!=='notes'||cur!=='t-'+id||!C.t[id])return;const y=scrollY,p=$('pane'),c=p.style.animation;p.style.animation='none';document.querySelector('#pane .note').outerHTML=nNote(C.t[id]);nMount(id);scrollTo({top:y});p.style.animation=c||'none'}
+function nOpen(i,nid){const id=tid();if(!id)return;if(nRec)return toast('Pehle recording rok lo');if(nCur){if(!nCommit())return toast('Save nahi hua: browser ki storage full hai');nRender(id)}
+ const n=nid?(S.notes[id]||[]).find(x=>x.id===nid):null;if(nid&&!n)return;
+ const d=document.createElement('div');d.className='my nedit';const bt=(a,l,t)=>`<button type="button" data-nf="${a}" title="${t}" aria-label="${t}">${l}</button>`;
+ d.innerHTML=`<div class="ntb" role="toolbar" aria-label="Text style">${bt('b','<b>B</b>','Bold')}${bt('ul','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>','Points')}${bt('ol','1.','Numbered points')}${bt('st','<span style="color:var(--y);font-size:18px">★</span>','Star lagao')}${bt('sm','<span style="font-size:13px">A−</span>','Text chhota karo')}${bt('lg','<span style="font-size:18px">A+</span>','Text bada karo')}</div><div class="ned" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Apna note" data-ph="Yahan apna note likho"></div><div class="aurow" id="auL"></div><div class="aurow" id="auB"></div><div class="nact"><button type="button" class="btn s2" data-nsave>Save</button><button type="button" class="btn g s2" data-ncancel>Cancel</button>${n?'<button type="button" class="btn g s2 del" data-ndel>Delete</button>':''}</div>`;
+ const ed=d.querySelector('.ned');if(n){ed.innerHTML=nClean(n.h).replace(/<span class="ns(\d)">/g,'<font size="$1">').replace(/<\/span>/g,'</font>');document.querySelector(`[data-my="${nid}"]`).replaceWith(d)}else nPut(i,d);
+ nCur={id,nid,b:n?null:NB[i],ed,h0:nClean(ed.innerHTML),a:[...(n?.a||[])],a0:n?.a||[]};auEd();
+ ed.addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))});
+ ed.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();nSave()}});
+ try{document.execCommand('defaultParagraphSeparator',false,'div');document.execCommand('styleWithCSS',false,false)}catch(x){}
+ ed.focus();const g=getSelection();g.selectAllChildren(ed);g.collapseToEnd();d.scrollIntoView({block:'nearest'})}
+/* editor me jo likha hai use save karo; khaali naya note chhod do. 1 = theek, 0 = storage fail */
+function nCommit(){if(!nCur)return 1;const c=nCur,{id,nid,b,ed,h0,a,a0}=c,h=nClean(ed.innerHTML);const same=a.length===a0.length&&a.every((x,j)=>x===a0[j]);if((!nText(h)&&!a.length)||(h===h0&&same)){a.filter(x=>!a0.includes(x)).forEach(x=>auDel(x.id));if(nRec)nRec.stop();nCur=null;return 1}
+ const L=S.notes[id]||(S.notes[id]=[]),n=nid&&L.find(x=>x.id===nid);let undo;
+ if(n){const o=n.h,oa=n.a;n.h=h;n.a=a;undo=()=>{n.h=o;n.a=oa}}else{const nn={id:nUid('n'),k:b.k,o:b.o,s:b.s,h,a,d:ymd(new Date())};L.push(nn);undo=()=>L.pop();c.made=nn.id}
+ if(!save()){undo();return 0}a0.filter(x=>!a.includes(x)).forEach(x=>auDel(x.id));if(nRec)nRec.stop();nCur=null;return 2}
+function nSave(){const id=nCur?.id;if(!id)return;if(nRec)return toast('Pehle recording rok lo');if(!nText(nClean(nCur.ed.innerHTML))&&!nCur.a.length)return toast(nCur.nid?'Khaali hai. Hatana ho toh Delete dabao':'Pehle kuch likho ya audio daalo');const r=nCommit();if(!r)return toast('Save nahi hua: browser ki storage full hai');nRender(id);toast('Note save ho gaya')}
+function nFmt(a){const ed=nCur?.ed;if(!ed)return;const g=getSelection();if(!g.rangeCount||!ed.contains(g.anchorNode))ed.focus();const x=(c,v)=>document.execCommand(c,false,v);
+ if(a==='b')x('bold');else if(a==='ul')x('insertUnorderedList');else if(a==='ol')x('insertOrderedList');
+ else if(a==='st'){if(!g.isCollapsed)g.collapseToStart();x('insertText','★ ')}
+ else{let n=g.getRangeAt(0).startContainer;const R=g.getRangeAt(0);if(n.nodeType===1&&n.childNodes[R.startOffset])n=n.childNodes[R.startOffset];else if(n.nodeType===3&&!g.isCollapsed&&R.startOffset===n.length){const w=document.createTreeWalker(ed,4);w.currentNode=n;n=w.nextNode()||n}
+  while(n.nodeType===1&&n.firstChild&&n.tagName!=='FONT')n=n.firstChild;const f=(n.nodeType===3?n.parentNode:n).closest('font'),z=f&&ed.contains(f)?+f.size:3,k=Math.max(2,Math.min(5,z+(a==='lg'?1:-1)));x('fontSize',k)}
+ nTb()}
+function nTb(){const t=nCur?.ed.parentNode.querySelector('.ntb');if(!t)return;[['b','bold'],['ul','insertUnorderedList'],['ol','insertOrderedList']].forEach(([k,c])=>{let v=0;try{v=document.queryCommandState(c)}catch(e){}t.querySelector(`[data-nf=${k}]`).classList.toggle('on',!!v)})}
+document.addEventListener('selectionchange',()=>{if(nCur&&nCur.ed.contains(getSelection().anchorNode))nTb()});
+document.addEventListener('mousedown',e=>{if(e.target.closest('[data-nf]'))e.preventDefault()});
+document.addEventListener('click',e=>{const t=e.target,id=tid();if(!id)return;let b;
+ if(t.closest('[data-nsw]')){if(nRec)return toast('Pehle recording rok lo');const had=nCur,r=nCommit();if(!r)return toast('Save nahi hua: browser ki storage full hai');nEd=1-nEd;$('nhint').textContent=nHint();t.closest('[data-nsw]').setAttribute('aria-checked',!!nEd);if(had)nRender(id);else{document.querySelector('#pane .note').classList.toggle('ed',!!nEd);document.querySelectorAll('#pane .nb,#pane .my').forEach(x=>{if(nEd)x.tabIndex=0;else x.removeAttribute('tabindex')})}if(r===2)toast('Note save ho gaya');return}
+ if(b=t.closest('[data-nf]')){nFmt(b.dataset.nf);return}
+ if(t.closest('[data-nsave]')){nSave();return}
+ if(b=t.closest('[data-auc]')){auPlay(b.dataset.auc);return}
+ if(b=t.closest('[data-aurm]')){nCur.a=nCur.a.filter(x=>x.id!==b.dataset.aurm);auEd();return}
+ if(t.closest('[data-aurec]')){auRec();return}
+ if(t.closest('[data-austop]')){nRec?.stop();return}
+ if(t.closest('[data-ncancel]')){const c=nCur;c.dead=1;if(nRec)nRec.stop();c.a.filter(x=>!c.a0.includes(x)).forEach(x=>auDel(x.id));nCur=null;nRender(id);return}
+ if(b=t.closest('[data-ndel]')){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Pakka delete?';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Delete'}},3000);return}const c=nCur,n=c.nid;c.dead=1;if(nRec)nRec.stop();[...c.a,...c.a0].forEach(x=>auDel(x.id));S.notes[id]=S.notes[id].filter(x=>x.id!==n);nCur=null;save();nRender(id);toast('Tumhara note delete ho gaya');return}
+ if(nEd&&!t.closest('.nedit'))nTap(t)});
+function nTap(t){const g=getSelection();if(g&&!g.isCollapsed&&!nCur)return;const m=t.closest('#pane .my'),b=t.closest('#pane .nb');if(m)nOpen(0,m.dataset.my);else if(b)nOpen(+b.dataset.n)}
+document.addEventListener('keydown',e=>{if(nEd&&e.key==='Enter'&&e.target.matches?.('.nb,.my')){e.preventDefault();nTap(e.target)}});
+
+/* ---------- audio notes: blob IndexedDB me, note me sirf {id,n:naam,t:seconds,p:waveform} ---------- */
+let nRec=null,adb;const nUid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const auDb=()=>adb||(adb=new Promise((ok,no)=>{const q=indexedDB.open('binaryvala-audio',1);q.onupgradeneeded=()=>q.result.createObjectStore('a');q.onsuccess=()=>ok(q.result);q.onerror=()=>{adb=null;no(q.error)}}));
+const auTx=async(m,fn)=>{const db=await auDb();return new Promise((ok,no)=>{const t=db.transaction('a',m),q=fn(t.objectStore('a'));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)})};
+const auDel=id=>{if(AU.id===id)auClose();auTx('readwrite',s=>s.delete(id)).catch(()=>{})};
+const aT=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const aI={play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 4.8v14.4L19.5 12z"/></svg>',pause:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg>',mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>',up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 20h14"/></svg>',dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>',min:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12"/></svg>',max:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14l5-5 5 5"/></svg>',x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
+const auW=p=>`<span class="auw" aria-hidden="true">${[...(/^\d+$/.test(p||'')?p:'2435463524354635243546')].map(c=>`<u style="height:${3+c*2.3}px"></u>`).join('')}</span>`;
+const auChip=a=>`<button type="button" class="auc" data-auc="${esc(a.id)}" aria-label="Audio suno ${aT(a.t)}"><i>${aI.play}</i>${auW(a.p)}<span>${aT(a.t)}</span></button>`;
+/* levels (0..1) ko 22 bars ke digits me badlo */
+const auP=v=>{if(!v.length)return '';const n=22,o=[];for(let i=0;i<n;i++){const z=v.slice(Math.floor(i*v.length/n),Math.max(Math.floor(i*v.length/n)+1,Math.floor((i+1)*v.length/n)));o.push(Math.max(...z))}const m=Math.max(...o,.02);return o.map(x=>Math.round(x/m*9)).join('')};
+function auEd(){if(!nCur)return;const d=nCur.ed.parentNode,q=x=>d.querySelector(x);
+ q('#auL').innerHTML=nCur.a.map(a=>auChip(a)+`<button type="button" class="aurm" data-aurm="${esc(a.id)}" aria-label="Ye audio hatao" title="Ye audio hatao">✕</button>`).join('');
+ q('#auB').innerHTML=nRec?`<div class="aurec"><em></em><b id="auT">0:00</b><span class="auw" id="auV"></span><button type="button" data-austop>Stop</button></div>`:`<button type="button" class="aubtn" data-aurec>${aI.mic}Audio record karo</button><label class="aubtn">${aI.up}Audio file<input type="file" accept="audio/*" data-aufile hidden></label>`;auMark()}
+/* audio save karke note se jodo. Beech me page badal gaya ho toh bhi note me pahunch jaata hai */
+async function auAdd(c,blob,m){const a={id:nUid('a'),...m};try{await auTx('readwrite',s=>s.put(blob,a.id))}catch(e){toast('Audio save nahi hua: storage full ho sakti hai');return}
+ if(c.dead){auDel(a.id);return}if(nCur===c){c.a.push(a);auEd();return}
+ const L=S.notes[c.id]||(S.notes[c.id]=[]),n=L.find(x=>x.id===(c.nid||c.made));if(n)n.a=[...(n.a||[]),a];else if(c.b)L.push({id:nUid('n'),k:c.b.k,o:c.b.o,s:c.b.s,h:'',a:[a],d:ymd(new Date())});
+ if(save()){nRender(c.id);toast('Audio note save ho gaya')}else toast('Save nahi hua: browser ki storage full hai')}
+async function auRec(){const c=nCur;if(!c||nRec||c.ask)return;if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)return toast('Is browser me recording nahi chalti. Audio file daal sakte ho');
+ c.ask=1;let st;try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){toast(e.name==='NotFoundError'?'Mic nahi mila':'Mic ki permission do, phir dobara dabao');return}finally{c.ask=0}
+ const off=()=>st.getTracks().forEach(t=>t.stop());if(nCur!==c){off();return}auA.pause();
+ let mr;try{mr=new MediaRecorder(st,{audioBitsPerSecond:48000})}catch(e){try{mr=new MediaRecorder(st)}catch(x){off();return toast('Recording shuru nahi hui')}}
+ const ch=[],lv=[],t0=Date.now();let ac,an,buf;try{ac=new (window.AudioContext||window.webkitAudioContext)();an=ac.createAnalyser();an.fftSize=512;ac.createMediaStreamSource(st).connect(an);buf=new Uint8Array(512)}catch(e){an=null}
+ const iv=setInterval(()=>{let m=0;if(an){an.getByteTimeDomainData(buf);for(const x of buf)m=Math.max(m,Math.abs(x-128)/128)}lv.push(m);const t=$('auT'),v=$('auV');if(t)t.textContent=aT((Date.now()-t0)/1000);if(v)v.innerHTML=lv.slice(-40).map(x=>`<u style="height:${3+Math.min(1,x*2)*20}px"></u>`).join('')},100);
+ mr.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};
+ nRec={stop(){if(mr.state!=='inactive')mr.stop()}};
+ mr.onstop=()=>{clearInterval(iv);off();ac?.close().catch(()=>{});nRec=null;const sec=(Date.now()-t0)/1000;if(nCur===c)auEd();if(c.dead)return;if(!ch.length||sec<.5)return toast('Recording bahut chhoti thi');auAdd(c,new Blob(ch,{type:mr.mimeType||ch[0].type}),{n:'Audio note',t:Math.round(sec*10)/10,p:auP(lv)})};
+ mr.start();auEd()}
+document.addEventListener('change',async e=>{const i=e.target;if(i.dataset.aufile===undefined)return;const f=i.files[0],c=nCur;if(!f||!c)return;if(f.type&&!/^(audio|video)\//.test(f.type))return toast('Ye audio file nahi hai');
+ const u=URL.createObjectURL(f),t=await new Promise(ok=>{const a=new Audio();a.onloadedmetadata=()=>ok(isFinite(a.duration)?a.duration:0);a.onerror=()=>ok(-1);a.src=u});URL.revokeObjectURL(u);if(t<0)return toast('Ye audio is browser me nahi chalta');
+ let p='';if(f.size<8e6)try{const ac=new (window.AudioContext||window.webkitAudioContext)(),d=(await ac.decodeAudioData(await f.arrayBuffer())).getChannelData(0),v=[],k=Math.max(1,Math.floor(d.length/220));for(let j=0;j<d.length;j+=k){let m=0;for(let z=j;z<j+k&&z<d.length;z+=16)m=Math.max(m,Math.abs(d[z]));v.push(m)}p=auP(v);ac.close()}catch(x){}
+ auAdd(c,f,{n:f.name.slice(0,80),t:Math.round(t*10)/10,p})});
+addEventListener('beforeunload',e=>{if(nRec){e.preventDefault();e.returnValue=''}});
+/* kone wala player: notes ke upar nahi, side me */
+const auA=new Audio(),AU={id:null,t:0,n:'',mini:0,url:null,fix:0};auA.preload='auto';
+const auF=id=>{for(const[t,L]of Object.entries(S.notes))for(const n of L){const a=(n.a||[]).find(x=>x.id===id);if(a)return{a,t}}const a=nCur?.a.find(x=>x.id===id);return a?{a,t:nCur.id}:null};
+const auLen=()=>isFinite(auA.duration)&&auA.duration>0&&!AU.fix?auA.duration:AU.t;
+async function auPlay(id){if(nRec)return toast('Pehle recording rok lo');if(AU.id===id){auA.paused?auA.play().catch(()=>{}):auA.pause();return}
+ const r=auF(id);let b;try{b=await auTx('readonly',s=>s.get(id))}catch(e){}if(!r||!b)return toast('Ye audio is device pe nahi hai');
+ if(AU.url)URL.revokeObjectURL(AU.url);Object.assign(AU,{id,t:r.a.t,n:(TOP[r.t]?.tn||'')+' · '+(r.a.n||'Audio note'),url:URL.createObjectURL(b),type:b.type,fix:0});auUi();auA.src=AU.url;
+ /* MediaRecorder ki webm me length nahi hoti: end tak jaake length nikaalo, tabhi slider sahi chalta hai */
+ auA.onloadedmetadata=()=>{const go=()=>{auA.defaultPlaybackRate=auA.playbackRate=S.ar||1;auA.play().catch(()=>{});auTick()};if(isFinite(auA.duration))return go();AU.fix=1;auA.ondurationchange=()=>{if(!isFinite(auA.duration))return;auA.ondurationchange=null;auA.onseeked=()=>{auA.onseeked=null;AU.fix=0;go()};auA.currentTime=0};auA.currentTime=1e7}}
+function auClose(){auA.pause();auA.ondurationchange=auA.onloadedmetadata=auA.onseeked=null;if(AU.url){auA.removeAttribute('src');auA.load();URL.revokeObjectURL(AU.url)}AU.id=AU.url=null;$('aup')?.remove();auMark()}
+function auUi(){let el=$('aup');if(!el){el=document.createElement('div');el.id='aup';el.setAttribute('role','region');el.setAttribute('aria-label','Audio player');document.body.append(el);
+  el.addEventListener('click',e=>{const d=e.target.closest('button')?.dataset;if(!d)return;e.stopPropagation();if('app' in d)auA.paused?auA.play().catch(()=>{}):auA.pause();else if(d.ask)auA.currentTime=Math.max(0,Math.min(auLen(),auA.currentTime+ +d.ask));else if(d.ar){S.ar=+d.ar;auA.defaultPlaybackRate=auA.playbackRate=S.ar;save();auUi()}else if('amin' in d){AU.mini=1-AU.mini;auUi();auPos()}else if('ax' in d)auClose();else if('adl' in d){const a=document.createElement('a');a.href=AU.url;a.download='audio-note.'+(/mp4|m4a|aac/.test(AU.type)?'m4a':/webm/.test(AU.type)?'webm':/ogg/.test(AU.type)?'ogg':/wav/.test(AU.type)?'wav':'mp3');a.click()}});
+  el.addEventListener('input',e=>{auA.currentTime=e.target.value/1000*auLen();auTick()});
+  el.addEventListener('pointerdown',e=>{if(!e.target.closest('.ah')||e.target.closest('button'))return;const q=el.getBoundingClientRect(),dx=e.clientX-q.left,dy=e.clientY-q.top;el.setPointerCapture(e.pointerId);const mv=v=>{AU.x=v.clientX-dx;AU.y=v.clientY-dy;auPos()},up=()=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up)};el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)})}
+ el.className='aup'+(AU.mini?' mini':'');const R=S.ar||1;
+ el.innerHTML=`<div class="ah"><span>${esc(AU.n)}</span><button type="button" data-amin aria-label="${AU.mini?'Player bada karo':'Player chhota karo'}" title="${AU.mini?'Bada karo':'Chhota karo'}">${AU.mini?aI.max:aI.min}</button><button type="button" data-ax aria-label="Player band karo" title="Band karo">${aI.x}</button></div><div class="am"><button type="button" class="pp" data-app></button><div class="at"><input type="range" min="0" max="1000" value="0" aria-label="Audio aage peeche karo"><div><span></span><span></span></div></div></div><div class="as"><button type="button" data-ask="-10" aria-label="10 second peeche">−10s</button><div class="seg">${[1,1.5,2,3].map(v=>`<button type="button" class="${v===R?'on':''}" data-ar="${v}">${v}×</button>`).join('')}</div><button type="button" data-ask="10" aria-label="10 second aage">+10s</button><button type="button" data-adl aria-label="Audio download karo" title="Download" style="padding:0 8px">${aI.dl.replace('<svg','<svg width="16" height="16" style="display:block"')}</button></div>`;auTick()}
+function auPos(){const el=$('aup');if(!el||AU.x===undefined)return;const w=el.offsetWidth,h=el.offsetHeight;el.style.left=Math.min(innerWidth-w-8,Math.max(8,AU.x))+'px';el.style.top=Math.min(innerHeight-h-8,Math.max(8,AU.y))+'px';el.style.right=el.style.bottom='auto'}
+addEventListener('resize',auPos);
+function auTick(){const el=$('aup');if(!el)return;const n=AU.fix?0:auA.currentTime||0,L=auLen()||1,i=el.querySelector('input'),p=Math.min(1,n/L),sp=el.querySelectorAll('.at span'),b=el.querySelector('.pp');i.value=Math.round(p*1000);i.style.setProperty('--p',p*100+'%');i.setAttribute('aria-valuetext',aT(n));sp[0].textContent=aT(n);sp[1].textContent=aT(L);const k=auA.paused?'play':'pause';if(b.dataset.k!==k){b.dataset.k=k;b.innerHTML=aI[k];b.setAttribute('aria-label',k==='play'?'Play':'Pause')}}
+function auMark(){document.querySelectorAll('.auc').forEach(c=>{const on=AU.id===c.dataset.auc;c.classList.toggle('on',on);c.firstElementChild.innerHTML=aI[on&&!auA.paused?'pause':'play']})}
+['timeupdate','seeked'].forEach(v=>auA.addEventListener(v,auTick));['play','pause','ended'].forEach(v=>auA.addEventListener(v,()=>{auTick();auMark()}));
+auA.addEventListener('error',()=>{if(AU.id&&auA.getAttribute('src'))toast('Ye audio nahi chala')});
 
 /* ---------- GATE-style virtual calculator (own parser, no eval) ---------- */
 const CB=[['mod','mod','f'],['sinh','sinh(','f'],['cosh','cosh(','f'],['tanh','tanh(','f'],['Exp','*10^(','f'],['(','(','f'],
@@ -492,11 +661,11 @@ function mcq(id){const qs=C.t[id]?.mcqs||[];if(!qs.length)return pqLink(id)+'<di
  const tl={mcq:'MCQ',msq:'MSQ · ek se zyada sahi ho sakte hain',nat:'NAT · number likho'}[t];
  let body='';
  if(t==='nat')body=`<form class="form" id="natForm" style="max-width:320px;margin-top:0"><input id="natIn" inputmode="decimal" placeholder="Answer" value="${done?esc(ans):''}" ${done?'disabled':''} required>${done?'':'<button class="btn">Check</button>'}</form>`;
- else body=q.o.map((o,k)=>{let c='';if(done){const right=t==='msq'?q.a.includes(k):k===q.a,picked=t==='msq'?ans.includes(k):k===ans;c=right?'c':picked?'x':''}else if(t==='msq'&&mq.sel.includes(k))c='s';return `<button class="opt ${c}" data-${t==='msq'?'msq':'opt'}="${k}" ${done?'disabled':''}><b>${'ABCD'[k]}</b>${esc(o)}</button>`}).join('')+(t==='msq'&&!done?`<button class="btn" data-mq="msq" style="margin-top:6px">Submit</button>`:'');
+ else body=q.o.map((o,k)=>{let c='';if(done){const right=t==='msq'?q.a.includes(k):k===q.a,picked=t==='msq'?ans.includes(k):k===ans;c=right?'c':picked?'x':''}else if(t==='msq'&&mq.sel.includes(k))c='s';return `<button class="opt ${c}" data-${t==='msq'?'msq':'opt'}="${k}" ${done?'disabled':''}><b>${'ABCD'[k]}</b><span>${ep(o)}</span></button>`}).join('')+(t==='msq'&&!done?`<button class="btn" data-mq="msq" style="margin-top:6px">Submit</button>`:'');
  return `<div class="qcard"><div class="qdots">${qs.map((x,k)=>`<i class="${k<mq.i||(k===mq.i&&done)?(qOk(x,mq.a[k])?'c':'x'):k===mq.i?'n':''}"></i>`).join('')}</div>
  <div class="row sm mute" style="margin-bottom:6px">Q ${mq.i+1}/${qs.length} · ${tl}${q.src?` <span class="tag" style="background:var(--accs);color:var(--tagy)">${esc(q.src)}</span>`:''}</div><div class="qq">${qBody(q)}</div>
  ${body}
- ${done?`<div class="exp"><b>${ok?'Sahi.':'Galat.'}</b> ${t!=='mcq'||!ok?'Sahi answer: <b>'+esc(qAns(q))+'</b>.':''}${rx(q.e)}</div><div class="row" style="margin-top:14px"><button class="btn" data-mq="next">${mq.i+1<qs.length?'Next':'Result'}</button></div>`:''}</div>`}
+ ${done?`<div class="exp"><b>${ok?'Sahi.':'Galat.'}</b> ${t!=='mcq'||!ok?'Sahi answer: <b>'+ep(qAns(q))+'</b>.':''}${rx(q.e)}</div><div class="row" style="margin-top:14px"><button class="btn" data-mq="next">${mq.i+1<qs.length?'Next':'Result'}</button></div>`:''}</div>`}
 function qAnswer(id,val){const q=C.t[id].mcqs[mq.i];mq.a[mq.i]=val;if(!qOk(q,val)&&!mis(id).some(m=>m.q===q.q)){mis(id).unshift({q:q.q,text:(q.code?q.code.split('\n')[0]+' … ':'')+q.q+' → Sahi: '+qAns(q),why:'concept',src:q.src||'MCQ',d:ymd(today)});save()}pane(id)}
 
 function pToday(){let i=dayIdx(),pre=i<0;i=Math.max(0,Math.min(PLAN.length-1,i));const d=new Date(pd(START).getTime()+i*DAY),[m,mt,ex]=PLAN[i],key=ymd(d),bs=S.days[key]||{};
@@ -529,11 +698,11 @@ function pqCard(q){const t=qType(q),ans=pa[q.id],done=ans!==undefined,ok=done&&q
  const tl={mcq:'MCQ',msq:'MSQ · ek se zyada sahi',nat:'NAT · number likho'}[t];
  let body='';
  if(t==='nat')body=`<form class="form pnatf" data-pid="${q.id}" style="max-width:320px;margin-top:0"><input name="v" inputmode="decimal" placeholder="Answer" value="${done?esc(ans):''}" ${done?'disabled':''} required>${done?'':'<button class="btn">Check</button>'}</form>`;
- else{const sel=psel[q.id]||[];body=q.o.map((o,k)=>{let c='';if(done){const right=t==='msq'?q.a.includes(k):k===q.a,picked=t==='msq'?ans.includes(k):k===ans;c=right?'c':picked?'x':''}else if(t==='msq'&&sel.includes(k))c='s';return `<button class="opt ${c}" data-pid="${q.id}" data-${t==='msq'?'pm':'po'}="${k}" ${done?'disabled':''}><b>${'ABCD'[k]}</b>${esc(o)}</button>`}).join('')+(t==='msq'&&!done?`<button class="btn" data-pms="${q.id}" style="margin-top:6px">Submit</button>`:'')}
+ else{const sel=psel[q.id]||[];body=q.o.map((o,k)=>{let c='';if(done){const right=t==='msq'?q.a.includes(k):k===q.a,picked=t==='msq'?ans.includes(k):k===ans;c=right?'c':picked?'x':''}else if(t==='msq'&&sel.includes(k))c='s';return `<button class="opt ${c}" data-pid="${q.id}" data-${t==='msq'?'pm':'po'}="${k}" ${done?'disabled':''}><b>${'ABCD'[k]}</b><span>${ep(o)}</span></button>`}).join('')+(t==='msq'&&!done?`<button class="btn" data-pms="${q.id}" style="margin-top:6px">Submit</button>`:'')}
  const hist=A.length?`<span class="hist"><small>Attempts</small>${A.slice(-4).map((x,j)=>`<i class="${x.ok?'c':'w'}" title="${esc(x.d)}">${x.ok?'✓':'✗'}</i>`).join('')}${A.length>4?`<small>+${A.length-4}</small>`:''}</span>`:'';
  return `<div class="card pq" id="pq-${q.id}" style="margin-bottom:12px"><div class="row sm mute" style="margin-bottom:8px;gap:8px"><span class="tag" style="background:var(--accs);color:var(--tagy)">${esc(q.paper)}</span><span>${q.marks||1} mark · ${tl}</span>${tp?`<span>· ${esc(tp.tn)}</span>`:''}${hist}</div>
  <div class="qq">${qBody(q)}</div>${body}
- ${done?`<div class="exp"><b style="color:${ok?'var(--good)':'var(--weak)'}">${ok?'Sahi.':'Galat.'}</b> ${t!=='mcq'||!ok?'Sahi answer: <b>'+esc(qAns(q))+'</b>.':''}${!ok&&t==='mcq'?` <span style="color:var(--weak)">(exam me −${r2((q.marks||1)/3)})</span>`:''}${ok?'':' Galtiyan me add ho gaya.'}</div>
+ ${done?`<div class="exp"><b style="color:${ok?'var(--good)':'var(--weak)'}">${ok?'Sahi.':'Galat.'}</b> ${t!=='mcq'||!ok?'Sahi answer: <b>'+ep(qAns(q))+'</b>.':''}${!ok&&t==='mcq'?` <span style="color:var(--weak)">(exam me −${r2((q.marks||1)/3)})</span>`:''}${ok?'':' Galtiyan me add ho gaya.'}</div>
  <div class="sol"><div class="sm" style="font-weight:600;margin-bottom:4px">Solution</div>${rx(q.e)}</div>
  ${tp?`<div class="clink"><span>Concept: <b>${esc(tp.tn)}</b>${q.sec?` › <b>${esc(q.sec)}</b>`:''}</span><a class="btn s2" data-from href="${secHref(q.topic,q.sec)}">Notes padho</a></div>`:''}
  <div class="row" style="margin-top:12px"><button class="btn g s2" data-pre="${q.id}">Dobara try karo</button></div>`:(l?`<div class="sm mute" style="margin-top:4px">Pichhli baar ${l.ok?'sahi':'galat'} kiya tha (${A.length} attempt${A.length>1?'s':''}). Phir se try karo.</div>`:'')}</div>`}
@@ -560,7 +729,7 @@ function pqAnswer(id,val){const q=pqMap()[id];if(!q)return;pa[id]=val;const ok=q
 function pqRe(id){const el=$('pq-'+id),q=pqMap()[id];if(el&&q)el.outerHTML=pqCard(q)}
 function pqRefresh(){const y=scrollY;$('view').innerHTML=`<div class="page" style="animation:none">${pPyq()}</div>`;scrollTo({top:y})}
 function pSearch(q){q=q.toLowerCase();const hits=[];
- ALLT.forEach(id=>{const t=TOP[id],c=C.t[id]||{};const hay=[t.tn,t.sn,...t.subs,c.body,...(c.formulas||[]),...(c.traps||[]),...mis(id).map(m=>m.text)].filter(Boolean);const f=hay.find(h=>h.toLowerCase().includes(q));if(f!==undefined){const s=f.replace(/[#`*]/g,''),k=s.toLowerCase().indexOf(q);hits.push([id,(k>50?'…':'')+s.slice(Math.max(0,k-50),k+90)])}});
+ ALLT.forEach(id=>{const t=TOP[id],c=C.t[id]||{};const hay=[t.tn,t.sn,...t.subs,c.body,...(c.formulas||[]),...(c.traps||[]),...mis(id).map(m=>m.text),...(S.notes[id]||[]).map(n=>nText(n.h))].filter(Boolean);const f=hay.find(h=>h.toLowerCase().includes(q));if(f!==undefined){const s=f.replace(/[#`*]/g,''),k=s.toLowerCase().indexOf(q);hits.push([id,(k>50?'…':'')+s.slice(Math.max(0,k-50),k+90)])}});
  const hl=s=>{const e=esc(s),k=e.toLowerCase().indexOf(esc(q));return k<0?e:e.slice(0,k)+'<b style="background:var(--accs);color:var(--acc)">'+e.slice(k,k+esc(q).length)+'</b>'+e.slice(k+esc(q).length)};
  return `<h1>“${esc(q)}”</h1><p class="mute" style="margin:6px 0 20px">${hits.length} result</p>${hits.map(([id,s])=>`<a class="card sc" href="#t-${id}" style="margin-bottom:10px"><span class="mute sm">${esc(TOP[id].sn)}</span><h3 style="margin:2px 0 4px">${esc(TOP[id].tn)}</h3><div class="sm mute">${hl(s)}</div></a>`).join('')||'<div class="empty">Kuch nahi mila.</div>'}`}
 
@@ -589,7 +758,7 @@ function xResult(id,T,A){const ai=Math.min(xv[id]??A.length-1,A.length-1),at=A[a
  const show=T.questions.map((q,k)=>k).filter(k=>(xf.r==='all'||st[k]===xf.r)&&(!xf.t||T.questions[k].topic===xf.t));
  const card=k=>{const q=T.questions[k],a=ans[k],s=st[k],t=qType(q),col=s==='u'?'var(--mute)':s==='c'?'var(--good)':'var(--weak)',tp=TOP[q.topic];
   const hist=A.length>1?`<span class="hist">${A.map((x,j)=>{const v=qSt(q,(x.ans||{})[k]);return `<i class="${v}" title="Attempt ${j+1}">A${j+1} ${v==='c'?'✓':v==='w'?'✗':'–'}</i>`}).join('')}</span>`:'';
-  const opts=q.o?q.o.map((o,j)=>{const right=t==='msq'?q.a.includes(j):j===q.a,picked=Array.isArray(a)?a.includes(j):a===j;return `<div class="opt ro ${right?'c':picked?'x':''}"><b>${'ABCD'[j]}</b><span>${esc(o)}</span>${picked?'<em>tumhara</em>':right?'<em>sahi</em>':''}</div>`}).join(''):'';
+  const opts=q.o?q.o.map((o,j)=>{const right=t==='msq'?q.a.includes(j):j===q.a,picked=Array.isArray(a)?a.includes(j):a===j;return `<div class="opt ro ${right?'c':picked?'x':''}"><b>${'ABCD'[j]}</b><span>${ep(o)}</span>${picked?'<em>tumhara</em>':right?'<em>sahi</em>':''}</div>`}).join(''):'';
   return `<div class="card" style="margin-bottom:12px"><div class="row sm mute" style="margin-bottom:8px"><b style="color:${col}">Q${k+1} · ${s==='u'?'Chhoda':s==='c'?'Sahi':'Galat'}</b><span>${q.marks||1} mark · ${t.toUpperCase()}</span>${q.src?`<span class="tag">${esc(q.src)}</span>`:''}${hist}</div>
   <div class="qq" style="font-size:15px">${qBody(q)}</div>${opts}
   <div class="exp" style="margin-top:${q.o?4:0}px">Tumhara: <b>${esc(aTxt(q,a))}</b> · Sahi: <b>${esc(kTxt(q))}</b>${s==='w'&&t==='mcq'?` · <span style="color:var(--weak)">−${r2((q.marks||1)/3)}</span>`:''}</div>
@@ -614,7 +783,7 @@ function pRun(id){const T=C.tests?.[id];if(!T)return '<div class="empty">Ye test
  const q=T.questions[xi],a=R.ans[xi],t=qType(q);
  const pal=T.questions.map((_,k)=>{const v=R.ans[k],an=!isUn(v);return `<button data-xgo="${k}" style="width:34px;height:34px;border-radius:8px;border:1px solid ${k===xi?'var(--ink)':'var(--line)'};background:${R.mk[k]?'var(--mk)':an?'var(--goods)':'var(--card)'};font-size:12px;font-weight:600">${k+1}</button>`}).join('');
  let body='';if(t==='nat')body=`<input class="form" id="xNat" inputmode="decimal" placeholder="Answer" value="${esc(a??'')}" style="width:220px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px">`;
- else body=q.o.map((o,k)=>`<button class="opt ${t==='msq'?(a||[]).includes(k)?'s':'':a===k?'s':''}" data-xo="${k}"><b>${'ABCD'[k]}</b>${esc(o)}</button>`).join('');
+ else body=q.o.map((o,k)=>`<button class="opt ${t==='msq'?(a||[]).includes(k)?'s':'':a===k?'s':''}" data-xo="${k}"><b>${'ABCD'[k]}</b><span>${ep(o)}</span></button>`).join('');
  return `<div class="row xh" style="justify-content:space-between;position:sticky;top:0;background:var(--card);padding:8px 0;z-index:5;gap:8px"><b style="flex:1;min-width:120px">${esc(T.title)}${A.length?' · Attempt '+(A.length+1):''}</b><span class="tag" id="xTimer" style="font-size:14px;background:var(--accs);color:var(--tagy)">--:--</span><button class="btn g s2" data-xcalc title="Virtual calculator (timer chalta rahega)">Calculator</button><button class="btn g s2" data-xpz title="Timer rokta hai aur full screen se bahar aata hai">Pause</button><button class="btn" data-xsub="${id}">Submit</button></div>
  <div class="row sm mute" style="margin:10px 0 6px">Q ${xi+1}/${T.questions.length} · ${q.marks||1} mark · ${t.toUpperCase()}${t==='mcq'?' · negative '+((q.marks||1)===2?'−2/3':'−1/3'):' · no negative'}</div>
  <div class="xw"><div class="xq"><div class="qq">${qBody(q)}</div>${body}
@@ -676,7 +845,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="?sec="]
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-from]');if(!a)return;setBack({h:cur,y:scrollY,l:cur==='analyzer'?'Topic Analyzer':'Test review'})},true);
 /* ---------- router ---------- */
 let cur='overview';
-function route(){const hh=location.hash.slice(1)||'overview',[h,hs]=hh.split('/');cur=h;if(pendSec&&h.startsWith('t-'))tab='notes';let html,title,curSub='';
+function route(){nCommit();const hh=location.hash.slice(1)||'overview',[h,hs]=hh.split('/');cur=h;if(pendSec&&h.startsWith('t-'))tab='notes';let html,title,curSub='';
  const q=$('q').value.trim();
  if(h==='search'&&q){html=pSearch(q);title='Search'}
  else if(h.startsWith('s-')&&SUB[h.slice(2)]){curSub=h.slice(2);html=pSubject(curSub);title=SUB[curSub].sn}
@@ -688,7 +857,7 @@ function route(){const hh=location.hash.slice(1)||'overview',[h,hs]=hh.split('/'
  $('view').innerHTML=`<div class="page">${html}</div>`;$('mtitle').textContent=title;side(cur,curSub);
  if(cur.startsWith('t-'))pane(cur.slice(2));if(cur.startsWith('x-')&&S.run?.[cur.slice(2)])xTick(cur.slice(2));if(cur==='library')pLibrary();
  document.body.classList.remove('dr');scrollTo({top:0});animate();
- const run=cur.startsWith('x-')&&!!S.run?.[cur.slice(2)]&&!S.run[cur.slice(2)].pz;document.body.classList.toggle('xfs',run);if(!run){fsExit();calcClose()}
+ const run=cur.startsWith('x-')&&!!S.run?.[cur.slice(2)]&&!S.run[cur.slice(2)].pz;document.body.classList.toggle('xfs',run);if(run)auClose();if(!run){fsExit();calcClose()}
  const bk=getBack();if(bk&&bk.h===cur){setBack(null);requestAnimationFrame(()=>scrollTo({top:bk.y||0}))}else if(bk&&!cur.startsWith('t-'))setBack(null);
  if(pendSec&&cur.startsWith('t-')){const sx=slug(pendSec),tid=cur.slice(2);pendSec=null;try{if(location.search)history.replaceState(null,'',location.pathname+location.hash)}catch(e){}setTimeout(()=>jumpSec(tid,sx),90)}else pendSec=null;
  if(hs==='f'&&cur.startsWith('t-'))setTimeout(()=>{const f=$('formulas');if(f)f.scrollIntoView({block:'start'})},80);
@@ -696,7 +865,7 @@ function route(){const hh=location.hash.slice(1)||'overview',[h,hs]=hh.split('/'
 function refreshRun(){const y=scrollY;$('view').innerHTML=`<div class="page" style="animation:none">${pRun(cur.slice(2))}</div>`;if(S.run?.[cur.slice(2)])xTick(cur.slice(2));scrollTo({top:y})}
 function refreshKeep(){const y=scrollY;$('view').innerHTML=`<div class="page" style="animation:none">${cur==='analyzer'?pAnalyzer():pRun(cur.slice(2))}</div>`;animate();scrollTo({top:y})}
 function refresh(){const y=scrollY;const t=tab;route();tab=t;scrollTo({top:y})}
-addEventListener('hashchange',()=>{tab='notes';route()});
+addEventListener('hashchange',()=>{nCommit();nEd=0;tab='notes';route()});addEventListener('pagehide',()=>nCommit());
 
 /* ---------- events ---------- */
 const tid=()=>cur.startsWith('t-')?cur.slice(2):null;
@@ -765,7 +934,7 @@ $('thm').addEventListener('click',()=>thmSet(document.documentElement.dataset.th
 $('menu').addEventListener('click',()=>document.body.classList.add('dr'));
 $('scrim').addEventListener('click',()=>document.body.classList.remove('dr'));
 let qt;$('q').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(()=>{if($('q').value.trim()){if(location.hash!=='#search')location.hash='search';else route()}else if(location.hash==='#search')location.hash='overview'},180)});
-$('bk').addEventListener('click',()=>sheet(`<h2>Backup</h2><p class="mute sm" style="margin:8px 0 14px">Har Sunday backup lo: progress, galtiyan aur scores. PDFs aur infographics backup me nahi aati, unki copy Drive me rakho.</p><div class="row"><button class="btn" id="cp" style="flex:1">Backup copy karo</button><label class="btn g" style="flex:1;text-align:center">Restore<input type="file" id="rIn" accept=".json,application/json" hidden></label></div><button class="btn g" data-x style="width:100%;margin-top:10px">Close</button>`));
+$('bk').addEventListener('click',()=>sheet(`<h2>Backup</h2><p class="mute sm" style="margin:8px 0 14px">Har Sunday backup lo: progress, galtiyan, scores aur tumhare likhe notes. PDFs, infographics aur audio notes backup me nahi aate, unki copy Drive me rakho.</p><div class="row"><button class="btn" id="cp" style="flex:1">Backup copy karo</button><label class="btn g" style="flex:1;text-align:center">Restore<input type="file" id="rIn" accept=".json,application/json" hidden></label></div><button class="btn g" data-x style="width:100%;margin-top:10px">Close</button>`));
 document.addEventListener('click',async e=>{if(e.target.id!=='cp')return;try{await navigator.clipboard.writeText(JSON.stringify({app:'BinaryVala',kind:'backup',at:new Date().toISOString(),data:S}));toast('Copy ho gaya. Drive ya Notes me paste kar do.')}catch(x){toast('Copy nahi hua')}});
 addEventListener('keydown',e=>{if(e.key==='Escape'){close();$('lb').classList.remove('on');document.body.classList.remove('dr')}});
 try{navigator.storage?.persist?.()}catch(e){}

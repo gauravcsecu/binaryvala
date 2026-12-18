@@ -33,6 +33,12 @@ const Stage={sv:null,nodes:new Map(),L:{},
    if(!n){n=MK[e.T](e,this.L);n.T=e.T;n.fresh=1;N.set(e.k,n)}
    UP[e.T](n,e,E);n.fresh=0})}};
 
+/* text with raised powers (window.BVpw comes from index.html): n^(n−2) → tspans */
+function tx(e,s){s=String(s==null?'':s);if(e._s===s)return;e._s=s;const m=window.BVpw&&s.includes('^')?window.BVpw(s,'\u0001','\u0002'):s;if(m===s){e.textContent=s;return}
+ e.textContent='';const fs=parseFloat(getComputedStyle(e).fontSize)||14;let d=0,y=0,b='';
+ const put=()=>{if(!b)return;const t=el('tspan'),u=d?-fs*.36*(d>1?1.45:1):0;t.textContent=b;t.setAttribute('dy',(u-y).toFixed(1));if(d)t.style.fontSize=(fs*(d>1?.6:.72)).toFixed(1)+'px';e.append(t);y=u;b=''};
+ for(const c of m)if(c==='\u0001'){put();d++}else if(c==='\u0002'){put();d--}else b+=c;
+ put()}
 function retrig(n,c){n.classList.remove('d-pulse','d-shake','d-flash');void n.getBoundingClientRect();n.classList.add(c);n.addEventListener('animationend',()=>n.classList.remove(c),{once:true})}
 function lockG(){const g=el('g',{class:'lk'});g.append(el('circle',{r:10}),el('path',{d:'M-3.2 -1.5v-2.6a3.2 3.2 0 0 1 6.4 0v2.6'}),el('rect',{x:-4.8,y:-1.6,width:9.6,height:7,rx:1.6}));g.style.display='none';return g}
 const cx=o=>o.x+(o.w||56)/2,cy=o=>o.y+(o.h||40)/2,bw=o=>o.w||56,bh=o=>o.h||40;
@@ -50,9 +56,9 @@ const UP={
  b(N,e){const w=bw(e),h=bh(e);N.g.style.transform=`translate(${e.x}px,${e.y}px)`;
   N.r.setAttribute('rx',e.rx||9);N.r.setAttribute('width',w);N.r.setAttribute('height',h);
   N.v.setAttribute('x',w/2);N.v.setAttribute('y',h/2);if(e.fs)N.v.style.fontSize=e.fs+'px';else N.v.style.fontSize='';
-  const val=e.v==null?'':String(e.v);if(!N.fresh&&N.v.textContent!==val)retrig(N.i,'d-pulse');N.v.textContent=val;
+  const val=e.v==null?'':String(e.v);if(!N.fresh&&N.v._s!==val)retrig(N.i,'d-pulse');tx(N.v,val);
   if(e.ns==='l'){N.n.setAttribute('x',-9);N.n.setAttribute('y',h/2+4);N.n.setAttribute('text-anchor','end')}else{N.n.setAttribute('x',w/2);N.n.setAttribute('y',-9);N.n.setAttribute('text-anchor','middle')}
-  N.n.textContent=e.n||'';N.a.setAttribute('x',w/2);N.a.setAttribute('y',h+15);N.a.textContent=e.a||'';
+  tx(N.n,e.n||'');N.a.setAttribute('x',w/2);N.a.setAttribute('y',h+15);tx(N.a,e.a||'');
   N.g.setAttribute('class',pc('bx '+(e.t||'')+(e.s?' sel':'')+(e.dm?' dim':'')+(N.fresh?' new':'')));
   if(N.fresh)setTimeout(()=>N.g.classList.remove('d-new'),550);
   N.lk.style.display=e.lk?'':'none';N.lk.setAttribute('transform',`translate(${e.lkx??-2},-2)`);
@@ -63,10 +69,10 @@ const UP={
   if(d!==N.d){N.d=d;N.p.setAttribute('d',d);draw(N.p,e.ds)}else N.p.style.strokeDasharray=e.ds?'5 5':'';
   if(e.lk){const L=N.p.getTotalLength(),pt=N.p.getPointAtLength(L*(e.lkp||.5));N.lk.style.display='';N.lk.setAttribute('transform',`translate(${pt.x},${pt.y})`)}else N.lk.style.display='none';
   if(e.pl)retrig(N.g,'d-flash')},
- g(N,e){N.g.style.transform=`translate(${e.x}px,${e.y}px)`;N.r.setAttribute('width',e.w);N.r.setAttribute('height',e.h);N.t.setAttribute('x',12);N.t.setAttribute('y',e.lt?16:e.h-10);N.t.textContent=e.s||'';N.g.setAttribute('class',pc('rg '+(e.t||'')))},
+ g(N,e){N.g.style.transform=`translate(${e.x}px,${e.y}px)`;N.r.setAttribute('width',e.w);N.r.setAttribute('height',e.h);N.t.setAttribute('x',12);N.t.setAttribute('y',e.lt?16:e.h-10);tx(N.t,e.s||'');N.g.setAttribute('class',pc('rg '+(e.t||'')))},
  k(N,e){const dir=e.up?-1:1,y=e.y;const d=`M${e.x1} ${y+6*dir}V${y}H${e.x2}V${y+6*dir}`;if(N.d&&N.d!==d)retrig(N.g,'d-pulse');N.d=d;N.p.setAttribute('d',d);
-  N.t.setAttribute('x',(e.x1+e.x2)/2);N.t.setAttribute('y',dir>0?y-7:y+17);N.t.textContent=e.s||'';N.g.setAttribute('class',pc('bk2 '+(e.t||'')))},
- l(N,e){const g=N.g;g.setAttribute('x',e.x);g.setAttribute('y',e.y);g.setAttribute('text-anchor',e.an||'middle');g.setAttribute('class',pc('lb '+(e.t||'')));if(e.fs)g.style.fontSize=e.fs+'px';g.textContent=e.s}};
+  N.t.setAttribute('x',(e.x1+e.x2)/2);N.t.setAttribute('y',dir>0?y-7:y+17);tx(N.t,e.s||'');N.g.setAttribute('class',pc('bk2 '+(e.t||'')))},
+ l(N,e){const g=N.g;g.setAttribute('x',e.x);g.setAttribute('y',e.y);g.setAttribute('text-anchor',e.an||'middle');g.setAttribute('class',pc('lb '+(e.t||'')));if(e.fs)g.style.fontSize=e.fs+'px';tx(g,e.s)}};
 
 function apath(a,b,e){
  /* e.st: straight edge between node centres (graphs); e.bd bends it (px), e.c without marker needs no gap */
@@ -109,6 +115,7 @@ function VALID(title,vars,prem,conc,code){const t=TT(vars,[...prem,conc]),a=t.ap
   S(0,[P('h'+cc,{t:'hd hi'}),live.map(r=>P(a.k(cc,r),{s:1,m:a.val(cc,r)?'ok':'x',sh:!a.val(cc,r)}))],bad.length?'invalid':'valid')]}}
 
 /* player UI (runs inside the BVD closure) */
+const pw=s=>window.BVpw?window.BVpw(s):s;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let seen={};try{seen=JSON.parse(localStorage.getItem('bv.demoseen')||'{}')}catch(e){}
 const markSeen=(t,i)=>{seen[t+'#'+i]=1;try{localStorage.setItem('bv.demoseen',JSON.stringify(seen))}catch(e){}};
@@ -119,12 +126,12 @@ const D={host:null,id:null,i:-1,k:0,sc:[],timer:null,speed:1};
 const q=s=>D.host&&D.host.querySelector(s);
 
 function listView(){stop();D.i=-1;const T=BVD.T[D.id];
- D.host.innerHTML=`<div class="d-root">${T.groups.map(([g,a,b])=>`<div class="d-grp">${esc(g)}</div><div class="d-dg">${T.list.slice(a,b).map((d,j)=>{const i=a+j;return `<button class="d-dt ${seen[D.id+'#'+i]?'d-seen':''}" data-dopen="${i}"><b>${i+1}</b><span>${esc(d.title)}</span></button>`}).join('')}</div>`).join('')}</div>`}
+ D.host.innerHTML=`<div class="d-root">${T.groups.map(([g,a,b])=>`<div class="d-grp">${esc(g)}</div><div class="d-dg">${T.list.slice(a,b).map((d,j)=>{const i=a+j;return `<button class="d-dt ${seen[D.id+'#'+i]?'d-seen':''}" data-dopen="${i}"><b>${i+1}</b><span>${pw(esc(d.title))}</span></button>`}).join('')}</div>`).join('')}</div>`}
 
 function playerView(i){stop();const T=BVD.T[D.id],d=T.list[i];D.i=i;D.k=0;D.sc=build(d);markSeen(D.id,i);
  D.host.innerHTML=`<div class="d-root"><div class="d-ph"><button class="d-bk" data-dlist>‹ Sab demos</button><em>${i+1} / ${T.list.length}</em></div>
- <h2 class="d-ttl">${esc(d.title)}</h2>
- <div class="d-code">${d.code.map(l=>`<div>${esc(l)||' '}</div>`).join('')}</div>
+ <h2 class="d-ttl">${pw(esc(d.title))}</h2>
+ <div class="d-code">${d.code.map(l=>`<div>${pw(esc(l))||' '}</div>`).join('')}</div>
  <div class="d-stage"></div>
  <div class="d-op"><small>Output</small><code></code></div>
  <div class="d-dots">${D.sc.map(()=>'<i></i>').join('')}</div>
@@ -135,7 +142,7 @@ function playerView(i){stop();const T=BVD.T[D.id],d=T.list[i];D.i=i;D.k=0;D.sc=b
 
 function show(k){D.k=k;const sc=D.sc[k];Stage.render(sc);
  [...q('.d-code').children].forEach((n,j)=>n.classList.toggle('d-on',[].concat(sc.l).includes(j)));
- q('.d-op code').textContent=sc.o||'';[...q('.d-dots').children].forEach((n,j)=>n.className=j<k?'d-d':j===k?'d-c':'');
+ q('.d-op code').innerHTML=pw(esc(sc.o||''));[...q('.d-dots').children].forEach((n,j)=>n.className=j<k?'d-d':j===k?'d-c':'');
  q('[data-dstep="-1"]').disabled=k===0;q('[data-dstep="1"]').disabled=k===D.sc.length-1;
  if(k===D.sc.length-1)stop()}
 function play(){if(D.k>=D.sc.length-1)show(0);clearInterval(D.timer);D.timer=setInterval(()=>{if(!q('.d-stage')||!q('.d-stage').isConnected){stop();return}if(D.k<D.sc.length-1)show(D.k+1);else stop()},1700/D.speed);setPlay(1)}

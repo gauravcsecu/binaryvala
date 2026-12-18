@@ -1,4 +1,5 @@
 /* player UI (runs inside the BVD closure) */
+const pw=s=>window.BVpw?window.BVpw(s):s;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let seen={};try{seen=JSON.parse(localStorage.getItem('bv.demoseen')||'{}')}catch(e){}
 const markSeen=(t,i)=>{seen[t+'#'+i]=1;try{localStorage.setItem('bv.demoseen',JSON.stringify(seen))}catch(e){}};
@@ -9,12 +10,12 @@ const D={host:null,id:null,i:-1,k:0,sc:[],timer:null,speed:1};
 const q=s=>D.host&&D.host.querySelector(s);
 
 function listView(){stop();D.i=-1;const T=BVD.T[D.id];
- D.host.innerHTML=`<div class="d-root">${T.groups.map(([g,a,b])=>`<div class="d-grp">${esc(g)}</div><div class="d-dg">${T.list.slice(a,b).map((d,j)=>{const i=a+j;return `<button class="d-dt ${seen[D.id+'#'+i]?'d-seen':''}" data-dopen="${i}"><b>${i+1}</b><span>${esc(d.title)}</span></button>`}).join('')}</div>`).join('')}</div>`}
+ D.host.innerHTML=`<div class="d-root">${T.groups.map(([g,a,b])=>`<div class="d-grp">${esc(g)}</div><div class="d-dg">${T.list.slice(a,b).map((d,j)=>{const i=a+j;return `<button class="d-dt ${seen[D.id+'#'+i]?'d-seen':''}" data-dopen="${i}"><b>${i+1}</b><span>${pw(esc(d.title))}</span></button>`}).join('')}</div>`).join('')}</div>`}
 
 function playerView(i){stop();const T=BVD.T[D.id],d=T.list[i];D.i=i;D.k=0;D.sc=build(d);markSeen(D.id,i);
  D.host.innerHTML=`<div class="d-root"><div class="d-ph"><button class="d-bk" data-dlist>‹ Sab demos</button><em>${i+1} / ${T.list.length}</em></div>
- <h2 class="d-ttl">${esc(d.title)}</h2>
- <div class="d-code">${d.code.map(l=>`<div>${esc(l)||' '}</div>`).join('')}</div>
+ <h2 class="d-ttl">${pw(esc(d.title))}</h2>
+ <div class="d-code">${d.code.map(l=>`<div>${pw(esc(l))||' '}</div>`).join('')}</div>
  <div class="d-stage"></div>
  <div class="d-op"><small>Output</small><code></code></div>
  <div class="d-dots">${D.sc.map(()=>'<i></i>').join('')}</div>
@@ -25,7 +26,7 @@ function playerView(i){stop();const T=BVD.T[D.id],d=T.list[i];D.i=i;D.k=0;D.sc=b
 
 function show(k){D.k=k;const sc=D.sc[k];Stage.render(sc);
  [...q('.d-code').children].forEach((n,j)=>n.classList.toggle('d-on',[].concat(sc.l).includes(j)));
- q('.d-op code').textContent=sc.o||'';[...q('.d-dots').children].forEach((n,j)=>n.className=j<k?'d-d':j===k?'d-c':'');
+ q('.d-op code').innerHTML=pw(esc(sc.o||''));[...q('.d-dots').children].forEach((n,j)=>n.className=j<k?'d-d':j===k?'d-c':'');
  q('[data-dstep="-1"]').disabled=k===0;q('[data-dstep="1"]').disabled=k===D.sc.length-1;
  if(k===D.sc.length-1)stop()}
 function play(){if(D.k>=D.sc.length-1)show(0);clearInterval(D.timer);D.timer=setInterval(()=>{if(!q('.d-stage')||!q('.d-stage').isConnected){stop();return}if(D.k<D.sc.length-1)show(D.k+1);else stop()},1700/D.speed);setPlay(1)}

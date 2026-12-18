@@ -29,6 +29,12 @@ const Stage={sv:null,nodes:new Map(),L:{},
    if(!n){n=MK[e.T](e,this.L);n.T=e.T;n.fresh=1;N.set(e.k,n)}
    UP[e.T](n,e,E);n.fresh=0})}};
 
+/* text with raised powers (window.BVpw comes from index.html): n^(n−2) → tspans */
+function tx(e,s){s=String(s==null?'':s);if(e._s===s)return;e._s=s;const m=window.BVpw&&s.includes('^')?window.BVpw(s,'\u0001','\u0002'):s;if(m===s){e.textContent=s;return}
+ e.textContent='';const fs=parseFloat(getComputedStyle(e).fontSize)||14;let d=0,y=0,b='';
+ const put=()=>{if(!b)return;const t=el('tspan'),u=d?-fs*.36*(d>1?1.45:1):0;t.textContent=b;t.setAttribute('dy',(u-y).toFixed(1));if(d)t.style.fontSize=(fs*(d>1?.6:.72)).toFixed(1)+'px';e.append(t);y=u;b=''};
+ for(const c of m)if(c==='\u0001'){put();d++}else if(c==='\u0002'){put();d--}else b+=c;
+ put()}
 function retrig(n,c){n.classList.remove('pulse','shake','flash');void n.getBoundingClientRect();n.classList.add(c);n.addEventListener('animationend',()=>n.classList.remove(c),{once:true})}
 function lockG(){const g=el('g',{class:'lk'});g.append(el('circle',{r:10}),el('path',{d:'M-3.2 -1.5v-2.6a3.2 3.2 0 0 1 6.4 0v2.6'}),el('rect',{x:-4.8,y:-1.6,width:9.6,height:7,rx:1.6}));g.style.display='none';return g}
 const cx=o=>o.x+(o.w||56)/2,cy=o=>o.y+(o.h||40)/2,bw=o=>o.w||56,bh=o=>o.h||40;
@@ -46,9 +52,9 @@ const UP={
  b(N,e){const w=bw(e),h=bh(e);N.g.style.transform=`translate(${e.x}px,${e.y}px)`;
   N.r.setAttribute('rx',e.rx||9);N.r.setAttribute('width',w);N.r.setAttribute('height',h);
   N.v.setAttribute('x',w/2);N.v.setAttribute('y',h/2);if(e.fs)N.v.style.fontSize=e.fs+'px';else N.v.style.fontSize='';
-  const val=e.v==null?'':String(e.v);if(!N.fresh&&N.v.textContent!==val)retrig(N.i,'pulse');N.v.textContent=val;
+  const val=e.v==null?'':String(e.v);if(!N.fresh&&N.v._s!==val)retrig(N.i,'pulse');tx(N.v,val);
   if(e.ns==='l'){N.n.setAttribute('x',-9);N.n.setAttribute('y',h/2+4);N.n.setAttribute('text-anchor','end')}else{N.n.setAttribute('x',w/2);N.n.setAttribute('y',-9);N.n.setAttribute('text-anchor','middle')}
-  N.n.textContent=e.n||'';N.a.setAttribute('x',w/2);N.a.setAttribute('y',h+15);N.a.textContent=e.a||'';
+  tx(N.n,e.n||'');N.a.setAttribute('x',w/2);N.a.setAttribute('y',h+15);tx(N.a,e.a||'');
   N.g.setAttribute('class','bx '+(e.t||'')+(e.s?' sel':'')+(e.dm?' dim':'')+(N.fresh?' new':''));
   if(N.fresh)setTimeout(()=>N.g.classList.remove('new'),550);
   N.lk.style.display=e.lk?'':'none';N.lk.setAttribute('transform',`translate(${e.lkx??-2},-2)`);
@@ -59,10 +65,10 @@ const UP={
   if(d!==N.d){N.d=d;N.p.setAttribute('d',d);draw(N.p,e.ds)}else N.p.style.strokeDasharray=e.ds?'5 5':'';
   if(e.lk){const L=N.p.getTotalLength(),pt=N.p.getPointAtLength(L*(e.lkp||.5));N.lk.style.display='';N.lk.setAttribute('transform',`translate(${pt.x},${pt.y})`)}else N.lk.style.display='none';
   if(e.pl)retrig(N.g,'flash')},
- g(N,e){N.g.style.transform=`translate(${e.x}px,${e.y}px)`;N.r.setAttribute('width',e.w);N.r.setAttribute('height',e.h);N.t.setAttribute('x',12);N.t.setAttribute('y',e.lt?16:e.h-10);N.t.textContent=e.s||'';N.g.setAttribute('class','rg '+(e.t||''))},
+ g(N,e){N.g.style.transform=`translate(${e.x}px,${e.y}px)`;N.r.setAttribute('width',e.w);N.r.setAttribute('height',e.h);N.t.setAttribute('x',12);N.t.setAttribute('y',e.lt?16:e.h-10);tx(N.t,e.s||'');N.g.setAttribute('class','rg '+(e.t||''))},
  k(N,e){const dir=e.up?-1:1,y=e.y;const d=`M${e.x1} ${y+6*dir}V${y}H${e.x2}V${y+6*dir}`;if(N.d&&N.d!==d)retrig(N.g,'pulse');N.d=d;N.p.setAttribute('d',d);
-  N.t.setAttribute('x',(e.x1+e.x2)/2);N.t.setAttribute('y',dir>0?y-7:y+17);N.t.textContent=e.s||'';N.g.setAttribute('class','bk2 '+(e.t||''))},
- l(N,e){const g=N.g;g.setAttribute('x',e.x);g.setAttribute('y',e.y);g.setAttribute('text-anchor',e.an||'middle');g.setAttribute('class','lb '+(e.t||''));if(e.fs)g.style.fontSize=e.fs+'px';g.textContent=e.s}};
+  N.t.setAttribute('x',(e.x1+e.x2)/2);N.t.setAttribute('y',dir>0?y-7:y+17);tx(N.t,e.s||'');N.g.setAttribute('class','bk2 '+(e.t||''))},
+ l(N,e){const g=N.g;g.setAttribute('x',e.x);g.setAttribute('y',e.y);g.setAttribute('text-anchor',e.an||'middle');g.setAttribute('class','lb '+(e.t||''));if(e.fs)g.style.fontSize=e.fs+'px';tx(g,e.s)}};
 
 function apath(a,b,e){
  /* e.st: straight edge between node centres (graphs); e.bd bends it (px), e.c without marker needs no gap */
