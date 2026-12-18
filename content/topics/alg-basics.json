@@ -1,8 +1,8 @@
 {
  "topic": "alg-basics",
- "v": 1,
+ "v": 2,
  "title": "Asymptotics and divide & conquer",
- "body": "## GATE me baar-baar aane wale patterns\n- **Functions ko growth order me lagao** (lagbhag har saal): n^(1/3), log n, log(n!), 2^(log n) jaise (GATE 2026 Set 2, 2021 Set 1, 2017 Set 1, 2011, 2008). Tareeka: sabka log lo ya ratio ki limit.\n- **Recurrence solve karo** (sabse zyada): master theorem, T(√n) wale, T(n − 1) wale (GATE 2026, 2025, 2024 ×2, 2021 ×2, 2020, 2017, 2014, 2009, 2006).\n- **T(√n) type**: n = 2^m substitution. 2T(√n) + 1 → Θ(log n) (2006, 2017), T(√n) + 1 → Θ(log log n) (2007, 2002), √n·T(√n) + n → Θ(n log log n) (2024 Set 1).\n- **Loop ka time ya return value**: nested loops me i *= 2, j += i (GATE 2017 Set 2, 2015 Set 1, 2013, 2007, 2006).\n- **O, Ω, Θ, o ke true/false statements** (GATE 2023 MSQ, 2022, 2015 Set 3, 2003, 1996).\n- **Min aur max ek saath**: 3n/2 − 2 comparisons (GATE 2014 Set 1: 148, GATE 2007).\n- **Space complexity of recursion**: depth ginni hai, calls nahi (GATE 2005 linked pair).\n- **Small-value check wale recurrence** (exact answer): T(n) = 2T(n − 1) + n (2004), f(2n), f(2n + 1) wala (2022 MSQ).\nTIP: Return value aur time complexity alag cheezein hain. GATE 2013 aur 2015 dono me value poochi thi, loop count nahi.\n\n## Asymptotic notation\nDEF: f(n) = O(g(n)) if there exist constants c > 0 and n₀ such that 0 ≤ f(n) ≤ c·g(n) for all n ≥ n₀. (upper bound)\nDEF: f(n) = Ω(g(n)) if there exist constants c > 0 and n₀ such that f(n) ≥ c·g(n) ≥ 0 for all n ≥ n₀. (lower bound)\nDEF: f(n) = Θ(g(n)) if f(n) = O(g(n)) and f(n) = Ω(g(n)). (tight bound)\nDEF: f(n) = o(g(n)) if lim f(n)/g(n) = 0; f(n) = ω(g(n)) if lim f(n)/g(n) = ∞ as n → ∞. (strict bounds)\n- Numbers jaisa socho: O → ≤, Ω → ≥, Θ → =, o → <, ω → >.\n```\nlim f/g = 0        → f = o(g), O(g)          (f chhota)\nlim f/g = constant → f = Θ(g)                (barabar)\nlim f/g = ∞        → f = ω(g), Ω(g)          (f bada)\nlimit exist nahi   → compare nahi ho sakta bhi (n vs n^(1 + sin n))\n```\n- **Growth order** (chhote se bada):\n```\n1/n < 1 < log log n < √(log n) < log n < (log n)^k < n^ε < √n\n  < n < n log n ≈ log(n!) < n^1.5 < n² < n³ < n^(log n) < 2ⁿ < 3ⁿ < n! < nⁿ\n```\n- **Log lene ka tareeka**: n^(log n) → (log n)², n^√n → √n log n, 2ⁿ → n, n! → n log n. Log me strictly chhota (o) ho toh original bhi chhota.\n- Dhyan: log lene ke baad sirf constant ka farak ho toh faisla nahi hota. 2ⁿ aur 4ⁿ ke logs n aur 2n (dono Θ(n)), lekin 4ⁿ ≫ 2ⁿ.\n- **Constants ka rule**: 2^(n+1) = Θ(2ⁿ) (bahar 2 multiply), lekin 2^(2n) = 4ⁿ ≠ O(2ⁿ). log₂ n = Θ(log₁₀ n), lekin 2^(log₂ n) = n aur 2^(log₄ n) = √n.\n- **Properties**: O, Ω, Θ, o, ω sab transitive. O, Ω, Θ reflexive. Sirf Θ symmetric. f = O(g) ⟺ g = Ω(f).\n- f + g = Θ(max(f, g)). Har do functions comparable hon zaroori nahi.\n- **Worst, average, best** alag cheez hai, O/Ω/Θ alag cheez. Average hamesha ≤ worst, isliye A(n) = O(W(n)) (GATE 2012).\n- **Kaam ke sums**:\n```\n1 + 2 + … + n       = n(n + 1)/2            = Θ(n²)\n1² + 2² + … + n²    = n(n + 1)(2n + 1)/6    = Θ(n³)\n1 + 1/2 + … + 1/n   = Hₙ                    = Θ(log n)\n1 + r + r² + …      : r < 1 → Θ(1),  r > 1 → Θ(aakhri term)\nlog 1 + … + log n   = log(n!)               = Θ(n log n)\n```\n- **Loops ka time**:\n```\nfor (i = 1; i <= n; i++)                       → n\nfor (i = 1; i <= n; i *= 2)                    → ⌊log₂ n⌋ + 1\nfor (i = 2; i <= n; i = i*i)                   → Θ(log log n)\nfor (i = 1; i*i <= n; i++)                     → √n\nfor i = 1..n, for (j = 1; j <= n; j += i)      → n·Hₙ = Θ(n log n)\nfor i = 1..n, for j = 1..i                     → n(n + 1)/2 = Θ(n²)\nfor (i = n; i > 0; i /= 2) for j = 1..i        → n + n/2 + … = Θ(n)\n```\nTIP: Andar wala loop bahar wale variable pe depend kare toh multiply mat karo, SUM likho. Aakhri example me n log n nahi, Θ(n) hai.\n\n## Recurrences, master theorem\nDEF: A recurrence relation expresses T(n), the running time on an input of size n, in terms of the running time on smaller inputs.\nDEF: Master theorem: let T(n) = a·T(n/b) + f(n) with constants a ≥ 1, b > 1, and let n^(log_b a) be the critical function. (1) If f(n) = O(n^(log_b a − ε)) for some ε > 0, then T(n) = Θ(n^(log_b a)). (2) If f(n) = Θ(n^(log_b a)), then T(n) = Θ(n^(log_b a) log n). (3) If f(n) = Ω(n^(log_b a + ε)) for some ε > 0 and a·f(n/b) ≤ c·f(n) for some c < 1, then T(n) = Θ(f(n)).\n- Matlab: **leaves ka kaam n^(log_b a)** vs **root ka kaam f(n)**. Jo jeeta wo answer, barabar toh × log n.\n- **Extended case 2**, f(n) = Θ(n^(log_b a) · (log n)^p):\n```\np > −1  → Θ(n^(log_b a) (log n)^(p + 1))     2T(n/2) + n log n  → n log² n\np = −1  → Θ(n^(log_b a) log log n)           2T(n/2) + n/log n  → n log log n\np < −1  → Θ(n^(log_b a))                     2T(n/2) + n/log² n → n\n```\n- **Yaad rakhne wali list**:\n```\nT(n) = T(n/2) + 1          → log n          (binary search)\nT(n) = T(n/2) + n          → n              (geometric)\nT(n) = 2T(n/2) + 1         → n              (tree traversal, max dhoondna)\nT(n) = 2T(n/2) + n         → n log n        (merge sort)\nT(n) = 2T(n/2) + n²        → n²\nT(n) = 3T(n/2) + n         → n^1.585        (Karatsuba)\nT(n) = 4T(n/2) + n         → n²\nT(n) = 7T(n/2) + n²        → n^2.81         (Strassen)\nT(n) = 8T(n/2) + n²        → n³             (simple matrix D&C)\nT(n) = T(n − 1) + 1        → n\nT(n) = T(n − 1) + n        → n²             (quick sort worst)\nT(n) = T(n − 1) + log n    → n log n\nT(n) = 2T(n − 1) + 1       → 2ⁿ             (Towers of Hanoi: 2ⁿ − 1)\nT(n) = T(n/5) + T(7n/10) + n → n            (median of medians)\nT(n) = T(n/3) + T(2n/3) + n  → n log n\n```\n- **Subtract wale** T(n) = a·T(n − b) + Θ(n^k): a < 1 → n^k; a = 1 → n^(k+1); a > 1 → n^k · a^(n/b).\n- **√n wale**: n = 2^m rakho, S(m) = T(2^m). T(√n) ban jaata hai S(m/2).\n```\nT(n) = T(√n) + 1          S(m) = S(m/2) + 1     → log m   = log log n\nT(n) = 2T(√n) + 1         S(m) = 2S(m/2) + 1    → m       = log n\nT(n) = 2T(√n) + log n     S(m) = 2S(m/2) + m    → m log m = log n · log log n\nT(n) = √n·T(√n) + n       n se divide karo      → n log log n\n```\n- **Recursion tree** (unequal split): har level ka kaam nikalo. Fractions ka sum = 1 → har level n → n log n. Sum < 1 → geometric → n. Example T(n/2) + T(2n/5) + 7n: sum 0.9 → Θ(n) (GATE 2021).\n- **Substitution**: guess karo, induction se prove karo. GATE me: T(1), T(2), T(3) nikaal ke options me daalo, sabse tez.\n- **Linear homogeneous** (T(n) = 5T(n − 1) − 6T(n − 2)): characteristic roots 2, 3. Initial values se coefficients nikalo; bade root ka coefficient 0 ho sakta hai (GATE 2024 Set 2 → Θ(2ⁿ)).\n- **Master theorem kab nahi lagega**: a constant nahi (a = n), b ≤ 1, f negative, ya case 1/2 ke beech gap jo polynomial nahi (n/log n → extended rule).\nTIP: Case 3 me regularity (a·f(n/b) ≤ c·f(n)) polynomial f ke liye hamesha chal jaati hai.\n\n## Divide and conquer\nDEF: Divide and conquer solves a problem by dividing it into smaller subproblems of the same type, solving them recursively, and combining their solutions.\n- **Cost**: T(n) = a·T(n/b) + D(n) + C(n). a = kitne subproblems, n/b = size, D = divide, C = combine.\n```\nProblem                 Recurrence               Time\nBinary search           T(n/2) + 1               log n\nMerge sort              2T(n/2) + n              n log n\nQuick sort (best)       2T(n/2) + n              n log n\nQuick sort (worst)      T(n − 1) + n             n²\nMin-max                 2T(n/2) + 2              3n/2 − 2 comparisons\nMax subarray sum        2T(n/2) + n              n log n  (Kadane: n)\nPower xⁿ                T(n/2) + 1               log n\nKaratsuba               3T(n/2) + n              n^1.585\nStrassen                7T(n/2) + n²             n^2.81\nClosest pair            2T(n/2) + n              n log n\nCounting inversions     2T(n/2) + n              n log n\nMedian of medians       T(n/5) + T(7n/10) + n    n\n```\n- **Min-max saath me**: pairs banao (n/2), winners me max (n/2 − 1), losers me min (n/2 − 1) → 3n/2 − 2 (n even). n odd: 3(n − 1)/2. General: ⌈3n/2⌉ − 2.\n- **Max aur second max**: n + ⌈log₂ n⌉ − 2 comparisons (tournament tree).\n- **Max subarray (GATE 2019: 29)**: left half, right half, aur middle ko cross karne wala: teeno ka max. Kadane one pass: cur = max(x, cur + x).\n- **Fast power**: xⁿ = (x²)^(n/2); bit 1 ho toh ek extra multiply. Loop invariant: X^Y = res · a^b (GATE 2016 Set 2).\n- **Median of medians / selection**: k-th smallest worst case O(n). Isliye median ko pivot banake quick sort worst case Θ(n log n).\n- **Strassen**: 2 × 2 blocks me 8 ki jagah 7 multiplications, 18 additions.\n- D&C vs DP: subproblems independent → D&C. Same subproblem baar-baar (overlapping) → DP.\nTIP: \"Not the largest\" ya \"neither min nor max\" dhoondne me Θ(1) lagta hai (1 aur 3 comparisons), poora scan nahi (GATE 2025 Set 2, 2015 Set 2).\n\n## Space complexity\nDEF: Space complexity is the total memory an algorithm needs as a function of input size; auxiliary space is the extra memory apart from the input.\n- **Recursion ka space = maximum depth × ek frame ka size**. Total calls ki ginti time me lagti hai, space me nahi.\n```\nFunction                          Time         Space (stack)\nfact(n): n·fact(n − 1)            n            n\nfib(n): fib(n−1) + fib(n−2)       ≈ 1.618ⁿ     n\nhanoi(n)                          2ⁿ           n\nbinary search, recursive          log n        log n\nbinary search, iterative          log n        1\nmerge sort                        n log n      n   (temp array n + stack log n)\nquick sort                        n log n avg  log n avg, n worst\nheap sort                         n log n      1   (iterative heapify)\n```\n- **Kyun**: fib(n) me fib(n − 1) poora khatam hoke pop ho jaata hai, phir fib(n − 2) chalta hai. Stack pe ek waqt me sirf ek root-to-leaf path hota hai.\n- **Quick sort ka stack** worst case n se log n karne ke liye: chhote part pe recursion, bade pe loop (tail call hatao).\n- **Memoization**: time kam, space table jitna. GATE 2005: foo(n) ka space O(n), table ke baad bhi O(n) (n values + depth n).\n- Frame ke andar array ho toh depth × array size: int a[n] har frame me → O(n²).\n- **In-place** algorithm: extra space O(1) (kuch books O(log n) stack bhi allow karti hain).",
+ "body": "## GATE me baar-baar aane wale patterns\n- **Functions ko growth order me lagao** (lagbhag har saal): n^(1/3), log n, log(n!), 2^(log n) jaise (GATE 2026 Set 2, 2021 Set 1, 2017 Set 1, 2011, 2008). Tareeka: sabka log lo ya ratio ki limit.\n- **Recurrence solve karo** (sabse zyada): master theorem, T(√n) wale, T(n − 1) wale (GATE 2026, 2025, 2024 ×2, 2021 ×2, 2020, 2017, 2014, 2009, 2006).\n- **T(√n) type**: n = 2^m substitution. 2T(√n) + 1 → Θ(log n) (2006, 2017), T(√n) + 1 → Θ(log log n) (2007, 2002), √n·T(√n) + n → Θ(n log log n) (2024 Set 1).\n- **Loop ka time ya return value**: nested loops me i *= 2, j += i (GATE 2017 Set 2, 2015 Set 1, 2013, 2007, 2006).\n- **O, Ω, Θ, o ke true/false statements** (GATE 2023 MSQ, 2022, 2015 Set 3, 2003, 1996).\n- **Min aur max ek saath**: 3n/2 − 2 comparisons (GATE 2014 Set 1: 148, GATE 2007).\n- **Space complexity of recursion**: depth ginni hai, calls nahi (GATE 2005 linked pair).\n- **Small-value check wale recurrence** (exact answer): T(n) = 2T(n − 1) + n (2004), f(2n), f(2n + 1) wala (2022 MSQ).\nTIP: Return value aur time complexity alag cheezein hain. GATE 2013 aur 2015 dono me value poochi thi, loop count nahi.\n\n## Asymptotic notation\nDEF: f(n) = O(g(n)) if there exist constants c > 0 and n₀ such that 0 ≤ f(n) ≤ c·g(n) for all n ≥ n₀. (upper bound)\nDEF: f(n) = Ω(g(n)) if there exist constants c > 0 and n₀ such that f(n) ≥ c·g(n) ≥ 0 for all n ≥ n₀. (lower bound)\nDEF: f(n) = Θ(g(n)) if f(n) = O(g(n)) and f(n) = Ω(g(n)). (tight bound)\nDEF: f(n) = o(g(n)) if lim f(n)/g(n) = 0; f(n) = ω(g(n)) if lim f(n)/g(n) = ∞ as n → ∞. (strict bounds)\n- Numbers jaisa socho: O → ≤, Ω → ≥, Θ → =, o → <, ω → >.\n```\nlim f/g = 0        → f = o(g), O(g)          (f chhota)\nlim f/g = constant → f = Θ(g)                (barabar)\nlim f/g = ∞        → f = ω(g), Ω(g)          (f bada)\nlimit exist nahi   → compare nahi ho sakta bhi (n vs n^(1 + sin n))\n```\n- **Growth order** (chhote se bada):\n```\n1/n < 1 < log log n < √(log n) < log n < (log n)^k < n^ε < √n\n  < n < n log n ≈ log(n!) < n^1.5 < n² < n³ < n^(log n) < 2ⁿ < 3ⁿ < n! < nⁿ\n```\n- **Log lene ka tareeka**: n^(log n) → (log n)², n^√n → √n log n, 2ⁿ → n, n! → n log n. Log me strictly chhota (o) ho toh original bhi chhota.\n- Dhyan: log lene ke baad sirf constant ka farak ho toh faisla nahi hota. 2ⁿ aur 4ⁿ ke logs n aur 2n (dono Θ(n)), lekin 4ⁿ ≫ 2ⁿ.\n- **Constants ka rule**: 2^(n+1) = Θ(2ⁿ) (bahar 2 multiply), lekin 2^(2n) = 4ⁿ ≠ O(2ⁿ). log₂ n = Θ(log₁₀ n), lekin 2^(log₂ n) = n aur 2^(log₄ n) = √n.\n- **Properties**: O, Ω, Θ, o, ω sab transitive. O, Ω, Θ reflexive. Sirf Θ symmetric. f = O(g) ⟺ g = Ω(f).\n- f + g = Θ(max(f, g)). Har do functions comparable hon zaroori nahi.\n- **Worst, average, best** alag cheez hai, O/Ω/Θ alag cheez. Average hamesha ≤ worst, isliye A(n) = O(W(n)) (GATE 2012).\n- **Kaam ke sums**:\n```\n1 + 2 + … + n       = n(n + 1)/2            = Θ(n²)\n1² + 2² + … + n²    = n(n + 1)(2n + 1)/6    = Θ(n³)\n1 + 1/2 + … + 1/n   = Hₙ                    = Θ(log n)\n1 + r + r² + …      : r < 1 → Θ(1),  r > 1 → Θ(aakhri term)\nlog 1 + … + log n   = log(n!)               = Θ(n log n)\n```\n- **Loops ka time**:\n```\nfor (i = 1; i <= n; i++)                       → n\nfor (i = 1; i <= n; i *= 2)                    → ⌊log₂ n⌋ + 1\nfor (i = 2; i <= n; i = i*i)                   → Θ(log log n)\nfor (i = 1; i*i <= n; i++)                     → √n\nfor i = 1..n, for (j = 1; j <= n; j += i)      → n·Hₙ = Θ(n log n)\nfor i = 1..n, for j = 1..i                     → n(n + 1)/2 = Θ(n²)\nfor (i = n; i > 0; i /= 2) for j = 1..i        → n + n/2 + … = Θ(n)\n```\nTIP: Andar wala loop bahar wale variable pe depend kare toh multiply mat karo, SUM likho. Aakhri example me n log n nahi, Θ(n) hai.\n\n## Recurrences, master theorem\nDEF: A recurrence relation expresses T(n), the running time on an input of size n, in terms of the running time on smaller inputs.\nDEF: Master theorem: let T(n) = a·T(n/b) + f(n) with constants a ≥ 1, b > 1, and let n^(log_b a) be the critical function. (1) If f(n) = O(n^(log_b a − ε)) for some ε > 0, then T(n) = Θ(n^(log_b a)). (2) If f(n) = Θ(n^(log_b a)), then T(n) = Θ(n^(log_b a) log n). (3) If f(n) = Ω(n^(log_b a + ε)) for some ε > 0 and a·f(n/b) ≤ c·f(n) for some c < 1, then T(n) = Θ(f(n)).\n- Matlab: **leaves ka kaam n^(log_b a)** vs **root ka kaam f(n)**. Jo jeeta wo answer, barabar toh × log n.\n- **Extended case 2**, f(n) = Θ(n^(log_b a) · (log n)^p):\n```\np > −1  → Θ(n^(log_b a) (log n)^(p + 1))     2T(n/2) + n log n  → n log² n\np = −1  → Θ(n^(log_b a) log log n)           2T(n/2) + n/log n  → n log log n\np < −1  → Θ(n^(log_b a))                     2T(n/2) + n/log² n → n\n```\n- **Yaad rakhne wali list**:\n```\nT(n) = T(n/2) + 1          → log n          (binary search)\nT(n) = T(n/2) + n          → n              (geometric)\nT(n) = 2T(n/2) + 1         → n              (tree traversal, max dhoondna)\nT(n) = 2T(n/2) + n         → n log n        (merge sort)\nT(n) = 2T(n/2) + n²        → n²\nT(n) = 3T(n/2) + n         → n^1.585        (Karatsuba)\nT(n) = 4T(n/2) + n         → n²\nT(n) = 7T(n/2) + n²        → n^2.81         (Strassen)\nT(n) = 8T(n/2) + n²        → n³             (simple matrix D&C)\nT(n) = T(n − 1) + 1        → n\nT(n) = T(n − 1) + n        → n²             (quick sort worst)\nT(n) = T(n − 1) + log n    → n log n\nT(n) = 2T(n − 1) + 1       → 2ⁿ             (Towers of Hanoi: 2ⁿ − 1)\nT(n) = T(n/5) + T(7n/10) + n → n            (median of medians)\nT(n) = T(n/3) + T(2n/3) + n  → n log n\n```\n- **Subtract wale** T(n) = a·T(n − b) + Θ(n^k): a < 1 → n^k; a = 1 → n^(k+1); a > 1 → n^k · a^(n/b).\n- **√n wale**: n = 2^m rakho, S(m) = T(2^m). T(√n) ban jaata hai S(m/2).\n```\nT(n) = T(√n) + 1          S(m) = S(m/2) + 1     → log m   = log log n\nT(n) = 2T(√n) + 1         S(m) = 2S(m/2) + 1    → m       = log n\nT(n) = 2T(√n) + log n     S(m) = 2S(m/2) + m    → m log m = log n · log log n\nT(n) = √n·T(√n) + n       n se divide karo      → n log log n\n```\n- **Recursion tree** (unequal split): har level ka kaam nikalo. Fractions ka sum = 1 → har level n → n log n. Sum < 1 → geometric → n. Example T(n/2) + T(2n/5) + 7n: sum 0.9 → Θ(n) (GATE 2021).\n- **Substitution**: guess karo, induction se prove karo. GATE me: T(1), T(2), T(3) nikaal ke options me daalo, sabse tez.\n- **Linear homogeneous** (T(n) = 5T(n − 1) − 6T(n − 2)): characteristic roots 2, 3. Initial values se coefficients nikalo; bade root ka coefficient 0 ho sakta hai (GATE 2024 Set 2 → Θ(2ⁿ)).\n- **Master theorem kab nahi lagega**: a constant nahi (a = n), b ≤ 1, f negative, ya case 1/2 ke beech gap jo polynomial nahi (n/log n → extended rule).\nTIP: Case 3 me regularity (a·f(n/b) ≤ c·f(n)) polynomial f ke liye hamesha chal jaati hai.\n\n## Divide and conquer\nDEF: Divide and conquer solves a problem by dividing it into smaller subproblems of the same type, solving them recursively, and combining their solutions.\n- **Cost**: T(n) = a·T(n/b) + D(n) + C(n). a = kitne subproblems, n/b = size, D = divide, C = combine.\n```\nProblem                 Recurrence               Time\nBinary search           T(n/2) + 1               log n\nMerge sort              2T(n/2) + n              n log n\nQuick sort (best)       2T(n/2) + n              n log n\nQuick sort (worst)      T(n − 1) + n             n²\nMin-max                 2T(n/2) + 2              3n/2 − 2 comparisons\nMax subarray sum        2T(n/2) + n              n log n  (Kadane: n)\nPower xⁿ                T(n/2) + 1               log n\nKaratsuba               3T(n/2) + n              n^1.585\nStrassen                7T(n/2) + n²             n^2.81\nClosest pair            2T(n/2) + n              n log n\nCounting inversions     2T(n/2) + n              n log n\nMedian of medians       T(n/5) + T(7n/10) + n    n\n```\n- **Min-max saath me**: pairs banao (n/2), winners me max (n/2 − 1), losers me min (n/2 − 1) → 3n/2 − 2 (n even). n odd: 3(n − 1)/2. General: ⌈3n/2⌉ − 2.\n- **Max aur second max**: n + ⌈log₂ n⌉ − 2 comparisons (tournament tree).\n- **Max subarray (GATE 2019: 29)**: left half, right half, aur middle ko cross karne wala: teeno ka max. Kadane one pass: cur = max(x, cur + x).\n- **Fast power**: xⁿ = (x²)^(n/2); bit 1 ho toh ek extra multiply. Loop invariant: X^Y = res · a^b (GATE 2016 Set 2).\n- **Median of medians / selection**: k-th smallest worst case O(n). Isliye median ko pivot banake quick sort worst case Θ(n log n).\n- **Strassen**: 2 × 2 blocks me 8 ki jagah 7 multiplications, 18 additions.\n- D&C vs DP: subproblems independent → D&C. Same subproblem baar-baar (overlapping) → DP.\nTIP: \"Not the largest\" ya \"neither min nor max\" dhoondne me Θ(1) lagta hai (1 aur 3 comparisons), poora scan nahi (GATE 2025 Set 2, 2015 Set 2).\n\n## Space complexity\nDEF: Space complexity is the total memory an algorithm needs as a function of input size; auxiliary space is the extra memory apart from the input.\n- **Recursion ka space = maximum depth × ek frame ka size**. Total calls ki ginti time me lagti hai, space me nahi.\n```\nFunction                          Time         Space (stack)\nfact(n): n·fact(n − 1)            n            n\nfib(n): fib(n−1) + fib(n−2)       ≈ 1.618ⁿ     n\nhanoi(n)                          2ⁿ           n\nbinary search, recursive          log n        log n\nbinary search, iterative          log n        1\nmerge sort                        n log n      n   (temp array n + stack log n)\nquick sort                        n log n avg  log n avg, n worst\nheap sort                         n log n      1   (iterative heapify)\n```\n- **Kyun**: fib(n) me fib(n − 1) poora khatam hoke pop ho jaata hai, phir fib(n − 2) chalta hai. Stack pe ek waqt me sirf ek root-to-leaf path hota hai.\n- **Quick sort ka stack** worst case n se log n karne ke liye: chhote part pe recursion, bade pe loop (tail call hatao).\n- **Memoization**: time kam, space table jitna. GATE 2005: foo(n) ka space O(n), table ke baad bhi O(n) (n values + depth n).\n- Frame ke andar array ho toh depth × array size: int a[n] har frame me → O(n²).\n- **In-place** algorithm: extra space O(1) (kuch books O(log n) stack bhi allow karti hain).\n\n## Day 8 revisit\nAaj Subject Test 02 (Algorithms) bhi hai. Pehle ye hissa padho (30-40 min), phir demos, phir 16 PYQs + 6 practice. Naya: har type ka loop, recurrence ke 5 tareeke kab kaunsa, comparison ginti, calls vs stack.\n\n## Loops: har type ek saath (Day 8)\nDEF: The running time of a loop nest is the sum, over all iterations of the outer loop, of the work done inside that iteration.\n- Teen sawaal: **variable kaise badhta hai** (+c, ×c, power)? **condition** kya hai? andar wala loop **bahar wale pe depend** karta hai ya nahi?\n```\nLoop                                              Kitni baar\n-------------------------------------------------------------------\nfor (i = n; i > 0; i -= c)                        n/c            → Θ(n)\nfor (i = 1; i < n; i *= c)                        ⌈log_c n⌉      → Θ(log n)\nfor (i = 2; i < n; i = i*i)                       log₂ log₂ n    → Θ(log log n)\nfor (i = n; i > 2; i = sqrt(i))                   log₂ log₂ n    → Θ(log log n)\nfor (i = 1, s = 1; s <= n; i++, s += i)           s ≈ i²/2       → Θ(√n)\nfor (i = 1; i*i <= n; i++)                        √n             → Θ(√n)\nfor i = 1..n, for (j = 1; j <= i; j *= 2)         Σ log i        → Θ(n log n)\nfor (i = 1; i <= n; i *= 2), for j = 1..n         n · log n      → Θ(n log n)\nfor (i = 1; i <= n; i *= 2), for j = 1..i         1 + 2 + 4 ...  → Θ(n)\nfor i, for j = i..n, for k = j+1..n (GATE 2014)   (n-1)n(n+1)/6  → Θ(n³)\n```\n- **Value vs time** (GATE 2006, 2013, 2015): `for (i = n, j = 0; i > 0; i /= 2, j += i)` log n baar chalta hai, lekin j = n/2 + n/4 + ... = **Θ(n)**.\n- **Andar wala loop change karta variable** bahar wale ka ho (while loops) → total iterations gino, multiply mat karo (two-pointer → Θ(n)).\n- **Condition ka check** body se ek baar zyada hota hai: j = 1, 2, 4, ... ≤ n me body ⌊log₂ n⌋ + 1 baar.\n- **Exact count** poocha ho toh n = 3, 4 pe haath se chala ke formula confirm karo.\nTIP: Multiply tabhi jab dono loops independent hon. Warna Σ likho: geometric hua toh aakhri term jeetta hai.\n\n## Recurrence ke 5 tareeke: kab kaunsa (Day 8)\n```\nShape                                   Tareeka\n-------------------------------------------------------------------\naT(n/b) + f(n)                          Master theorem\nT(n - 1) + f(n), 2T(n - 1) + f(n)       Expand (unroll) karke sum\nT(√n), T(n^(1/a))                       n = 2^m substitution\nT(n/2) + T(2n/5) + f(n)                 Recursion tree / fractions ka sum\n5T(n - 1) - 6T(n - 2)                   Characteristic equation\nKuch samajh na aaye                     T(1), T(2), T(4) nikaal ke options\n```\n- **Unroll** T(n) = T(n − 1) + f(n) → T(n) = T(0) + Σ f(i). f = 1/i → Θ(log n); f = log i → Θ(n log n); f = i² → Θ(n³).\n- **T(n) = 2T(n − 1) + f(n)**: 2ⁿ se divide karo → T(n)/2ⁿ = T(0) + Σ f(i)/2ⁱ. f = i·2ⁱ ho toh Σ i → Θ(n²2ⁿ) (GATE 2025).\n- **Substitution ka extension**: T(n) = T(n^(1/a)) + 1, T(b) = 1 → steps k jahan n^(1/aᵏ) = b → **log_a log_b n** (GATE 2020).\n- **√2 · T(n/2) + √n**: n^(log₂ √2) = √n = f(n) → case 2 → √n log n. Exact: **√n (log₂ n + 1)** (GATE IT 2008).\n- **Akra-Bazzi shortcut**: T(n) = Σ aᵢT(n/bᵢ) + n^k. Dekho Σ aᵢ/bᵢ^k: < 1 → Θ(n^k); = 1 → Θ(n^k log n); > 1 → Θ(n^p) jahan Σ aᵢ/bᵢ^p = 1. Example T(n/4) + T(n/2) + n²: 1/16 + 1/4 < 1 → Θ(n²).\n- **Divide wali constant badalna**: T(1) ki value Θ ko nahi badalti (a ≥ 1, polynomial f), par **exact NAT** me badalti hai.\n- **Master theorem ka gap**: 2T(n/2) + n log n me f, n se bada hai par polynomially nahi → case 3 nahi, extended case 2 → n log² n.\nDEF: A function f is polynomially larger than g if f(n)/g(n) = Ω(n^ε) for some constant ε > 0.\n\n## Asymptotic facts jo statements me aate hain (Day 8)\n- f = O(g) aur g = O(f) → f = Θ(g). f = O(g), g ≠ O(f) → f strictly chhota nahi bhi ho sakta (oscillating case).\n- GATE IT 2004: f = O(g), g ≠ O(f), g = Θ(h) → f = O(h), h ≠ O(f), f + g = O(h), **f·h = O(g·h)** bhi sach.\n- f = O(g) → log f = O(log g) ✓ (g ≥ 2), lekin **2^f = O(2^g) ✗** (f = 2n, g = n).\n- n^(1/log₂ n) = 2 = Θ(1). log n! = Θ(n log n). (log n)^(log n) = n^(log log n), har polynomial se bada.\n- **(1 + ε)ⁿ kisi bhi polynomial se bada**: 1.0000001ⁿ ≫ n^100 (GATE IT 2008).\n- f(n) = Θ(f(n/2)) polynomial ke liye ✓, 2ⁿ ke liye ✗ (2ⁿ vs 2^(n/2)).\n- **f(n²) vs f(n)²** polynomial f ke liye Θ same (GATE 2022).\n\n## Comparisons, calls aur stack ki ginti (Day 8)\n```\nKaam                                    Minimum comparisons (worst case)\n-------------------------------------------------------------------------\nMax ya min                              n - 1\nMax aur min dono                        ⌈3n/2⌉ - 2\nMax aur second max                      n + ⌈log₂ n⌉ - 2\n\"Jo minimum nahi hai\" koi ek            1\n\"Na min na max\" koi ek                  3 (pehle teen me se beech wala)\nSorted hai ya nahi                      n - 1\nBinary search (unsuccessful/worst)      ⌊log₂ n⌋ + 1\n```\nDEF: Horner's rule evaluates a polynomial of degree n with n multiplications and n additions: a₀ + x(a₁ + x(a₂ + ... + x·aₙ)).\n- Degree 3 → **3 multiplications** (GATE 2006). bⁿ mod m repeated squaring se **O(log n)** multiplications (GATE IT 2007).\n- **Calls ki ginti alag recurrence hai**: C(n) = 1 + (har recursive call ka C). fib(n) ke calls = 2·fib(n + 1) − 1. 2T(n − 1) wale → 2ⁿ − 1 calls.\n- **Stack = sabse lambi chain**. 2ⁿ calls wale function ki bhi depth n hi hoti hai (GATE 2004, 2005).\n- gcd(n, m): do calls me bada number aadha → Θ(log n) (GATE 2007).\n\n## PYQ solving tareeka (Day 8)\n- 1. Kya poocha hai: time, return value, calls, ya space? Underline karo.\n- 2. Functions ka order: log lo, n = 2^16 ya 2^64 daal ke check.\n- 3. Recurrence: shape pehchano, upar wali table se tareeka chuno.\n- 4. Loop: Σ likho; geometric, arithmetic ya harmonic pehchano.\n- 5. Code me macros, return type aur base case zaroor padho; NAT me trace table banao.\nTIP: 2 options bache hon toh T(4) ya n = 8 nikaal ke dono me rakho.",
  "formulas": [
   "O: f ≤ c·g · Ω: f ≥ c·g · Θ: dono · o: lim f/g = 0 · ω: lim f/g = ∞",
   "1 < log log n < log n < n^ε < n < n log n = Θ(log n!) < n² < n^(log n) < 2ⁿ < n! < nⁿ",
@@ -13,7 +13,15 @@
   "T(αn) + T(βn) + n: α + β < 1 → Θ(n); α + β = 1 → Θ(n log n)",
   "Hₙ = 1 + 1/2 + … + 1/n = Θ(log n); Σi = n(n+1)/2; Σi² = n(n+1)(2n+1)/6; Σi³ = (n(n+1)/2)²",
   "Min + max: ⌈3n/2⌉ − 2 comparisons · max + second max: n + ⌈log₂ n⌉ − 2",
-  "Recursion space = max depth × frame size"
+  "Recursion space = max depth × frame size",
+  "Σ log i = Θ(n log n); Σ 1/i = Θ(log n); Σ 2ⁱ = Θ(2ⁿ); 1 + 2 + 4 + ... + n = Θ(n)",
+  "s += i wala loop: s ≈ i²/2 → Θ(√n)",
+  "T(n) = 2T(n − 1) + f(n): T(n)/2ⁿ = T(0) + Σ f(i)/2ⁱ",
+  "T(n) = T(n^(1/a)) + 1, T(b) = 1 → Θ(log_a log_b n)",
+  "Akra-Bazzi: Σ aᵢ/bᵢ^k < 1 → n^k; = 1 → n^k log n; > 1 → n^p, Σ aᵢ/bᵢ^p = 1",
+  "fib(n) ke calls = 2·fib(n + 1) − 1; 2T(n − 1) ke calls 2ⁿ − 1",
+  "Horner: degree n → n multiplications",
+  "Na min na max: 3 comparisons; min nahi hai: 1 comparison"
  ],
  "traps": [
   "Return value aur running time alag hain (GATE 2013: value n² log n, time n log n)",
@@ -23,7 +31,14 @@
   "n/log n master theorem ke basic cases me nahi aata (extended rule lagao)",
   "Master case 2 me × log n bhoolna (GATE 2021 Set 2 option D)",
   "O upper bound hai, dheela bhi ho sakta hai: n = O(n³) sahi hai",
-  "fib(n) ka time exponential, space sirf O(n)"
+  "fib(n) ka time exponential, space sirf O(n)",
+  "Loop log n baar chale, phir bhi jodi hui value Θ(n) ho sakti hai (GATE 2006)",
+  "f = O(g) se 2^f = O(2^g) nahi nikalta",
+  "1.0000001ⁿ bhi n log⁹ n se bada hai (GATE IT 2008)",
+  "2T(n/2) + n log n pe case 3 mat lagao: polynomial gap nahi",
+  "√2 T(n/2) + √n me log bhoolna: √n nahi, √n log n (GATE IT 2008)",
+  "Andar wale loop ki limit i ho toh n · log n nahi, sum nikaalo",
+  "T(√n) ke saath + n ho ya + 1 ho, dono alag: n vs log log n"
  ],
  "files": [
   {
@@ -34,6 +49,16 @@
   {
    "name": "Day 5 · Asymptotics and D&C cheat sheet",
    "path": "files/alg-basics-cheatsheet.png",
+   "kind": "img"
+  },
+  {
+   "name": "Day 8 · Asymptotics revisit + PYQs (PDF)",
+   "path": "files/day08-alg-basics.pdf",
+   "kind": "pdf"
+  },
+  {
+   "name": "Day 8 · Loops aur recurrences cheat sheet",
+   "path": "files/alg-basics-day08-cheatsheet.png",
    "kind": "img"
   }
  ],
@@ -293,6 +318,252 @@
    ],
    "a": 1,
    "e": "1. Stack pe ek waqt me sirf ek chain: sizes n, n/2, n/4, …, 1.\n2. Space = n + n/2 + n/4 + … ≈ 2n = Θ(n).\n3. Dono recursive calls ek saath stack pe nahi hote: pehla khatam hokar pop hota hai, tab doosra chalta hai. Time Θ(n) (har call sirf a[0] likhta hai).\nAnswer: **(B) Θ(n)**"
+  },
+  {
+   "q": "Consider an array A of integers of size n. The indices of A run from 1 to n. An algorithm is to be designed to check whether A satisfies the condition given below.\n`∀ i, j ∈ {1, …, n − 1} such that i > j, (A[i+1] − A[i]) > (A[j+1] − A[j])`\nWhich one of the following gives the worst case time complexity of the fastest algorithm that can be designed for the problem?",
+   "o": [
+    "Θ(n)",
+    "Θ(log(n))",
+    "Θ(n log(n))",
+    "Θ(n²)"
+   ],
+   "a": 0,
+   "e": "1. D[k] = A[k+1] − A[k] maano. Condition ka matlab: D strictly increasing hai.\n2. Strictly increasing check karne ke liye sirf adjacent pairs D[k] < D[k+1] dekhne hain (transitivity), saare pairs nahi.\n3. Ek pass = O(n). Har element padhna zaroori hai, isliye Ω(n).\nAnswer: **(A) Θ(n)**",
+   "src": "GATE CSE 2026 Set 2"
+  },
+  {
+   "q": "Consider the following three functions.\n`f1 = 10ⁿ, f2 = n^(log n), f3 = n^(√n)`\nWhich one of the following options arranges the functions in the increasing order of asymptotic growth rate?",
+   "o": [
+    "f1, f2, f3",
+    "f2, f1, f3",
+    "f3, f2, f1",
+    "f2, f3, f1"
+   ],
+   "a": 3,
+   "e": "Sabka log lo:\n\n| Function | log |\n|---|---|\n| f2 = n^(log n) | (log n)² |\n| f3 = n^(√n) | √n · log n |\n| f1 = 10ⁿ | n · log 10 |\n\n(log n)² < √n log n < n → f2, f3, f1.\nAnswer: **(D) f2, f3, f1**",
+   "src": "GATE CSE 2021 Set 1"
+  },
+  {
+   "q": "For parameters a and b, both of which are ω(1),\n`T(n) = T(n^(1/a)) + 1, and T(b) = 1.`\nThen T(n) is",
+   "o": [
+    "Θ(log_a log_b n)",
+    "Θ(log_ab n)",
+    "Θ(log_b log_a n)",
+    "Θ(log₂ log₂ n)"
+   ],
+   "a": 0,
+   "e": "1. k steps ke baad argument = n^(1/a^k). Rukna tab hai jab n^(1/a^k) = b.\n2. log_b lo: (1/a^k)·log_b n = 1 → a^k = log_b n.\n3. k = log_a log_b n. Har step ka kaam 1 → T(n) = Θ(log_a log_b n).\nAnswer: **(A) Θ(log_a log_b n)**",
+   "src": "GATE CSE 2020"
+  },
+  {
+   "q": "Consider the following functions from positive integers to real numbers:\n`10, √n, n, log₂ n, 100/n`\nThe CORRECT arrangement of the above functions in increasing order of asymptotic complexity is:",
+   "o": [
+    "log₂ n, 100/n, 10, √n, n",
+    "100/n, 10, log₂ n, √n, n",
+    "10, 100/n, √n, log₂ n, n",
+    "100/n, log₂ n, 10, √n, n"
+   ],
+   "a": 1,
+   "e": "1. 100/n → 0 (ghat raha hai), isliye sabse chhota.\n2. 10 constant, uske baad log₂ n, phir √n, phir n.\n3. 100/n < 10 < log₂ n < √n < n.\nAnswer: **(B) 100/n, 10, log₂ n, √n, n**",
+   "src": "GATE CSE 2017 Set 1"
+  },
+  {
+   "q": "Let f(n) = n and g(n) = n^(1 + sin n), where n is a positive integer. Which of the following statements is/are correct?\nI. f(n) = O(g(n))\nII. f(n) = Ω(g(n))",
+   "o": [
+    "Only I",
+    "Only II",
+    "Both I and II",
+    "Neither I nor II"
+   ],
+   "a": 3,
+   "e": "1. sin n, −1 aur 1 ke beech ghoomta rehta hai, toh g(n) n⁰ aur n² ke beech jhoolta hai.\n2. Jab sin n ≈ 1: g ≈ n² ≫ f → f = Ω(g) toot gaya.\n3. Jab sin n ≈ −1: g ≈ 1 ≪ f → f = O(g) toot gaya.\n4. Dono infinitely often hota hai → dono false.\nAnswer: **(D) Neither I nor II**",
+   "src": "GATE CSE 2015 Set 3"
+  },
+  {
+   "q": "Which one of the following correctly determines the solution of the recurrence relation with T(1) = 1?\n`T(n) = 2T(n/2) + log n`",
+   "o": [
+    "Θ(n)",
+    "Θ(n log n)",
+    "Θ(n²)",
+    "Θ(log n)"
+   ],
+   "a": 0,
+   "e": "1. a = 2, b = 2 → n^(log₂2) = n.\n2. f(n) = log n = O(n^(1 − ε)) → case 1 (leaves jeete).\n3. T(n) = Θ(n).\nAnswer: **(A) Θ(n)**",
+   "src": "GATE CSE 2014 Set 2"
+  },
+  {
+   "q": "Consider the following pseudo code. What is the total number of multiplications to be performed?",
+   "code": "D = 2\nfor i = 1 to n do\n    for j = i to n do\n        for k = j + 1 to n do\n            D = D * 3",
+   "o": [
+    "Half of the product of the 3 consecutive integers.",
+    "One-third of the product of the 3 consecutive integers.",
+    "One-sixth of the product of the 3 consecutive integers.",
+    "None of the above."
+   ],
+   "a": 2,
+   "e": "1. k loop (j + 1 to n) = n − j multiplications.\n2. j ka fixed value i = 1, …, j me aata hai, yaani j baar. Total = Σ j(n − j).\n3. = n·n(n + 1)/2 − n(n + 1)(2n + 1)/6 = (n − 1)n(n + 1)/6.\n4. Check n = 3: 1·2 + 2·1 = 4 = 2·3·4/6 ✓\nAnswer: **(C) One-sixth of the product of the 3 consecutive integers.**",
+   "src": "GATE CSE 2014 Set 1"
+  },
+  {
+   "q": "When n = 2^(2k) for some k ≥ 0, the recurrence relation\n`T(n) = √2 · T(n/2) + √n, T(1) = 1`\nevaluates to:",
+   "o": [
+    "√n (log n + 1)",
+    "√n log n",
+    "√n log √n",
+    "n log √n"
+   ],
+   "a": 0,
+   "e": "1. √n se divide karo: T(n)/√n = T(n/2)/√(n/2) + 1 (kyunki √2/√n = 1/√(n/2)).\n2. S(n) = T(n)/√n maano: S(n) = S(n/2) + 1, S(1) = 1.\n3. S(n) = log₂ n + 1 → T(n) = √n (log₂ n + 1).\n\nCheck: T(2) = √2 + √2 = 2√2, T(4) = √2 · 2√2 + 2 = 6 = 2 · (2 + 1) ✓\nAnswer: **(A) √n (log n + 1)**",
+   "src": "GATE IT 2008"
+  },
+  {
+   "q": "Arrange the following functions in increasing asymptotic order:\na. n^(1/3)\nb. eⁿ\nc. n^(7/4)\nd. n log⁹ n\ne. 1.0000001ⁿ",
+   "o": [
+    "a, d, c, e, b",
+    "d, a, c, e, b",
+    "a, c, d, e, b",
+    "a, c, d, b, e"
+   ],
+   "a": 0,
+   "e": "| Function | Type | Rank |\n|---|---|---|\n| a. n^(1/3) | polynomial, power 0.33 | 1 |\n| d. n log⁹ n | power 1 × log | 2 |\n| c. n^(7/4) | power 1.75 | 3 |\n| e. 1.0000001ⁿ | exponential, base > 1 | 4 |\n| b. eⁿ | exponential, bada base | 5 |\n\nlog⁹ n kisi bhi n^ε se haarta hai, isliye d < c. Base 1 se zara sa bhi bada ho toh exponential har polynomial ko hara deta hai.\nAnswer: **(A) a, d, c, e, b**",
+   "src": "GATE IT 2008"
+  },
+  {
+   "q": "Consider the following C functions:\nf1(8) and f2(8) return the values",
+   "code": "int f1(int n) {\n    if (n == 0 || n == 1) return n;\n    else return (2*f1(n-1) + 3*f1(n-2));\n}\nint f2(int n) {\n    int i;\n    int X[N], Y[N], Z[N];\n    X[0] = Y[0] = Z[0] = 0;\n    X[1] = 1; Y[1] = 2; Z[1] = 3;\n    for (i = 2; i <= n; i++) {\n        X[i] = Y[i-1] + Z[i-2];\n        Y[i] = 2 * X[i];\n        Z[i] = 3 * X[i];\n    }\n    return X[n];\n}",
+   "o": [
+    "1661 and 1640",
+    "59 and 59",
+    "1640 and 1640",
+    "1640 and 1661"
+   ],
+   "a": 2,
+   "e": "f(n) = 2f(n − 1) + 3f(n − 2):\n\n| n | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |\n|---|---|---|---|---|---|---|---|---|---|\n| f | 0 | 1 | 2 | 7 | 20 | 61 | 182 | 547 | 1640 |\n\n1. f2 me Y[i−1] = 2X[i−1], Z[i−2] = 3X[i−2] → wahi recurrence.\n2. Closed form: (3ⁿ − (−1)ⁿ)/4 = (6561 − 1)/4 = 1640 ✓ (gcc se bhi run kiya).\nAnswer: **(C) 1640 and 1640**",
+   "src": "GATE CSE 2008"
+  },
+  {
+   "q": "What is the time complexity of the following recursive function?",
+   "code": "int DoSomething(int n) {\n    if (n <= 2)\n        return 1;\n    else\n        return (DoSomething(floor(sqrt(n))) + n);\n}",
+   "o": [
+    "Θ(n²)",
+    "Θ(n log₂ n)",
+    "Θ(log₂ n)",
+    "Θ(log₂ log₂ n)"
+   ],
+   "a": 3,
+   "e": "1. Har call me constant kaam (+ n sirf ek addition hai, n baar ka loop nahi): T(n) = T(√n) + 1.\n2. n = 2^m → S(m) = S(m/2) + 1 = Θ(log m).\n3. T(n) = Θ(log₂ log₂ n).\nAnswer: **(D) Θ(log₂ log₂ n)**",
+   "src": "GATE CSE 2007"
+  },
+  {
+   "q": "In the following C function, let n ≥ m.\nHow many recursive calls are made by this function?",
+   "code": "int gcd(n, m) {\n    if (n % m == 0) return m;\n    n = n % m;\n    return gcd(m, n);\n}",
+   "o": [
+    "Θ(log₂ n)",
+    "Ω(n)",
+    "Θ(log₂ log₂ n)",
+    "Θ(√n)"
+   ],
+   "a": 0,
+   "e": "1. Euclid ka algorithm. n ≥ m me n % m < n/2 hota hai.\n2. Do calls me bada number kam se kam aadha → O(log n).\n3. Worst case consecutive Fibonacci numbers → Θ(log n).\nAnswer: **(A) Θ(log₂ n)**",
+   "src": "GATE CSE 2007"
+  },
+  {
+   "q": "Consider the following C-program fragment in which i, j and n are integer variables.\nLet val(j) denote the value stored in the variable j after termination of the for loop. Which one of the following is true?",
+   "code": "for (i = n, j = 0; i > 0; i /= 2, j += i);",
+   "o": [
+    "val(j) = Θ(log n)",
+    "val(j) = Θ(√n)",
+    "val(j) = Θ(n)",
+    "val(j) = Θ(n log n)"
+   ],
+   "a": 2,
+   "e": "1. Har step pe i aadha hota hai, phir j me judta hai: j = n/2 + n/4 + n/8 + … + 1.\n2. Geometric series ≈ n → Θ(n).\nTrap: loop log n baar chalta hai, lekin VALUE poochi hai. Check n = 16: 8 + 4 + 2 + 1 + 0 = 15.\nAnswer: **(C) val(j) = Θ(n)**",
+   "src": "GATE CSE 2006"
+  },
+  {
+   "q": "Consider the polynomial p(x) = a₀ + a₁x + a₂x² + a₃x³, where aᵢ ≠ 0, ∀ i. The minimum number of multiplications needed to evaluate p on an input x is:",
+   "o": [
+    "3",
+    "4",
+    "6",
+    "9"
+   ],
+   "a": 0,
+   "e": "Horner's rule: har baar x common nikaalo.\n`p(x) = a₀ + x(a₁ + x(a₂ + x·a₃))`\nMultiplications: x·a₃, x(...), x(...) = 3. Degree n ke liye n.\nAnswer: **(A) 3**",
+   "src": "GATE CSE 2006"
+  },
+  {
+   "q": "Consider the following C-function:\nSuppose we modify the above function foo() and store the values of foo(i), 0 ≤ i ≤ n, as and when they are computed. With this modification, the time complexity for function foo() is significantly reduced. The space complexity of the modified function would be:",
+   "code": "double foo(int n) {\n    int i;\n    double sum;\n    if (n == 0) return 1.0;\n    sum = 0.0;\n    for (i = 0; i < n; i++) {\n        sum += foo(i);\n    }\n    return sum;\n}",
+   "o": [
+    "O(1)",
+    "O(n)",
+    "O(n²)",
+    "O(n!)"
+   ],
+   "a": 1,
+   "e": "1. Table: n + 1 values → O(n).\n2. Recursion stack: depth max n + 1 → O(n).\n3. Total O(n). (Memoization se time 2ⁿ se O(n²) ho jaata hai.)\nAnswer: **(B) O(n)**",
+   "src": "GATE CSE 2005"
+  },
+  {
+   "q": "Let f(n), g(n) and h(n) be functions defined for positive integers such that\n`f(n) = O(g(n)), g(n) ≠ O(f(n)), g(n) = O(h(n)), and h(n) = O(g(n))`\nWhich one of the following statements is FALSE?",
+   "o": [
+    "f(n) + g(n) = O(h(n) + h(n))",
+    "f(n) = O(h(n))",
+    "h(n) ≠ O(f(n))",
+    "f(n)h(n) ≠ O(g(n)h(n))"
+   ],
+   "a": 3,
+   "e": "g = Θ(h), aur f in dono se upar nahi jaata.\n\n| Option | Check |\n|---|---|\n| A | f + g = O(g) = O(h) ✓ |\n| B | f = O(g) = O(h) ✓ |\n| C | h = O(f) hota toh g = O(h) = O(f), jo galat hai ✓ |\n| D | f = O(g) → f·h = O(g·h), toh \"≠\" wala statement ✗ |\n\nAnswer: **(D)**",
+   "src": "GATE IT 2004"
+  },
+  {
+   "q": "Neeche diye code me count ki final value ______ hai.",
+   "code": "int count = 0;\nfor (int i = 1; i <= 100; i *= 3)\n    for (int j = 1; j <= i; j++)\n        count++;",
+   "n": 121,
+   "e": "i = 1, 3, 9, 27, 81 (243 > 100, stop). Andar i baar.\n1 + 3 + 9 + 27 + 81 = 121.\n5 iterations × 100 mat karo: andar ki limit i hai.\nAnswer: **121**"
+  },
+  {
+   "q": "75 distinct numbers me se maximum aur minimum dono ek saath dhoondhne ke liye worst case me minimum comparisons ______.",
+   "n": 111,
+   "e": "⌈3n/2⌉ − 2 = ⌈112.5⌉ − 2 = 113 − 2 = 111.\nn odd wala formula: 3(n − 1)/2 = 3 × 37 = 111 ✓\nAnswer: **111**"
+  },
+  {
+   "q": "`T(n) = T(n/4) + T(n/2) + n², T(1) = 1` ka solution hai",
+   "o": [
+    "Θ(n²)",
+    "Θ(n² log n)",
+    "Θ(n³)",
+    "Θ(n log n)"
+   ],
+   "a": 0,
+   "e": "Level-wise kaam: n², phir n²(1/16 + 1/4) = 5n²/16, phir (5/16)² n² ...\nRatio 5/16 < 1 → geometric, root jeeta → Θ(n²).\nAnswer: **(A) Θ(n²)**"
+  },
+  {
+   "q": "f(n), g(n) ≥ 2 positive functions hain. Kaun se statements hamesha TRUE hain?",
+   "o": [
+    "f(n) = O(g(n)) ⇒ log f(n) = O(log g(n))",
+    "f(n) = O(g(n)) ⇒ 2^f(n) = O(2^g(n))",
+    "f(n) + g(n) = Θ(max(f(n), g(n)))",
+    "n^(1/log₂ n) = Θ(1)"
+   ],
+   "a": [
+    0,
+    2,
+    3
+   ],
+   "e": "| Option | Check |\n|---|---|\n| A | f ≤ cg → log f ≤ log c + log g = O(log g) ✓ (g ≥ 2) |\n| B | f = 2n, g = n: 4ⁿ ≠ O(2ⁿ) ✗ |\n| C | max ≤ f + g ≤ 2 max ✓ |\n| D | log₂ lo: (1/log₂ n) · log₂ n = 1 → value 2 ✓ |\n\nAnswer: **(A), (C), (D)**"
+  },
+  {
+   "q": "f(10) call karne pe function f kul kitni baar call hota hai (pehli call bhi gino)? ______",
+   "code": "int f(int n) {\n    if (n <= 2) return 1;\n    return f(n - 1) + f(n - 3);\n}",
+   "n": 55,
+   "e": "Calls C(n) = 1 + C(n − 1) + C(n − 3), n ≤ 2 pe C = 1.\n\n| n | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |\n|---|---|---|---|---|---|---|---|---|---|\n| C(n) | 1 | 3 | 5 | 7 | 11 | 17 | 25 | 37 | 55 |\n\nAnswer: **55**"
+  },
+  {
+   "q": "`T(n) = 4T(n/2) + n, T(1) = 1`. T(16) = ______",
+   "n": 496,
+   "e": "| n | T(n) |\n|---|---|\n| 1 | 1 |\n| 2 | 4·1 + 2 = 6 |\n| 4 | 4·6 + 4 = 28 |\n| 8 | 4·28 + 8 = 120 |\n| 16 | 4·120 + 16 = 496 |\n\nClosed form 2n² − n = 512 − 16 = 496 ✓\nAnswer: **496**"
   }
  ]
 }

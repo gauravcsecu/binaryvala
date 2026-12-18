@@ -1,0 +1,286 @@
+{
+ "topic": "dm-count",
+ "v": 1,
+ "title": "Combinatorics",
+ "body": "## GATE me baar-baar aane wale patterns\n- **Balls aur boxes** (sabse zyada): identical ya distinct, dono cheezein pehle dekho (GATE 2022: 7, 2021 Set 1: 65, GATE IT 2008, GATE 2003).\n- **\"At least one\" wale**: total me se ulta case ghatao (GATE 2025 Set 1: 195, 2021 Set 1).\n- **Divisible by a or b or c**: inclusion-exclusion aur floor (GATE 2017 Set 1: 271, GATE IT 2006: 33).\n- **Pigeonhole \"minimum kitne chahiye taaki pakka ho\"** (GATE 2005: 16, GATE 2000: 9).\n- **Derangement**, kabhi repeated letters ke saath (GATE 2020: 12, GATE IT 2004: 44).\n- **Grid paths**, ek segment mana (GATE 2007, do linked sawaal).\n- **Divisors ki ginti** (GATE 2015 Set 2: 36, GATE 2014 Set 2: 8).\n- **Free cells aur forced cells** (GATE 2026 Set 1: 2⁹ = 512).\nTIP: Formula lagane se pehle 3 sawaal poocho: order matter karta hai? repetition allowed hai? cheezein (aur dabbe) identical hain ya distinct?\n\n## Permutations, combinations\nDEF: Sum rule: if a task can be done in m ways or in n other ways (no overlap), it can be done in m + n ways. Product rule: if a task has two independent steps with m and n ways, it can be done in m · n ways.\nDEF: A permutation is an ordered arrangement of objects; the number of r-permutations of n distinct objects is P(n, r) = n!/(n − r)!.\nDEF: A combination is an unordered selection of objects; the number of r-combinations of n distinct objects is C(n, r) = n!/(r!(n − r)!).\n\n```\nn cheezon me se r          Order matter        Order matter nahi\n---------------------------------------------------------------------\nRepetition nahi            P(n, r) = n!/(n-r)!  C(n, r)\nRepetition allowed         n^r                  C(n + r - 1, r)\n```\n- **Repeated letters**: n!/(n₁! n₂! ...). MISSISSIPPI = 11!/(4! 4! 2!) = 34650. 5 A, 5 B, 5 C: 15!/(5!)³ (GATE 1990).\n- **Circular**: n log round table pe (n − 1)!. Necklace (palat sakte ho) (n − 1)!/2.\n- **Saath baithe**: unhe ek block maano. 5 logon me A, B saath: 4! · 2! = 48. **Saath na baithe**: baaki pehle bithao, phir gaps me daalo.\n- **Gap method**: n zeros, k ones, koi do 1 saath nahi → n + 1 gaps me k chuno → **C(n + 1, k)** (GATE 1999).\n- **Digits wale**: sabse zyada rok wali jagah pehle bharo (pehla digit ≠ 0, last digit even). 0 last me ho ya na ho, do cases banao (GATE 2001: 2296).\n- **Complement**: \"at least one\" = total − ek bhi nahi. Ternary strings length 5: 3⁵ − 3 · 2⁴ = 195 (GATE 2025).\n- **Order pehle se fix** (sorted, non-decreasing) → sirf selection gino: 8 sorted elements ko 5 + 3 me todna C(8, 3) = 56 (GATE 2003).\nDEF: Stars and bars: the number of non-negative integer solutions of x₁ + x₂ + ... + xₙ = r is C(n + r − 1, n − 1).\n- Har xᵢ ≥ 1: **C(r − 1, n − 1)**. Har xᵢ ≥ k: pehle k-k de do, phir C(r − kn + n − 1, n − 1) (GATE 2003).\n- Sum ≤ r ho toh ek extra (slack) variable jodo.\n- Non-decreasing digits {1, 2, 3} ke 4 digit numbers = x₁ + x₂ + x₃ = 4 → 15 (GATE 2015 Set 3).\n\n```\nr balls -> n boxes        Koi bhi box khaali chalega    Har box me ≥ 1\n----------------------------------------------------------------------------\nBalls distinct, box distinct     n^r                 onto: n! · S(r, n)\nBalls same,     box distinct     C(n + r - 1, r)     C(r - 1, n - 1)\nBalls distinct, box same         S(r,1) + … + S(r,n) S(r, n)\nBalls same,     box same         r ke ≤ n parts      r ke exactly n parts\n```\n- **Balls same, box same** = integer partition, haath se likho: 6 balls, 3 bins → 6, 51, 42, 33, 411, 321, 222 = **7** (GATE 2022).\n- S(r, n) = S(r − 1, n − 1) + n · S(r − 1, n) (Stirling, dm-sets me table hai).\n- **Grid paths** (0, 0) → (m, n), sirf right/up: **C(m + n, m)**. Point se guzre: do hisson ka product. Segment mana: total − guzarne wale (GATE 2007).\n- **Divisors**: n = p^a · q^b · r^c → (a + 1)(b + 1)(c + 1). 2100 = 2²·3·5²·7 → 36. Odd divisors me 2 ki power 0 rakho.\n- **Substrings** (non-empty, positions se) n(n + 1)/2; **subsequences** 2ⁿ; **subsets** 2ⁿ, size k wale C(n, k).\n- **Free aur forced**: 0/1 matrix me har row aur column ka parity even → (n − 1)² cells free, baaki forced: **2^((n−1)²)** (GATE 2026).\nDEF: Binomial theorem: (x + y)ⁿ = Σ C(n, k) xⁿ⁻ᵏ yᵏ, for k = 0 to n.\n- **Identities**: C(n, k) = C(n, n − k); Pascal C(n, k) = C(n − 1, k − 1) + C(n − 1, k); Σ C(n, k) = 2ⁿ; Σ (−1)ᵏ C(n, k) = 0; Σ k · C(n, k) = n · 2ⁿ⁻¹; Σ C(n, k)² = C(2n, n).\n- Even size ke subsets = odd size ke subsets = 2ⁿ⁻¹.\nTIP: Answer pe bharosa na ho toh n = 2 ya 3 rakh ke haath se gino aur option se milao. MCQ me ye sabse tez check hai.\n\n## Pigeonhole\nDEF: Pigeonhole principle: if n + 1 or more objects are placed into n boxes, then at least one box contains two or more objects.\nDEF: Generalized pigeonhole principle: if N objects are placed into k boxes, then at least one box contains at least ⌈N/k⌉ objects.\n- **Ulta sawaal** (GATE me yahi aata hai): k boxes me pakka r objects ek box me → minimum N = **k(r − 1) + 1**.\n- Soch: sabse buri kismat me har box me r − 1 hi hain, ek aur daalo toh toot gaya.\n- 3 cards same suit: 4 × 2 + 1 = **9** (GATE 2000). 4 log same birth month: 12 × 3 + 1 = 37.\n- **Boxes pehchaano**: (a mod 3, b mod 5) ke 15 classes → 16 pairs (GATE 2005). Jo cheez \"same\" chahiye wahi box hai.\n- **Alag-alag had ho**: box i me max mᵢ → m₁ + m₂ + ... + 1. 10 red, 8 blue, 3 green balls, 4 same colour pakka: 3 + 3 + 3 + 1 = 10.\n- \"Hearts ke 3 pakka\" alag sawaal hai: baaki 39 cards pehle aa sakte hain → 39 + 3 = 42. \"Kisi ek suit ke\" aur \"isi suit ke\" me fark dekho.\n- **Mashhoor results** (n + 1 numbers, {1, ..., 2n} me se): do consecutive; ek doosre ko divide kare; do ka sum 2n + 1.\n- n integers me hamesha kuch consecutive ka sum n se divisible hota hai (prefix sums mod n).\n- Har simple graph (n ≥ 2) me do vertices ki degree same hoti hai: degree 0 aur n − 1 saath nahi ho sakti.\n\n## Inclusion-exclusion\nDEF: |A ∪ B| = |A| + |B| − |A ∩ B|. For three sets, |A ∪ B ∪ C| = |A| + |B| + |C| − |A ∩ B| − |B ∩ C| − |A ∩ C| + |A ∩ B ∩ C|.\n- General: single jodo, pair ghatao, triple jodo, ... (+ − + −). Terms 2ⁿ − 1.\n- **Koi bhi nahi** = total − union = N − S₁ + S₂ − S₃ + ...\n- **Divisible** wale: 1 se N me d ke multiples ⌊N/d⌋. Pair me **LCM** lo, product nahi (4 aur 6 → 12).\n- 1 se 500, 3 ya 5 ya 7: 337 − 70 + 4 = **271** (GATE 2017).\n- **Range a se b**: ⌊b/d⌋ − ⌊(a − 1)/d⌋.\n- **Exactly** wale (3 sets): exactly 3 = S₃; exactly 2 = S₂ − 3S₃; exactly 1 = S₁ − 2S₂ + 3S₃.\nDEF: Euler's totient φ(n) is the number of integers in 1..n that are coprime to n: φ(n) = n(1 − 1/p₁)(1 − 1/p₂)... over the distinct primes dividing n.\n- φ(p²q) = p(p − 1)(q − 1) (GATE IT 2005). φ(360) = 360 · 1/2 · 2/3 · 4/5 = 96.\n- **Onto functions** m → n: nᵐ − C(n, 1)(n − 1)ᵐ + C(n, 2)(n − 2)ᵐ − ... (4 → 3: 81 − 48 + 3 = 36, GATE 2015).\n- **Upper limit wale solutions** (xᵢ ≤ u): total − (ek variable ≥ u + 1) + (do variables ≥ u + 1) − ... x₁ + x₂ + x₃ = 15, 0 ≤ xᵢ ≤ 7: 136 − 108 = **28**.\n- **Pattern strings**: \"00 se shuru ya 00 pe khatam\" → 8 + 8 − 2 = 14, bache 18 (GATE IT 2006). Overlap (00x00) bhoolna sabse aam galti.\n\n## Derangements\nDEF: A derangement is a permutation in which no element appears in its original position. The number of derangements of n elements is Dₙ = n!(1 − 1/1! + 1/2! − 1/3! + ... + (−1)ⁿ/n!).\n\n```\nn     1   2   3   4   5    6     7\nDn    0   1   2   9   44   265   1854\nn!    1   2   6   24  120  720   5040\n```\n- Recurrence: **Dₙ = (n − 1)(Dₙ₋₁ + Dₙ₋₂)**, aur Dₙ = n · Dₙ₋₁ + (−1)ⁿ. Dₙ = n!/e ka nearest integer.\n- **Exactly k sahi jagah**: C(n, k) · Dₙ₋ₖ. 6 letters me exactly 2 sahi: 15 · 9 = 135. Exactly n − 1 sahi: **0** (D₁ = 0).\n- **At least one sahi** = n! − Dₙ. 4 letters: 24 − 9 = 15.\n- Probability (koi sahi nahi) → 1/e ≈ 0.368, n bada hone pe.\n- **Repeated letters** (LILAC, GATE 2020): formula seedha nahi lagta. Pehle repeated letters ki allowed positions chuno, phir baaki case by case: 3 × 4 = **12**.\n- **Sirf kuch elements pe rok** (k elements apni jagah nahi, baaki free): n! − C(k, 1)(n − 1)! + C(k, 2)(n − 2)! − ... 5 log, sirf A aur B apni jagah nahi: 120 − 2 · 24 + 6 = 78.\nTIP: D₄ = 9 aur D₅ = 44 ratt lo. Derangement ke zyadatar NAT inhi do values pe khatam hote hain.",
+ "formulas": [
+  "P(n, r) = n!/(n − r)! · C(n, r) = n!/(r!(n − r)!)",
+  "Repetition ke saath: order wala n^r, bina order C(n + r − 1, r)",
+  "Repeated objects: n!/(n₁! n₂! ...) · circular (n − 1)!",
+  "x₁ + ... + xₙ = r: ≥ 0 → C(n + r − 1, n − 1); ≥ 1 → C(r − 1, n − 1)",
+  "Non-adjacent ones: C(n + 1, k) (n zeros, k ones)",
+  "Grid paths (0, 0) → (m, n): C(m + n, m)",
+  "Divisors of p^a·q^b: (a + 1)(b + 1)",
+  "Pigeonhole: ≥ ⌈N/k⌉ in some box; minimum N = k(r − 1) + 1",
+  "|A ∪ B ∪ C| = S₁ − S₂ + S₃; none = N − S₁ + S₂ − S₃",
+  "Exactly 2 = S₂ − 3S₃; exactly 1 = S₁ − 2S₂ + 3S₃",
+  "φ(n) = n ∏(1 − 1/p)",
+  "Dₙ = (n − 1)(Dₙ₋₁ + Dₙ₋₂): 0, 1, 2, 9, 44, 265",
+  "Exactly k fixed: C(n, k) · Dₙ₋ₖ",
+  "Σ C(n, k) = 2ⁿ · Σ k·C(n, k) = n·2ⁿ⁻¹ · Σ C(n, k)² = C(2n, n)"
+ ],
+ "traps": [
+  "Identical bins aur distinct bins alag: 6 balls, 3 bins → 7 vs 28 (GATE 2022)",
+  "Alag colours ke balls ko ek saath mat milao: har colour ka alag stars and bars, phir multiply (GATE IT 2008)",
+  "Inclusion-exclusion me pair ke liye LCM lo, product nahi (4 aur 6 → 12)",
+  "Pehla digit 0 nahi ho sakta; even wale me last = 0 ka case alag (GATE 2001)",
+  "\"Kisi ek suit ke 3\" = 9 cards, \"3 hearts\" = 42 cards",
+  "Exactly n − 1 letters sahi envelope me: 0 tareeke",
+  "\"At least one\" me sirf ek hi case mat gino, total − none karo",
+  "LILAC jaisa repeated letters wala derangement D₅ = 44 nahi, 12 hai (GATE 2020)",
+  "Substrings n(n + 1)/2, subsequences 2ⁿ: dono mix mat karo",
+  "Stars and bars sirf identical objects pe; distinct balls ke liye n^r",
+  "Circular arrangement me n! nahi, (n − 1)!",
+  "Overlap wale case (00x00) do baar ghat jaate hain, wapas jodo"
+ ],
+ "files": [
+  {
+   "name": "Day 8 · Combinatorics notes + PYQs (PDF)",
+   "path": "files/day08-dm-count.pdf",
+   "kind": "pdf"
+  },
+  {
+   "name": "Day 8 · Combinatorics cheat sheet",
+   "path": "files/dm-count-cheatsheet.png",
+   "kind": "img"
+  }
+ ],
+ "mcqs": [
+  {
+   "q": "Consider 4 × 4 matrices with their elements from {0, 1}. The number of such matrices with even number of 1s in every row and every column is",
+   "o": [
+    "512",
+    "1025",
+    "1023",
+    "255"
+   ],
+   "a": 0,
+   "e": "Pehle upar ka 3 × 3 hissa **freely** bharo: 9 cells → 2⁹ tareeke.\n\n| Bacha hua cell | Kaise fix hota hai |\n|---|---|\n| Row 1-3 ka 4th element | us row ki parity even karne ke liye (1 hi choice) |\n| Row 4 ke pehle 3 elements | us column ki parity even karne ke liye (1 hi choice) |\n| Corner (4, 4) | row 4 aur column 4 dono ek hi value maangte hain (dono = 3 × 3 block ki total parity) |\n\nToh total = 2⁹ = 512. General: n × n ke liye 2^((n−1)²).\nAnswer: **(A) 512**",
+   "src": "GATE CSE 2026 Set 1"
+  },
+  {
+   "q": "Let S be the set of all ternary strings defined over the alphabet {a, b, c}. Consider all strings in S that contain at least one occurrence of two consecutive symbols, that is, \"aa\", \"bb\" or \"cc\". The number of such strings of length 5 that are possible is __________ (Answer in integer)",
+   "n": 195,
+   "e": "\"At least one\" → ulta gino (complement).\n1. Total strings: 3⁵ = 243.\n2. Koi do padosi same nahi: pehla 3 choices, baaki har ek 2 choices (pichhle se alag) → 3 × 2⁴ = 48.\n3. At least one pair: 243 − 48 = 195.\nAnswer: **195**",
+   "src": "GATE CSE 2025 Set 1"
+  },
+  {
+   "q": "Let U = {1, 2, ..., n}, where n is a large positive integer greater than 1000. Let k be a positive integer less than n. Let A, B be subsets of U with |A| = |B| = k and A ∩ B = ∅. We say that a permutation of U separates A from B if one of the following is true.\n- All members of A appear in the permutation before any of the members of B.\n- All members of B appear in the permutation before any of the members of A.\nHow many permutations of U separate A from B?",
+   "o": [
+    "n!",
+    "C(n, 2k) (n − 2k)!",
+    "C(n, 2k) (n − 2k)! (k!)²",
+    "2 C(n, 2k) (n − 2k)! (k!)²"
+   ],
+   "a": 3,
+   "e": "| Step | Tareeke |\n|---|---|\n| A ∪ B ke 2k elements ke liye positions chuno | C(n, 2k) |\n| Pehle A ya pehle B | 2 |\n| A ke andar order | k! |\n| B ke andar order | k! |\n| Baaki n − 2k elements | (n − 2k)! |\n\nMultiply: 2 · C(n, 2k) · (n − 2k)! · (k!)².\nCheck n = 6, k = 2: 2 · 15 · 2 · 4 = 240 (brute force se bhi 240).\nAnswer: **(D)**",
+   "src": "GATE CSE 2023"
+  },
+  {
+   "q": "The number of arrangements of six identical balls in three identical bins is ___________.",
+   "n": 7,
+   "e": "Balls identical, bins bhi identical → sirf **partition** gino (order matter nahi).\n\n| Kitne bins khaali | Partitions of 6 |\n|---|---|\n| 2 | 6 |\n| 1 | 5+1, 4+2, 3+3 |\n| 0 | 4+1+1, 3+2+1, 2+2+2 |\n\n1 + 3 + 3 = 7.\nBins distinct hote toh C(8, 2) = 28 hota.\nAnswer: **7**",
+   "src": "GATE CSE 2022"
+  },
+  {
+   "q": "There are 6 jobs with distinct difficulty levels, and 3 computers with distinct processing speeds. Each job is assigned to a computer such that:\n- The fastest computer gets the toughest job and the slowest computer gets the easiest job.\n- Every computer gets at least one job.\nThe number of ways in which this can be done is ______",
+   "n": 65,
+   "e": "1. Toughest → fastest, easiest → slowest: fix. Fastest aur slowest ko job mil gayi.\n2. Baaki 4 jobs, har ek 3 computers me se kahin bhi: 3⁴ = 81.\n3. Beech wale computer ko bhi kam se kam ek chahiye. Use kuch na mile: 2⁴ = 16.\n4. 81 − 16 = 65.\nAnswer: **65**",
+   "src": "GATE CSE 2021 Set 1"
+  },
+  {
+   "q": "The number of permutations of the characters in LILAC so that no character appears in its original position, if the two L's are indistinguishable, is _______.",
+   "n": 12,
+   "e": "Positions: 1 L, 2 I, 3 L, 4 A, 5 C. L positions 1 aur 3 pe nahi aa sakta.\n1. Dono L positions {2, 4, 5} me jaayenge: C(3, 2) = 3 tareeke.\n2. Bacha ek position (2, 4, 5 me se) + positions 1, 3 me I, A, C bharo.\n\n| L kahan | Bachi position | Wahan kaun nahi | I, A, C ke tareeke |\n|---|---|---|---|\n| 4, 5 | 2 | I | 2 × 2! = 4 |\n| 2, 5 | 4 | A | 4 |\n| 2, 4 | 5 | C | 4 |\n\nTotal 4 + 4 + 4 = 12.\nAnswer: **12**",
+   "src": "GATE CSE 2020"
+  },
+  {
+   "q": "The number of integers between 1 and 500 (both inclusive) that are divisible by 3 or 5 or 7 is ____________.",
+   "n": 271,
+   "e": "| Set | Count |\n|---|---|\n| 3, 5, 7 | ⌊500/3⌋ + ⌊500/5⌋ + ⌊500/7⌋ = 166 + 100 + 71 = 337 |\n| 15, 21, 35 | 33 + 23 + 14 = 70 |\n| 105 | 4 |\n\n337 − 70 + 4 = 271.\nAnswer: **271**",
+   "src": "GATE CSE 2017 Set 1"
+  },
+  {
+   "q": "The number of 4 digit numbers having their digits in non-decreasing order (from left to right) constructed by using the digits belonging to the set {1, 2, 3} is ____________.",
+   "n": 15,
+   "e": "Non-decreasing order me kaunse digits kitni baar, bas yahi matter karta hai (arrangement ek hi hai).\nToh x₁ + x₂ + x₃ = 4 ke non-negative solutions (x₁ = kitne 1, x₂ = kitne 2, x₃ = kitne 3).\nC(4 + 3 − 1, 3 − 1) = C(6, 2) = 15.\nAnswer: **15**",
+   "src": "GATE CSE 2015 Set 3"
+  },
+  {
+   "q": "In how many ways can b blue balls and r red balls be distributed in n distinct boxes?",
+   "o": [
+    "((n + b − 1)! (n + r − 1)!) / ((n − 1)! b! (n − 1)! r!)",
+    "(n + (b + r) − 1)! / ((n − 1)! (n − 1)! (b + r)!)",
+    "n! / (b! r!)",
+    "(n + (b + r) − 1)! / (n! (b + r − 1))"
+   ],
+   "a": 0,
+   "e": "Same colour ke balls identical, boxes distinct → stars and bars, dono colours independent.\n1. Blue: C(n + b − 1, b) = (n + b − 1)! / ((n − 1)! b!)\n2. Red: C(n + r − 1, r) = (n + r − 1)! / ((n − 1)! r!)\n3. Dono ko multiply karo.\nOption (B) galat hai: wo maan raha hai ki saare b + r balls ek jaise hain.\nAnswer: **(A)**",
+   "src": "GATE IT 2008"
+  },
+  {
+   "q": "What is the cardinality of the set of integers X defined below?\n`X = {n | 1 ≤ n ≤ 123, n is not divisible by either 2, 3 or 5}`",
+   "o": [
+    "28",
+    "33",
+    "37",
+    "44"
+   ],
+   "a": 1,
+   "e": "Pehle divisible by 2 ya 3 ya 5 gino, phir 123 me se ghatao.\n\n| Term | Count |\n|---|---|\n| 2, 3, 5 | 61 + 41 + 24 = 126 |\n| 6, 10, 15 | 20 + 12 + 8 = 40 |\n| 30 | 4 |\n\nUnion = 126 − 40 + 4 = 90. Bache 123 − 90 = 33.\nAnswer: **(B) 33**",
+   "src": "GATE IT 2006"
+  },
+  {
+   "q": "In the 4B/5B encoding scheme, every 4 bits of data are encoded in a 5-bit codeword. It is required that the codewords have at most 1 leading and at most 1 trailing zero. How many are such codewords possible?",
+   "o": [
+    "14",
+    "16",
+    "18",
+    "20"
+   ],
+   "a": 2,
+   "e": "Galat codewords: 00 se shuru (A) ya 00 pe khatam (B).\n\n| Set | Pattern | Count |\n|---|---|---|\n| A | 00xxx | 8 |\n| B | xxx00 | 8 |\n| A ∩ B | 00x00 | 2 |\n\nA ∪ B = 8 + 8 − 2 = 14. Sahi = 32 − 14 = 18.\nAnswer: **(C) 18**",
+   "src": "GATE IT 2006"
+  },
+  {
+   "q": "What is the minimum number of ordered pairs of non-negative numbers that should be chosen to ensure that there are two pairs (a, b) and (c, d) in the chosen set such that a ≡ c mod 3 and b ≡ d mod 5?",
+   "o": [
+    "4",
+    "6",
+    "16",
+    "24"
+   ],
+   "a": 2,
+   "e": "Holes = (a mod 3, b mod 5) ki alag-alag values = 3 × 5 = 15.\n15 pairs alag-alag holes me ho sakte hain, 16th pair kisi purane ke saath same hole me jaayega.\nMinimum = 15 + 1 = 16.\nAnswer: **(C) 16**",
+   "src": "GATE CSE 2005"
+  },
+  {
+   "q": "Mala has a colouring book in which each English letter is drawn two times. She wants to paint each of these 52 prints with one of k colours, such that the colour-pairs used to colour any two letters are different. Both prints of a letter can also be coloured with the same colour. What is the minimum value of k that satisfies this requirement?",
+   "o": [
+    "9",
+    "8",
+    "7",
+    "6"
+   ],
+   "a": 2,
+   "e": "Ek letter = colours ka unordered pair, dono same bhi ho sakte hain.\nPairs = C(k, 2) + k = k(k + 1)/2 (repetition ke saath 2 chunna). Ye ≥ 26 hona chahiye.\n\n| k | k(k + 1)/2 | ≥ 26? |\n|---|---|---|\n| 6 | 21 | nahi |\n| 7 | 28 | haan |\n\nAnswer: **(C) 7**",
+   "src": "GATE CSE 2004"
+  },
+  {
+   "q": "In how many ways can we distribute 5 distinct balls, B₁, B₂, ..., B₅ in 5 distinct cells, C₁, C₂, ..., C₅ such that Ball Bᵢ is not in cell Cᵢ, ∀ i = 1, 2, ..., 5 and each cell contains exactly one ball?",
+   "o": [
+    "44",
+    "96",
+    "120",
+    "3125"
+   ],
+   "a": 0,
+   "e": "Seedha derangement D₅.\nD₅ = 5!(1 − 1/1! + 1/2! − 1/3! + 1/4! − 1/5!) = 120 − 120 + 60 − 20 + 5 − 1 = 44.\nRecurrence se: D₅ = 4(D₄ + D₃) = 4(9 + 2) = 44 ✓\nAnswer: **(A) 44**",
+   "src": "GATE IT 2004"
+  },
+  {
+   "q": "Let A be a sequence of 8 distinct integers sorted in ascending order. How many distinct pairs of sequences, B and C are there such that\n(i) each is sorted in ascending order,\n(ii) B has 5 and C has 3 elements, and\n(iii) the result of merging B and C gives A?",
+   "o": [
+    "2",
+    "30",
+    "56",
+    "256"
+   ],
+   "a": 2,
+   "e": "B ke 5 elements chun lo, order toh sorted hone se fix hai; baaki 3 automatically C.\nC(8, 5) = C(8, 3) = 56.\nAnswer: **(C) 56**",
+   "src": "GATE CSE 2003"
+  },
+  {
+   "q": "m identical balls are to be placed in n distinct bags. You are given that m ≥ kn, where k is a natural number ≥ 1. In how many ways can the balls be placed in the bags if each bag must contain at least k balls?",
+   "o": [
+    "C(m − k, n − 1)",
+    "C(m − kn + n − 1, n − 1)",
+    "C(m − 1, n − k)",
+    "C(m − kn + n + k − 2, n − k)"
+   ],
+   "a": 1,
+   "e": "1. Pehle har bag me k balls daal do: kn balls gaye, m − kn bache.\n2. Bache hue balls n bags me kaise bhi: stars and bars C((m − kn) + n − 1, n − 1).\nCheck m = 8, n = 3, k = 2: C(4, 2) = 6 ✓ (brute force 6)\nAnswer: **(B)**",
+   "src": "GATE CSE 2003"
+  },
+  {
+   "q": "How many 4-digit even numbers have all 4 digits distinct?",
+   "o": [
+    "2240",
+    "2296",
+    "2620",
+    "4536"
+   ],
+   "a": 1,
+   "e": "Last digit even, aur 0 pehli jagah nahi aa sakta → do cases.\n\n| Case | Last | First | Beech ke 2 | Total |\n|---|---|---|---|---|\n| Last = 0 | 1 | 9 | 8 × 7 | 504 |\n| Last = 2, 4, 6, 8 | 4 | 8 (0 aur last hatao) | 8 × 7 | 1792 |\n\n504 + 1792 = 2296.\nAnswer: **(B) 2296**",
+   "src": "GATE CSE 2001"
+  },
+  {
+   "q": "The minimum number of cards to be dealt from an arbitrarily shuffled deck of 52 cards to guarantee that three cards are from same suit is",
+   "o": [
+    "3",
+    "8",
+    "9",
+    "12"
+   ],
+   "a": 2,
+   "e": "Holes = 4 suits. Sabse bura case: har suit ke 2 cards = 8 cards, phir bhi 3 same nahi.\n9th card kisi ek suit ka teesra banega.\nFormula: 4 × (3 − 1) + 1 = 9.\nAnswer: **(C) 9**",
+   "src": "GATE CSE 2000"
+  },
+  {
+   "q": "6 letters aur unke 6 envelopes hain. Kitne tareekon se letters daale ja sakte hain (har envelope me ek) ki **exactly 2** letters sahi envelope me jaayein? ______",
+   "n": 135,
+   "e": "1. Kaunse 2 sahi honge: C(6, 2) = 15.\n2. Baaki 4 sab galat: D₄ = 9.\n15 × 9 = 135.\nAnswer: **135**"
+  },
+  {
+   "q": "Kisi group me minimum kitne log hone chahiye ki **pakka** kam se kam 4 logon ka birth month same ho? ______",
+   "n": 37,
+   "e": "Holes = 12 months, chahiye 4 ek hi hole me.\nWorst case har month me 3: 12 × 3 = 36. Ek aur → 37.\nAnswer: **37**"
+  },
+  {
+   "q": "x₁ + x₂ + x₃ = 15 ke kitne integer solutions hain jahan 0 ≤ xᵢ ≤ 7? ______",
+   "n": 28,
+   "e": "Upper limit hai → inclusion-exclusion.\n1. Bina limit: C(17, 2) = 136.\n2. Ek variable ≥ 8: baaki 7 → C(9, 2) = 36, teen variables → 108.\n3. Do variables ≥ 8: 16 > 15, 0.\n136 − 108 = 28.\nAnswer: **28**"
+  },
+  {
+   "q": "The number of distinct arrangements of the letters of the word MISSISSIPPI is",
+   "o": [
+    "34650",
+    "39916800",
+    "6930",
+    "831600"
+   ],
+   "a": 0,
+   "e": "11 letters: M 1, I 4, S 4, P 2.\n11! / (4! · 4! · 2!) = 39916800 / 1152 = 34650.\nAnswer: **(A) 34650**"
+  },
+  {
+   "q": "5 men aur 5 women round table pe kitne tareekon se baith sakte hain ki koi do women saath na baithein? (Rotations same maane jaate hain) ______",
+   "n": 2880,
+   "e": "1. Men circle me: (5 − 1)! = 24.\n2. 5 gaps me 5 women: 5! = 120.\n24 × 120 = 2880.\nAnswer: **2880**"
+  },
+  {
+   "q": "{1, 2, ..., 2n} me se koi bhi n + 1 numbers chune jaate hain (n ≥ 2). Kaun se statements **hamesha TRUE** hain?",
+   "o": [
+    "Do chune hue numbers consecutive honge",
+    "Do chune hue numbers me ek doosre ko divide karega",
+    "Do chune hue numbers ka sum 2n + 1 hoga",
+    "Do chune hue numbers ka sum 2n hoga"
+   ],
+   "a": [
+    0,
+    1,
+    2
+   ],
+   "e": "Har baar n holes banao, n + 1 pigeons:\n\n| Statement | Holes | Result |\n|---|---|---|\n| A | {1,2}, {3,4}, ..., {2n−1, 2n} | ✓ |\n| B | odd part 1, 3, ..., 2n − 1 (number = 2ᵏ × odd) | ✓ |\n| C | {1, 2n}, {2, 2n−1}, ..., {n, n+1} | ✓ |\n| D | {i, 2n − i} ke n − 1 pairs + {n} + {2n} = n + 1 holes | ✗ |\n\nD ka counterexample: n = 2, {1, 2, 4}: sum 4 kisi do ka nahi.\nAnswer: **(A), (B), (C)**"
+  },
+  {
+   "q": "5 distinct balls ko 3 **identical** boxes me kitne tareekon se daal sakte hain ki koi box khaali na ho? ______",
+   "n": 25,
+   "e": "Stirling number S(5, 3).\nS(5, 3) = S(4, 2) + 3 · S(4, 3) = 7 + 3 × 6 = 25.\nCheck: onto functions 5 → 3 = 150, aur 150 / 3! = 25 ✓\nAnswer: **25**"
+  },
+  {
+   "q": "Grid pe (0, 0) se (6, 5) tak sirf right aur up chalke kitne paths hain jo point (3, 2) se **zaroor** guzrein? ______",
+   "n": 200,
+   "e": "1. (0, 0) → (3, 2): C(5, 2) = 10.\n2. (3, 2) → (6, 5): C(6, 3) = 20.\n10 × 20 = 200.\nAnswer: **200**"
+  }
+ ]
+}

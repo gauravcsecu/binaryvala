@@ -1,0 +1,27 @@
+{
+ "day": 8,
+ "date_label": "Sat 19 Dec 2026",
+ "subtitle": "Combinatorics",
+ "out": "content/files/day08-dm-count.pdf",
+ "meta": [
+  [
+   "Subject",
+   "Discrete Maths"
+  ],
+  [
+   "PYQs",
+   "18"
+  ],
+  [
+   "Practice",
+   "8"
+  ]
+ ],
+ "order": "Block C (Maths): balls-boxes table, pigeonhole, inclusion-exclusion, derangements; Demo tab; phir 18 PYQs + 8 practice. Kal (20 Dec) bhi combinatorics hai.",
+ "topics": [
+  {
+   "id": "dm-count",
+   "label": "Discrete Maths · Combinatorics"
+  }
+ ]
+}

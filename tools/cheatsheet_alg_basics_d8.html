@@ -1,0 +1,25 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}body{font-family:Inter,sans-serif;color:#15171c;background:#fff;width:1080px;padding:52px}
+.h{display:flex;align-items:center;gap:18px;margin-bottom:28px}.h img{width:56px;height:56px;border-radius:14px}
+.h h1{font-size:38px;letter-spacing:-1px}.h p{color:#6b7080;font-size:17px;margin-top:2px}
+.c{border:1px solid #e6e7eb;border-radius:20px;padding:22px 24px;margin-bottom:18px}
+.c h2{font-size:21px;display:flex;align-items:center;gap:10px;margin-bottom:12px}.c h2:before{content:"";width:10px;height:10px;border-radius:3px;background:#f2b705}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:18px}.g .c{margin:0}.row{margin-bottom:18px}
+.m{font-family:"DejaVu Sans Mono",monospace;font-size:15px;line-height:1.75}.m b{color:#b58500;font-weight:400}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid #eceef1}th{color:#6b7080;font-weight:600;font-size:13px}
+.nodes{display:flex;align-items:center;gap:10px;margin:6px 0 10px}.nd{border:2px solid #15171c;border-radius:10px;display:flex;font-family:"DejaVu Sans Mono",monospace;font-size:15px}
+.nd span{padding:8px 12px}.nd span+span{border-left:2px solid #15171c;color:#6b7080}.ar{color:#f2b705;font-size:22px;font-weight:700}
+.f{color:#8a8f9c;font-size:14px;margin-top:8px}.k{font-size:15px;line-height:1.7}
+.tr{display:flex;gap:26px;align-items:center}.tr svg{flex:0 0 auto}
+.slots{display:flex;gap:6px;margin:6px 0 4px}.sl{border:2px solid #15171c;border-radius:8px;width:52px;text-align:center;font-family:"DejaVu Sans Mono",monospace;font-size:15px}.sl i{display:block;font-style:normal;color:#8a8f9c;font-size:12px;border-bottom:1px solid #e6e7eb;padding:2px 0}.sl span{display:block;padding:6px 0}.sl.e{border-color:#d4d7de;color:#c3c8d3}.sl.y{border-color:#f2b705;background:#fff7d6}
+.p{white-space:pre;font-size:14px;line-height:1.55}sup{font-size:.72em;line-height:0;vertical-align:baseline;position:relative;top:-.5em}</style></head><body>
+<div class="h"><img src="../icon-192.png"><div><h1>Loops aur recurrences</h1><p>Asymptotics Day 8 revisit: loops, recurrence tareeke, comparisons, calls · cheat sheet</p></div></div>
+<div class="c"><h2>Loops</h2><table><tr><th>Loop</th><th>Kitni baar</th><th>Time</th></tr><tr><td>i *= c</td><td>⌈log_c n⌉</td><td>Θ(log n)</td></tr><tr><td>i = i × i, ya i = √i</td><td>log₂ log₂ n</td><td>Θ(log log n)</td></tr><tr><td>s += i, jab tak s ≤ n</td><td>s ≈ i²/2</td><td><b>Θ(√n)</b></td></tr><tr><td>i = 1..n, andar j *= 2 (j ≤ i)</td><td>Σ log i</td><td>Θ(n log n)</td></tr><tr><td>i *= 2, andar j = 1..i</td><td>1 + 2 + 4 + ...</td><td><b>Θ(n)</b></td></tr><tr><td>i = 1..n, j = i..n, k = j+1..n</td><td>(n − 1)n(n + 1)/6</td><td>Θ(n³), GATE 2014</td></tr></table></div><div class="g row"><div class="c"><h2>Recurrence: shape → tareeka</h2><table><tr><td>aT(n/b) + f</td><td>master theorem</td></tr><tr><td>T(n − 1) + f</td><td>unroll, sum</td></tr><tr><td>2T(n − 1) + f</td><td>2<sup>n</sup> se divide</td></tr><tr><td>T(√n), T(n<sup>1/a</sup>)</td><td>n = 2<sup>m</sup></td></tr><tr><td>T(n/2) + T(2n/5) + f</td><td>recursion tree</td></tr><tr><td>5T(n − 1) − 6T(n − 2)</td><td>characteristic roots</td></tr></table></div><div class="c"><h2>Seedhe answers</h2><div class="k">√2·T(n/2) + √n → <b>√n (log n + 1)</b> (IT 2008)<br>T(n<sup>1/a</sup>) + 1, T(b) = 1 → <b>log_a log_b n</b> (2020)<br>2T(n/2) + √n → <b>Θ(n)</b> (IT 2005)<br>2T(n/2) + log n → <b>Θ(n)</b> (2014)<br>T(n/4) + T(n/2) + n² → <b>Θ(n²)</b><br>2T(n/2) + n log n → <b>n log² n</b></div></div></div>
+<div class="g row"><div class="c"><h2>Akra-Bazzi shortcut</h2><div class="k">T(n) = Σ aᵢT(n/bᵢ) + n<sup>k</sup><br>Σ aᵢ/bᵢ<sup>k</sup> &lt; 1 → Θ(n<sup>k</sup>)<br>= 1 → Θ(n<sup>k</sup> log n)<br>&gt; 1 → Θ(n<sup>p</sup>), Σ aᵢ/bᵢ<sup>p</sup> = 1</div></div><div class="c"><h2>Minimum comparisons</h2><table><tr><td>Max ya min</td><td>n − 1</td></tr><tr><td>Max aur min</td><td>⌈3n/2⌉ − 2</td></tr><tr><td>Max aur second max</td><td>n + ⌈log₂ n⌉ − 2</td></tr><tr><td>Jo min nahi hai</td><td>1</td></tr><tr><td>Na min na max</td><td>3</td></tr><tr><td>Degree n polynomial (Horner)</td><td>n multiplications</td></tr></table></div></div>
+<div class="g row"><div class="c"><h2>Order (log lo)</h2><div class="m p">100/n &lt; 10 &lt; log n &lt; √n &lt; n   (2017)
+n<sup>1/3</sup> &lt; n log⁹n &lt; n<sup>7/4</sup>
+     &lt; 1.0000001ⁿ &lt; eⁿ         (IT 2008)
+n<sup>log n</sup> &lt; n<sup>√n</sup> &lt; 10ⁿ           (2021)
+n vs n<sup>1 + sin n</sup>: compare nahi    (2015)</div></div><div class="c"><h2>Traps</h2><div class="k">Value ≠ time: i /= 2, j += i → j = <b>Θ(n)</b> (2006)<br>f = O(g) se 2<sup>f</sup> = O(2<sup>g</sup>) nahi nikalta<br>Calls exponential, stack phir bhi depth n<br>fib(n) ke calls = 2·fib(n + 1) − 1<br>n log n ka n se polynomial gap nahi → case 3 nahi</div></div></div>
+
+<div class="f" style="margin-top:6px">Binary Vala · GATE CSE 2027</div></body></html>

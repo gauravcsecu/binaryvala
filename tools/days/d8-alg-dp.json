@@ -1,0 +1,50 @@
+{
+ "day": 8,
+ "date_label": "Sat 19 Dec 2026",
+ "subtitle": "Dynamic programming (revisit)",
+ "out": "content/files/day08-alg-dp.pdf",
+ "meta": [
+  [
+   "Subject",
+   "Algorithms"
+  ],
+  [
+   "PYQs",
+   "7"
+  ],
+  [
+   "Practice",
+   "10"
+  ]
+ ],
+ "order": "Block A / B: variations ki table, demos, 7 PYQs + 10 practice (tables haath se bharo). Uske baad Subject Test 02: Algorithms.",
+ "topics": [
+  {
+   "id": "alg-dp",
+   "label": "Algorithms · Dynamic programming (Day 8 revisit)",
+   "heading": "Dynamic programming: Day 8 revisit",
+   "body_from": "## Day 8 revisit",
+   "q_from": 21,
+   "formulas": [
+    "Supersequence = m + n − LCS; insert + delete = m + n − 2·LCS",
+    "LPS(X) = LCS(X, reverse X); min inserts = n − LPS",
+    "Subset count: N[i][j] = N[i−1][j] + N[i−1][j − aᵢ]",
+    "Min difference = S − 2·(S/2 tak ka sabse bada subset sum)",
+    "Target sum T: P = (S + T)/2",
+    "Grid: P[i][j] = P[i−1][j] + P[i][j−1] = C(i + j, i)",
+    "OBST: C[i][j] = W(i, j) + min over r (C[i][r−1] + C[r+1][j])",
+    "Memo wala fib(n): 2n − 1 calls",
+    "LIS O(n log n): tails[] + binary search"
+   ],
+   "traps": [
+    "0/1 wala 1-D loop upar ki taraf chalaya → item baar-baar laga (unbounded)",
+    "Coin loop andar → order wale tareeke gine jaate hain: {1, 2}, 4 → 5, sahi 3",
+    "tails[] array LIS nahi hai, sirf uski length sahi hai",
+    "\"Exactly W\" me row 0 ko 0 mat bharo, −∞ bharo",
+    "Floyd-Warshall DP hai, Dijkstra aur Prim greedy (GATE 2015 ke do matching sawaal)",
+    "Hamiltonian circuit: backtracking",
+    "Longest simple path DP se general graph me nahi hota, DAG me hota hai"
+   ]
+  }
+ ]
+}

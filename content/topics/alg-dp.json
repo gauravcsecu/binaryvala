@@ -1,8 +1,8 @@
 {
  "topic": "alg-dp",
- "v": 1,
+ "v": 2,
  "title": "Dynamic programming",
- "body": "## GATE me baar-baar aane wale patterns\n- **Matrix chain multiplication**: minimum scalar multiplications ka NAT/MCQ (GATE 2016 Set 2: 1500, GATE 2011: 19000), kaunsa pair seedha multiply hota hai (GATE 2018: F₃F₄).\n- **LCS**: length + kitni alag LCS hain (GATE 2014 Set 2: x + 10y = 34), recurrence aur table fill karne ka order (GATE 2009, do linked sawaal).\n- **Subset sum**: recurrence kaunsi sahi hai, answer kaunse cell me (GATE 2008, do linked sawaal).\n- **Recurrence khud banana**: weighted subsequence (GATE 2010), number line + shortcut (GATE 2014 Set 3: 150), rod cutting (GATE 2021 Set 1).\n- **Table ka evaluation order**: row-wise, column-wise ya diagonal-wise, sab tab sahi hain jab dependency pehle ban jaaye (GATE 2026 Set 2, GATE 2009).\n- **Paradigm pehchaanna**: Floyd-Warshall, LIS, LCS, MCM = DP (GATE 2011, 2015, 2016).\nTIP: DP ke NAT me formula ratne se kaam nahi banta. Chhoti table rough sheet pe bharo: MCM 4 matrices = 6 cells, 3 minute.\n\n## DP ki basics\nDEF: Dynamic programming solves a problem by breaking it into overlapping subproblems, solving each subproblem only once, and storing its result for later use.\n- DP lagane ke liye do cheezein chahiye: **optimal substructure** (best answer ke andar subproblems ke bhi best answers hain) aur **overlapping subproblems** (wahi subproblem baar-baar aata hai).\nDEF: Memoization is the top-down form of dynamic programming (recursion plus a table of stored answers); tabulation is the bottom-up form that fills the table in an order where dependencies come first.\n- **Time = (subproblems ki ginti) × (ek subproblem ka kaam)**. Har DP ki complexity isi se nikaalo.\n- fib(n) seedhi recursion: Θ(φⁿ). Memoization ke saath Θ(n).\n- **Evaluation order**: cell bharne se pehle uski saari dependencies bhari honi chahiye. T[i][j] agar T[i−1][j] aur T[i][j−1] pe depend kare toh row-major, column-major aur anti-diagonal (i + j = s) teeno chalte hain.\n\n```\n              Divide & conquer      Greedy               DP\n-----------------------------------------------------------------------\nSubproblems   alag-alag (disjoint)  ek hi bachta hai     overlapping\nChoice        nahi                  pehle choose, phir   saari choices try,\n                                    subproblem           best rakho\nOptimal?      -                     proof chahiye        haan (sahi recurrence pe)\nExample       merge sort            Huffman, Kruskal     LCS, MCM, Floyd-Warshall\n```\n- **Optimal substructure har jagah nahi**: general graph me longest simple path DP se nahi hota (subpaths vertices share kar lete hain). DAG me ho jaata hai.\n\n## LCS\nDEF: A subsequence of a string is obtained by deleting zero or more characters without changing the order of the rest. The longest common subsequence (LCS) of two strings is a longest string that is a subsequence of both.\n- Subsequence me characters saath-saath hona zaroori nahi; substring me zaroori hai. n length ki string ke 2ⁿ subsequences (positions ke hisaab se).\n- **Recurrence** (L[i][j] = X ke pehle i aur Y ke pehle j characters ka LCS):\n```\nL[i][j] = 0                              i = 0 ya j = 0\n        = L[i-1][j-1] + 1                X[i] = Y[j]\n        = max(L[i-1][j], L[i][j-1])      X[i] ≠ Y[j]\n```\n- **Time Θ(mn)**, space Θ(mn). Sirf length chahiye toh do rows: O(min(m, n)) space. Brute force: O(n·2ᵐ).\n- **Example** X = AGCAT, Y = GAC:\n```\n        -  G  A  C\n   -    0  0  0  0\n   A    0  0  1  1\n   G    0  1  1  1\n   C    0  1  1  2\n   A    0  1  2  2\n   T    0  1  2  2        LCS length = 2 (GA, GC, AC: teen alag LCS)\n```\n- **LCS string nikaalna**: last cell se peeche chalo. Match ho toh character likho aur diagonal jao; nahi toh bade neighbour ki taraf. O(m + n).\n- **Kitni alag LCS?** (GATE 2014): chhoti string ke us length ke saare subsequences likho, doosri string me check karo, duplicate ek hi baar gino.\n- LCS(X, X) = |X|; LCS(X, Y) ≤ min(m, n). Longest palindromic subsequence = LCS(X, reverse X).\n- Shortest common supersequence ki length = m + n − LCS.\nDEF: The edit distance between two strings is the minimum number of insertions, deletions and replacements that change one string into the other.\n- Edit: match ho toh D[i−1][j−1], warna 1 + min(D[i−1][j], D[i][j−1], D[i−1][j−1]). Time Θ(mn). kitten → sitting = 3.\n- **Longest common substring**: match pe L[i−1][j−1] + 1, mismatch pe **0**; answer poori table ka max.\n- **LIS** (longest increasing subsequence): L[i] = 1 + max L[j], j < i aur A[j] < A[i]. Θ(n²); binary search se O(n log n).\nTIP: \"Contiguous\" likha ho toh substring/subarray, \"not necessarily contiguous\" likha ho toh subsequence. Pehle yahi dekho.\n\n## 0/1 knapsack\nDEF: 0/1 knapsack: given n items with weights wᵢ and values vᵢ and a capacity W, choose a subset of whole items with total weight at most W and maximum total value.\n- **Recurrence** (K[i][j] = pehle i items, capacity j):\n```\nK[i][j] = 0                                          i = 0 ya j = 0\n        = K[i-1][j]                                  w[i] > j\n        = max(K[i-1][j], v[i] + K[i-1][j - w[i]])    warna\n```\n- Matlab: item i chhodo, ya lo aur bachi capacity me **pehle ke i − 1 items** se best banao.\n- **Example** W = 7, items (w, v) = (1, 1), (3, 4), (4, 5), (5, 7):\n```\n item \\ j   0  1  2  3  4  5  6  7\n (1,1)      0  1  1  1  1  1  1  1\n (3,4)      0  1  1  4  5  5  5  5\n (4,5)      0  1  1  4  5  6  6  9\n (5,7)      0  1  1  4  5  7  8  9      answer 9 = items (3,4) + (4,5)\n```\n- **Time Θ(nW), space Θ(nW)** ya ek row se Θ(W). Ye **pseudo-polynomial** hai: W ko likhne me sirf log₂ W bits lagte hain, toh nW input size me exponential hai. 0/1 knapsack NP-hard hai.\n- **Brute force** 2ⁿ subsets. 2ⁿ < nW ho toh brute force bhi theek.\n- **1-D array wala version**: capacity j ko **W se neeche** chalao toh har item ek hi baar (0/1). **Upar ki taraf** chalao toh item baar-baar lag sakta hai (unbounded knapsack).\n- Items nikaalna: K[n][W] se shuru; K[i][j] ≠ K[i−1][j] ho toh item i liya, j −= wᵢ.\n- Ratio greedy 0/1 me fail ho sakti hai (GATE 2018), fractional me sahi hai.\n\n## Matrix chain multiplication\nDEF: Matrix chain multiplication finds the order of multiplying A₁A₂…Aₙ that uses the fewest scalar multiplications, where Aᵢ has dimensions p(i−1) × pᵢ.\n- p × q aur q × r ko multiply karne me **pqr** scalar multiplications, result p × r. Order badalne se answer same, cost alag (associative hai, commutative nahi).\n- **Recurrence**:\n```\nm[i][i] = 0\nm[i][j] = min over i ≤ k < j of  m[i][k] + m[k+1][j] + p[i-1]·p[k]·p[j]\n```\n- **Table length-wise bharo**: pehle length 2 ki chains, phir 3, ... (diagonal by diagonal). Answer m[1][n].\n- **Time Θ(n³), space Θ(n²)**. Subproblems n(n+1)/2; split checks kul (n³ − n)/6.\n- **Example (GATE 2016)** dimensions 10, 5, 20, 10, 5:\n```\nm[1,2] = 1000   m[2,3] = 1000   m[3,4] = 1000\nm[1,3] = min(0 + 1000 + 10·5·10,  1000 + 0 + 10·20·10) = 1500   (k = 1)\nm[2,4] = min(0 + 1000 + 5·20·5,   1000 + 0 + 5·10·5)   = 1250   (k = 3)\nm[1,4] = min(1250 + 10·5·5, 1000 + 1000 + 10·20·5, 1500 + 10·10·5)\n       = min(1500, 3000, 2000) = 1500      order: A1((A2A3)A4)\n```\n- **Kitne tareeke se bracket laga sakte hain**: n matrices ke liye Catalan C(n−1): n = 2, 3, 4, 5, 6 → 1, 2, 5, 14, 42.\n- **Explicitly computed pair** (GATE 2018): do padosi original matrices jo seedha multiply hue. Best bracket banao, phir (FᵢFᵢ₊₁) dhoondo.\n- **3 matrices ka shortcut** (p, q, r, s): (AB)C = pqr + prs; A(BC) = qrs + pqs.\n- Jaldi guess: sabse **chhoti andar wali dimension** ko aakhir tak bachao, sabse badi dimension pehle khatam karo. Ye sirf guess hai, exam me table se confirm karo.\n- **Optimal BST** bhi isi shape ka DP hai: har key ko root try karo. Θ(n³) (Knuth trick se Θ(n²)). 3 keys, sab probability 1/3: balanced tree, average comparisons (1 + 2 + 2)/3 = 5/3.\n\n## Coin change, subset sum\nDEF: Subset sum: given positive integers a₁, …, aₙ and a target W, decide whether some subset of them adds up to exactly W.\n- **Recurrence** (X[i][j] = pehle i elements se sum j banta hai ya nahi):\n```\nX[i][0] = TRUE\nX[i][j] = X[i-1][j]                         a[i] > j\n        = X[i-1][j]  OR  X[i-1][j - a[i]]   warna\n```\n- Answer **X[n][W]** (GATE 2008). Time Θ(nW), pseudo-polynomial; problem NP-complete.\n- **Trap**: X[i][j − aᵢ] likhoge (same row) toh aᵢ dobara use ho jaayega. 0/1 wale DP me hamesha pichli row i − 1.\n- **Partition problem**: total sum S even ho aur subset sum S/2 mile. {1, 5, 11, 5}: S = 22, 11 = {11} ✓.\nDEF: Coin change (minimum coins): given coin values with unlimited supply, find the fewest coins that add up to amount A.\n- **Minimum coins**: C[0] = 0, C[a] = 1 + min over coins c ≤ a of C[a − c]. Time Θ(kA), k = coin types.\n- {1, 3, 4}, amount 6: C = 0, 1, 2, 1, 1, 2, **2** (3 + 3). Greedy 4 + 1 + 1 = 3 coins deta hai, galat.\n- **Kitne tareeke (combinations)**: coins bahar wale loop me, amount andar: ways[a] += ways[a − c]. {1, 2, 5}, amount 5 → **4**. Loops ulte kar do toh order wale (permutations) gine jaayenge.\nDEF: Rod cutting: given a price p[i] for a piece of length i, cut a rod of length n into pieces so that the total price is maximum.\n- R[0] = 0, R[n] = max over 1 ≤ i ≤ n of p[i] + R[n − i]. Time Θ(n²). Ye unbounded knapsack hi hai.\n- GATE 2021: p = 1, 5, 8, 9, 10, 17, 18 → R = 1, 5, 8, 10, 13, 17, **18**.\n\n```\nProblem                Table          Time          Answer kahan\n----------------------------------------------------------------------\nLCS / edit distance    m × n          Θ(mn)         last cell\nLIS                    n              Θ(n²)         max of all\n0/1 knapsack           n × W          Θ(nW)         K[n][W]\nSubset sum             n × W          Θ(nW)         X[n][W]\nCoin change            A              Θ(kA)         C[A]\nRod cutting            n              Θ(n²)         R[n]\nMatrix chain, OBST     n × n (half)   Θ(n³)         m[1][n]\nFloyd-Warshall         V × V          Θ(V³)         poori matrix\n```",
+ "body": "## GATE me baar-baar aane wale patterns\n- **Matrix chain multiplication**: minimum scalar multiplications ka NAT/MCQ (GATE 2016 Set 2: 1500, GATE 2011: 19000), kaunsa pair seedha multiply hota hai (GATE 2018: F₃F₄).\n- **LCS**: length + kitni alag LCS hain (GATE 2014 Set 2: x + 10y = 34), recurrence aur table fill karne ka order (GATE 2009, do linked sawaal).\n- **Subset sum**: recurrence kaunsi sahi hai, answer kaunse cell me (GATE 2008, do linked sawaal).\n- **Recurrence khud banana**: weighted subsequence (GATE 2010), number line + shortcut (GATE 2014 Set 3: 150), rod cutting (GATE 2021 Set 1).\n- **Table ka evaluation order**: row-wise, column-wise ya diagonal-wise, sab tab sahi hain jab dependency pehle ban jaaye (GATE 2026 Set 2, GATE 2009).\n- **Paradigm pehchaanna**: Floyd-Warshall, LIS, LCS, MCM = DP (GATE 2011, 2015, 2016).\nTIP: DP ke NAT me formula ratne se kaam nahi banta. Chhoti table rough sheet pe bharo: MCM 4 matrices = 6 cells, 3 minute.\n\n## DP ki basics\nDEF: Dynamic programming solves a problem by breaking it into overlapping subproblems, solving each subproblem only once, and storing its result for later use.\n- DP lagane ke liye do cheezein chahiye: **optimal substructure** (best answer ke andar subproblems ke bhi best answers hain) aur **overlapping subproblems** (wahi subproblem baar-baar aata hai).\nDEF: Memoization is the top-down form of dynamic programming (recursion plus a table of stored answers); tabulation is the bottom-up form that fills the table in an order where dependencies come first.\n- **Time = (subproblems ki ginti) × (ek subproblem ka kaam)**. Har DP ki complexity isi se nikaalo.\n- fib(n) seedhi recursion: Θ(φⁿ). Memoization ke saath Θ(n).\n- **Evaluation order**: cell bharne se pehle uski saari dependencies bhari honi chahiye. T[i][j] agar T[i−1][j] aur T[i][j−1] pe depend kare toh row-major, column-major aur anti-diagonal (i + j = s) teeno chalte hain.\n\n```\n              Divide & conquer      Greedy               DP\n-----------------------------------------------------------------------\nSubproblems   alag-alag (disjoint)  ek hi bachta hai     overlapping\nChoice        nahi                  pehle choose, phir   saari choices try,\n                                    subproblem           best rakho\nOptimal?      -                     proof chahiye        haan (sahi recurrence pe)\nExample       merge sort            Huffman, Kruskal     LCS, MCM, Floyd-Warshall\n```\n- **Optimal substructure har jagah nahi**: general graph me longest simple path DP se nahi hota (subpaths vertices share kar lete hain). DAG me ho jaata hai.\n\n## LCS\nDEF: A subsequence of a string is obtained by deleting zero or more characters without changing the order of the rest. The longest common subsequence (LCS) of two strings is a longest string that is a subsequence of both.\n- Subsequence me characters saath-saath hona zaroori nahi; substring me zaroori hai. n length ki string ke 2ⁿ subsequences (positions ke hisaab se).\n- **Recurrence** (L[i][j] = X ke pehle i aur Y ke pehle j characters ka LCS):\n```\nL[i][j] = 0                              i = 0 ya j = 0\n        = L[i-1][j-1] + 1                X[i] = Y[j]\n        = max(L[i-1][j], L[i][j-1])      X[i] ≠ Y[j]\n```\n- **Time Θ(mn)**, space Θ(mn). Sirf length chahiye toh do rows: O(min(m, n)) space. Brute force: O(n·2ᵐ).\n- **Example** X = AGCAT, Y = GAC:\n```\n        -  G  A  C\n   -    0  0  0  0\n   A    0  0  1  1\n   G    0  1  1  1\n   C    0  1  1  2\n   A    0  1  2  2\n   T    0  1  2  2        LCS length = 2 (GA, GC, AC: teen alag LCS)\n```\n- **LCS string nikaalna**: last cell se peeche chalo. Match ho toh character likho aur diagonal jao; nahi toh bade neighbour ki taraf. O(m + n).\n- **Kitni alag LCS?** (GATE 2014): chhoti string ke us length ke saare subsequences likho, doosri string me check karo, duplicate ek hi baar gino.\n- LCS(X, X) = |X|; LCS(X, Y) ≤ min(m, n). Longest palindromic subsequence = LCS(X, reverse X).\n- Shortest common supersequence ki length = m + n − LCS.\nDEF: The edit distance between two strings is the minimum number of insertions, deletions and replacements that change one string into the other.\n- Edit: match ho toh D[i−1][j−1], warna 1 + min(D[i−1][j], D[i][j−1], D[i−1][j−1]). Time Θ(mn). kitten → sitting = 3.\n- **Longest common substring**: match pe L[i−1][j−1] + 1, mismatch pe **0**; answer poori table ka max.\n- **LIS** (longest increasing subsequence): L[i] = 1 + max L[j], j < i aur A[j] < A[i]. Θ(n²); binary search se O(n log n).\nTIP: \"Contiguous\" likha ho toh substring/subarray, \"not necessarily contiguous\" likha ho toh subsequence. Pehle yahi dekho.\n\n## 0/1 knapsack\nDEF: 0/1 knapsack: given n items with weights wᵢ and values vᵢ and a capacity W, choose a subset of whole items with total weight at most W and maximum total value.\n- **Recurrence** (K[i][j] = pehle i items, capacity j):\n```\nK[i][j] = 0                                          i = 0 ya j = 0\n        = K[i-1][j]                                  w[i] > j\n        = max(K[i-1][j], v[i] + K[i-1][j - w[i]])    warna\n```\n- Matlab: item i chhodo, ya lo aur bachi capacity me **pehle ke i − 1 items** se best banao.\n- **Example** W = 7, items (w, v) = (1, 1), (3, 4), (4, 5), (5, 7):\n```\n item \\ j   0  1  2  3  4  5  6  7\n (1,1)      0  1  1  1  1  1  1  1\n (3,4)      0  1  1  4  5  5  5  5\n (4,5)      0  1  1  4  5  6  6  9\n (5,7)      0  1  1  4  5  7  8  9      answer 9 = items (3,4) + (4,5)\n```\n- **Time Θ(nW), space Θ(nW)** ya ek row se Θ(W). Ye **pseudo-polynomial** hai: W ko likhne me sirf log₂ W bits lagte hain, toh nW input size me exponential hai. 0/1 knapsack NP-hard hai.\n- **Brute force** 2ⁿ subsets. 2ⁿ < nW ho toh brute force bhi theek.\n- **1-D array wala version**: capacity j ko **W se neeche** chalao toh har item ek hi baar (0/1). **Upar ki taraf** chalao toh item baar-baar lag sakta hai (unbounded knapsack).\n- Items nikaalna: K[n][W] se shuru; K[i][j] ≠ K[i−1][j] ho toh item i liya, j −= wᵢ.\n- Ratio greedy 0/1 me fail ho sakti hai (GATE 2018), fractional me sahi hai.\n\n## Matrix chain multiplication\nDEF: Matrix chain multiplication finds the order of multiplying A₁A₂…Aₙ that uses the fewest scalar multiplications, where Aᵢ has dimensions p(i−1) × pᵢ.\n- p × q aur q × r ko multiply karne me **pqr** scalar multiplications, result p × r. Order badalne se answer same, cost alag (associative hai, commutative nahi).\n- **Recurrence**:\n```\nm[i][i] = 0\nm[i][j] = min over i ≤ k < j of  m[i][k] + m[k+1][j] + p[i-1]·p[k]·p[j]\n```\n- **Table length-wise bharo**: pehle length 2 ki chains, phir 3, ... (diagonal by diagonal). Answer m[1][n].\n- **Time Θ(n³), space Θ(n²)**. Subproblems n(n+1)/2; split checks kul (n³ − n)/6.\n- **Example (GATE 2016)** dimensions 10, 5, 20, 10, 5:\n```\nm[1,2] = 1000   m[2,3] = 1000   m[3,4] = 1000\nm[1,3] = min(0 + 1000 + 10·5·10,  1000 + 0 + 10·20·10) = 1500   (k = 1)\nm[2,4] = min(0 + 1000 + 5·20·5,   1000 + 0 + 5·10·5)   = 1250   (k = 3)\nm[1,4] = min(1250 + 10·5·5, 1000 + 1000 + 10·20·5, 1500 + 10·10·5)\n       = min(1500, 3000, 2000) = 1500      order: A1((A2A3)A4)\n```\n- **Kitne tareeke se bracket laga sakte hain**: n matrices ke liye Catalan C(n−1): n = 2, 3, 4, 5, 6 → 1, 2, 5, 14, 42.\n- **Explicitly computed pair** (GATE 2018): do padosi original matrices jo seedha multiply hue. Best bracket banao, phir (FᵢFᵢ₊₁) dhoondo.\n- **3 matrices ka shortcut** (p, q, r, s): (AB)C = pqr + prs; A(BC) = qrs + pqs.\n- Jaldi guess: sabse **chhoti andar wali dimension** ko aakhir tak bachao, sabse badi dimension pehle khatam karo. Ye sirf guess hai, exam me table se confirm karo.\n- **Optimal BST** bhi isi shape ka DP hai: har key ko root try karo. Θ(n³) (Knuth trick se Θ(n²)). 3 keys, sab probability 1/3: balanced tree, average comparisons (1 + 2 + 2)/3 = 5/3.\n\n## Coin change, subset sum\nDEF: Subset sum: given positive integers a₁, …, aₙ and a target W, decide whether some subset of them adds up to exactly W.\n- **Recurrence** (X[i][j] = pehle i elements se sum j banta hai ya nahi):\n```\nX[i][0] = TRUE\nX[i][j] = X[i-1][j]                         a[i] > j\n        = X[i-1][j]  OR  X[i-1][j - a[i]]   warna\n```\n- Answer **X[n][W]** (GATE 2008). Time Θ(nW), pseudo-polynomial; problem NP-complete.\n- **Trap**: X[i][j − aᵢ] likhoge (same row) toh aᵢ dobara use ho jaayega. 0/1 wale DP me hamesha pichli row i − 1.\n- **Partition problem**: total sum S even ho aur subset sum S/2 mile. {1, 5, 11, 5}: S = 22, 11 = {11} ✓.\nDEF: Coin change (minimum coins): given coin values with unlimited supply, find the fewest coins that add up to amount A.\n- **Minimum coins**: C[0] = 0, C[a] = 1 + min over coins c ≤ a of C[a − c]. Time Θ(kA), k = coin types.\n- {1, 3, 4}, amount 6: C = 0, 1, 2, 1, 1, 2, **2** (3 + 3). Greedy 4 + 1 + 1 = 3 coins deta hai, galat.\n- **Kitne tareeke (combinations)**: coins bahar wale loop me, amount andar: ways[a] += ways[a − c]. {1, 2, 5}, amount 5 → **4**. Loops ulte kar do toh order wale (permutations) gine jaayenge.\nDEF: Rod cutting: given a price p[i] for a piece of length i, cut a rod of length n into pieces so that the total price is maximum.\n- R[0] = 0, R[n] = max over 1 ≤ i ≤ n of p[i] + R[n − i]. Time Θ(n²). Ye unbounded knapsack hi hai.\n- GATE 2021: p = 1, 5, 8, 9, 10, 17, 18 → R = 1, 5, 8, 10, 13, 17, **18**.\n\n```\nProblem                Table          Time          Answer kahan\n----------------------------------------------------------------------\nLCS / edit distance    m × n          Θ(mn)         last cell\nLIS                    n              Θ(n²)         max of all\n0/1 knapsack           n × W          Θ(nW)         K[n][W]\nSubset sum             n × W          Θ(nW)         X[n][W]\nCoin change            A              Θ(kA)         C[A]\nRod cutting            n              Θ(n²)         R[n]\nMatrix chain, OBST     n × n (half)   Θ(n³)         m[1][n]\nFloyd-Warshall         V × V          Θ(V³)         poori matrix\n```\n\n## Day 8 revisit\nDay 7 me classic DPs dekhe. Aaj unke **variations** aur khud recurrence banana: GATE 2010, 2014 Set 3, 2021 aise hi the. PYQs ke baad Subject Test 02 do.\n\n## Recurrence khud banana: 5 steps (Day 8)\nDEF: A DP state is the set of parameters that fully describes a subproblem; two situations with the same state must have the same best answer.\n- 1. **State**: dp[i] ya dp[i][j] ka matlab ek English sentence me likho.\n- 2. **Choice**: aakhri step me kya-kya kar sakte ho (lo / chhodo, kahan todo, kis coin se).\n- 3. **Recurrence**: har choice ka answer = cost + chhota subproblem; best lo.\n- 4. **Base case** aur bharne ka **order** (dependency pehle).\n- 5. **Answer kahan** hai: last cell, poori table ka max, ya dp[0].\n- Example GATE 2010: x = a₀ lo ya chhodo → **Xᵢ = max(Xᵢ₊₁, aᵢ + Xᵢ₊₁/2)**. Order peeche se, answer X₀.\n- Example GATE 2014 Set 3: T(k) = 1 + min(T(next step), T(shortcut)) → cost + chhota subproblem.\n- **State chhota padta hai** toh answer galat: \"do same colour saath nahi\" me pichla colour bhi state me chahiye.\n\n## LCS family ke variations (Day 8)\n```\nSawaal                              LCS se rishta\n-------------------------------------------------------------------\nShortest common supersequence       m + n - LCS\nInsert + delete se X → Y            m + n - 2·LCS\nLongest palindromic subsequence     LCS(X, reverse X)\nPalindrome banane ke min inserts    n - LPS\nX, Y ka subsequence hai?            LCS = m\nLongest common substring            match pe diagonal + 1, mismatch pe 0\nLIS                                 LCS(A, sorted distinct A)\n```\n- ABCBDAB, BDCABA: LCS 4 (BCBA) → supersequence 7 + 6 − 4 = **9**.\n- BBABCBCAB: LPS = 7 (BABCBAB), toh 2 characters insert karke palindrome.\n- **LPS ka apna recurrence** (interval DP): ends same → 2 + P[i+1][j−1]; warna max(P[i+1][j], P[i][j−1]). Length-wise bharo, MCM jaisa.\n- **LIS O(n log n)**: tails[] rakho. Har x ko binary search se pehle tails ≥ x ki jagah daalo; tails ki length = LIS length (tails khud LIS nahi hoti).\n- Space: LCS ki sirf length chahiye toh 2 rows; string bhi chahiye toh poori table (ya Hirschberg).\n\n## Knapsack aur subset sum ke variations (Day 8)\n- **Count of subsets** sum W: OR ki jagah **+**: N[i][j] = N[i−1][j] + N[i−1][j − aᵢ], N[0][0] = 1. {1..7}, sum 14 → 8.\n- **Minimum difference partition**: total S; S/2 tak ka sabse bada possible sum s → S − 2s. {3, 9, 7, 3}: S = 22, s = 10 → **2**.\n- **Target sum (+/− signs)**: plus wale P, P − (S − P) = T → P = (S + T)/2 → subset count.\n- **Exactly W bharna** ho toh base: K[0][0] = 0, baaki K[0][j] = −∞. \"At most W\" me poori row 0 = 0.\n- **1-D array**: 0/1 → j **W se neeche**; unbounded → j **upar**. Ek hi loop ka direction badla toh problem badal gayi.\n- **Coin change**: coin loop bahar = combinations; amount loop bahar = order wale. {1, 2}, amount 4: **3** vs **5**.\n- **Greedy coin kab chalega**: canonical sets (1, 2, 5, 10). {1, 3, 4}, {1, 5, 6, 9} pe fail.\nDEF: An algorithm is pseudo-polynomial if its running time is polynomial in the numeric value of the input but exponential in the number of bits needed to write it.\n\n## Grid, DAG aur interval DP (Day 8)\n- **Grid paths ginna**: P[i][j] = P[i−1][j] + P[i][j−1], row 0 aur column 0 = 1 → C(m + n, m). Block cell = 0. Segment mana ho toh sirf wo ek term mat jodo (GATE 2007: 152416).\n- **Minimum path sum**: M[i][j] = a[i][j] + min(M[i−1][j], M[i][j−1]). Θ(mn).\n- **DAG me longest/shortest path**: topological order me relax, Θ(V + E). General graph me longest simple path NP-hard: optimal substructure nahi.\n- **Floyd-Warshall** bhi DP hai: D⁽ᵏ⁾[i][j] = min(D[i][j], D[i][k] + D[k][j]) (GATE 2015, 2016, 2017 matching).\n- **Optimal BST**: C[i][j] = W(i, j) + min over root r of (C[i][r−1] + C[r+1][j]). Frequencies 34, 8, 50 → **142** (root 3rd key).\n- **Matrix chain, OBST, LPS** = interval DP: chhoti length pehle, answer [1][n].\n\n```\nInterval DP           Splits per cell     Time\n------------------------------------------------\nLPS                   1 (constant)        Θ(n²)\nMatrix chain          j - i               Θ(n³)\nOptimal BST           j - i + 1           Θ(n³)\n```\n\n## Paradigm pehchaanna aur calls ki ginti (Day 8)\n```\nDivide & conquer   merge sort, quick sort, binary search, Strassen\nGreedy             Prim, Kruskal, Dijkstra, Huffman, fractional knapsack\nDP                 Floyd-Warshall, Bellman-Ford, LCS, MCM, 0/1 knapsack, OBST\nBacktracking       Hamiltonian circuit, N-queens, sum of subsets (saare)\n```\n- **Memo wali calls**: har subproblem ek baar compute, baaki calls lookup. fib(n) memo ke saath **2n − 1** calls, bina memo 2·fib(n + 1) − 1. fib(6): 11 vs 25.\n- MCM ke subproblems n(n + 1)/2, recursion bina memo 3^(n−1) calls.\n- **Recursion depth** memo me bhi Θ(n): stack space bhoolna mat.\n\n## PYQ solving tareeka (Day 8)\n- 1. State ka sentence likho, option ki recurrence me base case rakh ke test karo.\n- 2. Options me index dekho: i − 1 vs i (0/1 vs unbounded), j − aᵢ.\n- 3. NAT me table bharo; row/column ke heads zaroor likho.\n- 4. \"Kitne distinct\" ho toh strings gino, positions nahi.\nTIP: Recurrence wale MCQ me n = 1, 2 pe haath se answer nikaal ke options kaat do. 2 minute me ho jaata hai.",
  "formulas": [
   "DP time = subproblems × kaam per subproblem",
   "LCS: match → diagonal + 1; mismatch → max(upar, left); Θ(mn)",
@@ -14,7 +14,16 @@
   "Subset sum: X[i][j] = X[i−1][j] ∨ X[i−1][j − aᵢ]; answer X[n][W]",
   "Coin change: C[a] = 1 + min C[a − c]; ways[a] += ways[a − c] (coin loop bahar)",
   "Rod cutting: R[n] = max(p[i] + R[n − i]); Θ(n²)",
-  "LIS Θ(n²), binary search se O(n log n); supersequence length = m + n − LCS"
+  "LIS Θ(n²), binary search se O(n log n); supersequence length = m + n − LCS",
+  "Supersequence = m + n − LCS; insert + delete = m + n − 2·LCS",
+  "LPS(X) = LCS(X, reverse X); min inserts = n − LPS",
+  "Subset count: N[i][j] = N[i−1][j] + N[i−1][j − aᵢ]",
+  "Min difference = S − 2·(S/2 tak ka sabse bada subset sum)",
+  "Target sum T: P = (S + T)/2",
+  "Grid: P[i][j] = P[i−1][j] + P[i][j−1] = C(i + j, i)",
+  "OBST: C[i][j] = W(i, j) + min over r (C[i][r−1] + C[r+1][j])",
+  "Memo wala fib(n): 2n − 1 calls",
+  "LIS O(n log n): tails[] + binary search"
  ],
  "traps": [
   "0/1 knapsack aur subset sum me i − 1 wali row use hoti hai; same row i = item dobara use (GATE 2008 ka galat option)",
@@ -26,7 +35,14 @@
   "LCS table me sirf row 0 aur column 0 ko 0 karna zaroori hai, poori table ko nahi (GATE 2009)",
   "Greedy coin change har coin set pe sahi nahi ({1, 3, 4}, amount 6)",
   "1-D knapsack me capacity loop upar ki taraf chalaya toh unbounded ban jaata hai",
-  "Matrix multiplication associative hai, commutative nahi: order of matrices kabhi mat badlo"
+  "Matrix multiplication associative hai, commutative nahi: order of matrices kabhi mat badlo",
+  "0/1 wala 1-D loop upar ki taraf chalaya → item baar-baar laga (unbounded)",
+  "Coin loop andar → order wale tareeke gine jaate hain: {1, 2}, 4 → 5, sahi 3",
+  "tails[] array LIS nahi hai, sirf uski length sahi hai",
+  "\"Exactly W\" me row 0 ko 0 mat bharo, −∞ bharo",
+  "Floyd-Warshall DP hai, Dijkstra aur Prim greedy (GATE 2015 ke do matching sawaal)",
+  "Hamiltonian circuit: backtracking",
+  "Longest simple path DP se general graph me nahi hota, DAG me hota hai"
  ],
  "files": [
   {
@@ -37,6 +53,16 @@
   {
    "name": "Day 7 · Dynamic programming cheat sheet",
    "path": "files/alg-dp-cheatsheet.png",
+   "kind": "img"
+  },
+  {
+   "name": "Day 8 · DP variations + PYQs (PDF)",
+   "path": "files/day08-alg-dp.pdf",
+   "kind": "pdf"
+  },
+  {
+   "name": "Day 8 · DP variations cheat sheet",
+   "path": "files/alg-dp-day08-cheatsheet.png",
    "kind": "img"
   }
  ],
@@ -244,6 +270,151 @@
    ],
    "a": 2,
    "e": "| Problem | Ek cell ki choices |\n|---|---|\n| LCS | 2 ya 1 |\n| 0/1 knapsack | 2 (lo / chhodo) |\n| Edit distance | 3 |\n| Matrix chain | j − i splits, yaani Θ(n) |\n\nIsiliye MCM Θ(n²) cells ke saath bhi Θ(n³) hai.\nAnswer: **(C) Matrix chain multiplication**"
+  },
+  {
+   "q": "Suppose that a robot is placed on the Cartesian plane. At each step it is allowed to move either one unit up or one unit right, i.e., if it is at (i, j) then it can move to either (i + 1, j) or (i, j + 1).\nHow many distinct paths are there for the robot to reach the point (10, 10) starting from the initial position (0, 0)?",
+   "o": [
+    "C(20, 10)",
+    "2^20",
+    "2^10",
+    "None of the above"
+   ],
+   "a": 0,
+   "e": "Har path me 20 moves: 10 right (R) aur 10 up (U).\nPath = 20 jagahon me se 10 jagah R ke liye chunna = C(20, 10) = 184756.\nAnswer: **(A)**",
+   "src": "GATE CSE 2007"
+  },
+  {
+   "q": "Suppose that a robot is placed on the Cartesian plane. At each step it is allowed to move either one unit up or one unit right, i.e., if it is at (i, j) then it can move to either (i + 1, j) or (i, j + 1).\nSuppose that the robot is not allowed to traverse the line segment from (4, 4) to (5, 4). With this constraint, how many distinct paths are there for the robot to reach (10, 10) starting from (0, 0)?",
+   "o": [
+    "2⁹",
+    "2¹⁹",
+    "C(8, 4) × C(11, 5)",
+    "C(20, 10) − C(8, 4) × C(11, 5)"
+   ],
+   "a": 3,
+   "e": "Allowed = total − jo us segment se guzarte hain.\n1. (0, 0) → (4, 4): C(8, 4) = 70.\n2. (4, 4) → (5, 4): 1 tareeka.\n3. (5, 4) → (10, 10): 5 + 6 = 11 moves → C(11, 5) = 462.\n4. Guzarne wale = 70 × 462 = 32340.\nAllowed = C(20, 10) − C(8, 4) × C(11, 5) = 184756 − 32340 = 152416.\nAnswer: **(D)**",
+   "src": "GATE CSE 2007"
+  },
+  {
+   "q": "Consider the following table:\n\n| Algorithms | Design Paradigms |\n|---|---|\n| (P) Kruskal | (i) Divide and Conquer |\n| (Q) Quicksort | (ii) Greedy |\n| (R) Floyd-Warshall | (iii) Dynamic Programming |\n\nMatch the algorithms to the design paradigms they are based on.",
+   "o": [
+    "(P)↔(ii), (Q)↔(iii), (R)↔(i)",
+    "(P)↔(iii), (Q)↔(i), (R)↔(ii)",
+    "(P)↔(ii), (Q)↔(i), (R)↔(iii)",
+    "(P)↔(i), (Q)↔(ii), (R)↔(iii)"
+   ],
+   "a": 2,
+   "e": "Kruskal: sabse sasti safe edge → greedy. Quicksort: partition karke do hisse → D&C. Floyd-Warshall: d_k table d_(k−1) se → DP.\nAnswer: **(C) (P)↔(ii), (Q)↔(i), (R)↔(iii)**",
+   "src": "GATE CSE 2017 Set 1"
+  },
+  {
+   "q": "Given below are some algorithms, and some algorithm design paradigms.\n\n| Algorithm | Paradigm |\n|---|---|\n| 1. Dijkstra's Shortest Path | i. Divide and Conquer |\n| 2. Floyd-Warshall algorithm to compute all pairs shortest path | ii. Dynamic Programming |\n| 3. Binary search on a sorted array | iii. Greedy design |\n| 4. Backtracking search on a graph | iv. Depth-first search |\n| | v. Breadth-first search |\n\nMatch the above algorithms on the left to the corresponding design paradigm they follow.",
+   "o": [
+    "1-i, 2-iii, 3-i, 4-v",
+    "1-iii, 2-iii, 3-i, 4-v",
+    "1-iii, 2-ii, 3-i, 4-iv",
+    "1-iii, 2-ii, 3-i, 4-v"
+   ],
+   "a": 2,
+   "e": "Dijkstra greedy (iii), Floyd-Warshall DP (ii), binary search D&C (i), backtracking = DFS jaisa, ek raasta poora phir wapas (iv).\nAnswer: **(C) 1-iii, 2-ii, 3-i, 4-iv**",
+   "src": "GATE CSE 2015 Set 2"
+  },
+  {
+   "q": "Match the following:\n\n| List 1 | List 2 |\n|---|---|\n| (P) Prim's algorithm for minimum spanning tree | (i) Backtracking |\n| (Q) Floyd-Warshall algorithm for all pairs shortest paths | (ii) Greedy method |\n| (R) Mergesort | (iii) Dynamic programming |\n| (S) Hamiltonian circuit | (iv) Divide and conquer |",
+   "o": [
+    "P - iii, Q - ii, R - iv, S - i",
+    "P - i, Q - ii, R - iv, S - iii",
+    "P - ii, Q - iii, R - iv, S - i",
+    "P - ii, Q - i, R - iii, S - iv"
+   ],
+   "a": 2,
+   "e": "Prim → greedy (ii), Floyd-Warshall → DP (iii), Mergesort → D&C (iv), Hamiltonian circuit → backtracking (i).\nAnswer: **(C) P - ii, Q - iii, R - iv, S - i**",
+   "src": "GATE CSE 2015 Set 1"
+  },
+  {
+   "q": "Which one of the following algorithm design techniques is used in finding all pairs of shortest distances in a graph?",
+   "o": [
+    "Dynamic programming",
+    "Backtracking",
+    "Greedy",
+    "Divide and Conquer"
+   ],
+   "a": 0,
+   "e": "Floyd-Warshall: 1..k intermediate vertices wala table, pichle table se → DP, Θ(n³).\nAnswer: **(A) Dynamic programming**",
+   "src": "GATE CSE 1998"
+  },
+  {
+   "q": "Match the pairs in the following:\n| List I | List II |\n|---|---|\n| (a) Strassen's matrix multiplication algorithm | (p) Greedy method |\n| (b) Kruskal's minimum spanning tree algorithm | (q) Dynamic programming |\n| (c) Biconnected components algorithm | (r) Divide and Conquer |\n| (d) Floyd's shortest path algorithm | (s) Depth first search |",
+   "o": [
+    "a – r, b – p, c – s, d – q",
+    "a – r, b – p, c – q, d – s",
+    "a – r, b – s, c – p, d – q",
+    "a – q, b – p, c – s, d – r"
+   ],
+   "a": 0,
+   "e": "1. Strassen: matrix ko 4 parts me baant ke 7 recursive products → divide and conquer.\n2. Kruskal: har baar sabse sasti safe edge → greedy.\n3. Biconnected components: DFS (low values). Floyd: d^(k) table → DP.\nAnswer: **(A) a – r, b – p, c – s, d – q**",
+   "src": "GATE CSE 1990"
+  },
+  {
+   "q": "X = \"ABCBDAB\" aur Y = \"BDCABA\" ka shortest common supersequence kitna lamba hai? ______",
+   "n": 9,
+   "e": "LCS = 4 (jaise BCBA).\nSCS = m + n − LCS = 7 + 6 − 4 = 9 (common characters ek hi baar likhne hain).\nAnswer: **9**"
+  },
+  {
+   "q": "\"BBABCBCAB\" ki longest palindromic subsequence ki length ______.",
+   "n": 7,
+   "e": "LPS = LCS(X, reverse X) = 7.\nEk example: B A B C B A B.\nAnswer: **7**"
+  },
+  {
+   "q": "Matrices ke dimensions: A₁ 5 × 10, A₂ 10 × 3, A₃ 3 × 12, A₄ 12 × 5, A₅ 5 × 50, A₆ 50 × 6. A₁A₂A₃A₄A₅A₆ ke liye minimum scalar multiplications ______.",
+   "n": 2010,
+   "e": "Table (length-wise):\n\n| Cell | Value | Split |\n|---|---|---|\n| m[1,2] | 150 | |\n| m[3,4] | 180 | |\n| m[5,6] | 1500 | |\n| m[3,6] | 1770 | k = 4: 180 + 1500 + 3·5·6 |\n| m[1,6] | 2010 | k = 2: 150 + 1770 + 5·3·6 |\n\nOrder: (A₁A₂)((A₃A₄)(A₅A₆)). Chhoti dimension 3 ke paas toda.\nAnswer: **2010**"
+  },
+  {
+   "q": "{1, 2, 3, 4, 5, 6, 7} ke kitne subsets ka sum exactly 14 hai? ______",
+   "n": 8,
+   "e": "Total sum 28, aadha 14. N[i][j] = N[i−1][j] + N[i−1][j − i].\nList: {7,6,1}, {7,5,2}, {7,4,3}, {7,4,2,1}, {6,5,3}, {6,5,2,1}, {6,4,3,1}, {5,4,3,2} = 8.\nAnswer: **8**"
+  },
+  {
+   "q": "Neeche ka C program kya print karega?",
+   "code": "#include <stdio.h>\nint main() {\n    int w[] = {2, 3}, v[] = {3, 5}, K[8] = {0};\n    for (int i = 0; i < 2; i++)\n        for (int j = w[i]; j <= 7; j++)\n            if (K[j - w[i]] + v[i] > K[j])\n                K[j] = K[j - w[i]] + v[i];\n    printf(\"%d\", K[7]);\n    return 0;\n}",
+   "n": 11,
+   "e": "j upar ki taraf chal raha hai → **unbounded** knapsack (item baar-baar).\n\n| j | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |\n|---|---|---|---|---|---|---|---|---|\n| item (2, 3) ke baad | 0 | 0 | 3 | 3 | 6 | 6 | 9 | 9 |\n| item (3, 5) ke baad | 0 | 0 | 3 | 5 | 6 | 8 | 10 | 11 |\n\n7 = 2 + 2 + 3 → 3 + 3 + 5 = 11. 0/1 hota toh 3 + 5 = 8.\nAnswer: **11**"
+  },
+  {
+   "q": "{3, 9, 7, 3} ko do groups me baanto taaki dono groups ke sums ka difference minimum ho. Minimum difference = ______",
+   "n": 2,
+   "e": "S = 22, S/2 = 11. 11 tak ke possible subset sums: 3, 6, 7, 9, 10.\nSabse bada 10 = {3, 7}. Doosra group 12 = {9, 3}.\nDifference = 22 − 2 × 10 = 2.\nAnswer: **2**"
+  },
+  {
+   "q": "Grid me sirf right ya down chal sakte ho. Top-left se bottom-right tak minimum path sum ______.\n\n| 1 | 3 | 1 | 5 |\n| 2 | 8 | 4 | 1 |\n| 4 | 2 | 1 | 3 |",
+   "n": 13,
+   "e": "M[i][j] = cell + min(upar, left):\n\n| 1 | 4 | 5 | 10 |\n| 3 | 11 | 9 | 10 |\n| 7 | 9 | 10 | 13 |\n\nAnswer: **13**"
+  },
+  {
+   "q": "Memoization wale fib(n) (fib(0) = 0, fib(1) = 1 base) me fib(6) compute karne pe function kul kitni baar call hota hai (pehli call aur table se turant return hone wali calls bhi gino)? ______",
+   "n": 11,
+   "e": "Har n ≥ 2 pehli baar 2 calls karta hai, dobara aane pe turant return.\nn = 2, 3, 4, 5, 6 → 5 × 2 = 10 calls + pehli call = 11 = 2n − 1.\nBina memo: 2·fib(7) − 1 = 25.\nAnswer: **11**"
+  },
+  {
+   "q": "Keys k₁ < k₂ < k₃ ki search frequencies 34, 8, 50 hain. Optimal BST me total comparisons (Σ frequency × level, root level 1) ______.",
+   "n": 142,
+   "e": "Sum = 92. Har root try karo:\n\n| Root | Baaki ka best | Total |\n|---|---|---|\n| k₁ | {8, 50}: 50 + 2·8 = 66 | 92 + 66 = 158 |\n| k₂ | 34 + 50 = 84 | 92 + 84 = 176 |\n| k₃ | {34, 8}: 34 + 2·8 = 50 | 92 + 50 = 142 |\n\nAnswer: **142**"
+  },
+  {
+   "q": "Dynamic programming ke baare me kaun se statements TRUE hain?",
+   "o": [
+    "Coin change me amount wala loop bahar aur coin wala andar rakhne se order wale (permutation) tareeke gine jaate hain",
+    "0/1 knapsack ka 1-D array version capacity ko W se neeche ki taraf chalata hai",
+    "LIS ke O(n log n) algorithm ka tails array khud hamesha ek longest increasing subsequence hota hai",
+    "Directed acyclic graph me longest path Θ(V + E) me nikal sakta hai"
+   ],
+   "a": [
+    0,
+    1,
+    3
+   ],
+   "e": "| Option | Check |\n|---|---|\n| A | har amount pe saare coins try → 1+2 aur 2+1 alag gine ✓ |\n| B | upar chalaya toh item dobara lagta ✓ |\n| C | sequence 3, 4, 1: tails = 1, 4, jo subsequence hai hi nahi ✗ |\n| D | topological order me relax ✓ |\n\nAnswer: **(A), (B), (D)**"
   }
  ]
 }

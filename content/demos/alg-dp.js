@@ -1,6 +1,6 @@
 /* demos for alg-dp */
 (function({S,B,A,L,G,K,P,X,row,TT,VALID,tf}){
-/* groups: [["DP ki basics",0,3],["LCS family",3,11],["0/1 knapsack",11,15],["Matrix chain",15,20],["Coin change, subset sum",20,26]] */
+/* groups: [["DP ki basics",0,3],["LCS family",3,11],["0/1 knapsack",11,15],["Matrix chain",15,20],["Coin change, subset sum",20,26],["Day 8 revisit",26,36]] */
 /* Day 7 · Dynamic programming demos */
 const DDP=[];
 const T_=(k,y,s,t,fs,x,an)=>L(k,x||260,y,s,{t:t||'b',fs:fs||14,an:an||'middle'});
@@ -193,5 +193,63 @@ const mcmDemo=(p,title,fin,out,extra)=>{const {m,s,n}=mc(p),w=78,g=gr('t',[...Ar
   S(2,[T_('m',212,'{y, z} = {10, 15}')]),
   S(3,[T_('m',212,'10 × 15 = 150','ok',17)],'150')]})}
 
-BVD.add("alg-dp",[["DP ki basics", 0, 3], ["LCS family", 3, 11], ["0/1 knapsack", 11, 15], ["Matrix chain", 15, 20], ["Coin change, subset sum", 20, 26]],DDP);
+/* ===== Day 8 revisit ===== */
+/* 27 min path sum */{const a=[[1,3,1,5],[2,8,4,1],[4,2,1,3]],M=a.map(r=>r.map(()=>0));for(let i=0;i<3;i++)for(let j=0;j<4;j++){const c=[];if(i)c.push(M[i-1][j]);if(j)c.push(M[i][j-1]);M[i][j]=a[i][j]+(c.length?Math.min(...c):0)}
+ const xa=j=>14+j*56,xb=j=>278+j*58,y=i=>50+i*46;const st=[S(0,[T_('ta',30,'cost','b',14,120),T_('tb',30,'minimum sum','b',14,392),a.flatMap((r,i)=>r.map((v,j)=>c_('a'+i+j,xa(j),y(i),v,50,'fr',{h:38}))),a.flatMap((r,i)=>r.map((v,j)=>c_('m'+i+j,xb(j),y(i),'',52,'gh',{h:38})))])];
+ st.push(S(1,[[0,1,2,3].map(j=>P('m0'+j,{v:M[0][j],t:'fr'})),[1,2].map(i=>P('m'+i+'0',{v:M[i][0],t:'fr'}))],'pehli row, column: ek hi raasta'));
+ for(let i=1;i<3;i++)for(let j=1;j<4;j++)st.push(S(2,[P('m'+i+j,{v:M[i][j],t:'hi'}),i+j>2?[...Array(1)].map(()=>{const p=j>1?[i,j-1]:[i-1,3];return P('m'+p[0]+p[1],{t:''})}):null,T_('m',210,`${a[i][j]} + min(${M[i-1][j]}, ${M[i][j-1]}) = ${M[i][j]}`,'b',16)]));
+ st.push(S(3,[['00','01','02','12','22','23'].map(k=>[P('m'+k,{t:'ok'}),P('a'+k,{t:'ok'})]),T_('m',210,'1 + 3 + 1 + 4 + 1 + 3 = '+M[2][3],'ok',17)],String(M[2][3])));
+ DDP.push({title:'Minimum path sum (right ya down)',H:230,code:['M[0][0] = cost[0][0]','pehli row / column: seedha jodte jao','M[i][j] = cost + min(upar, left)','peeche chal ke path nikaalo'],steps:st})}
+/* 28 SCS */{const al=[['A',''],['B','B'],['','D'],['C','C'],['','A'],['B','B'],['D',''],['A','A'],['B','']];const x=i=>44+i*52;
+ DDP.push({title:'Shortest common supersequence = m + n − LCS',H:250,code:['X = ABCBDAB (7), Y = BDCABA (6)','LCS = BCBA (4): ek hi baar likho','baaki letters apni jagah','7 + 6 − 4 = 9'],steps:[
+  S(0,[L('lx',20,42,'X',{t:'b'}),L('ly',20,92,'Y',{t:'b'}),al.map(([p,q],i)=>[p?c_('x'+i,x(i),22,p,44,'',{h:34}):null,q?c_('y'+i,x(i),72,q,44,'',{h:34}):null])],'7 + 6 = 13'),
+  S(1,al.map(([p,q],i)=>p&&q?[P('x'+i,{t:'ok'}),P('y'+i,{t:'ok'})]:null),'LCS = BCBA'),
+  S(2,[al.map(([p,q],i)=>c_('s'+i,x(i),142,p||q,44,p&&q?'ok':'fr',{h:38})),L('ls',20,164,'S',{t:'b'})],al.map(([p,q])=>p||q).join('')),
+  S(3,[T_('r',220,'13 − 4 = 9 (common letters ek hi baar)','ok',17)],'9')]})}
+/* 29 LPS */{const s='AGBCBA',n=6,M=[...Array(n)].map(()=>Array(n).fill(0));for(let L_=1;L_<=n;L_++)for(let i=0;i+L_-1<n;i++){const j=i+L_-1;M[i][j]=L_===1?1:s[i]===s[j]?(L_===2?2:2+M[i+1][j-1]):Math.max(M[i+1][j],M[i][j-1])}
+ const g=gr('t',[...s],[...s],{w:50,h:30,y:10});const st=[S(0,[g.head(),[0,1,2,3,4,5].map(i=>g.cell(i,i,1,'fr'))],'length 1')];
+ for(let L_=2;L_<=n;L_++)st.push(S([1,2],[...Array(n-L_+1)].map((_,i)=>g.cell(i,i+L_-1,M[i][i+L_-1],s[i]===s[i+L_-1]?'ok':'')),'length '+L_));
+ st.push(S(3,[P(g.k(0,5),{t:'hi',s:1}),T_('m',g.bottom+22,'A = A → 2 + P[G..B] = 2 + 3 = 5  (ABCBA)','ok',15)],'5'));
+ DDP.push({title:'Longest palindromic subsequence (interval DP)',H:g.bottom+40,code:['P[i][i] = 1','ends same: 2 + P[i+1][j−1]','ends alag: max(P[i+1][j], P[i][j−1])','answer P[1][n], chhoti length pehle'],steps:st})}
+/* 30 LIS tails */{const A_=[3,10,2,1,20,4,6,15];const x=i=>20+i*61;let t=[];const st=[S(0,[A_.map((v,i)=>B('a'+i,x(i),20,v,{w:54,h:36}))],'tails = [ ]')];
+ A_.forEach((v,i)=>{let p=t.findIndex(z=>z>=v);const ap=p<0;if(ap){p=t.length;t.push(v)}else t[p]=v;st.push(S(ap?1:2,[i?P('a'+(i-1),{t:'fr'}):null,P('a'+i,{t:'hi'}),t.map((z,q)=>B('t'+q,120+q*76,110,z,{w:64,h:40,a:'len '+(q+1),t:q===p?'ok':''})),T_('m',196,ap?`${v} sabse bada → aage jodo`:`${v}: pehla tail ≥ ${v} badlo`,'b',15)],'length = '+t.length))});
+ st.push(S(3,[P('a7',{t:'fr'}),t.map((z,q)=>P('t'+q,{t:'fr'})),T_('m',196,'LIS length 4 (3, 4, 6, 15)','ok',17),T_('m2',224,`tails = ${t.join(', ')}: khud LIS hona zaroori nahi`,'b',14)],'4'));
+ DDP.push({title:'LIS O(n log n): tails array',H:240,code:['har x ke liye binary search','sabse bada hai → append','warna pehla tail ≥ x ko x se badlo','tails ki length = LIS length'],steps:st})}
+/* 31 count subsets */{const a=[1,2,3,4],W=5;const g=gr('t',['∅','1','2','3','4'],['0','1','2','3','4','5'],{w:52,h:32,y:10});const N=[[1,0,0,0,0,0]];a.forEach(v=>{const p=N[N.length-1];N.push(p.map((z,j)=>z+(j>=v?p[j-v]:0)))});
+ const st=[S(0,[g.head(),g.blank(),g.row(0,N[0],'fr')],'N[0][0] = 1')];a.forEach((v,i)=>st.push(S([1,2],[g.row(i+1,N[i+1]),i?P('tr'+i,{t:'hd'}):null,P('tr'+(i+1),{t:'hd hi'}),T_('m',g.bottom+20,`element ${v}: upar + upar se ${v} khane left`,'b')])));
+ st.push(S(3,[P('tr4',{t:'hd'}),P(g.k(4,5),{t:'ok',s:1}),T_('m',g.bottom+20,'{1, 4}, {2, 3} → 2 subsets','ok',16)],'2'));
+ DDP.push({title:'Subset count: {1, 2, 3, 4} me sum 5 → 2',H:g.bottom+36,code:['N[0][0] = 1, baaki 0','element chhodo: N[i−1][j]','element lo: + N[i−1][j − aᵢ]','OR ki jagah +'],steps:st})}
+/* 32 partition */{const a=[3,9,7,3],x=j=>22+j*40;let R=new Set([0]);const st=[S(0,[[...Array(12).keys()].map(j=>c_('s'+j,x(j),60,j,36,j?'gh':'ok',{h:36})),T_('h',36,'S = 22, S/2 = 11 tak ke sums','b',15)],'sum 0')];
+ a.forEach((v,i)=>{const nw=[...R].map(z=>z+v).filter(z=>z<=11&&!R.has(z));nw.forEach(z=>R.add(z));st.push(S(1,[[...R].map(z=>P('s'+z,{t:nw.includes(z)?'hi':'ok'})),T_('m',136,`element ${v} → naye sums: ${nw.length?nw.sort((p,q)=>p-q).join(', '):'koi nahi (≤ 11)'}`,'b',15)]))});
+ st.push(S(2,[[...R].map(z=>P('s'+z,{t:'ok'})),P('s10',{t:'hi',s:1}),T_('m',136,'sabse bada s = 10 = {3, 7}','b',16)],'s = 10'));
+ st.push(S(3,[T_('r',180,'22 − 2 × 10 = 2   ({3, 7} vs {9, 3})','ok',18)],'2'));
+ DDP.push({title:'Minimum difference partition: {3, 9, 7, 3} → 2',H:200,code:['X[0] = TRUE','har element: purane sums + element','S/2 tak ka sabse bada TRUE = s','answer S − 2s'],steps:st})}
+/* 33 coin loops */{const xs=[60,290];const co=['1+1+1+1','1+1+2','2+2'],pe=['1+1+1+1','1+1+2','1+2+1','2+1+1','2+2'];
+ DDP.push({title:'Coin loop bahar ya andar? {1, 2}, amount 4',H:290,code:['for coin: for a: ways[a] += ways[a − c]','→ combinations: 1, 1, 2, 2, 3','for a: for coin: ways[a] += ways[a − c]','→ order wale: 1, 1, 2, 3, 5'],steps:[
+  S(0,[T_('h1',26,'coin bahar','b',15,140),...co.map((s,i)=>c_('c'+i,xs[0],44+i*42,s,160,'fr',{h:34}))]),
+  S(1,[T_('r1',270,'3 tareeke','ok',17,140)],'3'),
+  S(2,[T_('h2',26,'amount bahar','b',15,370),...pe.map((s,i)=>c_('p'+i,xs[1],44+i*42,s,160,i===0||i===1||i===4?'fr':'hi',{h:34}))]),
+  S(3,[T_('r2',270,'5 tareeke (order alag gina)','bad',16,370)],'5')]})}
+/* 34 OBST */{const N=(p,x,y,v,t)=>B(p,x-30,y,v,{w:60,h:34,fs:14,t:t||''});const T3=(pre,x,tr)=>tr.map(([k,dx,y,v,pa],i)=>[N(pre+k,x+dx,y,v,i?'':'hi'),pa?A(pre+'e'+k,pre+pa,pre+k,{v:1,c:'mu nm'}):null]);
+ const F=(x,s,t)=>T_('f'+x,206,s,t,14,x);
+ DDP.push({title:'Optimal BST: frequency 34, 8, 50 → 142',H:260,code:['cost = Σ frequency × level','root k₁: 34 + 50·2 + 8·3 = 158','root k₂: 8 + (34 + 50)·2 = 176','root k₃: 50 + 34·2 + 8·3 = 142'],steps:[
+  S(0,[T_('h',20,'k₁ = 34, k₂ = 8, k₃ = 50','b',15)]),
+  S(1,[T3('a',70,[['1',0,40,'k₁:34'],['3',34,96,'k₃:50','1'],['2',0,152,'k₂:8','3']]),F(80,'158','b')],'158'),
+  S(2,[T3('b',260,[['2',0,40,'k₂:8'],['1',-40,96,'k₁:34','2'],['3',40,96,'k₃:50','2']]),F(260,'176','b')],'176'),
+  S(3,[T3('c',450,[['3',0,40,'k₃:50'],['1',-34,96,'k₁:34','3'],['2',0,152,'k₂:8','1']]),F(440,'142 ✓','ok')],'142'),
+  S(3,[T_('r',244,'balanced tree hamesha best nahi: badi frequency upar','ok',15)],'142')]})}
+/* 35 DAG longest */{const V={A:[20,110],B:[150,40],C:[150,180],D:[290,110],E:[430,110]},E_=[['A','B',3],['A','C',2],['B','C',4],['B','D',2],['C','D',3],['D','E',1],['C','E',2]];
+ const gn=(k,v,t)=>B(k,V[k][0],V[k][1],k+':'+v,{w:64,h:38,rx:19,fs:14,t:t||''});const ed=E_.map(([a,b,w])=>{const bd=a==='C'&&b==='E'?24:0;return [A('e'+a+b,a,b,{st:1,c:'mu',bd}),L('w'+a+b,(V[a][0]+V[b][0])/2+32+(a==='B'&&b==='C'?14:0),(V[a][1]+V[b][1])/2+(bd?38:12),String(w),{t:'b',fs:14})]});
+ const d={A:0,B:'−',C:'−',D:'−',E:'−'};const st=[S(0,[Object.keys(V).map(k=>gn(k,d[k],k==='A'?'ok':'')),ed],'order: A B C D E')];
+ for(const u of ['A','B','C','D']){const up=[];E_.filter(e=>e[0]===u).forEach(([a,b,w])=>{const n=d[a]+w;if(d[b]==='−'||n>d[b]){d[b]=n;up.push(b)}});st.push(S([1,2],[Object.keys(V).map(k=>gn(k,d[k],k===u?'hi':up.includes(k)?'ok':''))],u+' → '+up.map(b=>b+' = '+d[b]).join(', ')))}
+ st.push(S(3,[['A','B','C','D','E'].map(k=>gn(k,d[k],'ok')),['AB','BC','CD','DE'].map(k=>P('e'+k,{c:'ok'})),T_('r',268,'A → B → C → D → E = 3 + 4 + 3 + 1 = '+d.E,'ok',16)],String(d.E)));
+ DDP.push({title:'DAG me longest path: topological order DP',H:290,code:['topological order nikaalo','har vertex u order me lo','d[v] = max(d[v], d[u] + w)','Θ(V + E); cycle ho toh ye DP nahi chalta'],steps:st})}
+/* 36 MCM 2010 */{const p=[5,10,3,12,5,50,6],n=6,m=[...Array(n+1)].map(()=>Array(n+1).fill(0)),s=[...Array(n+1)].map(()=>Array(n+1).fill(0));for(let L_=2;L_<=n;L_++)for(let i=1;i+L_-1<=n;i++){const j=i+L_-1;m[i][j]=1e9;for(let k=i;k<j;k++){const c=m[i][k]+m[k+1][j]+p[i-1]*p[k]*p[j];if(c<m[i][j]){m[i][j]=c;s[i][j]=k}}}
+ const H_=['1','2','3','4','5','6'],g=gr('t',H_,H_,{w:56,h:30,y:10});const st=[S(0,[g.head(),H_.map((_,i)=>g.cell(i,i,0,'fr'))],'5, 10, 3, 12, 5, 50, 6')];
+ for(let L_=2;L_<=n;L_++)st.push(S([1,2],[...Array(n-L_+1)].map((_,i)=>g.cell(i,i+L_-1,m[i+1][i+L_],L_===n?'ok':'')),'chain length '+L_));
+ st.push(S(3,[P(g.k(0,1),{t:'hi'}),P(g.k(2,5),{t:'hi'}),T_('m',g.bottom+22,`k = 2: ${m[1][2]} + ${m[3][6]} + 5·3·6 = ${m[1][6]}`,'b',16)],'split k = '+s[1][6]));
+ st.push(S(3,[T_('r',g.bottom+50,'(A₁A₂)((A₃A₄)(A₅A₆)) → '+m[1][6],'ok',17)],String(m[1][6])));
+ DDP.push({title:'6 matrices: poori table → 2010',H:g.bottom+66,code:['m[i][i] = 0','length 2, 3, ... diagonal by diagonal','m[i][j] = min m[i][k] + m[k+1][j] + p·p·p','split k se brackets'],steps:st})}
+
+BVD.add("alg-dp",[["DP ki basics", 0, 3], ["LCS family", 3, 11], ["0/1 knapsack", 11, 15], ["Matrix chain", 15, 20], ["Coin change, subset sum", 20, 26], ["Day 8 revisit", 26, 36]],DDP);
 })(BVD.h);

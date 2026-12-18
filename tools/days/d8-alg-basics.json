@@ -1,0 +1,49 @@
+{
+ "day": 8,
+ "date_label": "Sat 19 Dec 2026",
+ "subtitle": "Asymptotics (revisit)",
+ "out": "content/files/day08-alg-basics.pdf",
+ "meta": [
+  [
+   "Subject",
+   "Algorithms"
+  ],
+  [
+   "PYQs",
+   "16"
+  ],
+  [
+   "Practice",
+   "6"
+  ]
+ ],
+ "order": "Block A (Concept): loops + recurrence table, phir demos, phir 16 PYQs + 6 practice. Aaj Subject Test 02: Algorithms bhi hai.",
+ "topics": [
+  {
+   "id": "alg-basics",
+   "label": "Algorithms · Asymptotics and D&C (Day 8 revisit)",
+   "heading": "Asymptotics and D&C: Day 8 revisit",
+   "body_from": "## Day 8 revisit",
+   "q_from": 23,
+   "formulas": [
+    "Σ log i = Θ(n log n); Σ 1/i = Θ(log n); Σ 2ⁱ = Θ(2ⁿ); 1 + 2 + 4 + ... + n = Θ(n)",
+    "s += i wala loop: s ≈ i²/2 → Θ(√n)",
+    "T(n) = 2T(n − 1) + f(n): T(n)/2ⁿ = T(0) + Σ f(i)/2ⁱ",
+    "T(n) = T(n^(1/a)) + 1, T(b) = 1 → Θ(log_a log_b n)",
+    "Akra-Bazzi: Σ aᵢ/bᵢ^k < 1 → n^k; = 1 → n^k log n; > 1 → n^p, Σ aᵢ/bᵢ^p = 1",
+    "fib(n) ke calls = 2·fib(n + 1) − 1; 2T(n − 1) ke calls 2ⁿ − 1",
+    "Horner: degree n → n multiplications",
+    "Na min na max: 3 comparisons; min nahi hai: 1 comparison"
+   ],
+   "traps": [
+    "Loop log n baar chale, phir bhi jodi hui value Θ(n) ho sakti hai (GATE 2006)",
+    "f = O(g) se 2^f = O(2^g) nahi nikalta",
+    "1.0000001ⁿ bhi n log⁹ n se bada hai (GATE IT 2008)",
+    "2T(n/2) + n log n pe case 3 mat lagao: polynomial gap nahi",
+    "√2 T(n/2) + √n me log bhoolna: √n nahi, √n log n (GATE IT 2008)",
+    "Andar wale loop ki limit i ho toh n · log n nahi, sum nikaalo",
+    "T(√n) ke saath + n ho ya + 1 ho, dono alag: n vs log log n"
+   ]
+  }
+ ]
+}

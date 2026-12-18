@@ -1,4 +1,4 @@
-/* groups: [["Growth & notation",0,4],["Loops ka time",4,8],["Recursion trees & master",8,14],["Divide & conquer",14,19],["Space complexity",19,21]] */
+/* groups: [["Growth & notation",0,4],["Loops ka time",4,8],["Recursion trees & master",8,14],["Divide & conquer",14,19],["Space complexity",19,21],["Day 8 revisit",21,32]] */
 /* Day 5 · Asymptotics and divide & conquer demos */
 const DAB=[];
 const tb=(p,xs,ws,y,vals,t,o)=>vals.map((v,i)=>B(p+i,xs[i],y,v,Object.assign({w:ws[i],h:32,fs:14,t:Array.isArray(t)?(t[i]||''):(t||'')},o||{})));
@@ -146,3 +146,67 @@ const ed=(k,f,t,c)=>A(k,f,t,{v:1,c:c||'mu'});
  S(2,[X('d','e','c3'),P('b',{t:'gh'}),P('c2',{s:'return → pop'})],'n'),
  S(2,[P('b',{t:'hi'}),P('c2',{s:'doosra f(n/2): wahi jagah'})],'3n/2'),
  S(3,L('r',260,250,'max space = n(1 + 1/2 + 1/4 + …) = 2n = Θ(n)',{t:'ok',fs:16}),'Θ(n)')]});
+
+/* ===== Day 8 revisit ===== */
+const tl=(k,y,s,t,fs,x,an)=>L(k,x||260,y,s,{t:t||'b',fs:fs||15,an:an||'middle'});
+/* 22 s += i */{const st=[S(0,[tl('h',24,'n = 30','b',16)],'i = 1, s = 1')];let i=1,s=1,c=0;while(s<=30){st.push(S([1,2],[c?P('b'+(c-1),{t:''}):null,B('b'+c,14+c*70,60,s,{w:62,h:40,t:'hi',a:'i = '+i}),tl('m',150,`s = ${s} ≤ 30 → chala`,'b')],'count = '+(c+1)));c++;i++;s+=i}
+ st.push(S(1,[P('b'+(c-1),{t:''}),tl('m',150,`s = ${s} > 30 → stop`,'bad')],'count = '+c));
+ st.push(S(3,[tl('r',190,`s = i(i + 1)/2 > n → i ≈ √(2n) → Θ(√n)`,'ok',16)],'Θ(√n)'));
+ DAB.push({title:'Loop: s += i → Θ(√n)',H:215,code:['i = 1, s = 1','while (s <= n)','  i++, s += i','s = 1 + 2 + 3 + … + i'],steps:st})}
+
+/* 23 i = i*i */DAB.push({title:'Loop: i = i × i → Θ(log log n)',H:230,code:['for (i = 2; i < n; i = i*i)','i = 2^1, 2^2, 2^4, 2^8, 2^16','power double hoti hai','2^(2^k) = n → k = log₂ log₂ n'],steps:[
+ S(0,[tl('h',24,'n = 65536','b',16),nd('a0',50,50,'2','hi',80)],'count = 1'),
+ ...['4','16','256'].map((v,k)=>S(1,[P('a'+k,{t:''}),nd('a'+(k+1),154+k*104,50,v,'hi',80),A('e'+k,'a'+k,'a'+(k+1),{hz:1,c:'y'})],'count = '+(k+2))),
+ S(1,[P('a3',{t:''}),nd('a4',466,50,'65536','bad',80),A('e3','a3','a4',{hz:1,c:'mu'}),tl('m',120,'65536 < 65536 nahi → stop','bad')],'count = 4'),
+ S(2,[[1,2,4,8,16].map((p,i)=>L('p'+i,50+i*104,150,'2^'+p,{t:'b',fs:15}))]),
+ S(3,[tl('r',196,'log₂ log₂ 65536 = log₂ 16 = 4 ✓','ok',17)],'Θ(log log n)')]});
+
+/* 24 triple loop */{const n=5,xs=[40,150,290,410],ws=[90,120,100,90],st=[S(0,[tb('h',xs,ws,14,['j','i kitni baar','n − j','j(n − j)'],'hd')],'n = 5')];let t=0;for(let j=1;j<=n;j++){t+=j*(n-j);st.push(S([1,2],[tb('r'+j,xs,ws,20+j*38,[j,j,n-j,j*(n-j)],['hi','','','ok'],{h:30})],'D = '+t))}
+ st.push(S(3,[tl('r',270,'(n − 1)·n·(n + 1)/6 = 4·5·6/6 = 20 ✓','ok',17)],'one-sixth'));
+ DAB.push({title:'GATE 2014: teen nested loops, Σ j(n − j)',H:290,code:['for i = 1..n, for j = i..n, for k = j+1..n','k loop: n − j multiplications','j ki value i = 1..j, yaani j baar','total = (n − 1)n(n + 1)/6'],steps:st})}
+
+/* 25 IT 2008 */{const xs=[30,140,280,410],ws=[90,120,110,90],R=[[1,'1','1','1'],[4,'6','2','3'],[16,'20','4','5'],[64,'56','8','7']];
+ DAB.push({title:'GATE IT 2008: √2·T(n/2) + √n',H:280,code:['T(n) = √2·T(n/2) + √n, T(1) = 1','√n se divide karo: S(n) = T(n)/√n','S(n) = S(n/2) + 1','T(n) = √n (log₂ n + 1)'],steps:[
+  S([0,1],[tb('h',xs,ws,14,['n','T(n)','√n','T/√n'],'hd')]),
+  ...R.map((r,i)=>S(i?2:0,[tb('r'+i,xs,ws,54+i*42,r,['hi','','','ok'])],'n = '+r[0]+': S = '+r[3])),
+  S(2,[tl('m',238,'n 4 guna → S me + 2, yaani har double pe + 1','b')]),
+  S(3,[tl('r',266,'T(64) = 8 × (6 + 1) = 56 ✓','ok',17)],'√n (log n + 1)')]})}
+
+/* 26 GATE 2020 */DAB.push({title:'GATE 2020: T(n^(1/a)) + 1 → log_a log_b n',H:240,code:['a = 2, b = 2, n = 65536 = 2^16','har step: power ÷ a','power 1 hui → n = b → stop','steps = log_a (log_b n)'],steps:[
+ S(0,[nd('a0',50,50,'2^16','hi',82)],'steps = 0'),
+ ...['2^8','2^4','2^2','2^1'].map((v,k)=>S(k<3?1:2,[P('a'+k,{t:''}),nd('a'+(k+1),154+k*104,50,v,k<3?'hi':'ok',82),A('e'+k,'a'+k,'a'+(k+1),{hz:1,c:'y'}),L('l'+k,102+k*104,44,'√',{t:'b',fs:14})],'steps = '+(k+1))),
+ S(3,[tl('m',140,'log_b n = 16, log₂ 16 = 4 steps','b',16)]),
+ S(3,[tl('r',190,'T(n) = Θ(log_a log_b n)','ok',18)],'(A)')]});
+
+/* 27 akra */{const bars=[[480,'n²'],[150,'5n²/16'],[47,''],[15,'']];DAB.push({title:'T(n/4) + T(n/2) + n² → Θ(n²)',H:280,code:['level 0: n²','level 1: (n/4)² + (n/2)² = n²(1/16 + 1/4)','har level × 5/16','Σ < 1 → root jeeta'],steps:[
+ ...bars.map(([w,s],i)=>S(Math.min(i,2),[B('b'+i,20,20+i*50,s,{w,h:38,t:i?'':'ok'}),L('l'+i,Math.min(500,w+36),44+i*50,['','× 5/16','× 25/256','× 125/4096'][i],{an:'start',t:'b',fs:13})],'level '+i)),
+ S(3,[tl('m',238,'n²(1 + 5/16 + 25/256 + …) = 16n²/11','b',16),tl('r',268,'geometric → Θ(n²), log nahi','ok',17)],'Θ(n²)')]})}
+
+/* 28 2008 trace */{const f=[0,1];for(let i=2;i<9;i++)f.push(2*f[i-1]+3*f[i-2]);const x=i=>8+i*56;const st=[S(0,[f.map((v,i)=>B('f'+i,x(i),50,i<2?v:'',{w:52,h:40,fs:14,a:'n = '+i,t:i<2?'fr':'gh'}))],'f(0) = 0, f(1) = 1')];
+ for(let i=2;i<9;i++)st.push(S(1,[i>2?P('f'+(i-3),{t:''}):null,P('f'+(i-2),{t:'hi'}),P('f'+(i-1),{t:'hi'}),P('f'+i,{v:f[i],t:'ok'}),tl('m',150,`2·${f[i-1]} + 3·${f[i-2]} = ${f[i]}`,'b',17)],'f('+i+') = '+f[i]));
+ st.push(S(2,[tl('r',190,'f1: Θ(2ⁿ) calls, f2: Θ(n) loop, value dono ki 1640','ok',15)],'1640 and 1640'));
+ DAB.push({title:'GATE 2008: f1(8) = f2(8) = 1640',H:210,code:['f(0) = 0, f(1) = 1','f(n) = 2·f(n − 1) + 3·f(n − 2)','f2 wahi recurrence loop se karta hai'],steps:st})}
+
+/* 29 gcd */{let a=21,b=13,c=1;const xs=[60,200,340],ws=[110,110,120],st=[S(0,[tb('h',xs,ws,12,['n','m','n % m'],'hd')])];while(true){const r=a%b;st.push(S(r?[1,2]:1,[tb('r'+c,xs,ws,14+c*38,[a,b,r],['','',r?'hi':'ok'],{h:30})],'calls = '+c));if(!r)break;a=b;b=r;c++}
+ st.push(S(3,[tl('r',36+(c+1)*38,'Fibonacci numbers = worst case, phir bhi Θ(log n)','ok')],'Θ(log n)'));
+ DAB.push({title:'GATE 2007: gcd me kitni recursive calls?',H:56+(c+1)*38,code:['gcd(21, 13)','if (n % m == 0) return m','return gcd(m, n % m)','do calls me n aadhe se kam'],steps:st})}
+
+/* 30 horner */DAB.push({title:"Horner's rule: degree 3 → 3 multiplications (GATE 2006)",H:260,code:['p(x) = 5 + 3x + 4x² + 2x³, x = 2','p(x) = 5 + x(3 + x(4 + x·2))','andar se bahar: × x, phir + agla coefficient','n multiplications, n additions'],steps:[
+ S(0,[[5,3,4,2].map((v,i)=>nd('c'+i,80+i*120,20,v,'fr',70)),['a₀','a₁','a₂','a₃'].map((v,i)=>L('n'+i,80+i*120,70,v,{t:'b'}))]),
+ S(1,[P('c3',{t:'hi'}),nd('r3',440,110,'2','hi',80)],'r = 2'),
+ S(2,[P('c3',{t:''}),P('c2',{t:'hi'}),nd('r2',320,110,'2·2 + 4 = 8','ok',110),A('e2','r3','r2',{hz:1,c:'y'})],'1 multiplication'),
+ S(2,[P('c2',{t:''}),P('c1',{t:'hi'}),nd('r1',190,110,'8·2 + 3 = 19','ok',116),A('e1','r2','r1',{hz:1,c:'y'})],'2 multiplications'),
+ S(2,[P('c1',{t:''}),P('c0',{t:'hi'}),nd('r0',62,110,'19·2 + 5 = 43','ok',116),A('e0','r1','r0',{hz:1,c:'y'})],'3 multiplications'),
+ S(3,[tl('r',200,'p(2) = 43, sirf 3 multiplications','ok',17),tl('rz',232,'seedha: 1 + 2 + 3 = 6 (powers dobara)','b',14)],'3')]});
+
+/* 31 neither */DAB.push({title:'Na min na max: sirf 3 comparisons',H:230,code:['n distinct numbers, koi ek do jo min ya max na ho','pehle 3 lo, baaki ko dekho bhi mat','teen me se beech wala → answer'],steps:[
+ S(0,[[7,2,5,9,1,8].map((v,i)=>B('v'+i,40+i*76,30,v,{w:62,h:40}))],'n = 6'),
+ S(1,[[3,4,5].map(i=>P('v'+i,{dm:1})),[0,1,2].map(i=>P('v'+i,{t:'hi'}))],'3 elements'),
+ S(1,[tl('m',120,'7 > 2,  5 > 2,  7 > 5','b',16)],'3 comparisons'),
+ S(2,[P('v0',{t:''}),P('v1',{t:''}),P('v2',{t:'ok',m:'ok'}),tl('r',160,'5: ek isse bada hai, ek isse chhota','ok',16)],'5'),
+ S(2,[tl('r2',200,'n 10 lakh ho tab bhi 3 → Θ(1)','b',15)],'Θ(1)')]});
+
+/* 32 2^f */{const xs=[40,130,240,370],ws=[70,90,110,120];DAB.push({title:'f = O(g), par 2^f = O(2^g) nahi',H:270,code:['f = 2n, g = n  → f = O(g) ✓','2^f = 4ⁿ, 2^g = 2ⁿ','ratio 4ⁿ/2ⁿ = 2ⁿ → ∞','exponent ka constant exponential ka base badal deta hai'],steps:[
+ S(0,[tb('h',xs,ws,14,['n','f/g','2^g','2^f / 2^g'],'hd')]),
+ ...[2,5,10,20].map((n,i)=>S(i?2:1,[tb('r'+i,xs,ws,54+i*42,[n,2,Math.pow(2,n),Math.pow(2,n)],['hi','ok','',i?'bad':'bad'])],'ratio = '+Math.pow(2,n))),
+ S(3,[tl('r',246,'f/g hamesha 2, par 2^f/2^g badhta hi jaata hai','bad',15)],'2^f ≠ O(2^g)')]})}

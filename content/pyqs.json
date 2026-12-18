@@ -1,5 +1,5 @@
 {
- "v": 8,
+ "v": 9,
  "source": "Official GATE papers (IIT). Topic list cross-checked with practicepaper.in topic-wise PYQs; question text from official papers / examside.com / GATE Overflow. C answers compiled with gcc; logic by truth tables; trees/heaps/hashing/relations/functions verified by simulation or brute force in Python. GA: CS papers, plus a few common-GA spatial items from other papers (paper named).",
  "qs": [
   {
@@ -18189,6 +18189,1548 @@
    "q": "A Young tableau is a 2D array of integers increasing from left to right and from top to bottom. Any unfilled entries are marked with ∞, and hence there cannot be any entry to the right of, or below a ∞. The following Young tableau consists of unique entries.\n\n| 1 | 2 | 5 | 14 |\n| 3 | 4 | 6 | 23 |\n| 10 | 12 | 18 | 25 |\n| 31 | ∞ | ∞ | ∞ |\n\nWhen an element is removed from a Young tableau, other elements should be moved into its place so that the resulting table is still a Young tableau (unfilled entries may be filled in with a ∞). The minimum number of entries (other than 1) to be shifted, to remove 1 from the given Young tableau is ______.",
    "n": 5,
    "e": "Heap ke delete-min jaisa: khaali jagah me right aur neeche me se **chhota** lao.\n\n| Khaali jagah | Right | Neeche | Shift hua |\n|---|---|---|---|\n| (1,1) | 2 | 3 | 2 |\n| (1,2) | 5 | 4 | 4 |\n| (2,2) | 6 | 12 | 6 |\n| (2,3) | 23 | 18 | 18 |\n| (3,3) | 25 | ∞ | 25 |\n| (3,4) | – | ∞ | ∞ bharo, khatam |\n\nShift hue: 2, 4, 6, 18, 25 = 5.\nAnswer: **5**"
+  },
+  {
+   "id": "dc26s1a",
+   "topic": "dm-count",
+   "sub": "dm",
+   "sec": "Permutations, combinations",
+   "paper": "GATE CSE 2026 Set 1",
+   "yr": 2026,
+   "src": "GATE CSE 2026 Set 1",
+   "marks": 1,
+   "q": "Consider 4 × 4 matrices with their elements from {0, 1}. The number of such matrices with even number of 1s in every row and every column is",
+   "o": [
+    "512",
+    "1025",
+    "1023",
+    "255"
+   ],
+   "a": 0,
+   "e": "Pehle upar ka 3 × 3 hissa **freely** bharo: 9 cells → 2⁹ tareeke.\n\n| Bacha hua cell | Kaise fix hota hai |\n|---|---|\n| Row 1-3 ka 4th element | us row ki parity even karne ke liye (1 hi choice) |\n| Row 4 ke pehle 3 elements | us column ki parity even karne ke liye (1 hi choice) |\n| Corner (4, 4) | row 4 aur column 4 dono ek hi value maangte hain (dono = 3 × 3 block ki total parity) |\n\nToh total = 2⁹ = 512. General: n × n ke liye 2^((n−1)²).\nAnswer: **(A) 512**"
+  },
+  {
+   "id": "dc25s1a",
+   "topic": "dm-count",
+   "sub": "dm",
+   "sec": "Permutations, combinations",
+   "paper": "GATE CSE 2025 Set 1",
+   "yr": 2025,
+   "src": "GATE CSE 2025 Set 1",
+   "marks": 1,
+   "q": "Let S be the set of all ternary strings defined over the alphabet {a, b, c}. Consider all strings in S that contain at least one occurrence of two consecutive symbols, that is, \"aa\", \"bb\" or \"cc\". The number of such strings of length 5 that are possible is __________ (Answer in integer)",
+   "n": 195,
+   "e": "\"At least one\" → ulta gino (complement).\n1. Total strings: 3⁵ = 243.\n2. Koi do padosi same nahi: pehla 3 choices, baaki har ek 2 choices (pichhle se alag) → 3 × 2⁴ = 48.\n3. At least one pair: 243 − 48 = 195.\nAnswer: **195**"
+  },
+  {
+   "id": "dc23a",
+   "topic": "dm-count",
+   "sub": "dm",
+   "sec": "Permutations, combinations",
+   "paper": "GATE CSE 2023",
+   "yr": 2023,
+   "src": "GATE CSE 2023",
+   "marks": 2,
+   "q": "Let U = {1, 2, ..., n}, where n is a large positive integer greater than 1000. Let k be a positive integer less than n. Let A, B be subsets of U with |A| = |B| = k and A ∩ B = ∅. We say that a permutation of U separates A from B if one of the following is true.\n- All members of A appear in the permutation before any of the members of B.\n- All members of B appear in the permutation before any of the members of A.\nHow many permutations of U separate A from B?",
+   "o": [
+    "n!",
+    "C(n, 2k) (n − 2k)!",
+    "C(n, 2k) (n − 2k)! (k!)²",
+    "2 C(n, 2k) (n − 2k)! (k!)²"
+   ],
+   "a": 3,
+   "e": "| Step | Tareeke |\n|---|---|\n| A ∪ B ke 2k elements ke liye positions chuno | C(n, 2k) |\n| Pehle A ya pehle B | 2 |\n| A ke andar order | k! |\n| B ke andar order | k! |\n| Baaki n − 2k elements | (n − 2k)! |\n\nMultiply: 2 · C(n, 2k) · (n − 2k)! · (k!)².\nCheck n = 6, k = 2: 2 · 15 · 2 · 4 = 240 (brute force se bhi 240).\nAnswer: **(D)**"
+  },
+  {
+   "id": "dc22a",
+   "topic": "dm-count",
+   "sub": "dm",
+   "sec": "Permutations, combinations",
+   "paper": "GATE CSE 2022",
+   "yr": 2022,
+   "src": "GATE CSE 2022",
+   "marks": 1,
+   "q": "The number of arrangements of six identical balls in three identical bins is ___________.",
+   "n": 7,
+   "e": "Balls identical, bins bhi identical → sirf **partition** gino (order matter nahi).\n\n| Kitne bins khaali | Partitions of 6 |\n|---|---|\n| 2 | 6 |\n| 1 | 5+1, 4+2, 3+3 |\n| 0 | 4+1+1, 3+2+1, 2+2+2 |\n\n1 + 3 + 3 = 7.\nBins distinct hote toh C(8, 2) = 28 hota.\nAnswer: **7**"
+  },
+  {
+   "id": "dc21s1a",
+   "topic": "dm-count",
+   "sub": "dm",
+   "sec": "Inclusion-exclusion",
+   "paper": "GATE CSE 2021 Set 1",
+   "yr": 2021,
+   "src": "GATE CSE 2021 Set 1",
+   "marks": 1,
+   "q": "There are 6 jobs with distinct difficulty levels, and 3 computers with distinct processing speeds. Each job is assigned to a computer such that:\n- The fastest computer gets the toughest job and the slowest computer gets the easiest job.\n- Every computer gets at least one job.\nThe number of ways in which this can be done is ______",
+   "n": 65,
+   "e": "1. Toughest → fastest, easiest → slowest: fix. Fastest aur slowest ko job mil gayi.\n2. Baaki 4 jobs, har ek 3 computers me se kahin bhi: 3⁴ = 81.\n3. Beech wale computer ko bhi kam se kam ek chahiye. Use kuch na mile: 2⁴ = 16.\n4. 81 − 16 = 65.\nAnswer: **65**"
+  },
+  {
+   "id": "dc20a",
+   "topic": "dm-count",
+   "sub": "dm",
+   "sec": "Derangements",
+   "paper": "GATE CSE 2020",
+   "yr": 2020,
+   "src": "GATE CSE 2020",
+   "marks": 2,
+   "q": "The number of permutations of the characters in LILAC so that no character appears in its original position, if the two L's are indistinguishable, is _______.",
+   "n": 12,
+   "e": "Positions: 1 L, 2 I, 3 L, 4 A, 5 C. L positions 1 aur 3 pe nahi aa sakta.\n1. Dono L positions {2, 4, 5} me jaayenge: C(3, 2) = 3 tareeke.\n2. Bacha ek position (2, 4, 5 me se) + positions 1, 3 me I, A, C bharo.\n\n| L kahan | Bachi position | Wahan kaun nahi | I, A, C ke tareeke |\n|---|---|---|---|\n| 4, 5 | 2 | I | 2 × 2! = 4 |\n| 2, 5 | 4 | A | 4 |\n| 2, 4 | 5 | C | 4 |\n\nTotal 4 + 4 + 4 = 12.\nAnswer: **12**"
+  },
+  {
+   "id": "dc17s1a",
+   "topic": "dm-count",
+   "sub": "dm",
+   "sec": "Inclusion-exclusion",
+   "paper": "GATE CSE 2017 Set 1",
+   "yr": 2017,
+   "src": "GATE CSE 2017 Set 1",
+   "marks": 2,
+   "q": "The number of integers between 1 and 500 (both inclusive) that are divisible by 3 or 5 or 7 is ____________.",
+   "n": 271,
+   "e": "| Set | Count |\n|---|---|\n| 3, 5, 7 | ⌊500/3⌋ + ⌊500/5⌋ + ⌊500/7⌋ = 166 + 100 + 71 = 337 |\n| 15, 21, 35 | 33 + 23 + 14 = 70 |\n| 105 | 4 |\n\n337 − 70 + 4 = 271.\nAnswer: **271**"
+  },
+  {
+   "id": "dc15s3a",
+   "topic": "dm-count",
+   "sub": "dm",
+   "sec": "Permutations, combinations",
+   "paper": "GATE CSE 2015 Set 3",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 3",
+   "marks": 1,
+   "q": "The number of 4 digit numbers having their digits in non-decreasing order (from left to right) constructed by using the digits belonging to the set {1, 2, 3} is ____________.",
+   "n": 15,
+   "e": "Non-decreasing order me kaunse digits kitni baar, bas yahi matter karta hai (arrangement ek hi hai).\nToh x₁ + x₂ + x₃ = 4 ke non-negative solutions (x₁ = kitne 1, x₂ = kitne 2, x₃ = kitne 3).\nC(4 + 3 − 1, 3 − 1) = C(6, 2) = 15.\nAnswer: **15**"
+  },
+  {
+   "id": "dc15s2a",
+   "topic": "dm-count",
+   "sub": "dm",
+   "sec": "Permutations, combinations",
+   "paper": "GATE CSE 2015 Set 2",
+   "yr": 2015,
+   "src": "GATE CSE 2015 Set 2",
+   "marks": 1,
+   "q": "The number of divisors of 2100 is ______.",
+   "n": 36,
+   "e": "2100 = 2² × 3¹ × 5² × 7¹.\nHar prime ki power 0 se max tak: (2 + 1)(1 + 1)(2 + 1)(1 + 1) = 3 × 2 × 3 × 2 = 36.\nAnswer: **36**"
+  },
+  {
+   "id": "dc14s2a",
+   "topic": "dm-count",
+   "sub": "dm",
+   "sec": "Permutations, combinations",
+   "paper": "GATE CSE 2014 Set 2",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 2",
+   "marks": 2,
+   "q": "The number of distinct positive integral factors of 2014 is ____________.",
+   "n": 8,
+   "e": "2014 = 2 × 19 × 53 (teeno prime, power 1).\n(1 + 1)(1 + 1)(1 + 1) = 8.\nFactors: 1, 2, 19, 38, 53, 106, 1007, 2014.\nAnswer: **8**"
+  },
+  {
+   "id": "dc14s1a",
+   "topic": "dm-count",
+   "sub": "dm",
+   "sec": "Permutations, combinations",
+   "paper": "GATE CSE 2014 Set 1",
+   "yr": 2014,
+   "src": "GATE CSE 2014 Set 1",
+   "marks": 2,
+   "q": "There are 5 bags labeled 1 to 5. All the coins in a given bag have the same weight. Some bags have coins of weight 10 gm, others have coins of weight 11 gm. I pick 1, 2, 4, 8, 16 coins respectively from bags 1 to 5. Their total weight comes out to 323 gm. Then the product of the labels of the bags having 11 gm coins is ___.",
+   "n": 12,
+   "e": "1. Total coins = 1 + 2 + 4 + 8 + 16 = 31. Sab 10 gm hote toh 310 gm.\n2. Extra = 323 − 310 = 13 gm = 11 gm wale coins ki ginti.\n3. 13 = 8 + 4 + 1 (binary 01101, ek hi tareeka).\n\n| Coins | 1 | 2 | 4 | 8 | 16 |\n|---|---|---|---|---|---|\n| Bag | 1 | 2 | 3 | 4 | 5 |\n| 11 gm? | haan | nahi | haan | haan | nahi |\n\nLabels 1, 3, 4 → product 12.\nAnswer: **12**"
+  },
+  {
+   "id": "dc08a",
+   "topic": "dm-count",
+   "sub": "dm",
+   "sec": "Permutations, combinations",
+   "paper": "GATE IT 2008",
+   "yr": 2008,
+   "src": "GATE IT 2008",
+   "marks": 2,
+   "q": "In how many ways can b blue balls and r red balls be distributed in n distinct boxes?",
+   "o": [
+    "((n + b − 1)! (n + r − 1)!) / ((n − 1)! b! (n − 1)! r!)",
+    "(n + (b + r) − 1)! / ((n − 1)! (n − 1)! (b + r)!)",
+    "n! / (b! r!)",
+    "(n + (b + r) − 1)! / (n! (b + r − 1))"
+   ],
+   "a": 0,
+   "e": "Same colour ke balls identical, boxes distinct → stars and bars, dono colours independent.\n1. Blue: C(n + b − 1, b) = (n + b − 1)! / ((n − 1)! b!)\n2. Red: C(n + r − 1, r) = (n + r − 1)! / ((n − 1)! r!)\n3. Dono ko multiply karo.\nOption (B) galat hai: wo maan raha hai ki saare b + r balls ek jaise hain.\nAnswer: **(A)**"
+  },
+  {
+   "id": "dc07a",
+   "topic": "dm-count",
+   "sub": "dm",
+   "sec": "Permutations, combinations",
+   "paper": "GATE CSE 2007",
+   "yr": 2007,
+   "src": "GATE CSE 2007",
+   "marks": 2,
+   "q": "Suppose that a robot is placed on the Cartesian plane. At each step it is allowed to move either one unit up or one unit right, i.e., if it is at (i, j) then it can move to either (i + 1, j) or (i, j + 1).\nHow many distinct paths are there for the robot to reach the point (10, 10) starting from the initial position (0, 0)?",
+   "o": [
+    "C(20, 10)",
+    "2^20",
+    "2^10",
+    "None of the above"
+   ],
+   "a": 0,
+   "e": "Har path me 20 moves: 10 right (R) aur 10 up (U).\nPath = 20 jagahon me se 10 jagah R ke liye chunna = C(20, 10) = 184756.\nAnswer: **(A)**"
+  },
+  {
+   "id": "dc07b",
+   "topic": "dm-count",
+   "sub": "dm",
+   "sec": "Permutations, combinations",
+   "paper": "GATE CSE 2007",
+   "yr": 2007,
+   "src": "GATE CSE 2007",
+   "marks": 2,
+   "q": "Suppose that a robot is placed on the Cartesian plane. At each step it is allowed to move either one unit up or one unit right, i.e., if it is at (i, j) then it can move to either (i + 1, j) or (i, j + 1).\nSuppose that the robot is not allowed to traverse the line segment from (4, 4) to (5, 4). With this constraint, how many distinct paths are there for the robot to reach (10, 10) starting from (0, 0)?",
+   "o": [
+    "2⁹",
+    "2¹⁹",
+    "C(8, 4) × C(11, 5)",
+    "C(20, 10) − C(8, 4) × C(11, 5)"
+   ],
+   "a": 3,
+   "e": "Allowed = total − jo us segment se guzarte hain.\n1. (0, 0) → (4, 4): C(8, 4) = 70.\n2. (4, 4) → (5, 4): 1 tareeka.\n3. (5, 4) → (10, 10): 5 + 6 = 11 moves → C(11, 5) = 462.\n4. Guzarne wale = 70 × 462 = 32340.\nAllowed = C(20, 10) − C(8, 4) × C(11, 5) = 184756 − 32340 = 152416.\nAnswer: **(D)**"
+  },
+  {
+   "id": "dc06a",
+   "topic": "dm-count",
+   "sub": "dm",
+   "sec": "Inclusion-exclusion",
+   "paper": "GATE IT 2006",
+   "yr": 2006,
+   "src": "GATE IT 2006",
+   "marks": 2,
+   "q": "What is the cardinality of the set of integers X defined below?\n`X = {n | 1 ≤ n ≤ 123, n is not divisible by either 2, 3 or 5}`",
+   "o": [
+    "28",
+    "33",
+    "37",
+    "44"
+   ],
+   "a": 1,
+   "e": "Pehle divisible by 2 ya 3 ya 5 gino, phir 123 me se ghatao.\n\n| Term | Count |\n|---|---|\n| 2, 3, 5 | 61 + 41 + 24 = 126 |\n| 6, 10, 15 | 20 + 12 + 8 = 40 |\n| 30 | 4 |\n\nUnion = 126 − 40 + 4 = 90. Bache 123 − 90 = 33.\nAnswer: **(B) 33**"
+  },
+  {
+   "id": "dc06b",
+   "topic": "dm-count",
+   "sub": "dm",
+   "sec": "Inclusion-exclusion",
+   "paper": "GATE IT 2006",
+   "yr": 2006,
+   "src": "GATE IT 2006",
+   "marks": 2,
+   "q": "In the 4B/5B encoding scheme, every 4 bits of data are encoded in a 5-bit codeword. It is required that the codewords have at most 1 leading and at most 1 trailing zero. How many are such codewords possible?",
+   "o": [
+    "14",
+    "16",
+    "18",
+    "20"
+   ],
+   "a": 2,
+   "e": "Galat codewords: 00 se shuru (A) ya 00 pe khatam (B).\n\n| Set | Pattern | Count |\n|---|---|---|\n| A | 00xxx | 8 |\n| B | xxx00 | 8 |\n| A ∩ B | 00x00 | 2 |\n\nA ∪ B = 8 + 8 − 2 = 14. Sahi = 32 − 14 = 18.\nAnswer: **(C) 18**"
+  },
+  {
+   "id": "dc05a",
+   "topic": "dm-count",
+   "sub": "dm",
+   "sec": "Pigeonhole",
+   "paper": "GATE CSE 2005",
+   "yr": 2005,
+   "src": "GATE CSE 2005",
+   "marks": 2,
+   "q": "What is the minimum number of ordered pairs of non-negative numbers that should be chosen to ensure that there are two pairs (a, b) and (c, d) in the chosen set such that a ≡ c mod 3 and b ≡ d mod 5?",
+   "o": [
+    "4",
+    "6",
+    "16",
+    "24"
+   ],
+   "a": 2,
+   "e": "Holes = (a mod 3, b mod 5) ki alag-alag values = 3 × 5 = 15.\n15 pairs alag-alag holes me ho sakte hain, 16th pair kisi purane ke saath same hole me jaayega.\nMinimum = 15 + 1 = 16.\nAnswer: **(C) 16**"
+  },
+  {
+   "id": "dc05b",
+   "topic": "dm-count",
+   "sub": "dm",
+   "sec": "Inclusion-exclusion",
+   "paper": "GATE IT 2005",
+   "yr": 2005,
+   "src": "GATE IT 2005",
+   "marks": 2,
+   "q": "Let n = p²q, where p and q are distinct prime numbers. How many numbers m satisfy 1 ≤ m ≤ n and gcd(m, n) = 1? Note that gcd(m, n) is the greatest common divisor of m and n.",
+   "o": [
+    "p(q − 1)",
+    "pq",
+    "(p² − 1)(q − 1)",
+    "p(p − 1)(q − 1)"
+   ],
+   "a": 3,
+   "e": "Yahi Euler ka φ(n) hai. Inclusion-exclusion se:\n1. p ke multiples: n/p = pq. q ke multiples: n/q = p². pq ke multiples: p.\n2. φ = p²q − pq − p² + p = p(pq − q − p + 1) = p(p − 1)(q − 1).\nCheck p = 3, q = 5, n = 45: 3 × 2 × 4 = 24 ✓\nAnswer: **(D)**"
+  },
+  {
+   "id": "dc05c",
+   "topic": "dm-count",
+   "sub": "dm",
+   "sec": "Permutations, combinations",
+   "paper": "GATE IT 2005",
+   "yr": 2005,
+   "src": "GATE IT 2005",
+   "marks": 2,
+   "q": "A line L in a circuit is said to have a stuck-at-0 fault if the line permanently has a logic value 0. Similarly a line L in a circuit is said to have a stuck-at-1 fault if the line permanently has a logic value 1. A circuit is said to have a multiple stuck-at fault if one or more lines have stuck at faults. The total number of distinct multiple stuck-at faults possible in a circuit with N lines is",
+   "o": [
+    "3^N",
+    "3^N − 1",
+    "2^N − 1",
+    "2"
+   ],
+   "a": 1,
+   "e": "Har line ki 3 haalat: theek, stuck-at-0, stuck-at-1 → 3^N combinations.\n\"One or more lines\" chahiye, toh sab theek wala 1 case hatao: 3^N − 1.\nAnswer: **(B)**"
+  },
+  {
+   "id": "dc04a",
+   "topic": "dm-count",
+   "sub": "dm",
+   "sec": "Permutations, combinations",
+   "paper": "GATE CSE 2004",
+   "yr": 2004,
+   "src": "GATE CSE 2004",
+   "marks": 2,
+   "q": "Mala has a colouring book in which each English letter is drawn two times. She wants to paint each of these 52 prints with one of k colours, such that the colour-pairs used to colour any two letters are different. Both prints of a letter can also be coloured with the same colour. What is the minimum value of k that satisfies this requirement?",
+   "o": [
+    "9",
+    "8",
+    "7",
+    "6"
+   ],
+   "a": 2,
+   "e": "Ek letter = colours ka unordered pair, dono same bhi ho sakte hain.\nPairs = C(k, 2) + k = k(k + 1)/2 (repetition ke saath 2 chunna). Ye ≥ 26 hona chahiye.\n\n| k | k(k + 1)/2 | ≥ 26? |\n|---|---|---|\n| 6 | 21 | nahi |\n| 7 | 28 | haan |\n\nAnswer: **(C) 7**"
+  },
+  {
+   "id": "dc04b",
+   "topic": "dm-count",
+   "sub": "dm",
+   "sec": "Derangements",
+   "paper": "GATE IT 2004",
+   "yr": 2004,
+   "src": "GATE IT 2004",
+   "marks": 2,
+   "q": "In how many ways can we distribute 5 distinct balls, B₁, B₂, ..., B₅ in 5 distinct cells, C₁, C₂, ..., C₅ such that Ball Bᵢ is not in cell Cᵢ, ∀ i = 1, 2, ..., 5 and each cell contains exactly one ball?",
+   "o": [
+    "44",
+    "96",
+    "120",
+    "3125"
+   ],
+   "a": 0,
+   "e": "Seedha derangement D₅.\nD₅ = 5!(1 − 1/1! + 1/2! − 1/3! + 1/4! − 1/5!) = 120 − 120 + 60 − 20 + 5 − 1 = 44.\nRecurrence se: D₅ = 4(D₄ + D₃) = 4(9 + 2) = 44 ✓\nAnswer: **(A) 44**"
+  },
+  {
+   "id": "dc04c",
+   "topic": "dm-count",
+   "sub": "dm",
+   "sec": "Inclusion-exclusion",
+   "paper": "GATE IT 2004",
+   "yr": 2004,
+   "src": "GATE IT 2004",
+   "marks": 1,
+   "q": "In a class of 200 students, 125 students have taken Programming Language course, 85 students have taken Data Structures course, 65 students have taken Computer Organization course; 50 students have taken both Programming Language and Data Structures, 35 students have taken both Programming Language and Computer Organization; 30 students have taken both Data Structures and Computer Organization, 15 students have taken all the three courses.\nHow many students have not taken any of the three courses?",
+   "o": [
+    "15",
+    "20",
+    "25",
+    "35"
+   ],
+   "a": 2,
+   "e": "|P ∪ D ∪ C| = (125 + 85 + 65) − (50 + 35 + 30) + 15\n= 275 − 115 + 15 = 175.\nKoi course nahi = 200 − 175 = 25.\nAnswer: **(C) 25**"
+  },
+  {
+   "id": "dc03a",
+   "topic": "dm-count",
+   "sub": "dm",
+   "sec": "Permutations, combinations",
+   "paper": "GATE CSE 2003",
+   "yr": 2003,
+   "src": "GATE CSE 2003",
+   "marks": 1,
+   "q": "Let A be a sequence of 8 distinct integers sorted in ascending order. How many distinct pairs of sequences, B and C are there such that\n(i) each is sorted in ascending order,\n(ii) B has 5 and C has 3 elements, and\n(iii) the result of merging B and C gives A?",
+   "o": [
+    "2",
+    "30",
+    "56",
+    "256"
+   ],
+   "a": 2,
+   "e": "B ke 5 elements chun lo, order toh sorted hone se fix hai; baaki 3 automatically C.\nC(8, 5) = C(8, 3) = 56.\nAnswer: **(C) 56**"
+  },
+  {
+   "id": "dc03b",
+   "topic": "dm-count",
+   "sub": "dm",
+   "sec": "Permutations, combinations",
+   "paper": "GATE CSE 2003",
+   "yr": 2003,
+   "src": "GATE CSE 2003",
+   "marks": 1,
+   "q": "n couples are invited to a party with the condition that every husband should be accompanied by his wife. However, a wife need not be accompanied by her husband. The number of different gatherings possible at the party is",
+   "o": [
+    "C(2n, n) × 2ⁿ",
+    "3ⁿ",
+    "(2n)! / 2ⁿ",
+    "C(2n, n)"
+   ],
+   "a": 1,
+   "e": "Har couple ke liye 3 options:\n1. Koi nahi aaya.\n2. Sirf wife aayi.\n3. Dono aaye.\n(Sirf husband allowed nahi.)\nCouples independent → 3 × 3 × ... × 3 = 3ⁿ.\nAnswer: **(B)**"
+  },
+  {
+   "id": "dc03c",
+   "topic": "dm-count",
+   "sub": "dm",
+   "sec": "Permutations, combinations",
+   "paper": "GATE CSE 2003",
+   "yr": 2003,
+   "src": "GATE CSE 2003",
+   "marks": 2,
+   "q": "m identical balls are to be placed in n distinct bags. You are given that m ≥ kn, where k is a natural number ≥ 1. In how many ways can the balls be placed in the bags if each bag must contain at least k balls?",
+   "o": [
+    "C(m − k, n − 1)",
+    "C(m − kn + n − 1, n − 1)",
+    "C(m − 1, n − k)",
+    "C(m − kn + n + k − 2, n − k)"
+   ],
+   "a": 1,
+   "e": "1. Pehle har bag me k balls daal do: kn balls gaye, m − kn bache.\n2. Bache hue balls n bags me kaise bhi: stars and bars C((m − kn) + n − 1, n − 1).\nCheck m = 8, n = 3, k = 2: C(4, 2) = 6 ✓ (brute force 6)\nAnswer: **(B)**"
+  },
+  {
+   "id": "dc03d",
+   "topic": "dm-count",
+   "sub": "dm",
+   "sec": "Permutations, combinations",
+   "paper": "GATE CSE 2003",
+   "yr": 2003,
+   "src": "GATE CSE 2003",
+   "marks": 2,
+   "q": "Let Σ = {a, b, c, d, e} be an alphabet. We define an encoding scheme as follows: g(a) = 3, g(b) = 5, g(c) = 7, g(d) = 9, g(e) = 11.\nLet pᵢ denote the i-th prime number (p₁ = 2).\nFor a non-empty string s = a₁...aₙ, where each aᵢ ∈ Σ, define\n`f(s) = product over i = 1 to n of pᵢ^g(aᵢ)`\nFor a non-empty sequence ⟨s₁, ..., sₙ⟩ of strings from Σ⁺, define\n`h(⟨s₁, ..., sₙ⟩) = product over i = 1 to n of pᵢ^f(sᵢ)`\nWhich of the following numbers is the encoding, h, of a non-empty sequence of strings?",
+   "o": [
+    "2⁷3⁷5⁷",
+    "2⁸3⁸5⁸",
+    "2⁹3⁹5⁹",
+    "2¹⁰5¹⁰7¹⁰"
+   ],
+   "a": 1,
+   "e": "h me har prime ki power f(sᵢ) honi chahiye, aur f(sᵢ) = 2^g(a₁) · 3^g(a₂) ... jahan g sirf 3, 5, 7, 9, 11.\n\n| Power | Factorisation | f(s) ho sakta hai? |\n|---|---|---|\n| 7 | 7 | nahi (2 se shuru nahi) |\n| 8 | 2³ | haan, s = \"a\" |\n| 9 | 3² | nahi |\n| 10 | 2 · 5 | nahi |\n\nToh 2⁸3⁸5⁸ = h(⟨a, a, a⟩). Option (D) me prime 3 bhi gaayab hai.\nAnswer: **(B)**"
+  },
+  {
+   "id": "dc01a",
+   "topic": "dm-count",
+   "sub": "dm",
+   "sec": "Permutations, combinations",
+   "paper": "GATE CSE 2001",
+   "yr": 2001,
+   "src": "GATE CSE 2001",
+   "marks": 2,
+   "q": "How many 4-digit even numbers have all 4 digits distinct?",
+   "o": [
+    "2240",
+    "2296",
+    "2620",
+    "4536"
+   ],
+   "a": 1,
+   "e": "Last digit even, aur 0 pehli jagah nahi aa sakta → do cases.\n\n| Case | Last | First | Beech ke 2 | Total |\n|---|---|---|---|---|\n| Last = 0 | 1 | 9 | 8 × 7 | 504 |\n| Last = 2, 4, 6, 8 | 4 | 8 (0 aur last hatao) | 8 × 7 | 1792 |\n\n504 + 1792 = 2296.\nAnswer: **(B) 2296**"
+  },
+  {
+   "id": "dc00a",
+   "topic": "dm-count",
+   "sub": "dm",
+   "sec": "Pigeonhole",
+   "paper": "GATE CSE 2000",
+   "yr": 2000,
+   "src": "GATE CSE 2000",
+   "marks": 1,
+   "q": "The minimum number of cards to be dealt from an arbitrarily shuffled deck of 52 cards to guarantee that three cards are from same suit is",
+   "o": [
+    "3",
+    "8",
+    "9",
+    "12"
+   ],
+   "a": 2,
+   "e": "Holes = 4 suits. Sabse bura case: har suit ke 2 cards = 8 cards, phir bhi 3 same nahi.\n9th card kisi ek suit ka teesra banega.\nFormula: 4 × (3 − 1) + 1 = 9.\nAnswer: **(C) 9**"
+  },
+  {
+   "id": "dc99a",
+   "topic": "dm-count",
+   "sub": "dm",
+   "sec": "Permutations, combinations",
+   "paper": "GATE CSE 1999",
+   "yr": 1999,
+   "src": "GATE CSE 1999",
+   "marks": 1,
+   "q": "The number of binary strings of n zeros and k ones in which no two ones are adjacent is",
+   "o": [
+    "C(n − 1, k)",
+    "C(n, k)",
+    "C(n, k + 1)",
+    "None of the above"
+   ],
+   "a": 3,
+   "e": "Pehle n zeros rakho: unke beech aur kinaaron pe n + 1 gaps bante hain.\n`_ 0 _ 0 _ 0 _`\nHar gap me zyada se zyada ek 1 → gaps chuno: C(n + 1, k).\nYe A, B, C me nahi hai. (Kuch sites pe option A me hi C(n + 1, k) chhapa hai; value wahi hai.)\nCheck n = 4, k = 2: C(5, 2) = 10 ✓\nAnswer: **(D) None of the above, sahi value C(n + 1, k)**"
+  },
+  {
+   "id": "dc99b",
+   "topic": "dm-count",
+   "sub": "dm",
+   "sec": "Permutations, combinations",
+   "paper": "GATE CSE 1999",
+   "yr": 1999,
+   "src": "GATE CSE 1999",
+   "marks": 2,
+   "q": "Two girls have picked 10 roses, 15 sunflowers and 14 daffodils. What is the number of ways they can divide the flowers among themselves?",
+   "o": [
+    "1638",
+    "2100",
+    "2640",
+    "None of the above"
+   ],
+   "a": 2,
+   "e": "Ek type ke flowers identical. Pehli ladki ko kitne mile bas ye chuno, baaki doosri ke.\n\n| Flower | Choices (0 se max) |\n|---|---|\n| Roses 10 | 11 |\n| Sunflowers 15 | 16 |\n| Daffodils 14 | 15 |\n\n11 × 16 × 15 = 2640.\nAnswer: **(C) 2640**"
+  },
+  {
+   "id": "dc98a",
+   "topic": "dm-count",
+   "sub": "dm",
+   "sec": "Inclusion-exclusion",
+   "paper": "GATE CSE 1998",
+   "yr": 1998,
+   "src": "GATE CSE 1998",
+   "marks": 2,
+   "q": "In a room containing 28 people, there are 18 people who speak English, 15 people who speak Hindi and 22 people who speak Kannada. 9 persons speak both English and Hindi, 11 persons speak both Hindi and Kannada whereas 13 persons speak both Kannada and English. How many people speak all three languages?",
+   "o": [
+    "9",
+    "8",
+    "7",
+    "6"
+   ],
+   "a": 3,
+   "e": "Sab koi na koi language bolta hai maan ke, union = 28.\n28 = (18 + 15 + 22) − (9 + 11 + 13) + x\n28 = 55 − 33 + x = 22 + x → x = 6.\nAnswer: **(D) 6**"
+  },
+  {
+   "id": "dc94a",
+   "topic": "dm-count",
+   "sub": "dm",
+   "sec": "Permutations, combinations",
+   "paper": "GATE CSE 1994",
+   "yr": 1994,
+   "src": "GATE CSE 1994",
+   "marks": 1,
+   "q": "The number of substrings (of all lengths inclusive) that can be formed from a character string of length n is",
+   "o": [
+    "n",
+    "n²",
+    "n(n − 1)/2",
+    "n(n + 1)/2"
+   ],
+   "a": 3,
+   "e": "Substring = shuru aur khatam ki position. Length L ke n − L + 1 substrings.\nSum: n + (n − 1) + ... + 1 = n(n + 1)/2.\nYaani n + 1 cut-points me se 2 chunna: C(n + 1, 2).\nEmpty string nahi gina; gino toh + 1.\nAnswer: **(D)**"
+  },
+  {
+   "id": "dc90a",
+   "topic": "dm-count",
+   "sub": "dm",
+   "sec": "Permutations, combinations",
+   "paper": "GATE CSE 1990",
+   "yr": 1990,
+   "src": "GATE CSE 1990",
+   "marks": 2,
+   "q": "The number of ways in which 5 A's, 5 B's and 5 C's can be arranged in a row is:",
+   "o": [
+    "15! / (5!)³",
+    "15!",
+    "C(15, 5)",
+    "15! (5! 3!)"
+   ],
+   "a": 0,
+   "e": "15 letters, 3 groups me identical → multinomial: 15! / (5! · 5! · 5!) = 756756.\nAnswer: **(A)**"
+  },
+  {
+   "id": "abi08a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Asymptotic notation",
+   "paper": "GATE IT 2008",
+   "yr": 2008,
+   "src": "GATE IT 2008",
+   "marks": 1,
+   "q": "Arrange the following functions in increasing asymptotic order:\na. n^(1/3)\nb. eⁿ\nc. n^(7/4)\nd. n log⁹ n\ne. 1.0000001ⁿ",
+   "o": [
+    "a, d, c, e, b",
+    "d, a, c, e, b",
+    "a, c, d, e, b",
+    "a, c, d, b, e"
+   ],
+   "a": 0,
+   "e": "| Function | Type | Rank |\n|---|---|---|\n| a. n^(1/3) | polynomial, power 0.33 | 1 |\n| d. n log⁹ n | power 1 × log | 2 |\n| c. n^(7/4) | power 1.75 | 3 |\n| e. 1.0000001ⁿ | exponential, base > 1 | 4 |\n| b. eⁿ | exponential, bada base | 5 |\n\nlog⁹ n kisi bhi n^ε se haarta hai, isliye d < c. Base 1 se zara sa bhi bada ho toh exponential har polynomial ko hara deta hai.\nAnswer: **(A) a, d, c, e, b**"
+  },
+  {
+   "id": "abi08b",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Recurrences, master theorem",
+   "paper": "GATE IT 2008",
+   "yr": 2008,
+   "src": "GATE IT 2008",
+   "marks": 2,
+   "q": "When n = 2^(2k) for some k ≥ 0, the recurrence relation\n`T(n) = √2 · T(n/2) + √n, T(1) = 1`\nevaluates to:",
+   "o": [
+    "√n (log n + 1)",
+    "√n log n",
+    "√n log √n",
+    "n log √n"
+   ],
+   "a": 0,
+   "e": "1. √n se divide karo: T(n)/√n = T(n/2)/√(n/2) + 1 (kyunki √2/√n = 1/√(n/2)).\n2. S(n) = T(n)/√n maano: S(n) = S(n/2) + 1, S(1) = 1.\n3. S(n) = log₂ n + 1 → T(n) = √n (log₂ n + 1).\n\nCheck: T(2) = √2 + √2 = 2√2, T(4) = √2 · 2√2 + 2 = 6 = 2 · (2 + 1) ✓\nAnswer: **(A) √n (log n + 1)**"
+  },
+  {
+   "id": "abi07a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Divide and conquer",
+   "paper": "GATE IT 2007",
+   "yr": 2007,
+   "src": "GATE IT 2007",
+   "marks": 1,
+   "q": "Exponentiation is a heavily used operation in public key cryptography. Which of the following options is the tightest upper bound on the number of multiplications required to compute bⁿ mod m, 0 ≤ b, n ≤ m?",
+   "o": [
+    "O(log n)",
+    "O(√n)",
+    "O(n / log n)",
+    "O(n)"
+   ],
+   "a": 0,
+   "e": "Repeated squaring: n ke binary bits pe chalo.\n1. Har bit pe ek square.\n2. Bit 1 ho toh ek extra multiply.\n3. Bits = ⌊log₂ n⌋ + 1 → zyada se zyada 2 log₂ n multiplications → O(log n).\nAnswer: **(A) O(log n)**"
+  },
+  {
+   "id": "ab06e",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Divide and conquer",
+   "paper": "GATE CSE 2006",
+   "yr": 2006,
+   "src": "GATE CSE 2006",
+   "marks": 1,
+   "q": "Consider the polynomial p(x) = a₀ + a₁x + a₂x² + a₃x³, where aᵢ ≠ 0, ∀ i. The minimum number of multiplications needed to evaluate p on an input x is:",
+   "o": [
+    "3",
+    "4",
+    "6",
+    "9"
+   ],
+   "a": 0,
+   "e": "Horner's rule: har baar x common nikaalo.\n`p(x) = a₀ + x(a₁ + x(a₂ + x·a₃))`\nMultiplications: x·a₃, x(...), x(...) = 3. Degree n ke liye n.\nAnswer: **(A) 3**"
+  },
+  {
+   "id": "abi05a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Recurrences, master theorem",
+   "paper": "GATE IT 2005",
+   "yr": 2005,
+   "src": "GATE IT 2005",
+   "marks": 2,
+   "q": "Let T(n) be a function defined by the recurrence\n`T(n) = 2T(n/2) + √n for n ≥ 2 and T(1) = 1`\nWhich of the following statements is TRUE?",
+   "o": [
+    "T(n) = Θ(log n)",
+    "T(n) = Θ(√n)",
+    "T(n) = Θ(n)",
+    "T(n) = Θ(n log n)"
+   ],
+   "a": 2,
+   "e": "1. a = 2, b = 2 → n^(log₂ 2) = n.\n2. f(n) = n^0.5 = O(n^(1 − 0.5)) → master case 1, leaves jeete.\n3. T(n) = Θ(n).\nAnswer: **(C) T(n) = Θ(n)**"
+  },
+  {
+   "id": "abi04a",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Asymptotic notation",
+   "paper": "GATE IT 2004",
+   "yr": 2004,
+   "src": "GATE IT 2004",
+   "marks": 2,
+   "q": "Let f(n), g(n) and h(n) be functions defined for positive integers such that\n`f(n) = O(g(n)), g(n) ≠ O(f(n)), g(n) = O(h(n)), and h(n) = O(g(n))`\nWhich one of the following statements is FALSE?",
+   "o": [
+    "f(n) + g(n) = O(h(n) + h(n))",
+    "f(n) = O(h(n))",
+    "h(n) ≠ O(f(n))",
+    "f(n)h(n) ≠ O(g(n)h(n))"
+   ],
+   "a": 3,
+   "e": "g = Θ(h), aur f in dono se upar nahi jaata.\n\n| Option | Check |\n|---|---|\n| A | f + g = O(g) = O(h) ✓ |\n| B | f = O(g) = O(h) ✓ |\n| C | h = O(f) hota toh g = O(h) = O(f), jo galat hai ✓ |\n| D | f = O(g) → f·h = O(g·h), toh \"≠\" wala statement ✗ |\n\nAnswer: **(D)**"
+  },
+  {
+   "id": "abi04b",
+   "topic": "alg-basics",
+   "sub": "alg",
+   "sec": "Recurrences, master theorem",
+   "paper": "GATE IT 2004",
+   "yr": 2004,
+   "src": "GATE IT 2004",
+   "marks": 2,
+   "q": "Consider a list of recursive algorithms and a list of recurrence relations as shown below. Each recurrence relation corresponds to exactly one algorithm and is used to derive the time complexity of the algorithm.\n\n| Recursive algorithm | Recurrence relation |\n|---|---|\n| P. Binary search | I. T(n) = T(n − k) + T(k) + cn |\n| Q. Merge sort | II. T(n) = 2T(n − 1) + 1 |\n| R. Quick sort | III. T(n) = 2T(n/2) + cn |\n| S. Tower of Hanoi | IV. T(n) = T(n/2) + 1 |\n\nWhich of the following is the correct match between the algorithms and their recurrence relations?",
+   "o": [
+    "P-II, Q-III, R-IV, S-I",
+    "P-IV, Q-III, R-I, S-II",
+    "P-III, Q-II, R-IV, S-I",
+    "P-IV, Q-II, R-I, S-III"
+   ],
+   "a": 1,
+   "e": "| Algorithm | Kya hota hai | Match |\n|---|---|---|\n| Binary search | ek half, constant kaam | IV |\n| Merge sort | do halves + merge cn | III |\n| Quick sort | pivot ke do hisse k aur n − k + partition cn | I |\n| Hanoi | n − 1 discs do baar + 1 move | II |\n\nAnswer: **(B) P-IV, Q-III, R-I, S-II**"
+  },
+  {
+   "id": "gvx26ec1",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE ECE 2026",
+   "yr": 2026,
+   "src": "GATE ECE 2026",
+   "marks": 1,
+   "q": "Among the following options, the antonym of the word 'nocturnal' is ______.",
+   "o": [
+    "normal",
+    "diurnal",
+    "abnormal",
+    "exceptional"
+   ],
+   "a": 1,
+   "e": "nocturnal = raat me active. Ulta = din me active = **diurnal**.\nnormal / abnormal sirf sound me milte hain.\nAnswer: **(B) diurnal**"
+  },
+  {
+   "id": "gvx26ee1",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE EE 2026",
+   "yr": 2026,
+   "src": "GATE EE 2026",
+   "marks": 1,
+   "q": "'The shopkeeper sells lemons.'\nIn this sentence, the word 'lemons' is the",
+   "o": [
+    "object",
+    "subject",
+    "predicate",
+    "verb"
+   ],
+   "a": 0,
+   "e": "| Word | Role |\n|---|---|\n| The shopkeeper | subject (kaun karta hai) |\n| sells | verb |\n| lemons | object (kya bechta hai) |\n| sells lemons | predicate (subject ke baad ka poora hissa) |\n\nAnswer: **(A) object**"
+  },
+  {
+   "id": "gvx26ee2",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Reading comprehension",
+   "paper": "GATE EE 2026",
+   "yr": 2026,
+   "src": "GATE EE 2026",
+   "marks": 1,
+   "q": "'If Anish had scored hundred runs in today's match, he would have been made the captain of his team. He would have then become the youngest captain in his team's history. Unfortunately, he got out without scoring any runs. Hence, there won't be any change in the captaincy for now.'\nBased on the paragraph above, which one of the following statements is true?",
+   "o": [
+    "Anish made hundred runs but was denied captaincy.",
+    "Anish was the captain of his team before the game today.",
+    "The current captain is older than Anish.",
+    "Anish is the youngest player in his team."
+   ],
+   "a": 2,
+   "e": "\"If ... had scored\" = unreal, aisa hua nahi.\n\n| Option | Passage |\n|---|---|\n| A | \"got out without scoring any runs\" ✗ |\n| B | captain banne wala tha, tha nahi ✗ |\n| C | \"youngest **captain** in history\" hota → abhi ka captain usse bada ✓ |\n| D | youngest captain ≠ youngest player ✗ |\n\nAnswer: **(C) The current captain is older than Anish.**"
+  },
+  {
+   "id": "gvx26ee3",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE EE 2026",
+   "yr": 2026,
+   "src": "GATE EE 2026",
+   "marks": 2,
+   "q": "Match the words in Column I with their synonyms in Column II.\n\n| Column I | Column II |\n|---|---|\n| (i) Lonely | (p) Verbatim |\n| (ii) Literal | (q) Solitary |\n| (iii) Lousy | (r) Deadly |\n| (iv) Lethal | (s) Terrible |",
+   "o": [
+    "(i)-(q); (ii)-(p); (iii)-(s); (iv)-(r)",
+    "(i)-(q); (ii)-(s); (iii)-(r); (iv)-(p)",
+    "(i)-(s); (ii)-(p); (iii)-(q); (iv)-(r)",
+    "(i)-(r); (ii)-(s); (iii)-(p); (iv)-(q)"
+   ],
+   "a": 0,
+   "e": "| Word | Synonym | Arth |\n|---|---|---|\n| Lonely | Solitary | akela |\n| Literal | Verbatim | shabdashah |\n| Lousy | Terrible | bahut kharab |\n| Lethal | Deadly | jaanleva |\n\nAnswer: **(A) (i)-(q); (ii)-(p); (iii)-(s); (iv)-(r)**"
+  },
+  {
+   "id": "gvx25ec1",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE ECE 2025",
+   "yr": 2025,
+   "src": "GATE ECE 2025",
+   "marks": 1,
+   "q": "Here are two analogous groups, Group-I and Group-II, that list words in their decreasing order of intensity. Identify the missing word in Group-II.\nGroup-I: Abuse → Insult → Ridicule\nGroup-II: __________ → Praise → Appreciate",
+   "o": [
+    "Extol",
+    "Prize",
+    "Appropriate",
+    "Espouse"
+   ],
+   "a": 0,
+   "e": "**Decreasing** order: blank sabse strong hona chahiye. Extol = bahut zyada taareef.\nEspouse = kisi vichaar ka samarthan karna, taareef nahi.\nAnswer: **(A) Extol**"
+  },
+  {
+   "id": "gvx25ec2",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE ECE 2025",
+   "yr": 2025,
+   "src": "GATE ECE 2025",
+   "marks": 1,
+   "q": "Had I learnt acting as a child, I __________ a famous film star.\nSelect the most appropriate option to complete the above sentence.",
+   "o": [
+    "will be",
+    "can be",
+    "am going to be",
+    "could have been"
+   ],
+   "a": 3,
+   "e": "\"Had I learnt\" = \"If I had learnt\" (inversion). Type 3 conditional → would/could **have + V3**.\nAnswer: **(D) could have been**"
+  },
+  {
+   "id": "gvx25ec3",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Reading comprehension",
+   "paper": "GATE ECE 2025",
+   "yr": 2025,
+   "src": "GATE ECE 2025",
+   "marks": 2,
+   "q": "Identify the option that has the most appropriate sequence such that a coherent paragraph is formed:\nP. Over time, such adaptations lead to significant evolutionary changes with the potential to shape the development of new species.\nQ. In natural world, organisms constantly adapt to their environments in response to challenges and opportunities.\nR. This process of adaptation is driven by the principle of natural selection, where favorable traits increase an organism's chances of survival and reproduction.\nS. As environments change, organisms that can adapt their behavior, structure and physiology to such changes are more likely to survive.",
+   "o": [
+    "P → Q → R → S",
+    "Q → S → R → P",
+    "R → S → Q → P",
+    "S → P → R → Q"
+   ],
+   "a": 1,
+   "e": "1. Opening: Q (general topic, koi \"such / this\" nahi).\n2. S: environments badalne pe kya hota hai.\n3. R: \"**This process** of adaptation\" → pehle process aa chuka ho.\n4. P: \"Over time, **such adaptations**\" → aakhri natija.\nP aur R se shuru nahi ho sakta → A, C out.\nAnswer: **(B) Q → S → R → P**"
+  },
+  {
+   "id": "gvx25ee1",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE EE 2025",
+   "yr": 2025,
+   "src": "GATE EE 2025",
+   "marks": 1,
+   "q": "Kavya __________ go to work yesterday as she ________ feeling well.\nSelect the most appropriate option to complete the above sentence.",
+   "o": [
+    "didn't; isn't",
+    "wouldn't; wasn't",
+    "wasn't; wasn't",
+    "couldn't; wasn't"
+   ],
+   "a": 3,
+   "e": "\"yesterday\" → dono past.\n\n| Option | Check |\n|---|---|\n| didn't; isn't | isn't present ✗ |\n| wouldn't; wasn't | would not = mana kiya, kaaran se match nahi ✗ |\n| wasn't go | galat form ✗ |\n| couldn't; wasn't | ja nahi **saki** kyunki tabiyat theek nahi thi ✓ |\n\nAnswer: **(D) couldn't; wasn't**"
+  },
+  {
+   "id": "gvx25ee2",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE EE 2025",
+   "yr": 2025,
+   "src": "GATE EE 2025",
+   "marks": 1,
+   "q": "Good : Evil :: Genuine : ?\nSelect the most appropriate option to complete the analogy.",
+   "o": [
+    "Counterfeit",
+    "Contraband",
+    "Counterfoil",
+    "Counterpart"
+   ],
+   "a": 0,
+   "e": "Rishta: antonym. Genuine (asli) ↔ **counterfeit** (nakli).\ncontraband = taskari ka maal; counterfoil = raseed ka bacha hissa; counterpart = samkaksh.\nAnswer: **(A) Counterfeit**"
+  },
+  {
+   "id": "gvx25ee3",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Reading comprehension",
+   "paper": "GATE EE 2025",
+   "yr": 2025,
+   "src": "GATE EE 2025",
+   "marks": 2,
+   "q": "Identify the option that has the most appropriate sequence such that a coherent paragraph is formed:\n(P) It is because deer, like most of the animals that tigers normally prey on, run much faster! It simply means, another day of empty stomach for the big cats.\n(Q) Tigers spend most of their life searching for food.\n(R) If they trace the scent of deer, tigers follow the trail, chase the deer for a mile or two in the dark, and yet may not catch them.\n(S) For several nights, they relentlessly prowl through the forest, hunting for a trail that may lead to their prey.",
+   "o": [
+    "S → P → R → Q",
+    "R → P → S → Q",
+    "Q → S → R → P",
+    "P → Q → S → R"
+   ],
+   "a": 2,
+   "e": "1. Q: topic (Tigers) pehli baar.\n2. S: \"**they** ... hunting for a trail\".\n3. R: trail mila, peecha kiya, pakda nahi.\n4. P: \"**It is because** deer ... run faster\" → na pakad paane ka kaaran.\nMandatory pair R → P sirf (B) aur (C) me; opening Q → (C).\nAnswer: **(C) Q → S → R → P**"
+  },
+  {
+   "id": "gvx25me1",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE ME 2025",
+   "yr": 2025,
+   "src": "GATE ME 2025",
+   "marks": 1,
+   "q": "Fish : Shoal :: Lion : _________\nSelect the correct option to complete the analogy.",
+   "o": [
+    "Pride",
+    "School",
+    "Forest",
+    "Series"
+   ],
+   "a": 0,
+   "e": "Rishta: janwar : uska group. Fish ka shoal (ya school), lions ka **pride**.\nBees : swarm, wolves : pack, cattle : herd, birds : flock.\nAnswer: **(A) Pride**"
+  },
+  {
+   "id": "gvx25me2",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE ME 2025",
+   "yr": 2025,
+   "src": "GATE ME 2025",
+   "marks": 1,
+   "q": "Identify the grammatically correct sentence:",
+   "o": [
+    "It is I who am responsible for this fiasco.",
+    "It is myself who is responsible for this fiasco.",
+    "It is I who is responsible for this fiasco.",
+    "It is I who are responsible for this fiasco."
+   ],
+   "a": 0,
+   "e": "\"who\" ka verb apne **antecedent** se match karta hai. Antecedent = I → **am**.\nmyself reflexive hai, yahan subject ki jagah nahi aata.\nAnswer: **(A) It is I who am responsible for this fiasco.**"
+  },
+  {
+   "id": "gvx25me3",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Reading comprehension",
+   "paper": "GATE ME 2025",
+   "yr": 2025,
+   "src": "GATE ME 2025",
+   "marks": 2,
+   "q": "Identify the option that has the most appropriate sequence such that a coherent paragraph is formed:\nP. At once, without thinking much, people rushed towards the city in hordes with the sole aim of grabbing as much gold as they could.\nQ. However, little did they realize about the impending hardships they would have to face on their way to the city: miles of mud, unfriendly forests, hungry beasts and inimical local lords - all of which would reduce their chances of getting gold to almost zero.\nR. All of them thought that easily they could lay their hands on gold and become wealthy overnight.\nS. About a hundred years ago, the news that gold had been discovered in Kolar spread like wildfire and the whole State was in raptures.",
+   "o": [
+    "P → Q → R → S",
+    "Q → S → R → P",
+    "S → Q → P → R",
+    "S → P → R → Q"
+   ],
+   "a": 3,
+   "e": "1. S: samay aur jagah set karta hai (opening).\n2. P: \"At once\" log daude.\n3. R: \"All of **them** thought\" aasani se mil jaayega.\n4. Q: \"**However**, little did **they** realize\" → R ka ulta.\nMandatory pair R → Q.\nAnswer: **(D) S → P → R → Q**"
+  },
+  {
+   "id": "gvx25ce1",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CE 2025 Set 2",
+   "yr": 2025,
+   "src": "GATE CE 2025 Set 2",
+   "marks": 1,
+   "q": "Even though I had planned to go skiing with my friends, I had to __________ at the last moment because of an injury.\nSelect the most appropriate option to complete the above sentence.",
+   "o": [
+    "back up",
+    "back of",
+    "back on",
+    "back out"
+   ],
+   "a": 3,
+   "e": "**back out** = kisi plan ya waade se peeche hatna.\nback up = samarthan karna / copy rakhna.\nAnswer: **(D) back out**"
+  },
+  {
+   "id": "gvx25ce2",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CE 2025 Set 2",
+   "yr": 2025,
+   "src": "GATE CE 2025 Set 2",
+   "marks": 1,
+   "q": "The President, along with the Council of Ministers, _________ to visit India next week.\nSelect the most appropriate option to complete the above sentence.",
+   "o": [
+    "wish",
+    "wishes",
+    "will wish",
+    "is wishing"
+   ],
+   "a": 1,
+   "e": "\"along with ...\" sirf extra jaankari hai, subject nahi. Subject = The President (singular) → **wishes**.\nwish stative verb hai, \"is wishing\" yahan nahi chalta.\nAnswer: **(B) wishes**"
+  },
+  {
+   "id": "gvx25ce3",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CE 2025 Set 1",
+   "yr": 2025,
+   "src": "GATE CE 2025 Set 1",
+   "marks": 1,
+   "q": "Is there any good show _________ television tonight?\nSelect the most appropriate option to complete the above sentence.",
+   "o": [
+    "in",
+    "at",
+    "within",
+    "on"
+   ],
+   "a": 3,
+   "e": "Media ke saath **on**: on television, on the radio, on the internet.\nAnswer: **(D) on**"
+  },
+  {
+   "id": "gvx25ce4",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CE 2025 Set 1",
+   "yr": 2025,
+   "src": "GATE CE 2025 Set 1",
+   "marks": 1,
+   "q": "As the police officer was found guilty of embezzlement, he was __________ dismissed from the service in accordance with the Service Rules.\nSelect the most appropriate option to complete the above sentence.",
+   "o": [
+    "sumptuously",
+    "brazenly",
+    "unintentionally",
+    "summarily"
+   ],
+   "a": 3,
+   "e": "| Word | Arth |\n|---|---|\n| sumptuously | shaan-o-shaukat se |\n| brazenly | besharmi se |\n| unintentionally | anjaane me |\n| summarily | turant, bina lambi karwai ke ✓ |\n\nFixed phrase: \"summarily dismissed\".\nAnswer: **(D) summarily**"
+  },
+  {
+   "id": "gvx24ec1",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE ECE 2024",
+   "yr": 2024,
+   "src": "GATE ECE 2024",
+   "marks": 1,
+   "q": "If '→' denotes increasing order of intensity, then the meaning of the words [charm → enamor → bewitch] is analogous to [bored → _______ → weary]. Which one of the given options is appropriate to fill the blank?",
+   "o": [
+    "jaded",
+    "baffled",
+    "dead",
+    "worsted"
+   ],
+   "a": 0,
+   "e": "bored (ooba hua) → **jaded** (baar-baar karke thaka, ruchi khatam) → weary (bahut thaka).\nbaffled = uljha hua, worsted = haraya gaya.\nAnswer: **(A) jaded**"
+  },
+  {
+   "id": "gvx24ec2",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Reading comprehension",
+   "paper": "GATE ECE 2024",
+   "yr": 2024,
+   "src": "GATE ECE 2024",
+   "marks": 2,
+   "q": "Sequence the following sentences (P, Q, R, S) in a coherent passage:\nP: Shifu's student exclaimed, \"Why do you run since the bull is an illusion?\"\nQ: Shifu said, \"Surely my running away from the bull is also an illusion.\"\nR: Shifu once proclaimed that all life is illusion.\nS: One day, when a bull gave him chase, Shifu began running for his life.",
+   "o": [
+    "SPRQ",
+    "SRPQ",
+    "RSPQ",
+    "RPQS"
+   ],
+   "a": 2,
+   "e": "1. R: daava (sab maya hai), naam pehli baar.\n2. S: \"One day ... gave **him** chase\" → him = Shifu, pehle aa chuka.\n3. P: student ka sawaal (**the** bull → bull S me aaya).\n4. Q: Shifu ka jawab.\nSawaal → jawab: P ke turant baad Q.\nAnswer: **(C) RSPQ**"
+  },
+  {
+   "id": "gvx23ec1",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE ECE 2023",
+   "yr": 2023,
+   "src": "GATE ECE 2023",
+   "marks": 1,
+   "q": "\"I cannot support this proposal. My __________ will not permit it.\"",
+   "o": [
+    "conscious",
+    "consensus",
+    "conscience",
+    "consent"
+   ],
+   "a": 2,
+   "e": "| Word | Arth |\n|---|---|\n| conscious | hosh me (adjective) |\n| consensus | aam sahmati |\n| conscience | antaratma ✓ |\n| consent | anumati |\n\nAnswer: **(C) conscience**"
+  },
+  {
+   "id": "gvx23ec2",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE ECE 2023",
+   "yr": 2023,
+   "src": "GATE ECE 2023",
+   "marks": 1,
+   "q": "Courts : __________ :: Parliament : Legislature\n(By word meaning)",
+   "o": [
+    "Judiciary",
+    "Executive",
+    "Governmental",
+    "Legal"
+   ],
+   "a": 0,
+   "e": "Rishta: sanstha : sarkar ka ang. Parliament → Legislature, Courts → **Judiciary**.\nAnswer: **(A) Judiciary**"
+  },
+  {
+   "id": "gvx23ec3",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Reading comprehension",
+   "paper": "GATE ECE 2023",
+   "yr": 2023,
+   "src": "GATE ECE 2023",
+   "marks": 2,
+   "q": "Which one of the following options can be inferred from the given passage alone?\nWhen I was a kid, I was partial to stories about other worlds and interplanetary travel. I used to imagine that I could just gaze off into space and be whisked to another planet.\n[Excerpt from The Truth about Stories by T. King]",
+   "o": [
+    "It is a child's description of what he or she likes.",
+    "It is an adult's memory of what he or she liked as a child.",
+    "The child in the passage read stories about interplanetary travel only in parts.",
+    "It teaches us that stories are good for children."
+   ],
+   "a": 1,
+   "e": "\"When I **was** a kid\", \"I **used to**\" → bada hoke bachpan yaad kar raha hai.\nTrap (C): \"partial to\" = pasand karna, aadha-adhoora nahi.\nAnswer: **(B) It is an adult's memory of what he or she liked as a child.**"
+  },
+  {
+   "id": "gvx23ee1",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE EE 2023",
+   "yr": 2023,
+   "src": "GATE EE 2023",
+   "marks": 1,
+   "q": "Rafi told Mary, \"I am thinking of watching a film this weekend.\"\nThe following reports the above statement in indirect speech:\nRafi told Mary that he _________ of watching a film that weekend.",
+   "o": [
+    "thought",
+    "is thinking",
+    "am thinking",
+    "was thinking"
+   ],
+   "a": 3,
+   "e": "Reporting verb past (told) → tense ek step peeche: am thinking → **was thinking**.\nSaath me: I → he, this weekend → that weekend.\nAnswer: **(D) was thinking**"
+  },
+  {
+   "id": "gvx23ee2",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Reading comprehension",
+   "paper": "GATE EE 2023",
+   "yr": 2023,
+   "src": "GATE EE 2023",
+   "marks": 1,
+   "q": "A recent survey shows that 65% of tobacco users were advised to stop consuming tobacco. The survey also shows that 3 out of 10 tobacco users attempted to stop using tobacco.\nBased only on the information in the above passage, which one of the following options can be logically inferred with certainty?",
+   "o": [
+    "A majority of tobacco users who were advised to stop consuming tobacco made an attempt to do so.",
+    "A majority of tobacco users who were advised to stop consuming tobacco did not attempt to do so.",
+    "Approximately 30% of tobacco users successfully stopped consuming tobacco.",
+    "Approximately 65% of tobacco users successfully stopped consuming tobacco."
+   ],
+   "a": 1,
+   "e": "100 users maano: advised 65, attempted 30.\n1. Sabse zyada overlap: saare 30 advised me se hon → 30/65 ≈ 46% < 50%.\n2. Toh advised me se aadhe se zyada ne koshish **nahi** ki → B pakka.\n3. C, D: \"attempted\" ka matlab \"successfully stopped\" nahi.\nAnswer: **(B) A majority of tobacco users who were advised to stop consuming tobacco did not attempt to do so.**"
+  },
+  {
+   "id": "gvx23me1",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE ME 2023",
+   "yr": 2023,
+   "src": "GATE ME 2023",
+   "marks": 1,
+   "q": "He did not manage to fix the car himself, so he _______ in the garage.",
+   "o": [
+    "got it fixed",
+    "getting it fixed",
+    "gets fixed",
+    "got fixed"
+   ],
+   "a": 0,
+   "e": "Kisi aur se kaam karwana: **get + object + V3**. Past hai → got it fixed.\n\"got fixed\" me object (it) gaayab, matlab wo khud theek hua.\nAnswer: **(A) got it fixed**"
+  },
+  {
+   "id": "gvx23me2",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Reading comprehension",
+   "paper": "GATE ME 2023",
+   "yr": 2023,
+   "src": "GATE ME 2023",
+   "marks": 2,
+   "q": "Which one of the sentence sequences in the given options creates a coherent narrative?\n(i) I could not bring myself to knock.\n(ii) There was a murmur of unfamiliar voices coming from the big drawing room and the door was firmly shut.\n(iii) The passage was dark for a bit, but then it suddenly opened into a bright kitchen.\n(iv) I decided I would rather wander down the passage.",
+   "o": [
+    "(iv), (i), (iii), (ii)",
+    "(iii), (i), (ii), (iv)",
+    "(ii), (i), (iv), (iii)",
+    "(i), (iii), (ii), (iv)"
+   ],
+   "a": 2,
+   "e": "1. (ii): band darwaza.\n2. (i): knock karne ki himmat nahi (darwaza pehle chahiye).\n3. (iv): **rather** → knock ki jagah passage me chala.\n4. (iii): **The passage** aage khula.\nAnswer: **(C) (ii), (i), (iv), (iii)**"
+  },
+  {
+   "id": "gvx22ec1",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE ECE 2022",
+   "yr": 2022,
+   "src": "GATE ECE 2022",
+   "marks": 1,
+   "q": "Mr. X speaks ____________ Japanese ___________ Chinese.",
+   "o": [
+    "neither / or",
+    "either / nor",
+    "neither / nor",
+    "also / but"
+   ],
+   "a": 2,
+   "e": "Jode fix hain: **neither ... nor**, either ... or, not only ... but also.\nAnswer: **(C) neither / nor**"
+  },
+  {
+   "id": "gvx22ec2",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Reading comprehension",
+   "paper": "GATE ECE 2022",
+   "yr": 2022,
+   "src": "GATE ECE 2022",
+   "marks": 2,
+   "q": "Mosquitoes pose a threat to human health. Controlling mosquitoes using chemicals may have undesired consequences. In Florida, authorities have used genetically modified mosquitoes to control the overall mosquito population. It remains to be seen if this novel approach has unforeseen consequences.\nWhich one of the following is the correct logical inference based on the information in the above passage?",
+   "o": [
+    "Using chemicals to kill mosquitoes is better than using genetically modified mosquitoes because genetic engineering is dangerous.",
+    "Using genetically modified mosquitoes is better than using chemicals to kill mosquitoes because they do not have any side effects.",
+    "Both using genetically modified mosquitoes and chemicals have undesired consequences and can be dangerous.",
+    "Using chemicals to kill mosquitoes may have undesired consequences but it is not clear if using genetically modified mosquitoes has any negative consequences."
+   ],
+   "a": 3,
+   "e": "| Passage | Matlab |\n|---|---|\n| chemicals \"**may** have undesired consequences\" | ho sakte hain |\n| GM: \"It **remains to be seen**\" | abhi pata nahi |\n\nA, B me \"better than\" comparison passage me nahi. C me \"have\" pakka bol diya → over-claim.\nAnswer: **(D) Using chemicals to kill mosquitoes may have undesired consequences but it is not clear if using genetically modified mosquitoes has any negative consequences.**"
+  },
+  {
+   "id": "gvx22ee1",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE EE 2022",
+   "yr": 2022,
+   "src": "GATE EE 2022",
+   "marks": 1,
+   "q": "As you grow older, an injury to your __________ may take longer to ___________.",
+   "o": [
+    "heel / heel",
+    "heal / heel",
+    "heal / heal",
+    "heel / heal"
+   ],
+   "a": 3,
+   "e": "heel (noun) = edi; heal (verb) = theek hona.\nBlank 1 me body part, blank 2 me verb.\nAnswer: **(D) heel / heal**"
+  },
+  {
+   "id": "gvx21ec1",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE ECE 2021",
+   "yr": 2021,
+   "src": "GATE ECE 2021",
+   "marks": 1,
+   "q": "Consider the following sentences:\n(i) I woke up from sleep.\n(ii) I woked up from sleep.\n(iii) I was woken up from sleep.\n(iv) I was wokened up from sleep.\nWhich of the above sentences are grammatically correct?",
+   "o": [
+    "(i) and (iv)",
+    "(i) and (ii)",
+    "(i) and (iii)",
+    "(ii) and (iii)"
+   ],
+   "a": 2,
+   "e": "wake – **woke** – **woken**.\n\n| Sentence | Check |\n|---|---|\n| (i) woke (V2) | ✓ |\n| (ii) woked | aisa word nahi ✗ |\n| (iii) was woken (passive, V3) | ✓ |\n| (iv) wokened | ✗ |\n\nAnswer: **(C) (i) and (iii)**"
+  },
+  {
+   "id": "gvx21ee1",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE EE 2021",
+   "yr": 2021,
+   "src": "GATE EE 2021",
+   "marks": 1,
+   "q": "The people ______ were at the demonstration were from all sections of society.",
+   "o": [
+    "whose",
+    "which",
+    "who",
+    "whom"
+   ],
+   "a": 2,
+   "e": "Log + blank ke turant baad verb (were) → subject chahiye → **who**.\nwhom object ke liye (whom we met), which cheezon ke liye, whose possession ke liye.\nAnswer: **(C) who**"
+  },
+  {
+   "id": "gvx21me1",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE ME 2021 Set 2",
+   "yr": 2021,
+   "src": "GATE ME 2021 Set 2",
+   "marks": 1,
+   "q": "Consider the following sentences:\n(i) The number of candidates who appear for the GATE examination is staggering.\n(ii) A number of candidates from my class are appearing for the GATE examination.\n(iii) The number of candidates who appear for the GATE examination are staggering.\n(iv) A number of candidates from my class is appearing for the GATE examination.\nWhich of the above sentences are grammatically CORRECT?",
+   "o": [
+    "(i) and (ii)",
+    "(i) and (iii)",
+    "(ii) and (iii)",
+    "(ii) and (iv)"
+   ],
+   "a": 0,
+   "e": "| Phrase | Matlab | Verb |\n|---|---|---|\n| **The** number of | ek sankhya | singular → is |\n| **A** number of | bahut saare | plural → are |\n\nAnswer: **(A) (i) and (ii)**"
+  },
+  {
+   "id": "gvx21me2",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE ME 2021 Set 1",
+   "yr": 2021,
+   "src": "GATE ME 2021 Set 1",
+   "marks": 1,
+   "q": "Consider the following sentences:\n(i) After his surgery, Raja hardly could walk.\n(ii) After his surgery, Raja could barely walk.\n(iii) After his surgery, Raja barely could walk.\n(iv) After his surgery, Raja could hardly walk.\nWhich of the above sentences are grammatically CORRECT?",
+   "o": [
+    "(i) and (ii)",
+    "(i) and (iii)",
+    "(iii) and (iv)",
+    "(ii) and (iv)"
+   ],
+   "a": 3,
+   "e": "hardly / barely ki jagah: modal (could) ke **baad**, main verb (walk) ke **pehle**.\n(ii) could barely walk ✓, (iv) could hardly walk ✓.\nAnswer: **(D) (ii) and (iv)**"
+  },
+  {
+   "id": "gvx21me3",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Reading comprehension",
+   "paper": "GATE ME 2021 Set 2",
+   "yr": 2021,
+   "src": "GATE ME 2021 Set 2",
+   "marks": 2,
+   "q": "The world is going through the worst pandemic in the past hundred years. The air travel industry is facing a crisis, as the resulting quarantine requirement for travelers led to weak demand.\nIn relation to the first sentence above, what does the second sentence do?",
+   "o": [
+    "Restates an idea from the first sentence.",
+    "Second sentence entirely contradicts the first sentence.",
+    "The two statements are unrelated.",
+    "States an effect of the first sentence."
+   ],
+   "a": 3,
+   "e": "Pehla = cause (pandemic), doosra = uska asar (\"**resulting** quarantine ... led to weak demand\").\nAnswer: **(D) States an effect of the first sentence.**"
+  },
+  {
+   "id": "gvx21ce1",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CE 2021 Set 2",
+   "yr": 2021,
+   "src": "GATE CE 2021 Set 2",
+   "marks": 1,
+   "q": "(i) Arun and Aparna are here.\n(ii) Arun and Aparna is here.\n(iii) Arun's families is here.\n(iv) Arun's family is here.\nWhich of the above sentences are grammatically CORRECT?",
+   "o": [
+    "(i) and (iv)",
+    "(iii) and (iv)",
+    "(i) and (ii)",
+    "(ii) and (iv)"
+   ],
+   "a": 0,
+   "e": "X and Y → plural → are. family (ek unit) → singular → is. families → plural, is galat.\nAnswer: **(A) (i) and (iv)**"
+  },
+  {
+   "id": "gvx21ce2",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE CE 2021 Set 1",
+   "yr": 2021,
+   "src": "GATE CE 2021 Set 1",
+   "marks": 1,
+   "q": "Getting to the top is _______ than staying on top.",
+   "o": [
+    "more easy",
+    "easier",
+    "much easy",
+    "easiest"
+   ],
+   "a": 1,
+   "e": "\"than\" → comparative degree. Chhota adjective (easy) → -er: **easier**. more easy / more easier galat.\nAnswer: **(B) easier**"
+  },
+  {
+   "id": "gvx21ce3",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Reading comprehension",
+   "paper": "GATE CE 2021 Set 2",
+   "yr": 2021,
+   "src": "GATE CE 2021 Set 2",
+   "marks": 2,
+   "q": "The author said, \"Musicians rehearse before their concerts. Actors rehearse their roles before the opening of a new play. On the other hand, I find it strange that many public speakers think they can just walk on to the stage and start speaking. In my opinion, it is no less important for public speakers to rehearse their talks.\"\nBased on the above passage, which one of the following is TRUE?",
+   "o": [
+    "The author is of the opinion that rehearsing is less important for public speakers than for musicians and actors.",
+    "The author is of the opinion that rehearsing is more important only for musicians than public speakers.",
+    "The author is of the opinion that rehearsal is more important for actors than musicians.",
+    "The author is of the opinion that rehearsing is important for musicians, actors and public speakers."
+   ],
+   "a": 3,
+   "e": "\"**no less** important\" = utna hi important. Toh teeno ke liye rehearsal zaroori.\nAnswer: **(D) The author is of the opinion that rehearsing is important for musicians, actors and public speakers.**"
+  },
+  {
+   "id": "gvx20ec1",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE ECE 2020",
+   "yr": 2020,
+   "src": "GATE ECE 2020",
+   "marks": 1,
+   "q": "He was not only accused of theft ______ of conspiracy.",
+   "o": [
+    "but also",
+    "but even",
+    "rather",
+    "rather than"
+   ],
+   "a": 0,
+   "e": "Fixed pair: **not only ... but also**.\nAnswer: **(A) but also**"
+  },
+  {
+   "id": "gvx20ec2",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE ECE 2020",
+   "yr": 2020,
+   "src": "GATE ECE 2020",
+   "marks": 1,
+   "q": "Select the word that fits the analogy:\nExplicit : Implicit :: Express : ______",
+   "o": [
+    "Repress",
+    "Suppress",
+    "Compress",
+    "Impress"
+   ],
+   "a": 0,
+   "e": "Rishta: antonym. Express (bhaavna zaahir karna) ↔ **repress** (bhaavna andar dabana).\nsuppress = bahar se taakat se dabana (vidroh), compress = daba ke chhota karna.\nAnswer: **(A) Repress**"
+  },
+  {
+   "id": "gvx20ee1",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE EE 2020",
+   "yr": 2020,
+   "src": "GATE EE 2020",
+   "marks": 1,
+   "q": "This book, including all its chapters, _______ interesting. The students as well as the instructor _________ in agreement about it.",
+   "o": [
+    "is, was",
+    "are, are",
+    "is, are",
+    "were, was"
+   ],
+   "a": 2,
+   "e": "| Subject | Extra phrase (ignore) | Verb |\n|---|---|---|\n| This book | including all its chapters | is |\n| The students | as well as the instructor | are |\n\nAnswer: **(C) is, are**"
+  },
+  {
+   "id": "gvx20ee2",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE EE 2020",
+   "yr": 2020,
+   "src": "GATE EE 2020",
+   "marks": 1,
+   "q": "People were prohibited _______ their vehicles near the entrance of the main administrative building.",
+   "o": [
+    "to park",
+    "from parking",
+    "parking",
+    "to have parked"
+   ],
+   "a": 1,
+   "e": "prohibit / prevent / stop + object + **from + V-ing**. (forbid + to + V1)\nAnswer: **(B) from parking**"
+  },
+  {
+   "id": "gvx20ee3",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE EE 2020",
+   "yr": 2020,
+   "src": "GATE EE 2020",
+   "marks": 1,
+   "q": "Stock markets _________ at the news of the coup.",
+   "o": [
+    "poised",
+    "plunged",
+    "plugged",
+    "probed"
+   ],
+   "a": 1,
+   "e": "coup = takhta-palat, buri khabar → market gira = **plunged**.\nAnswer: **(B) plunged**"
+  },
+  {
+   "id": "gvx26me1",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE ME 2026",
+   "yr": 2026,
+   "src": "GATE ME 2026",
+   "marks": 1,
+   "q": "'The team ______ more than 300 runs in 20 overs ______ rains. However, some players needed to improve their batting skills.'\nChoose the option with the correct sequence of words to fill the blanks.",
+   "o": [
+    "score; despite",
+    "scoring; instead of",
+    "scored; despite",
+    "scoring; in spite of"
+   ],
+   "a": 2,
+   "e": "1. \"needed\" past hai → scored (past). Blank 1 me main verb chahiye, V-ing akela verb nahi ban sakta.\n2. Baarish ke bawajood → despite + noun.\nAnswer: **(C) scored; despite**"
+  },
+  {
+   "id": "gvx26me2",
+   "topic": "ga-verbal",
+   "sub": "ga",
+   "sec": "Grammar, vocabulary",
+   "paper": "GATE ME 2026",
+   "yr": 2026,
+   "src": "GATE ME 2026",
+   "marks": 2,
+   "q": "'People are crowding around ______ pit into which ______ elephant has fallen. I have never seen an elephant looking more bewildered ______ miserable. Here it is in a most undignified position, thrust into a pit and made to look up ______ a vast, curiosity-stricken crowd.'\nChoose the option with the correct sequence of words to fill the blanks.",
+   "o": [
+    "an; a; at; and",
+    "a; an; and; at",
+    "and; a; an; at",
+    "at; a; an; and"
+   ],
+   "a": 1,
+   "e": "| Blank | Rule | Word |\n|---|---|---|\n| ___ pit | consonant sound | a |\n| ___ elephant | vowel sound | an |\n| bewildered ___ miserable | do adjectives jodna | and |\n| look up ___ a crowd | look up **at** | at |\n\nAnswer: **(B) a; an; and; at**"
   }
  ]
 }

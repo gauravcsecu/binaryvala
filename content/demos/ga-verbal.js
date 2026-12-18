@@ -1,6 +1,6 @@
 /* demos for ga-verbal */
 (function({S,B,A,L,G,K,P,X,row,TT,VALID,tf}){
-/* groups: [["Grammar",0,5],["Vocabulary & analogy",5,12],["Reading comprehension",12,13],["Day 4 revisit",13,24]] */
+/* groups: [["Grammar",0,5],["Vocabulary & analogy",5,12],["Reading comprehension",12,13],["Day 4 revisit",13,24],["Day 8 revisit",24,34]] */
 /* GA Verbal demos (gap fill for Day 1-2 notes) */
 const DGV=[];
 const tw=(s,fs)=>Math.round([...String(s)].length*(fs||16)*0.62+22);
@@ -165,5 +165,72 @@ DGV.push({title:'GATE 2015: (i)–(iv) inference table',H:330,code:['har stateme
  S(3,[opt('af',150,200,'after | care  →  taga | ?',{w:220,t:'fr'})]),
  S(3,[opt('o0',20,260,'zentaga',{dm:1}),opt('o1',140,260,'tagafer',{t:'bad',m:'x'}),opt('o2',260,260,'tagazen',{t:'ok',m:'ok'}),opt('o3',380,260,'relffer',{dm:1}),L('fr',180,316,'fer = less ✗',{t:'bad'})],'tagazen')]});
 
-BVD.add("ga-verbal",[["Grammar", 0, 5], ["Vocabulary & analogy", 5, 12], ["Reading comprehension", 12, 13], ["Day 4 revisit", 13, 24]],DGV);
+/* ===== Day 8 revisit ===== */
+/* 25 */{const R=[['neither','nor','GATE ECE 2022'],['either','or',''],['not only','but also','GATE ECE 2020'],['no sooner','than',''],['hardly / scarcely','when','']];
+DGV.push({title:'Conjunction ke jode: tootne nahi chahiye',H:290,code:['pehla hissa dikhe → doosra fix hai','Mr. X speaks neither Japanese nor Chinese.','not only of theft but also of conspiracy','No sooner had ... than ...'],steps:[
+ S(0,R.map((r,i)=>opt('a'+i,40,16+i*52,r[0],{w:170,t:'fr'}))),
+ ...R.slice(0,4).map((r,i)=>S(Math.min(i+(i?0:1),3),[opt('b'+i,270,16+i*52,r[1],{w:120,t:'ok'}),A('e'+i,'a'+i,'b'+i,{hz:1,c:'y'}),r[2]?L('s'+i,400,38+i*52,r[2],{an:'start',fs:12}):null],r[0]+' … '+r[1])),
+ S(3,[opt('b4',270,224,'when',{w:120,t:'ok'}),A('e4','a4','b4',{hz:1,c:'y'}),L('z',260,278,'hardly ... than ✗,  no sooner ... when ✗',{t:'bad'})],'hardly … when')]})}
+
+/* 26 */DGV.push({title:'GATE EE 2023: direct → indirect speech',H:310,code:['Rafi told Mary, "I am thinking of watching a film this weekend."','told = past → tense ek step peeche','I → he,  this → that','am thinking → was thinking'],steps:[
+ S(0,sent('w',['"I','am thinking','of watching','a film','this','weekend."'],10,24,{gap:4,fs:12})),
+ S(2,[P('w0',{t:'hi'}),B('n0',20,100,'he',{w:50,h:34,fs:14,t:'ok'}),A('a0','w0','n0',{v:1,c:'y'})],'he …'),
+ S([1,3],[P('w1',{t:'hi'}),B('n1',84,100,'was thinking',{w:118,h:34,fs:14,t:'ok'}),A('a1','w1','n1',{v:1,c:'y'})],'he was thinking …'),
+ S(2,[P('w4',{t:'hi'}),B('n4',400,100,'that',{w:60,h:34,fs:14,t:'ok'}),A('a4','w4','n4',{c:'y'})],'… that weekend'),
+ S(3,[opt('o0',20,180,'thought',{t:'bad',m:'x'}),opt('o1',120,180,'is thinking',{t:'bad',m:'x'}),opt('o2',250,180,'am thinking',{t:'bad',m:'x'}),opt('o3',380,180,'was thinking',{t:'ok',m:'ok'}),L('z',260,262,'he was thinking of watching a film that weekend',{t:'ok',fs:15})],'was thinking')]});
+
+/* 27 */DGV.push({title:'GATE CE 2025: "along with" subject nahi badalta',H:270,code:['The President, along with the Council of Ministers, ___ to visit India','comma ke beech wala phrase hatao','The President (singular) → wishes','as well as, including, together with: same rule'],steps:[
+ S(0,sent('w',['The President,','along with','the Council of Ministers,','____','to visit India.'],20,24)),
+ S(1,[P('w1',{dm:1}),P('w2',{dm:1}),L('d',260,140,'extra jaankari, ignore',{})]),
+ S(2,[P('w0',{t:'hi'}),L('d',260,140,'subject: The President → singular',{t:'b'})]),
+ S(2,[P('w3',{v:'wishes',t:'ok',m:'ok'}),opt('o0',60,170,'wish',{t:'bad',m:'x'}),opt('o1',190,170,'will wish',{t:'bad',m:'x'}),opt('o2',330,170,'is wishing',{t:'bad',m:'x'})],'wishes'),
+ S(3,[L('z',260,246,'The students as well as the instructor → are (GATE EE 2020)',{t:'b',fs:14})],'wishes')]});
+
+/* 28 */DGV.push({title:'GATE ME 2025: It is I who am …',H:290,code:['who ka verb = antecedent ka verb','antecedent = I','I + am  (is / are nahi)','myself subject ki jagah nahi aata'],steps:[
+ S(0,sent('w',['It is','I','who','____','responsible.'],60,30)),
+ S(1,[P('w1',{t:'hi'}),P('w2',{t:'hi'}),A('a','w2','w1',{arcd:40,c:'y'}),L('l',220,134,'who = I',{t:'b',fs:15})],'who = I'),
+ S(2,[P('w3',{v:'am',t:'ok',m:'ok'})],'am'),
+ S(3,[opt('o0',30,170,'It is myself who is …',{t:'bad',m:'x',w:210}),opt('o1',270,170,'It is I who is …',{t:'bad',m:'x',w:200}),opt('o2',30,222,'It is I who are …',{t:'bad',m:'x',w:210}),opt('o3',270,222,'It is I who am …',{t:'ok',m:'ok',w:200})],'It is I who am')]});
+
+/* 29 */DGV.push({title:'who / whom / whose: blank ke baad kya hai?',H:290,code:['blank + verb → who (subject)','blank + noun/pronoun + verb → whom (object)','blank + cheez (noun) → whose','cheez ke liye which / that'],steps:[
+ S(0,[opt('a0',20,20,'The people ____ were at the demonstration',{w:360}),L('n0',394,42,'+ were (verb)',{an:'start',t:'b',fs:13})]),
+ S(0,[opt('b0',20,62,'who',{w:90,t:'ok',m:'ok'}),L('s0',130,84,'GATE EE 2021',{an:'start',fs:12})],'who'),
+ S(1,[opt('a1',20,112,'The people ____ we met yesterday',{w:360}),L('n1',394,134,'+ we met',{an:'start',t:'b',fs:13})]),
+ S(1,[opt('b1',20,154,'whom',{w:90,t:'ok',m:'ok'})],'whom'),
+ S(2,[opt('a2',20,204,'The people ____ houses were damaged',{w:360}),L('n2',394,226,'+ houses',{an:'start',t:'b',fs:13})]),
+ S(2,[opt('b2',20,246,'whose',{w:90,t:'ok',m:'ok'})],'whose')]});
+
+/* 30 */{const bar=(k,x,w,y,s,t)=>B(k,x,y,s,{w,h:36,fs:13,t});DGV.push({title:'GATE EE 2023: 65% advised, 30% attempted',H:320,code:['100 users maano','advised 65, attempted 30','best case: saare 30 advised me se','30/65 ≈ 46% < 50% → majority ne koshish NAHI ki'],steps:[
+ S(0,[bar('t',10,500,20,'100 tobacco users','fr')],'100'),
+ S(1,[bar('a',10,325,76,'advised 65','hi')],'65'),
+ S(1,[bar('b',360,150,132,'attempted 30','')],'30'),
+ S(2,[P('b',{x:10,t:'ok'}),L('m',180,156,'zyada se zyada overlap = 30',{an:'start',t:'b',fs:14})],'30 of 65'),
+ S(3,[bar('c',160,175,188,'koshish nahi ≥ 35','bad'),L('r',260,256,'35 > 30 → option B pakka',{t:'ok',fs:17}),L('r2',260,290,'attempted ≠ successfully stopped (C, D ✗)',{t:'bad'})],'(B)')]})}
+
+/* 31 */DGV.push({title:'GATE ECE 2024: Shifu para-jumble → RSPQ',H:330,code:['Opening: daava, naam pehli baar → R','"One day, when a bull" → bull aaya → S','"the bull is an illusion?" sawaal → P','jawab → Q'],steps:[
+ S(0,[opt('P',20,16,'P: student: "Why do you run since the bull …?"',{w:470,fs:13}),opt('Q',20,58,'Q: Shifu: "… running away is also an illusion."',{w:470,fs:13}),opt('R',20,100,'R: Shifu once proclaimed that all life is illusion.',{w:470,fs:13}),opt('S',20,142,'S: One day, when a bull gave him chase …',{w:470,fs:13})]),
+ S(0,[P('R',{t:'ok'}),B('s1',60,220,'R',{w:60,h:38,t:'ok'})],'R'),
+ S(1,[P('R',{t:''}),P('S',{t:'hi'}),B('s2',170,220,'S',{w:60,h:38,t:'ok'}),A('e1','s1','s2',{hz:1,c:'y'}),L('l1',145,284,'him = Shifu',{})],'R S'),
+ S(2,[P('S',{t:''}),P('P',{t:'hi'}),B('s3',280,220,'P',{w:60,h:38,t:'ok'}),A('e2','s2','s3',{hz:1,c:'y'}),L('l2',255,206,'a bull → the bull',{})],'R S P'),
+ S(3,[P('P',{t:''}),P('Q',{t:'hi'}),B('s4',390,220,'Q',{w:60,h:38,t:'ok'}),A('e3','s3','s4',{hz:1,c:'y'}),L('l3',385,284,'sawaal → jawab',{}),L('z',260,316,'R S P Q',{t:'ok',fs:18})],'RSPQ')]});
+
+/* 32 */{const R=[['(i) hardly could walk','✗'],['(ii) could barely walk','✓'],['(iii) barely could walk','✗'],['(iv) could hardly walk','✓']];DGV.push({title:'GATE ME 2021: hardly / barely kahan lagega?',H:310,code:['order: modal + hardly / barely + main verb','could  hardly  walk','hardly khud negative: "can\'t hardly" ✗'],steps:[
+ S(0,[B('m0',70,30,'could',{w:100,h:40,t:'fr'}),B('m1',210,30,'hardly',{w:100,h:40,t:'hi'}),B('m2',350,30,'walk',{w:100,h:40,t:'fr'}),L('n0',120,92,'modal',{}),L('n1',260,92,'adverb',{t:'b'}),L('n2',400,92,'main verb',{})]),
+ S(1,R.map((r,i)=>opt('r'+i,120,116+i*44,r[0],{w:220}))),
+ S(1,R.map((r,i)=>P('r'+i,{t:r[1]==='✓'?'ok':'bad',m:r[1]==='✓'?'ok':'x'})),'(ii) and (iv)'),
+ S(2,[L('z',260,302,'hardly = mushkil se,  hard = mehnat se',{t:'b'})],'(ii) and (iv)')]})}
+
+/* 33 */{const R=[['conscious','hosh me (adjective)','bad'],['consensus','aam sahmati','bad'],['conscience','antaratma','ok'],['consent','anumati','bad']];DGV.push({title:'GATE ECE 2023: conscience, conscious, consensus, consent',H:300,code:['"I cannot support this proposal. My ___ will not permit it."','permit kaun karega? andar ki awaaz','milte-julte shabd: arth ek line me likho'],steps:[
+ S(0,R.map((r,i)=>opt('a'+i,30,20+i*56,r[0],{w:130}))),
+ S(2,R.map((r,i)=>L('m'+i,190,42+i*56,r[1],{an:'start',t:'b',fs:15}))),
+ S(1,R.map((r,i)=>P('a'+i,{t:r[2],m:r[2]==='ok'?'ok':'x'})),'conscience'),
+ S(1,[L('z',260,272,'My conscience will not permit it.',{t:'ok',fs:17})],'conscience')]})}
+
+/* 34 */DGV.push({title:'GATE ECE 2025: intensity DECREASING → Extol',H:290,code:['Group-I: Abuse → Insult → Ridicule','direction: zyada → kam','Group-II: ___ → Praise → Appreciate','blank sabse strong taareef = Extol'],steps:[
+ S(0,[B('a0',30,20,'Abuse',{w:140,h:60,fs:20,t:'bad'}),B('a1',200,26,'Insult',{w:120,h:48,fs:17}),B('a2',350,32,'Ridicule',{w:110,h:36,fs:14}),A('e0','a0','a1',{hz:1}),A('e1','a1','a2',{hz:1})]),
+ S(1,[L('d',260,108,'zyada  →  kam  (ulta mat padhna)',{t:'b',fs:15})]),
+ S(2,[B('b0',30,130,'?',{w:140,h:60,fs:20,t:'gh'}),B('b1',200,136,'Praise',{w:120,h:48,fs:17}),B('b2',350,142,'Appreciate',{w:110,h:36,fs:14}),A('e2','b0','b1',{hz:1}),A('e3','b1','b2',{hz:1})]),
+ S(3,[P('b0',{v:'Extol',t:'ok',m:'ok'}),opt('o0',60,220,'Prize',{t:'bad',m:'x'}),opt('o1',180,220,'Appropriate',{t:'bad',m:'x'}),opt('o2',330,220,'Espouse',{t:'bad',m:'x'})],'Extol')]});
+
+BVD.add("ga-verbal",[["Grammar", 0, 5], ["Vocabulary & analogy", 5, 12], ["Reading comprehension", 12, 13], ["Day 4 revisit", 13, 24], ["Day 8 revisit", 24, 34]],DGV);
 })(BVD.h);

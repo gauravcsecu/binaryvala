@@ -1,0 +1,51 @@
+{
+ "day": 8,
+ "date_label": "Sat 19 Dec 2026",
+ "subtitle": "Verbal (revisit)",
+ "out": "content/files/day08-ga-verbal.pdf",
+ "meta": [
+  [
+   "Subject",
+   "General Aptitude"
+  ],
+  [
+   "PYQs",
+   "19"
+  ],
+  [
+   "Practice",
+   "6"
+  ]
+ ],
+ "order": "Block D (GA): notes 15 min, demos, phir PYQs 2 min per sawaal.",
+ "topics": [
+  {
+   "id": "ga-verbal",
+   "label": "General Aptitude · Verbal (Day 8 revisit)",
+   "heading": "Verbal: Day 8 revisit",
+   "body_from": "## Day 8 revisit",
+   "q_from": 32,
+   "formulas": [
+    "neither ... nor · either ... or · not only ... but also · no sooner ... than · hardly ... when",
+    "than → comparative; of all → the + superlative; much/far + comparative",
+    "who (subject) · whom (object) · whose (possession) · which (cheez)",
+    "Indirect: am → was, will → would, went → had gone, this → that",
+    "Causative: get/have + object + V3",
+    "prohibit/prevent/stop + from + V-ing",
+    "The number of → singular; A number of → plural",
+    "along with / as well as / including → verb pehle subject se",
+    "Percentage inference: 100 maano, max overlap nikaalo"
+   ],
+   "traps": [
+    "\"more easier\", \"very better\", \"despite of\", \"although ... but\" sab galat",
+    "hardly pehle se negative: \"can't hardly\" double negative",
+    "conscience vs conscious vs consensus (GATE ECE 2023)",
+    "It is I who **am**, \"is\" nahi (GATE ME 2025)",
+    "attempted ≠ succeeded; may have ≠ has",
+    "partial to = pasand karna, \"in parts\" nahi (GATE ECE 2023)",
+    "youngest captain se youngest player nahi nikalta (GATE EE 2026)",
+    "Intensity ka direction padho: increasing ya **decreasing** (GATE ECE 2025)"
+   ]
+  }
+ ]
+}

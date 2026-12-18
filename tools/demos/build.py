@@ -95,6 +95,7 @@ topics = {
  'alg-mst': ('demos-mst.js','DMS',None),
  'dm-grp': ('demos-group.js','DGP',None),
  'alg-dp': ('demos-dp.js','DDP',None),
+ 'dm-count': ('demos-count.js','DCN',None),
 }
 for tid,(f,var,groups) in topics.items():
     if not (SRC/f).exists():
