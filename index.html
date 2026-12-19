@@ -109,7 +109,7 @@ main{margin-left:288px;min-height:100vh}
 .ct .wh{position:relative;width:58px;height:114px;overflow-y:scroll;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none;touch-action:pan-y;pointer-events:auto;-webkit-mask:linear-gradient(transparent,#000 36%,#000 64%,transparent);mask:linear-gradient(transparent,#000 36%,#000 64%,transparent);outline-offset:-2px}.ct .wh::-webkit-scrollbar{display:none}.ct .wh:focus-visible{outline:3px solid var(--ctp);border-radius:18px}
 .ct .wh::before,.ct .wh::after{content:"";display:block;height:38px}.ct .wh i{display:block;height:38px;font-style:normal;font-size:24px;line-height:40px;font-weight:600;color:var(--ctm);scroll-snap-align:center;font-variant-numeric:tabular-nums;cursor:pointer;transition:color .15s,transform .15s}.ct .wh i.on{color:var(--ctk);font-weight:800;transform:scale(1.3)}
 .ct .cw em{position:relative;font-style:normal;font-size:15px;font-weight:600;color:var(--ctk);opacity:.85;margin-right:6px}.ct .cw em:last-child{margin-right:0}
-.ct time.lg{font-size:44px}.ctn.lg{font-size:15px}.ctn.xl{font-size:13px}
+.ct time.lg{font-size:44px}.ctn.lg{font-size:14px}.ctn.xl{font-size:12.5px}
 .ct .tk line{stroke:var(--ctp);stroke-linecap:round;transition:opacity .4s}.ct .tk .q{stroke:var(--ctq)}.ct .tk .n{opacity:.55}.ct .tk .off{opacity:.16}
 :root[data-theme=dark] .ct .tk,:root[data-theme=dark] #ctArc,:root[data-theme=dark] .ctn .tk,:root[data-theme=dark] #ctNa{filter:drop-shadow(0 0 2.5px #f5b700cc)}
 .ct .wm,.ctn .wm{color:var(--ctw);opacity:var(--cwo)}
@@ -1004,7 +1004,7 @@ $('scrim').addEventListener('click',()=>document.body.classList.remove('dr'));
  let t={min:30,left:18e5,end:0,ring:0},iv=0,mb=$('ctN'),mini=0,mx=-1,my=-1,ac=null,out=null,loopT=0,wl=null,tkL=-1;
  /* dial ke 60 tick (har 5th bada, 15th white) + mini ke 12 */
  const tks=(c,R,n,lng)=>Array.from({length:n},(_,i)=>{const g=i*2*Math.PI/n,M=i%(n/12)===0,Q=i%(n/4)===0,[r1,r2,w]=lng(M,Q),x=r=>(c+r*Math.sin(g)).toFixed(2),y=r=>(c-r*Math.cos(g)).toFixed(2);return `<line x1="${x(r1)}" y1="${y(r1)}" x2="${x(r2)}" y2="${y(r2)}" stroke-width="${w}" class="${Q?'q':M?'':'n'}"/>`}).join('');
- $('ctTk').innerHTML=tks(128,0,60,(M,Q)=>M?[111,97,Q?3.4:3]:[110,104,1.6]);$('ctNk').innerHTML=tks(40,0,12,(M,Q)=>[31.5,Q?25.5:27.5,Q?2.4:2]);const TKS=[...$('ctTk').children];
+ $('ctTk').innerHTML=tks(128,0,60,(M,Q)=>M?[111,97,Q?3.4:3]:[110,104,1.6]);$('ctNk').innerHTML=tks(40,0,12,(M,Q)=>[31.5,28,Q?2.4:2]);const TKS=[...$('ctTk').children];
  try{const o=JSON.parse(localStorage.getItem(TK));if(o&&okM(o.min)&&o.left>=0&&o.left<=o.min*6e4&&o.end>=0)t={min:o.min,left:o.left,end:o.end,ring:0}}catch(e){}
  const keep=()=>{try{localStorage.setItem(TK,JSON.stringify(t))}catch(e){}};
  const left=()=>t.end?Math.max(0,t.end-Date.now()):t.left,full=()=>t.min*6e4;
