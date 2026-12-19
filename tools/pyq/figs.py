@@ -394,3 +394,29 @@ def parse_edges(line):
             if x not in nodes: nodes.append(x)
         out.append((a, b, w.replace('-', '−')) if w else (a, b))
     return nodes, out, directed
+
+def fields(parts, total=None, unit=None, title=None, hl=()):
+    """instruction-format style bar: parts = [(label, bits), ...]; width proportional to bits."""
+    total = total or sum(b for _, b in parts); W = 560; unit = unit or (W - 24) / total
+    top = 22 if title else 4; h = 40
+    body = _txt(W / 2, 12, title, 'tb') if title else ''
+    x = 12
+    for i, (lab, b) in enumerate(parts):
+        w = b * unit; c = 'h' if lab in hl or i in hl else 'n'
+        body += f'<rect x="{F(x)}" y="{top}" width="{F(w)}" height="{h}" class="{c}"/>' + _txt(x + w / 2, top + h / 2, lab, 'tb ts')
+        body += _txt(x + w / 2, top + h + 13, f'{b} bit' + ('s' if b != 1 else ''), 'tm ts')
+        x += w
+    return _svg(W, top + h + 24, body)
+
+def membytes(rows, title=None, cw=64):
+    """rows: list of (label, [byte strings]) e.g. ('Little endian', ['65','66'])"""
+    n = max(len(r[1]) for r in rows); lw = 110; top = 22 if title else 4; rh = 44
+    W = lw + n * cw + 16; H = top + 18 + len(rows) * rh
+    body = _txt(W / 2, 12, title, 'tb') if title else ''
+    for j in range(n): body += _txt(lw + j * cw + cw / 2, top + 8, f'addr {j}', 'tm ts')
+    for i, (lab, bs) in enumerate(rows):
+        y = top + 18 + i * rh
+        body += _txt(lw - 8, y + 18, lab, 'tb ts', 'end')
+        for j, b in enumerate(bs):
+            body += f'<rect x="{lw + j * cw}" y="{y}" width="{cw}" height="36" class="{"h" if str(b).startswith("*") else "n"}"/>' + _txt(lw + j * cw + cw / 2, y + 18, str(b).lstrip('*'), 'tb')
+    return _svg(W, H, body)
