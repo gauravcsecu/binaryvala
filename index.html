@@ -1057,6 +1057,7 @@ $('scrim').addEventListener('click',()=>document.body.classList.remove('dr'));
  mb.addEventListener('click',()=>{if(Date.now()-opn<250)return;show(true);box.style.pointerEvents='none';setTimeout(()=>box.style.pointerEvents='',380)});
  addEventListener('resize',()=>{if(mini)place()});
  try{const o=JSON.parse(localStorage.getItem('bv-timer-mini'));if(o&&o.every(Number.isFinite)){mx=o[1];my=o[2];if(o[0])small(1,1)}}catch(e){}
+ const Q=location.search;if(/ctdemo/.test(Q))t={min:225,left:225*6e4*.62,end:0,ring:0};if(/ctrun/.test(Q))t.end=Date.now()+t.left;if(/ctring/.test(Q)){t.ring=1;show(true)}if(/ctmini/.test(Q)){mx=300;my=160;small(1)}if(/ctopen/.test(Q))show(true);
  if(t.end)go();draw()}
 let qt;$('q').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(()=>{if($('q').value.trim()){if(location.hash!=='#search')location.hash='search';else route()}else if(location.hash==='#search')location.hash='overview'},180)});
 $('bk').addEventListener('click',()=>sheet(`<h2>Backup</h2><p class="mute sm" style="margin:8px 0 14px">Har Sunday backup lo: progress, galtiyan, scores aur tumhare likhe notes. PDFs, infographics aur audio notes backup me nahi aate, unki copy Drive me rakho.</p><div class="row"><button class="btn" id="cp" style="flex:1">Backup copy karo</button><label class="btn g" style="flex:1;text-align:center">Restore<input type="file" id="rIn" accept=".json,application/json" hidden></label></div><button class="btn g" data-x style="width:100%;margin-top:10px">Close</button>`));
