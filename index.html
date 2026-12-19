@@ -482,7 +482,7 @@ function pSubject(sid){const s=SUB[sid],g=agg(s.ids),dn=s.ids.filter(id=>tPct(id
  <div class="sec"><h2>Covered <span class="mute">(${dn.length})</span></h2>${dn.length?`<div class="grid g2">${dn.map(tCard).join('')}</div>`:'<div class="empty">Abhi koi topic poora nahi hua.</div>'}</div>`}
 
 let tab='notes',mq=null;
-const TABS=[['notes','Notes'],['mcq','MCQ'],['files','PDF'],['demo','Demo'],['mis','EWW']];
+const TABS=[['notes','Notes'],['mcq','MCQ'],['files','PDF'],['demo','Demo'],['mis','Eww']];
 const dN=id=>C.dm?.topics?.[id]?.n||0;
 let dLd={};
 const dScript=src=>dLd[src]||(dLd[src]=new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=()=>{delete dLd[src];e.remove();no()};document.head.append(e)}));
@@ -493,7 +493,7 @@ function pTopic(id){const t=TOP[id],c=C.t[id],p=tPct(id),bk=getBack();
  <div class="seg">${[['weak','Weak','w'],['ok','OK',''],['strong','Strong','s']].map(([k,n,c])=>`<button class="${c} ${S.str[id]===k?'on':''}" data-str="${k}">${n}</button>`).join('')}</div></div>
  <div style="margin-top:16px">${bar(p)}</div>
  <div class="subs">${t.subs.map((s,i)=>`<button class="ck ${S.cov[sk(id,i)]?'on':''}" id="sub-${slug(s)}" data-cov="${i}"><span class="box"></span>${esc(s)}</button>`).join('')}</div>
- <div class="tabs" id="tabs">${TABS.filter(([k])=>k!=='demo'||dN(id)).map(([k,n])=>`<button class="${tab===k?'on':''}" data-tab="${k}"${k==='mis'?' title="Galtiyan" aria-label="EWW, galtiyan"':''}>${n}</button>${k==='notes'&&C.t[id]?nPen():k==='mcq'&&C.t[id]?.mcqs?.length?rtBtn('m'):''}`).join('')}<i id="ink"></i></div>
+ <div class="tabs" id="tabs">${TABS.filter(([k])=>k!=='demo'||dN(id)).map(([k,n])=>`<button class="${tab===k?'on':''}" data-tab="${k}"${k==='mis'?' title="Galtiyan" aria-label="Eww, galtiyan"':''}>${n}</button>${k==='notes'&&C.t[id]?nPen():k==='mcq'&&C.t[id]?.mcqs?.length?rtBtn('m'):''}`).join('')}<i id="ink"></i></div>
  <div class="pane" id="pane"></div>`}
 const nNote=c=>`<div class="note">${md(c.body)}${c.formulas?.length?'<h2 id="formulas">Formulas</h2>'+c.formulas.map(f=>`<div class="fx">${ep(f)}</div>`).join(''):''}${c.traps?.length?'<h2>GATE traps</h2>'+c.traps.map(f=>`<div class="trap"><span>${ep(f)}</span></div>`).join(''):''}</div>`;
 async function pane(id){nCommit();const el=$('pane');if(!el)return;const c=C.t[id];el.style.animation='none';el.offsetHeight;el.style.animation='';
