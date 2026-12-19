@@ -1,5 +1,5 @@
 {
- "v": 14,
+ "v": 15,
  "source": "Official GATE papers (IIT). Topic list cross-checked with practicepaper.in topic-wise PYQs; question text from official papers / examside.com / GATE Overflow. C answers compiled with gcc; logic by truth tables; trees/heaps/hashing/relations/functions verified by simulation or brute force in Python. GA: CS papers, plus a few common-GA spatial items from other papers (paper named). COA onwards (19 Dec 2026): question list from examside chapters + year-wise papers, cross-checked with practicepyq.com topic lists (2012-2026); answers checked with examside explanation, GATE Overflow and own working.",
  "qs": [
   {
@@ -22937,6 +22937,521 @@
    "sub": "coa",
    "yr": 2000,
    "src": "GATE CSE 2000"
+  },
+  {
+   "id": "io26s2a",
+   "topic": "coa-io",
+   "sec": "Interrupts",
+   "paper": "GATE CSE 2026 Set 2",
+   "marks": 1,
+   "q": "Consider the following two statements about interrupt handling by a CPU.\nS1: A non-vectored interrupt usually takes more time to start the execution of the interrupt service routine (ISR) than a vectored interrupt.\nS2: In the daisy chain mechanism, the CPU polls each input device individually to identify the source of the interrupt.\nWhich one of the following options is correct?",
+   "o": [
+    "Both S1 and S2 are true",
+    "Both S1 and S2 are false",
+    "S1 is true and S2 is false",
+    "S1 is false and S2 is true"
+   ],
+   "a": 2,
+   "e": "| Statement | Sahi? | Kyun |\n|---|---|---|\n| S1 | ✓ | Non-vectored me ISR ka address pehle se nahi pata, CPU ko dhoondhna padta hai (polling/software) → der |\n| S2 | ✗ | Daisy chain me polling nahi hoti. INTA signal device se device aage jaata hai, jo device interrupt kar raha hai wo signal rok ke apna vector deta hai |\n\nAnswer: **(C) S1 is true and S2 is false**",
+   "sub": "coa",
+   "yr": 2026,
+   "src": "GATE CSE 2026 Set 2"
+  },
+  {
+   "id": "io25s1a",
+   "topic": "coa-io",
+   "sec": "Interrupts",
+   "paper": "GATE CSE 2025 Set 1",
+   "marks": 1,
+   "q": "Suppose a program is running on a non-pipelined single processor computer system. The computer is connected to an external device that can interrupt the processor asynchronously. The processor needs to execute the interrupt service routine (ISR) to serve this interrupt. The following steps (not necessarily in order) are taken by the processor when the interrupt arrives:\n(i) The processor saves the content of the program counter.\n(ii) The program counter is loaded with the start address of the ISR.\n(iii) The processor finishes the present instruction.\nWhich ONE of the following is the CORRECT sequence of steps?",
+   "o": [
+    "(iii), (i), (ii)",
+    "(i), (iii), (ii)",
+    "(i), (ii), (iii)",
+    "(iii), (ii), (i)"
+   ],
+   "a": 0,
+   "e": "```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 284\" width=\"310\"><rect x=\"70\" y=\"6\" width=\"170\" height=\"34\" rx=\"17\" class=\"g\"/><text x=\"155\" y=\"23\" class=\"tb ts\" text-anchor=\"middle\" dominant-baseline=\"central\">Interrupt aata hai</text><line x1=\"155\" y1=\"40\" x2=\"155\" y2=\"62\" class=\"e\"/><path d=\"M155 62L151.4 54L158.6 54Z\" class=\"ar\"/><rect x=\"40\" y=\"62\" width=\"230\" height=\"38\" rx=\"8\" class=\"n\"/><text x=\"155\" y=\"81\" class=\"t ts\" text-anchor=\"middle\" dominant-baseline=\"central\">Step iii: chal rahi instruction poori</text><line x1=\"155\" y1=\"100\" x2=\"155\" y2=\"122\" class=\"e\"/><path d=\"M155 122L151.4 114L158.6 114Z\" class=\"ar\"/><rect x=\"40\" y=\"122\" width=\"230\" height=\"38\" rx=\"8\" class=\"n\"/><text x=\"155\" y=\"141\" class=\"t ts\" text-anchor=\"middle\" dominant-baseline=\"central\">Step i: PC save karo</text><line x1=\"155\" y1=\"160\" x2=\"155\" y2=\"182\" class=\"e\"/><path d=\"M155 182L151.4 174L158.6 174Z\" class=\"ar\"/><rect x=\"40\" y=\"182\" width=\"230\" height=\"38\" rx=\"8\" class=\"n\"/><text x=\"155\" y=\"201\" class=\"t ts\" text-anchor=\"middle\" dominant-baseline=\"central\">Step ii: PC = ISR ka address</text><line x1=\"155\" y1=\"220\" x2=\"155\" y2=\"242\" class=\"e\"/><path d=\"M155 242L151.4 234L158.6 234Z\" class=\"ar\"/><rect x=\"70\" y=\"242\" width=\"170\" height=\"34\" rx=\"17\" class=\"g\"/><text x=\"155\" y=\"259\" class=\"tb ts\" text-anchor=\"middle\" dominant-baseline=\"central\">ISR chalta hai</text></svg>\n```\nPC pehle save karna zaroori hai, warna ISR ka address daalte hi purana PC kho jaata.\nAnswer: **(A) (iii), (i), (ii)**",
+   "sub": "coa",
+   "yr": 2025,
+   "src": "GATE CSE 2025 Set 1"
+  },
+  {
+   "id": "io24s2a",
+   "topic": "coa-io",
+   "sec": "DMA modes",
+   "paper": "GATE CSE 2024 Set 2",
+   "marks": 1,
+   "q": "Consider a computer with a 4 MHz processor. Its DMA controller can transfer 8 bytes in 1 cycle from a device to main memory through cycle stealing at regular intervals. Which one of the following is the data transfer rate (in bits per second) of the DMA controller if 1% of the processor cycles are used for DMA?",
+   "o": [
+    "2,56,000",
+    "3,200",
+    "25,60,000",
+    "32,000"
+   ],
+   "a": 2,
+   "e": "1. Cycles per second = 4 × 10^6. DMA ko 1% → 40,000 cycles/sec.\n2. Har cycle 8 bytes = 64 bits.\n3. Rate = 40,000 × 64 = **25,60,000 bits/sec**.\n\nAnswer: **(C)**",
+   "sub": "coa",
+   "yr": 2024,
+   "src": "GATE CSE 2024 Set 2"
+  },
+  {
+   "id": "io24s1a",
+   "topic": "coa-io",
+   "sec": "DMA modes",
+   "paper": "GATE CSE 2024 Set 1",
+   "marks": 1,
+   "q": "Which one of the following statements is FALSE?",
+   "o": [
+    "In the cycle stealing mode of DMA, one word of data is transferred between an I/O device and main memory in a stolen cycle",
+    "For bulk data transfer, the burst mode of DMA has a higher throughput than the cycle stealing mode",
+    "Programmed I/O mechanism has a better CPU utilization than the interrupt driven I/O mechanism",
+    "The CPU can start executing an interrupt service routine faster with vectored interrupts than with non-vectored interrupts"
+   ],
+   "a": 2,
+   "e": "| Option | Sach? | Kyun |\n|---|---|---|\n| A. Cycle stealing me ek stolen cycle me ek word | ✓ | Cycle stealing ki definition |\n| B. Bulk transfer me burst mode ka throughput zyada | ✓ | Burst me bus lagataar DMA ke paas |\n| C. Programmed I/O ka CPU utilization interrupt I/O se behtar | ✗ | Programmed I/O me CPU ruk ke device check karta rehta hai → utilization kharab |\n| D. Vectored interrupt me ISR jaldi shuru | ✓ | Address seedha milta hai |\n\nFALSE wala: **(C)**",
+   "sub": "coa",
+   "yr": 2024,
+   "src": "GATE CSE 2024 Set 1"
+  },
+  {
+   "id": "io23a",
+   "topic": "coa-io",
+   "sec": "Programmed I/O",
+   "paper": "GATE CSE 2023",
+   "marks": 1,
+   "q": "A keyboard connected to a computer is used at a rate of 1 keystroke per second. The computer system polls the keyboard every 10 ms (milli seconds) to check for a keystroke and consumes 100 µs (micro seconds) for each poll. If it is determined after polling that a key has been pressed, the system consumes an additional 200 µs to process the keystroke. Let T1 denote the fraction of a second spent in polling and processing a keystroke.\nIn an alternative implementation, the system uses interrupts instead of polling. An interrupt is raised for every keystroke. It takes a total of 1 ms for servicing an interrupt and processing a keystroke. Let T2 denote the fraction of a second spent in servicing the interrupt and processing a keystroke.\nThe ratio T1/T2 is ____. (Rounded off to one decimal place)",
+   "n": 10.2,
+   "tol": 0.05,
+   "e": "| Design | Ek second me kaam | Time |\n|---|---|---|\n| Polling | 100 polls × 100 µs + 1 keystroke × 200 µs | 10 ms + 0.2 ms = 10.2 ms |\n| Interrupt | 1 keystroke × 1 ms | 1 ms |\n\nT1 / T2 = 10.2 / 1 = **10.2**\nSeekh: kam aane wale events ke liye polling bahut time barbaad karta hai.\nAnswer: **10.2**",
+   "sub": "coa",
+   "yr": 2023,
+   "src": "GATE CSE 2023"
+  },
+  {
+   "id": "io22a",
+   "topic": "coa-io",
+   "sec": "DMA modes",
+   "paper": "GATE CSE 2022",
+   "marks": 1,
+   "q": "Which one of the following facilitates transfer of bulk data from hard disk to main memory with the highest throughput?",
+   "o": [
+    "DMA based I/O transfer",
+    "Interrupt driven I/O transfer",
+    "Polling based I/O transfer",
+    "Programmed I/O transfer"
+   ],
+   "a": 0,
+   "e": "DMA me data seedha disk se memory jaata hai, har byte ke liye CPU ki zaroorat nahi. Interrupt, polling, programmed I/O sab me CPU har word chhoota hai → dheema.\n\nAnswer: **(A) DMA based I/O transfer**",
+   "sub": "coa",
+   "yr": 2022,
+   "src": "GATE CSE 2022"
+  },
+  {
+   "id": "io21s2a",
+   "topic": "coa-io",
+   "sec": "DMA modes",
+   "paper": "GATE CSE 2021 Set 2",
+   "marks": 1,
+   "q": "Consider a computer system with DMA support. The DMA module is transferring one 8-bit character in one CPU cycle from a device to memory through cycle stealing at regular intervals. Consider a 2 MHz processor. If 0.5% processor cycles are used for DMA, the data transfer rate of the device is ____ bits per second.",
+   "n": 80000,
+   "e": "1. 2 MHz → 2 × 10^6 cycles/sec. 0.5% → 10,000 cycles/sec DMA ko.\n2. Har cycle 8 bits → 10,000 × 8 = **80,000 bits/sec**.\n\nAnswer: **80000**",
+   "sub": "coa",
+   "yr": 2021,
+   "src": "GATE CSE 2021 Set 2"
+  },
+  {
+   "id": "io18a",
+   "topic": "coa-io",
+   "sec": "Interrupts",
+   "paper": "GATE CSE 2018",
+   "marks": 1,
+   "q": "The following are some events that occur after a device controller issues an interrupt while process L is under execution.\n(P) The processor pushes the process status of L onto the control stack.\n(Q) The processor finishes the execution of the current instruction.\n(R) The processor executes the interrupt service routine.\n(S) The processor pops the process status of L from the control stack.\n(T) The processor loads the new PC value based on the interrupt.\nWhich one of the following is the correct order in which the events above occur?",
+   "o": [
+    "QPTRS",
+    "PTRSQ",
+    "TRPQS",
+    "QTPRS"
+   ],
+   "a": 0,
+   "e": "| Step | Event |\n|---|---|\n| 1 | Q: chal rahi instruction poori |\n| 2 | P: L ka status stack pe |\n| 3 | T: PC = ISR ka address |\n| 4 | R: ISR chalta hai |\n| 5 | S: L ka status wapas |\n\nAnswer: **(A) QPTRS**",
+   "sub": "coa",
+   "yr": 2018,
+   "src": "GATE CSE 2018"
+  },
+  {
+   "id": "io16s1a",
+   "topic": "coa-io",
+   "sec": "DMA modes",
+   "paper": "GATE CSE 2016 Set 1",
+   "marks": 2,
+   "q": "The size of the data count register of a DMA controller is 16 bits. The processor needs to transfer a file of 29,154 kilobytes from disk to main memory. The memory is byte addressable. The minimum number of times the DMA controller needs to get the control of the system bus from the processor to transfer the file from the disk to main memory is ____.",
+   "n": 456,
+   "e": "1. 16-bit count → ek baar me max 2^16 bytes = 64 KB.\n2. Baar = ⌈29154 / 64⌉ = ⌈455.53⌉ = **456**.\n\nAnswer: **456**",
+   "sub": "coa",
+   "yr": 2016,
+   "src": "GATE CSE 2016 Set 1"
+  },
+  {
+   "id": "io11a",
+   "topic": "coa-io",
+   "sec": "Interrupts",
+   "paper": "GATE CSE 2011",
+   "marks": 1,
+   "q": "A computer handles several interrupt sources of which the following are relevant for this question.\nInterrupt from CPU temperature sensor (raises interrupt if CPU temperature is too high)\nInterrupt from Mouse (raises interrupt if the mouse is moved or a button is pressed)\nInterrupt from Keyboard (raises interrupt when a key is pressed or released)\nInterrupt from Hard Disk (raises interrupt when a disk read is completed)\nWhich one of these will be handled at the HIGHEST priority?",
+   "o": [
+    "Interrupt from Hard Disk",
+    "Interrupt from Mouse",
+    "Interrupt from Keyboard",
+    "Interrupt from CPU temperature sensor"
+   ],
+   "a": 3,
+   "e": "CPU zyada garam = hardware kharab hone ka khatra → sabse zaroori. Mouse/keyboard/disk thoda ruk sakte hain.\n\nAnswer: **(D) Interrupt from CPU temperature sensor**",
+   "sub": "coa",
+   "yr": 2011,
+   "src": "GATE CSE 2011"
+  },
+  {
+   "id": "io11b",
+   "topic": "coa-io",
+   "sec": "DMA modes",
+   "paper": "GATE CSE 2011",
+   "marks": 2,
+   "q": "On a non-pipelined sequential processor, a program segment, which is a part of the interrupt service routine, is given to transfer 500 bytes from an I/O device to memory.\nInitialize the address register\nInitialize the count to 500\nLOOP: Load a byte from device\nStore in memory at address given by address register\nIncrement the address register\nDecrement the count\nIf count != 0 go to LOOP\nAssume that each statement in this program is equivalent to a machine instruction which takes one clock cycle to execute if it is a non-load/store instruction. The load-store instructions take two clock cycles to execute.\nThe designer of the system also has an alternate approach of using the DMA controller to implement the same transfer. The DMA controller requires 20 clock cycles for initialization and other overheads. Each DMA transfer cycle takes two clock cycles to transfer one byte of data from the device to the memory.\nWhat is the approximate speedup when the DMA controller based design is used in place of the interrupt driven program based input-output?",
+   "o": [
+    "3.4",
+    "4.4",
+    "5.1",
+    "6.7"
+   ],
+   "a": 0,
+   "e": "| Design | Cycles |\n|---|---|\n| Program | 2 (init) + 500 × (2 load + 2 store + 1 + 1 + 1) = 2 + 3500 = 3502 |\n| DMA | 20 + 500 × 2 = 1020 |\n\nSpeedup = 3502 / 1020 ≈ **3.4**\nAnswer: **(A) 3.4**",
+   "sub": "coa",
+   "yr": 2011,
+   "src": "GATE CSE 2011"
+  },
+  {
+   "id": "io09a",
+   "topic": "coa-io",
+   "sec": "Interrupts",
+   "paper": "GATE CSE 2009",
+   "marks": 1,
+   "q": "A CPU generally handles an interrupt by executing an interrupt service routine",
+   "o": [
+    "As soon as an interrupt is raised",
+    "By checking the interrupt register at the end of fetch cycle",
+    "By checking the interrupt register after finishing the execution of the current instruction",
+    "By checking the interrupt register at fixed time intervals"
+   ],
+   "a": 2,
+   "e": "Instruction beech me nahi rok sakte (aadhi bani state). Isliye CPU har instruction poori karke interrupt line/register dekhta hai.\n\nAnswer: **(C) By checking the interrupt register after finishing the execution of the current instruction**",
+   "sub": "coa",
+   "yr": 2009,
+   "src": "GATE CSE 2009"
+  },
+  {
+   "id": "io05a",
+   "topic": "coa-io",
+   "sec": "Programmed I/O",
+   "paper": "GATE CSE 2005",
+   "marks": 1,
+   "q": "Normally user programs are prevented from handling I/O directly by I/O instructions in them. For CPUs having explicit I/O instructions, such I/O protection is ensured by having the I/O instructions privileged. In a CPU with memory mapped I/O, there is no explicit I/O instruction. Which one of the following is true for a CPU with memory mapped I/O?",
+   "o": [
+    "I/O protection is ensured by operating system routine(s)",
+    "I/O protection is ensured by a hardware trap",
+    "I/O protection is ensured during system configuration",
+    "I/O protection is not possible"
+   ],
+   "a": 0,
+   "e": "Memory mapped I/O me device ke registers memory addresses jaise hain. OS un addresses ko user process ke address space me map hi nahi karta (page table / protection se) → user program unhe chhoo nahi sakta. Ye kaam OS ke routines karte hain.\n\nAnswer: **(A) I/O protection is ensured by operating system routine(s)**",
+   "sub": "coa",
+   "yr": 2005,
+   "src": "GATE CSE 2005"
+  },
+  {
+   "id": "io05b",
+   "topic": "coa-io",
+   "sec": "Interrupts",
+   "paper": "GATE CSE 2005",
+   "marks": 2,
+   "q": "A device with data transfer rate 10 KB/sec is connected to a CPU. Data is transferred byte-wise. Let the interrupt overhead be 4 µsec. The byte transfer time between the device interface register and CPU or memory is negligible. What is the minimum performance gain of operating the device under interrupt mode over operating it under program controlled mode?",
+   "o": [
+    "15",
+    "25",
+    "35",
+    "45"
+   ],
+   "a": 1,
+   "e": "1. Ek byte har 1/10K sec = 100 µs pe aata hai.\n2. Program controlled: CPU poore 100 µs device ka intezaar karta hai.\n3. Interrupt: CPU sirf 4 µs kharch karta hai.\n4. Gain = 100 / 4 = **25**.\n\nAnswer: **(B) 25**",
+   "sub": "coa",
+   "yr": 2005,
+   "src": "GATE CSE 2005"
+  },
+  {
+   "id": "io05c",
+   "topic": "coa-io",
+   "sec": "DMA modes",
+   "paper": "GATE CSE 2005",
+   "marks": 2,
+   "q": "Consider a disk drive with the following specifications:\n16 surfaces, 512 tracks/surface, 512 sectors/track, 1 KB/sector, rotation speed 3000 rpm. The disk is operated in cycle stealing mode whereby whenever one 4 byte word is ready it is sent to memory; similarly, for writing, the disk interface reads a 4 byte word from the memory in each DMA cycle. Memory cycle time is 40 nsec. The maximum percentage of time that the CPU gets blocked during DMA operation is:",
+   "o": [
+    "10",
+    "25",
+    "40",
+    "50"
+   ],
+   "a": 1,
+   "e": "1. Ek rotation = 60 / 3000 s = 20 ms. Ek track = 512 × 1 KB = 512 KB per 20 ms.\n2. Ek 4-byte word kitni der me: 20 ms / (512 KB / 4) = 20 ms / 131072 ≈ 152.6 ns.\n3. Har 152.6 ns me CPU 40 ns ke liye rukta hai → 40 / 152.6 ≈ 26%.\n\nSabse paas option **25**.\nAnswer: **(B) 25**",
+   "sub": "coa",
+   "yr": 2005,
+   "src": "GATE CSE 2005"
+  },
+  {
+   "id": "io04a",
+   "topic": "coa-io",
+   "sec": "Interrupts",
+   "paper": "GATE CSE 2004",
+   "marks": 1,
+   "q": "Which one of the following is true for a CPU having a single interrupt request line and a single interrupt grant line?",
+   "o": [
+    "Neither vectored interrupt nor multiple interrupting devices are possible.",
+    "Vectored interrupts are not possible but multiple interrupting devices are possible.",
+    "Vectored interrupts and multiple interrupting devices are both possible.",
+    "Vectored interrupt is possible but multiple interrupting devices are not possible."
+   ],
+   "a": 2,
+   "e": "Ek request line pe kai devices OR karke jod sakte hain, aur grant line ko daisy chain me ek se doosre tak bhej sakte hain. Grant milne pe device apna vector data bus pe daal deta hai → vectored bhi possible.\n\nAnswer: **(C) Vectored interrupts and multiple interrupting devices are both possible.**",
+   "sub": "coa",
+   "yr": 2004,
+   "src": "GATE CSE 2004"
+  },
+  {
+   "id": "io04b",
+   "topic": "coa-io",
+   "sec": "Programmed I/O",
+   "paper": "GATE CSE 2004",
+   "marks": 1,
+   "q": "How many 8-bit characters can be transmitted per second over a 9600 baud serial communication link using asynchronous mode of transmission with one start bit, eight data bits, two stop bits, and one parity bit?",
+   "o": [
+    "600",
+    "800",
+    "876",
+    "1200"
+   ],
+   "a": 1,
+   "e": "Ek character = 1 + 8 + 2 + 1 = 12 bits.\nCharacters per second = 9600 / 12 = **800**.\n\nAnswer: **(B) 800**",
+   "sub": "coa",
+   "yr": 2004,
+   "src": "GATE CSE 2004"
+  },
+  {
+   "id": "io04c",
+   "topic": "coa-io",
+   "sec": "DMA modes",
+   "paper": "GATE CSE 2004",
+   "marks": 2,
+   "q": "A hard disk with a transfer rate of 10 Mbytes/second is constantly transferring data to memory using DMA. The processor runs at 600 MHz, and takes 300 and 900 clock cycles to initiate and complete DMA transfer respectively. If the size of the transfer is 20 Kbytes, what is the percentage of processor time consumed for the transfer operation?",
+   "o": [
+    "5.0%",
+    "1.0%",
+    "0.5%",
+    "0.1%"
+   ],
+   "a": 3,
+   "e": "1. Ek transfer ka time = 20 KB / 10 MB/s = 2 ms.\n2. CPU ka kaam = 300 + 900 = 1200 cycles / 600 MHz = 2 µs.\n3. Percentage = 2 µs / 2 ms × 100 = **0.1%**.\n\nAnswer: **(D) 0.1%**",
+   "sub": "coa",
+   "yr": 2004,
+   "src": "GATE CSE 2004"
+  },
+  {
+   "id": "io02a",
+   "topic": "coa-io",
+   "sec": "Programmed I/O",
+   "paper": "GATE CSE 2002",
+   "marks": 1,
+   "q": "In serial data transmission, every byte of data is padded with a '0' in the beginning and one or two '1's at the end of byte because",
+   "o": [
+    "Receiver is to be synchronized for byte reception",
+    "Receiver recovers lost '0's and '1's from these padded bits",
+    "Padded bits are useful in parity computation",
+    "None of the above"
+   ],
+   "a": 0,
+   "e": "Asynchronous line pe koi common clock nahi. Start bit (0) receiver ko batata hai \"byte shuru\", stop bit (1) \"byte khatam\". Isse receiver har byte pe sync hota hai.\n\nAnswer: **(A) Receiver is to be synchronized for byte reception**",
+   "sub": "coa",
+   "yr": 2002,
+   "src": "GATE CSE 2002"
+  },
+  {
+   "id": "io02b",
+   "topic": "coa-io",
+   "sec": "Interrupts",
+   "paper": "GATE CSE 2002",
+   "marks": 1,
+   "q": "A device employing INTR line for device interrupt puts the CALL instruction on the data bus while",
+   "o": [
+    "INTA is active",
+    "HOLD is active",
+    "READY is active",
+    "None of the above"
+   ],
+   "a": 0,
+   "e": "CPU interrupt maanta hai to INTA (interrupt acknowledge) active karta hai. Usi waqt device data bus pe CALL/vector daalta hai.\n\nAnswer: **(A) INTA is active**",
+   "sub": "coa",
+   "yr": 2002,
+   "src": "GATE CSE 2002"
+  },
+  {
+   "id": "io01a",
+   "topic": "coa-io",
+   "sec": "Interrupts",
+   "paper": "GATE CSE 2001",
+   "marks": 1,
+   "q": "A processor needs software interrupt to",
+   "o": [
+    "test the interrupt system of the processor",
+    "implement co-routines",
+    "obtain system services which need execution of privileged instructions",
+    "return from subroutine"
+   ],
+   "a": 2,
+   "e": "User program privileged kaam (I/O, memory allocation) khud nahi kar sakta. Software interrupt (trap / system call) se kernel mode me jaake OS se service maangta hai.\n\nAnswer: **(C) obtain system services which need execution of privileged instructions**",
+   "sub": "coa",
+   "yr": 2001,
+   "src": "GATE CSE 2001"
+  },
+  {
+   "id": "io00a",
+   "topic": "coa-io",
+   "sec": "Programmed I/O",
+   "paper": "GATE CSE 2000",
+   "marks": 2,
+   "q": "A graphics card has on board memory of 1 MB. Which of the following modes can the card not support?",
+   "o": [
+    "1600 × 400 resolution with 256 colours on a 17 inch monitor",
+    "1600 × 400 resolution with 16 million colours on a 14 inch monitor",
+    "800 × 400 resolution with 16 million colours on a 17 inch monitor",
+    "800 × 800 resolution with 256 colours on a 14 inch monitor"
+   ],
+   "a": 1,
+   "e": "256 colours = 1 byte/pixel, 16 million colours = 3 bytes/pixel. Monitor ka size farak nahi dalta. 1 MB = 1,048,576 bytes.\n\n| Mode | Bytes |\n|---|---|\n| A. 1600 × 400, 256 col | 640,000 ✓ |\n| B. 1600 × 400, 16M col | 1,920,000 ✗ |\n| C. 800 × 400, 16M col | 960,000 ✓ |\n| D. 800 × 800, 256 col | 640,000 ✓ |\n\nAnswer: **(B)**",
+   "sub": "coa",
+   "yr": 2000,
+   "src": "GATE CSE 2000"
+  },
+  {
+   "id": "io98a",
+   "topic": "coa-io",
+   "sec": "Interrupts",
+   "paper": "GATE CSE 1998",
+   "marks": 1,
+   "q": "Which of the following devices should get higher priority in assigning interrupts?",
+   "o": [
+    "Hard disk",
+    "Printer",
+    "Keyboard",
+    "Floppy disk"
+   ],
+   "a": 0,
+   "e": "Hard disk sabse tez data deta hai; turant service na mile to data chhoot (overrun) sakta hai. Printer, keyboard, floppy dheeme hain.\n\nAnswer: **(A) Hard disk**",
+   "sub": "coa",
+   "yr": 1998,
+   "src": "GATE CSE 1998"
+  },
+  {
+   "id": "io98b",
+   "topic": "coa-io",
+   "sec": "Interrupts",
+   "paper": "GATE CSE 1998",
+   "marks": 1,
+   "q": "Which of the following is true?",
+   "o": [
+    "Unless enabled, a CPU will not be able to process interrupts.",
+    "Loop instructions cannot be interrupted till they complete.",
+    "A processor checks for interrupts before executing a new instruction.",
+    "Only level triggered interrupts are possible on microprocessors."
+   ],
+   "a": 2,
+   "e": "| Option | Sach? | Kyun |\n|---|---|---|\n| A. Enable na ho to CPU interrupt process nahi karega | ✗ | Non-maskable interrupt (NMI) enable ke bina bhi aata hai |\n| B. Loop instructions poori hone tak interrupt nahi hoti | ✗ | Har iteration ke beech interrupt aa sakta hai |\n| C. Nayi instruction se pehle CPU interrupt check karta hai | ✓ | Instruction cycle ka hissa |\n| D. Sirf level triggered | ✗ | Edge triggered bhi hote hain |\n\nNote: kuch jagah (A) bhi likha milta hai, par NMI ki wajah se (C) hi hamesha sahi.\nAnswer: **(C)**",
+   "sub": "coa",
+   "yr": 1998,
+   "src": "GATE CSE 1998"
+  },
+  {
+   "id": "io97a",
+   "topic": "coa-io",
+   "sec": "DMA modes",
+   "paper": "GATE CSE 1997",
+   "marks": 1,
+   "q": "The correct matching for the following pairs is\n\n| List I | List II |\n|---|---|\n| (a) DMA I/O | (1) High speed RAM |\n| (b) Cache | (2) Disk |\n| (c) Interrupt I/O | (3) Printer |\n| (d) Condition Code Register | (4) ALU |",
+   "o": [
+    "a-4, b-3, c-1, d-2",
+    "a-2, b-1, c-3, d-4",
+    "a-4, b-3, c-2, d-1",
+    "a-2, b-3, c-4, d-1"
+   ],
+   "a": 1,
+   "e": "| Item | Match | Kyun |\n|---|---|---|\n| a. DMA I/O | 2. Disk | Bade block tez transfer |\n| b. Cache | 1. High speed RAM | CPU ke paas tez memory |\n| c. Interrupt I/O | 3. Printer | Dheema device, kabhi kabhi service |\n| d. Condition code register | 4. ALU | Flags ALU ke result se |\n\nAnswer: **(B) a-2, b-1, c-3, d-4**",
+   "sub": "coa",
+   "yr": 1997,
+   "src": "GATE CSE 1997"
+  },
+  {
+   "id": "io96a",
+   "topic": "coa-io",
+   "sec": "Interrupts",
+   "paper": "GATE CSE 1996",
+   "marks": 1,
+   "q": "For the daisy chain scheme of connecting I/O devices, which of the following statements is true?",
+   "o": [
+    "It gives non-uniform priority to various devices",
+    "It gives uniform priority to all devices",
+    "It is only useful for connecting slow devices to a processor device",
+    "It requires a separate interrupt pin on the processor for each device"
+   ],
+   "a": 0,
+   "e": "Grant (INTA) signal CPU ke sabse paas wale device se shuru hota hai. Wo khud interrupt kar raha ho to aage nahi jaane deta → paas wale ki priority zyada, door wale ki kam.\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 402 76\" width=\"402\"><line x1=\"66\" y1=\"47\" x2=\"100\" y2=\"47\" class=\"e\"/><path d=\"M100 47L92 50.6L92 43.4Z\" class=\"ar\"/><line x1=\"174\" y1=\"47\" x2=\"208\" y2=\"47\" class=\"e\"/><path d=\"M208 47L200 50.6L200 43.4Z\" class=\"ar\"/><line x1=\"282\" y1=\"47\" x2=\"316\" y2=\"47\" class=\"e\"/><path d=\"M316 47L308 50.6L308 43.4Z\" class=\"ar\"/><rect x=\"6\" y=\"30\" width=\"60\" height=\"34\" rx=\"8\" class=\"h\"/><text x=\"36\" y=\"47\" class=\"tb ts\" text-anchor=\"middle\" dominant-baseline=\"central\">CPU</text><rect x=\"100\" y=\"30\" width=\"74\" height=\"34\" rx=\"8\" class=\"n\"/><text x=\"137\" y=\"47\" class=\"tb ts\" text-anchor=\"middle\" dominant-baseline=\"central\">Device 1</text><rect x=\"208\" y=\"30\" width=\"74\" height=\"34\" rx=\"8\" class=\"n\"/><text x=\"245\" y=\"47\" class=\"tb ts\" text-anchor=\"middle\" dominant-baseline=\"central\">Device 2</text><rect x=\"316\" y=\"30\" width=\"74\" height=\"34\" rx=\"8\" class=\"n\"/><text x=\"353\" y=\"47\" class=\"tb ts\" text-anchor=\"middle\" dominant-baseline=\"central\">Device 3</text></svg>\n```\nFIG: INTA chain: Device 1 sabse oonchi priority\nAnswer: **(A) It gives non-uniform priority to various devices**",
+   "sub": "coa",
+   "yr": 1996,
+   "src": "GATE CSE 1996"
+  },
+  {
+   "id": "io95a",
+   "topic": "coa-io",
+   "sec": "Interrupts",
+   "paper": "GATE CSE 1995",
+   "marks": 1,
+   "q": "In a vectored interrupt:",
+   "o": [
+    "The branch address is assigned to a fixed location in memory",
+    "The interrupting source supplies the branch information to the processor through an interrupt vector",
+    "The branch address is obtained from a register in the processor",
+    "None of the above"
+   ],
+   "a": 1,
+   "e": "Vectored = interrupt karne wala device khud batata hai ki ISR kahan hai (vector bhej ke). CPU ko dhoondhna nahi padta.\n\nAnswer: **(B) The interrupting source supplies the branch information to the processor through an interrupt vector**",
+   "sub": "coa",
+   "yr": 1995,
+   "src": "GATE CSE 1995"
+  },
+  {
+   "id": "io92a",
+   "topic": "coa-io",
+   "sec": "Programmed I/O",
+   "paper": "GATE CSE 1992",
+   "marks": 1,
+   "q": "Start and stop bits do not contain any 'information' but are used in serial communication for",
+   "o": [
+    "Error detection",
+    "Error correction",
+    "Synchronization",
+    "Slowing down the communications"
+   ],
+   "a": 2,
+   "e": "Asynchronous serial me ye bits receiver ko har character ki shuruaat aur ant batate hain → **synchronization**.\n\nAnswer: **(C) Synchronization**",
+   "sub": "coa",
+   "yr": 1992,
+   "src": "GATE CSE 1992"
   }
  ]
 }
