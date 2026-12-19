@@ -90,20 +90,24 @@ main{margin-left:288px;min-height:100vh}
 }
 /* cute study timer: logo pe tap karo to khulta hai */
 .ctl{border:0;background:none;padding:0;border-radius:11px;line-height:0;flex:none;cursor:pointer;transition:transform .25s var(--e)}.ctl:hover{transform:scale(1.05)}.ctl:active{transform:scale(.94)}.ctl:focus-visible{outline:3px solid #ff8fab;outline-offset:2px}
-.ct{--ctk:#4a3350;--ctm:#85607f;--ctp:#d93670;--ctb:#fff;--ctr:#f3dfe8;--ctg:linear-gradient(150deg,#ffe1ec,#fff4f8 48%,#ffeeda);position:fixed;left:14px;top:calc(74px + env(safe-area-inset-top));z-index:45;width:316px;max-width:calc(100vw - 28px);max-height:calc(100dvh - 88px);overflow:auto;padding:22px 18px 18px;border-radius:30px;background:var(--ctg);color:var(--ctk);box-shadow:0 26px 60px -22px #7a2f5573;text-align:center;font-family:"Baloo 2",Inter,sans-serif;transform-origin:24px 0;transition:opacity .22s,transform .32s var(--e),visibility .32s;user-select:none}
+.ct{--ctk:#4a3350;--ctm:#85607f;--ctp:#d93670;--ctb:#fff;--ctr:#f3dfe8;--ctg:linear-gradient(150deg,#ffe1ec,#fff4f8 48%,#ffeeda);position:fixed;left:14px;top:calc(74px + env(safe-area-inset-top));z-index:45;width:304px;height:304px;padding:17px;border-radius:50%;background:var(--ctg);color:var(--ctk);box-shadow:0 26px 60px -22px #7a2f5573;text-align:center;font-family:"Baloo 2",Inter,sans-serif;transform-origin:24px 0;transition:opacity .22s,transform .32s var(--e),visibility .32s;user-select:none}
 .ct:not(.on){opacity:0;visibility:hidden;transform:scale(.86) translateY(-8px);pointer-events:none}
 :root[data-theme=dark] .ct{--ctk:#ffe9f1;--ctm:#d9b3c8;--ctp:#ff9dbd;--ctb:#4a2c43;--ctr:#573a51;--ctg:linear-gradient(150deg,#42253a,#30213a 55%,#402b30);box-shadow:0 26px 60px -18px #000c}
-@media(max-width:900px){.ct{left:50%;margin-left:calc(min(316px,100vw - 28px)/-2)}}
-.ct .cr{position:relative;width:256px;max-width:100%;margin:0 auto;aspect-ratio:1}.ct .cr>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+@media(max-width:900px){.ct{left:50%;margin-left:-152px}}
+.ct .cr{position:relative;width:270px;margin:0 auto;aspect-ratio:1}.ct .cr>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .ct .ci button{pointer-events:auto}.ct:not(.on) .ci button{pointer-events:none}.ct .ci{pointer-events:none;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .ct time{font-size:54px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.01em;margin-top:14px}
-.ct .cs{color:var(--ctp);font-weight:600;font-size:15px;line-height:1.3;min-height:20px}
+.ct .cs:empty{display:none}.ct .cs{color:var(--ctp);font-weight:600;font-size:15px;line-height:1.3;min-height:20px}
 .ct .cb{display:flex;align-items:center;justify-content:center;margin-top:8px;position:relative}
 .ct button{font-family:inherit;border:0;cursor:pointer}.ct button:focus-visible{outline:3px solid var(--ctp);outline-offset:2px}
 .ct .cp{width:56px;height:56px;border-radius:50%;background:#e0497f;color:#fff;display:grid;place-items:center;box-shadow:0 8px 18px -8px #e0497f;transition:transform .2s var(--e)}.ct .cp:active{transform:scale(.92)}
 .ct .cz{position:absolute;left:64px;width:44px;height:44px;border-radius:50%;background:none;color:var(--ctm);display:grid;place-items:center}.ct .cz[hidden]{display:none}
-.ct .cm{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
-.ct .cm button{height:44px;border-radius:22px;background:var(--ctb);color:var(--ctm);font-size:16px;font-weight:600;transition:background .2s,color .2s,opacity .2s}.ct .cm button[aria-pressed=true]{background:#e0497f;color:#fff}.ct .cm button:disabled{opacity:.45;cursor:default}.ct .cm button[aria-pressed=true]:disabled{opacity:1}
+.ct .cw{display:flex;align-items:center;justify-content:center;gap:2px;margin-top:18px;position:relative}.ct [hidden]{display:none}
+.ct .cw::before{content:"";position:absolute;left:-10px;right:-10px;top:38px;height:38px;border-radius:19px;background:var(--ctb);opacity:.75}
+.ct .wh{position:relative;width:58px;height:114px;overflow-y:scroll;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none;touch-action:pan-y;pointer-events:auto;-webkit-mask:linear-gradient(transparent,#000 36%,#000 64%,transparent);mask:linear-gradient(transparent,#000 36%,#000 64%,transparent);outline-offset:-2px}.ct .wh::-webkit-scrollbar{display:none}.ct .wh:focus-visible{outline:3px solid var(--ctp);border-radius:18px}
+.ct .wh::before,.ct .wh::after{content:"";display:block;height:38px}.ct .wh i{display:block;height:38px;font-style:normal;font-size:24px;line-height:40px;font-weight:600;color:var(--ctm);scroll-snap-align:center;font-variant-numeric:tabular-nums;cursor:pointer;transition:color .15s,transform .15s}.ct .wh i.on{color:var(--ctk);font-weight:800;transform:scale(1.22)}
+.ct .cw em{position:relative;font-style:normal;font-size:15px;font-weight:600;color:var(--ctp);margin-right:6px}.ct .cw em:last-child{margin-right:0}
+.ct time.lg{font-size:44px}.ctn.lg{font-size:16px}
 #ctHead{cursor:pointer;touch-action:manipulation;transition:transform .5s linear}.ct.run #ctFace{animation:ctbob 2.4s ease-in-out infinite}.ct.ring #ctFace{animation:ctbeat .9s ease-in-out infinite}.ct.ring .cp{animation:ctbeat .9s ease-in-out infinite}
 .ctn{position:fixed;left:0;top:0;z-index:45;width:72px;height:72px;padding:0;border:0;border-radius:50%;background:#fff1f6;color:#4a3350;font:800 19px/72px "Baloo 2",Inter,sans-serif;font-variant-numeric:tabular-nums;text-align:center;box-shadow:0 6px 18px -5px #7a2f5599;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.ctn[hidden]{display:none}.ctn:active{cursor:grabbing}.ctn::after{content:"";position:absolute;inset:-6px;border-radius:50%}.ctn svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.ctn span{position:relative;display:block;padding-top:2px}.ctn.ps span{opacity:.5}.ctn:focus-visible{outline:3px solid #e0497f;outline-offset:2px}
 :root[data-theme=dark] .ctn{background:#3a2338;color:#ffe9f1;box-shadow:0 6px 18px -4px #000c}
@@ -121,10 +125,9 @@ main{margin-left:288px;min-height:100vh}
 </aside>
 <div class="ct" id="ct" role="dialog" aria-label="Study timer">
  <div class="cr"><svg viewBox="0 0 256 256" aria-hidden="true"><defs><linearGradient id="ctG" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb07a"/><stop offset="1" stop-color="#ff6f9c"/></linearGradient></defs>
-  <circle cx="128" cy="128" r="108" fill="none" stroke="var(--ctr)" stroke-width="11"/><circle id="ctArc" cx="128" cy="128" r="108" fill="none" stroke="url(#ctG)" stroke-width="11" stroke-linecap="round" pathLength="1000" stroke-dasharray="1000 1000" transform="rotate(-90 128 128)"/>
+  <circle cx="128" cy="128" r="116" fill="none" stroke="var(--ctr)" stroke-width="11"/><circle id="ctArc" cx="128" cy="128" r="116" fill="none" stroke="url(#ctG)" stroke-width="11" stroke-linecap="round" pathLength="1000" stroke-dasharray="1000 1000" transform="rotate(-90 128 128)"/>
   <g id="ctHead"><circle r="26" fill="transparent"/><g id="ctFace"><path d="M0 19C-9 12-21 5-21-6c0-8 6-12 11-12 5 0 8 3 10 6 2-3 5-6 10-6 5 0 11 4 11 12C21 5 9 12 0 19z" fill="#ff7fa6" stroke="#e0497f" stroke-width="2.2" stroke-linejoin="round"/><g id="ctEyes" fill="none" stroke="#5a2340" stroke-width="2" stroke-linecap="round"><path d="M-11-3q3 3 6 0M5-3q3 3 6 0M-3 3q3 3 6 0"/></g><ellipse cx="-12" cy="3" rx="3" ry="1.8" fill="#ffc2d4"/><ellipse cx="12" cy="3" rx="3" ry="1.8" fill="#ffc2d4"/></g></g></svg>
-  <div class="ci"><time id="ctT" role="timer">30:00</time><span class="cs" id="ctS" aria-live="polite"></span><div class="cb"><button type="button" class="cp" id="ctP"></button><button type="button" class="cz" id="ctR" aria-label="Reset" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.5-5.8L4 8.5"/><path d="M4 3.5v5h5"/></svg></button></div></div></div>
- <div class="cm" id="ctM" role="group" aria-label="Kitni der"></div>
+  <div class="ci"><time id="ctT" role="timer">30:00</time><div class="cw" id="ctW" hidden><div class="wh" id="ctH" tabindex="0" role="spinbutton" aria-label="Hours"></div><em>hr</em><div class="wh" id="ctMi" tabindex="0" role="spinbutton" aria-label="Minutes"></div><em>min</em></div><span class="cs" id="ctS" aria-live="polite"></span><div class="cb"><button type="button" class="cp" id="ctP"></button><button type="button" class="cz" id="ctR" aria-label="Reset" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.5-5.8L4 8.5"/><path d="M4 3.5v5h5"/></svg></button></div></div></div>
 </div>
 <button type="button" class="ctn" id="ctN" hidden><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="none" stroke="#f08fb04d" stroke-width="2.2"/><circle id="ctNa" cx="18" cy="18" r="16" fill="none" stroke="#ff6f9c" stroke-width="2.2" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 18 18)"/><path transform="translate(18 2) scale(.2)" d="M0 19C-9 12-21 5-21-6c0-8 6-12 11-12 5 0 8 3 10 6 2-3 5-6 10-6 5 0 11 4 11 12C21 5 9 12 0 19z" fill="#ff7fa6" stroke="#e0497f" stroke-width="4"/></svg><span id="ctNt"></span></button>
 <div class="scrim" id="scrim"></div>
@@ -987,25 +990,31 @@ $('thm').addEventListener('click',()=>thmSet(document.documentElement.dataset.th
 $('menu').addEventListener('click',()=>document.body.classList.add('dr'));
 $('scrim').addEventListener('click',()=>document.body.classList.remove('dr'));
 /* ---------- cute study timer (logo pe tap) ---------- */
-{const LIST=[10,15,20,30,45,60],TK='bv-timer',box=$('ct'),btn=$('ctLogo');
+{const MAXH=3,IH=38,okM=m=>Number.isInteger(m)&&m>0&&m<(MAXH+1)*60,TK='bv-timer',box=$('ct'),btn=$('ctLogo');
  let t={min:30,left:18e5,end:0,ring:0},iv=0,mb=$('ctN'),mini=0,mx=-1,my=-1,ac=null,out=null,loopT=0,wl=null;
- try{const o=JSON.parse(localStorage.getItem(TK));if(o&&LIST.includes(o.min)&&o.left>=0&&o.left<=o.min*6e4&&o.end>=0)t={min:o.min,left:o.left,end:o.end,ring:0}}catch(e){}
+ try{const o=JSON.parse(localStorage.getItem(TK));if(o&&okM(o.min)&&o.left>=0&&o.left<=o.min*6e4&&o.end>=0)t={min:o.min,left:o.left,end:o.end,ring:0}}catch(e){}
  const keep=()=>{try{localStorage.setItem(TK,JSON.stringify(t))}catch(e){}};
  const left=()=>t.end?Math.max(0,t.end-Date.now()):t.left,full=()=>t.min*6e4;
  const I={play:'<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2c0-1 1-1.6 1.9-1.1l9.8 6.7c.8.5.8 1.8 0 2.3l-9.8 6.8c-.9.5-1.9-.1-1.9-1.1z"/></svg>',pause:'<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4.4" height="15" rx="2"/><rect x="13.6" y="4.5" width="4.4" height="15" rx="2"/></svg>',stop:'<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="3"/></svg>'};
- const draw=()=>{const L=t.ring?0:left(),f=L/full(),s=Math.ceil(L/1000),a=(f-.25)*2*Math.PI,run=!!t.end,st=t.ring?'stop':run?'pause':'play';
-  $('ctT').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+ const draw=()=>{const L=t.ring?0:left(),f=L/full(),s=Math.ceil(L/1000),a=(f-.25)*2*Math.PI,run=!!t.end,pick=!t.ring&&!run&&L>=full(),st=t.ring?'stop':run?'pause':'play';
+  const h=Math.floor(s/3600),p2=n=>String(n).padStart(2,'0');$('ctT').textContent=(h?h+':':'')+p2(Math.floor(s/60)%60)+':'+p2(s%60);$('ctT').classList.toggle('lg',h>0);mb.classList.toggle('lg',h>0);
+  $('ctT').hidden=pick;if($('ctW').hidden===pick){$('ctW').hidden=!pick;if(pick)sync()}
   $('ctArc').style.strokeDashoffset=1000*(1-f);$('ctArc').style.opacity=f>.001?1:0;
-  $('ctHead').style.transform=`translate(${128+108*Math.cos(a)}px,${128+108*Math.sin(a)}px)`;
-  const m=t.ring?'Time up ♡':run?'Focus time ♡':L<full()?'Pause':'Ready?';if($('ctS').textContent!==m)$('ctS').textContent=m;
+  $('ctHead').style.transform=`translate(${128+116*Math.cos(a)}px,${128+116*Math.sin(a)}px)`;
+  const m=t.ring?'Time up ♡':run?'Focus time ♡':pick?'':'Pause';if($('ctS').textContent!==m)$('ctS').textContent=m;
   if($('ctP').dataset.st!==st){$('ctP').dataset.st=st;$('ctP').innerHTML=I[st];$('ctP').setAttribute('aria-label',{play:'Start',pause:'Pause',stop:'Music band karo'}[st])}
   $('ctR').hidden=!!t.ring||L>=full();box.classList.toggle('run',run);box.classList.toggle('ring',!!t.ring);
-  $('ctM').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.min===t.min);b.disabled=run});
   if(mini){const x=$('ctT').textContent;$('ctNt').textContent=x;$('ctNa').style.strokeDashoffset=100*(1-f);mb.classList.toggle('ps',!run);mb.setAttribute('aria-label','Timer, '+x+' baaki. Tap karke bada karo')}};
- $('ctM').innerHTML=LIST.map(m=>`<button type="button" data-min="${m}">${m===60?'1 hr':m+' min'}</button>`).join('');
+ /* scroll wheel: hr + min */
+ const WH=[[$('ctH'),MAXH+1],[$('ctMi'),60]];WH.forEach(([w,n])=>{w.innerHTML=Array.from({length:n},(_,k)=>`<i>${n>9?String(k).padStart(2,'0'):k}</i>`).join('');w.setAttribute('aria-valuemin',0);w.setAttribute('aria-valuemax',n-1)});
+ const at=([w,n])=>Math.min(n-1,Math.max(0,Math.round(w.scrollTop/IH))),mark=()=>WH.forEach(x=>{const k=at(x);x[0].setAttribute('aria-valuenow',k);const c=x[0].children;if(!c[k].classList.contains('on')){x[0].querySelector('.on')?.classList.remove('on');c[k].classList.add('on')}});
+ const sync=()=>{WH[0][0].scrollTop=Math.floor(t.min/60)*IH;WH[1][0].scrollTop=t.min%60*IH;mark()};
+ let wt=0;WH.forEach((x,q)=>{const w=x[0];w.addEventListener('scroll',()=>{if($('ctW').hidden||!box.classList.contains('on'))return;mark();const v=at(WH[0])*60+at(WH[1]);t.min=v||1;t.left=full();clearTimeout(wt);wt=setTimeout(()=>{if($('ctW').hidden)return;if(!(at(WH[0])*60+at(WH[1])))WH[1][0].scrollTo({top:IH,behavior:'smooth'});keep()},180)},{passive:true});
+  w.addEventListener('click',e=>{const k=[...w.children].indexOf(e.target);if(k>=0)w.scrollTo({top:k*IH,behavior:'smooth'})});
+  w.addEventListener('keydown',e=>{const d={ArrowUp:-1,ArrowDown:1,PageUp:-5,PageDown:5}[e.key];if(d){e.preventDefault();w.scrollTop=(at(x)+d)*IH}})});
  const place=()=>{mx=Math.min(Math.max(6,mx),innerWidth-78);my=Math.min(Math.max(6,my),innerHeight-78);mb.style.transform=`translate(${mx}px,${my}px)`},keepN=()=>{try{localStorage.setItem('bv-timer-mini',JSON.stringify([mini,mx,my]))}catch(e){}};
  const small=(o,q)=>{mini=o?1:0;mb.hidden=!o;if(o){box.classList.remove('on');btn.setAttribute('aria-expanded',false);place();draw()}if(!q)keepN()};
- const show=o=>{if(o&&mini)small(0);box.classList.toggle('on',o);btn.setAttribute('aria-expanded',o);if(o)draw()};
+ const show=o=>{if(o&&mini)small(0);box.classList.toggle('on',o);btn.setAttribute('aria-expanded',o);if(o){draw();if(!$('ctW').hidden)sync()}};
  /* romantic music-box dhun: apni banayi hui, koi file nahi, offline chalti hai */
  const wake=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().catch(()=>{})}catch(e){}};
  const note=(m,at,len,v)=>{const f=440*2**((m-69)/12);[[1,1],[2,.22],[4,.07]].forEach(([h,g])=>{const o=ac.createOscillator(),e=ac.createGain();o.type='sine';o.frequency.value=f*h;e.gain.setValueAtTime(0,at);e.gain.linearRampToValueAtTime(v*g,at+.012);e.gain.exponentialRampToValueAtTime(.0004,at+len/(h>1?2:1));o.connect(e);e.connect(out);o.start(at);o.stop(at+len+.05)})};
@@ -1022,7 +1031,6 @@ $('scrim').addEventListener('click',()=>document.body.classList.remove('dr'));
  const go=()=>{clearInterval(iv);iv=setInterval(tick,250);awake()};
  $('ctP').onclick=()=>{if(t.ring){t.ring=0;hush()}else if(t.end){t.left=left();t.end=0;clearInterval(iv);iv=0;sleep()}else{wake();t.end=Date.now()+t.left;go()}keep();draw()};
  $('ctR').onclick=()=>{clearInterval(iv);iv=0;t.end=0;t.left=full();sleep();keep();draw()};
- $('ctM').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(t.ring){t.ring=0;hush()}t.min=+b.dataset.min;t.left=full();keep();draw()};
  btn.onclick=()=>{const o=!box.classList.contains('on');show(o);document.body.classList.remove('dr')};
  document.addEventListener('pointerdown',e=>{if(t.end||t.ring)wake();if(box.classList.contains('on')&&!t.ring&&!box.contains(e.target)&&!btn.contains(e.target)&&e.target.id!=='menu')show(false)});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!t.ring&&box.classList.contains('on')){show(false);btn.focus()}});
