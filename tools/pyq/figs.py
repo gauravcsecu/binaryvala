@@ -125,6 +125,7 @@ def hasse(levels, covers, hl=(), gn=(), wn=(), r=16, gx=70, gy=62, title=None):
     P = {}
     for i, l in enumerate(levels):
         for j, v in enumerate(l):
+            if v is None: continue
             P[v] = (30 + (j + (mw - len(l)) / 2) * gx + r, top + 26 + (len(levels) - 1 - i) * gy)
     W = 60 + (mw - 1) * gx + 2 * r; H = top + 26 + (len(levels) - 1) * gy + r + 18
     body = _txt(W / 2, 13, title, 'tb') if title else ''
@@ -331,3 +332,65 @@ def blocks(boxes, links=(), W=None, H=None, title=None):
 
 def fence(svg, cap=None):
     return '```svg\n' + svg + '\n```' + (f'\nFIG: {cap}' if cap else '')
+
+# ---------------- automatic neat layout on a lattice (small graphs) ----------------
+def _cross(p1, p2, p3, p4):
+    def o(a, b, c): return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+    d1, d2, d3, d4 = o(p3, p4, p1), o(p3, p4, p2), o(p1, p2, p3), o(p1, p2, p4)
+    return (d1 * d2 < 0) and (d3 * d4 < 0)
+
+def _segdist(p, a, b):
+    ax, ay = a; bx, by = b; px, py = p; dx, dy = bx - ax, by - ay; L = dx * dx + dy * dy or 1
+    t = max(0, min(1, ((px - ax) * dx + (py - ay) * dy) / L)); qx, qy = ax + t * dx, ay + t * dy
+    return math.hypot(px - qx, py - qy), t
+
+def autolayout(nodes, edges, cols=None, rows=None, seed=7, iters=6000):
+    """place nodes on lattice points minimising crossings, node-on-edge hits and edge length."""
+    import random
+    n = len(nodes); cols = cols or max(3, math.ceil(math.sqrt(n * 1.6))); rows = rows or max(2, math.ceil(n / cols) + 1)
+    pts = [(c, r) for r in range(rows) for c in range(cols)]
+    E = [(e[0], e[1]) for e in edges if e[0] != e[1]]
+    def cost(P):
+        s = 0
+        for i in range(len(E)):
+            a, b = P[E[i][0]], P[E[i][1]]
+            s += math.hypot(a[0] - b[0], a[1] - b[1]) * 1.0
+            for v in nodes:
+                if v in E[i]: continue
+                d, t = _segdist(P[v], a, b)
+                if d < .25 and 0 < t < 1: s += 40
+            for j in range(i + 1, len(E)):
+                if set(E[i]) & set(E[j]): continue
+                if _cross(a, b, P[E[j][0]], P[E[j][1]]): s += 12
+        return s
+    best = None
+    for k in range(4):
+        rnd = random.Random(seed + k); order = pts[:]; rnd.shuffle(order)
+        P = {v: order[i] for i, v in enumerate(nodes)}; free = order[n:]; c = cost(P); T = 3.0
+        for it in range(iters // 4):
+            v = rnd.choice(nodes)
+            if free and rnd.random() < .5:
+                j = rnd.randrange(len(free)); old = P[v]; P[v] = free[j]; nc = cost(P)
+                if nc <= c or rnd.random() < math.exp((c - nc) / T): c = nc; free[j] = old
+                else: P[v] = old
+            else:
+                u = rnd.choice(nodes); P[u], P[v] = P[v], P[u]; nc = cost(P)
+                if nc <= c or rnd.random() < math.exp((c - nc) / T): c = nc
+                else: P[u], P[v] = P[v], P[u]
+            T = max(.02, T * .999)
+        if best is None or c < best[0]: best = (c, dict(P))
+    return best[1], best[0]
+
+def parse_edges(line):
+    """'a-b 5, b→c −3, d-e' -> (nodes, edges, directed)"""
+    import re
+    line = line.strip().strip('`'); line = re.sub(r'^[A-Za-z ]+:\s*', '', line)
+    directed = '→' in line; out = []; nodes = []
+    for part in re.split(r',\s*', line):
+        m = re.match(r'\s*(\S+?)\s*(?:-|→|–)\s*(\S+?)(?:\s+([−\-]?[\w.]+))?\s*$', part)
+        if not m: continue
+        a, b, w = m.group(1), m.group(2), m.group(3)
+        for x in (a, b):
+            if x not in nodes: nodes.append(x)
+        out.append((a, b, w.replace('-', '−')) if w else (a, b))
+    return nodes, out, directed
