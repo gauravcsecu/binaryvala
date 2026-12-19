@@ -41,6 +41,34 @@ sup{font-size:.74em;line-height:0;vertical-align:baseline;position:relative;top:
 .pqf label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mute);font-weight:600}
 .pqf select{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 10px;font-size:15px;min-height:42px;outline:0}
 .pqf select:disabled{opacity:.55}
+.bsw{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mute);font-weight:600;min-width:0}
+.bsel{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:8px 10px 8px 13px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:600;text-align:left;cursor:pointer;transition:border-color .2s,box-shadow .2s,background .2s}
+.bsel span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bsel svg{flex:none;width:18px;height:18px;color:var(--mute);transition:transform .25s var(--e),color .2s}
+.bsel:hover:not(:disabled){border-color:var(--bd2)}
+.bsel.on{border-color:var(--y);box-shadow:0 0 0 3px #f2b70533}.bsel.on svg{transform:rotate(180deg);color:var(--y)}
+.bsel.set{border-color:#f2b70599}.bsel:disabled{opacity:.5;cursor:default;font-weight:500;color:var(--mute)}
+.bscr{position:fixed;inset:0;z-index:58;background:transparent}
+.bpop{position:fixed;z-index:60;min-width:240px;max-height:min(420px,62vh);overflow-y:auto;overscroll-behavior:contain;padding:6px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 18px 48px -12px #0b0f1966,0 2px 6px #0b0f1914;animation:bpin .18s var(--e);scrollbar-width:thin}
+:root[data-theme=dark] .bpop{box-shadow:0 22px 50px -10px #000c,0 0 0 1px #f2b70514}
+@keyframes bpin{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+.bpop .bph{display:flex;align-items:center;justify-content:space-between;padding:8px 10px 6px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.bpop .bph i{width:30px;height:3px;border-radius:2px;background:var(--y);opacity:.8}
+.bpop .bo{display:flex;align-items:center;gap:11px;width:100%;min-height:46px;padding:8px 10px;border:0;border-radius:11px;background:none;color:var(--ink);font:inherit;font-size:14.5px;font-weight:500;text-align:left;cursor:pointer;transition:background .15s}
+.bpop .bo+.bo{margin-top:2px}
+.bpop .bo:hover,.bpop .bo:focus-visible{background:var(--soft);outline:0}
+.bpop .bo.on{background:var(--accs);color:var(--ink);font-weight:700}
+.bpop .bo .bt{flex:1;min-width:0;line-height:1.3}
+.bpop .bo .bic{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--soft);border:1px solid var(--line);font-size:10.5px;font-weight:800;letter-spacing:.02em;color:var(--mute)}
+.bpop .bo.on .bic{background:var(--y);border-color:var(--y);color:#0b0f19}
+.bpop .bo .bn{flex:none;min-width:30px;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);font-size:12px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+.bpop .bo.on .bn{background:var(--y);color:#0b0f19}
+.bpop .bo .bk{flex:none;width:18px;height:18px;color:var(--y);opacity:0}.bpop .bo.on .bk{opacity:1}
+@media(max-width:600px){.bscr{background:#0b0f1966;animation:bfade .2s}
+ .bpop{left:0!important;right:0;top:auto!important;bottom:0;width:auto!important;max-height:72vh;border-radius:22px 22px 0 0;padding:4px 10px calc(14px + env(safe-area-inset-bottom));border-bottom:0;animation:bup .28s var(--e)}
+ .bpop .bph{justify-content:center;flex-direction:column;gap:8px;padding:10px 10px 8px}.bpop .bph i{order:-1;width:40px;height:4px;background:var(--bd2);opacity:1}
+ .bpop .bo{min-height:52px;font-size:15.5px}}
+@keyframes bup{from{transform:translateY(100%)}to{transform:none}}@keyframes bfade{from{opacity:0}to{opacity:1}}
 @media(max-width:720px){.pqf{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pq .hist,.qcard .hist{margin-left:auto;display:inline-flex;gap:4px;align-items:center}.pq .hist small,.qcard .hist small{font-size:11px;color:var(--mute);margin-right:2px}
 .pq .hist i,.qcard .hist i{font-style:normal;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-size:11px;font-weight:700}
@@ -319,6 +347,16 @@ body.xfs aside,body.xfs .mbar,body.xfs .scrim{display:none}body.xfs main{margin-
 a.hero{color:inherit;flex-wrap:wrap;transition:transform .25s var(--e),box-shadow .25s}a.hero:hover{transform:translateY(-2px);box-shadow:0 10px 30px -18px #0b0f1940}
 .azcap{flex-basis:100%;font-size:12.5px;font-weight:600;color:var(--tagy);border-top:1px solid var(--line);padding-top:10px}
 .ro{cursor:default;animation:none!important}.ro:hover{transform:none!important}.ro em{margin-left:auto;font-style:normal;font-size:12px;color:var(--mute);white-space:nowrap}
+.fig{margin:12px 0 4px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow-x:auto;text-align:center}
+.fig svg{max-width:100%;height:auto;font-family:Inter,system-ui,sans-serif;overflow:visible}
+.fig .t,.fig text{fill:var(--ink);font-size:13px}.fig .tm{fill:var(--mute)}.fig .tb{font-weight:700}.fig .ts{font-size:11px}
+.fig .n{fill:var(--card);stroke:var(--ink2);stroke-width:1.6}.fig .ns{fill:var(--soft);stroke:var(--bd2);stroke-width:1.2}
+.fig .e{stroke:var(--ink2);stroke-width:1.6;fill:none}.fig .em{stroke:var(--bd2);stroke-width:1.2;fill:none}.fig .ed{stroke:var(--bd2);stroke-width:1.2;fill:none;stroke-dasharray:4 4}
+.fig .h{fill:var(--accs);stroke:var(--y);stroke-width:2}.fig .he{stroke:var(--y);stroke-width:3;fill:none}.fig .hf{fill:var(--y)}.fig .th{fill:var(--tagy);font-weight:700}
+.fig .g{fill:var(--goods);stroke:var(--good);stroke-width:1.6}.fig .ge{stroke:var(--good);stroke-width:2.6;fill:none}.fig .tgo{fill:var(--good);font-weight:700}
+.fig .w{fill:var(--weaks);stroke:var(--weak);stroke-width:1.6}.fig .we{stroke:var(--weak);stroke-width:2.4;fill:none}.fig .twe{fill:var(--weak);font-weight:700}
+.fig .ar{fill:var(--ink2)}.fig .arh{fill:var(--y)}
+.figc{font-size:12.5px;color:var(--mute);text-align:center;margin:-2px 0 10px}
 .sol{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
 .clink{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;padding:8px 10px 8px 12px;border-radius:12px;background:var(--accs)}.clink span{flex:1;font-size:13px}
 .hist{display:inline-flex;gap:4px;flex-wrap:wrap}.hist i{font-style:normal;font-size:11px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--soft);color:var(--mute)}.hist i.c{color:var(--good);background:var(--goods)}.hist i.w{color:var(--weak);background:var(--weaks)}
@@ -430,14 +468,16 @@ const CKW=new Set('auto break case char const continue default do double else en
 function hlc(src){let o='',m;const re=/(\/\/.*|\/\*.*?\*\/)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(#[ \t]*[a-z]+)|([A-Za-z_]\w*)(?=\s*\()|([A-Za-z_]\w*)|(\d+(?:\.\d+)?)|([\s\S])/g;
  while((m=re.exec(src))!==null){const t=esc(m[0]);o+=m[1]?`<span class="k-c">${t}</span>`:m[2]?`<span class="k-s">${t}</span>`:m[3]?`<span class="k-p">${t}</span>`:m[4]?(CKW.has(m[4])?`<span class="k-k">${t}</span>`:`<span class="k-f">${t}</span>`):m[5]?(CKW.has(m[5])?`<span class="k-k">${t}</span>`:t):m[6]?`<span class="k-n">${t}</span>`:t}return o}
 const codeBlock=s=>`<pre class="code">${String(s).replace(/\s+$/,'').split('\n').map(l=>`<span class="cl">${hlc(l)||' '}</span>`).join('')}</pre>`;
-function rx(src){const o=[];let tb=null,sep=0,cb=null;
+const svgSafe=x=>{x=String(x).trim();return /^<svg[\s>]/.test(x)?x.replace(/<(script|foreignObject|iframe)[\s\S]*?<\/\1>/gi,'').replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*')/gi,'').replace(/(href\s*=\s*["'])\s*javascript:[^"']*/gi,'$1#'):''};
+function rx(src){const o=[];let tb=null,sep=0,cb=null,ck='';
  const inl=s=>ep(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
  const ft=()=>{if(!tb)return;const hd=sep===1?tb.shift():null;o.push(`<div class="tw"><table class="qt${hd?'':' nh'}">${hd?`<thead><tr>${hd.map(c=>`<th>${inl(c)}</th>`).join('')}</tr></thead>`:''}<tbody>${tb.map(r=>`<tr>${r.map(c=>`<td>${inl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);tb=null;sep=0};
  String(src??'').split('\n').forEach(l=>{const x=l.trim();let m;
-  if(x.startsWith('```')){if(cb===null){ft();cb=[]}else{o.push(codeBlock(cb.join('\n')));cb=null}return}
+  if(x.startsWith('```')){if(cb===null){ft();cb=[];ck=x.slice(3).trim().toLowerCase()}else{o.push(ck==='svg'?'<div class="fig">'+svgSafe(cb.join('\n'))+'</div>':codeBlock(cb.join('\n')));cb=null}return}
   if(cb!==null){cb.push(l);return}
   if(x.length>1&&x[0]==='|'&&x.endsWith('|')){const c=x.slice(1,-1).split('|').map(y=>y.trim());if(c.every(y=>/^:?-+:?$/.test(y))){if(tb&&tb.length===1)sep=1;return}(tb=tb||[]).push(c);return}
   ft();if(!x)return o.push('<div class="gap"></div>');
+  if(m=x.match(/^FIG:\s*(.*)/i))return o.push('<div class="figc">'+inl(m[1])+'</div>');
   if(m=x.match(/^DEF:\s*(.*)/i))return o.push('<div class="def">'+inl(m[1])+'</div>');
   o.push('<div class="ln">'+inl(x)+'</div>')});
  ft();if(cb!==null)o.push(codeBlock(cb.join('\n')));return '<div class="rx">'+o.join('')+'</div>'}
@@ -773,18 +813,38 @@ function pqStat(){const {base}=pqList(),cnt={all:base.length,n:0,c:0,w:0};base.f
  <div class="seg" style="margin-bottom:14px;flex-wrap:wrap">${[['all','Sab'],['n','Nahi kiye'],['w','Galat'],['c','Sahi']].map(([k,n])=>`<button class="${pf.st===k?'on':''} ${k==='w'?'w':k==='c'?'s':''}" data-pst="${k}">${n} ${cnt[k]}</button>`).join('')}</div>`}
 function pPyq(){const all=pqAll();if(!all.length)return `<h1>PYQs</h1><div class="empty" style="margin-top:20px">PYQs abhi sync nahi hue. Internet ke saath app kholo.</div>`;
  const subs=SY.filter(([s])=>all.some(q=>q.sub===s)),tops=pf.sub?SUB[pf.sub].ids.filter(i=>all.some(q=>q.topic===i)):[];
- const yrs=[...new Set(all.filter(q=>(!pf.sub||q.sub===pf.sub)&&(!pf.topic||q.topic===pf.topic)).map(q=>q.yr))].sort((a,b)=>b-a);
+ const YC={};all.forEach(q=>{if((!pf.sub||q.sub===pf.sub)&&(!pf.topic||q.topic===pf.topic))YC[q.yr]=(YC[q.yr]||0)+1});const yrs=Object.keys(YC).map(Number).sort((a,b)=>b-a);
  const {L}=pqList(),show=L.slice(0,plim);
  const opt=(v,n,cur)=>`<option value="${esc(v)}" ${String(cur)===String(v)?'selected':''}>${esc(n)}</option>`;
  return `<div class="row" style="justify-content:space-between;align-items:center"><h1>PYQs</h1>${rtBtn('p')}</div><p class="mute" style="margin:6px 0 16px">GATE CSE ke asli sawaal, topic-wise. Galat hue toh Galtiyan aur Topic Analyzer me apne aap jaate hain.${reOn('p')?' <b>Re-attempt mode ON:</b> sab sawaal fresh, naya jawab purane ki jagah lega.':''}</p>
- <div class="pqf"><label><span>Subject</span><select data-pf="sub">${opt('','Sab subjects',pf.sub)}${subs.map(([s,sn])=>opt(s,sn,pf.sub)).join('')}</select></label>
- <label><span>Topic</span><select data-pf="topic" ${pf.sub?'':'disabled'}>${opt('',pf.sub?'Sab topics':'Pehle subject chuno',pf.topic)}${tops.map(i=>opt(i,TOP[i].tn+' ('+all.filter(q=>q.topic===i).length+')',pf.topic)).join('')}</select></label>
- <label><span>Saal</span><select data-pf="yr">${opt('','Sab saal',pf.yr)}${yrs.map(y=>opt(y,y,pf.yr)).join('')}</select></label>
- <label><span>Order</span><select data-pf="sort">${opt('new','Naye pehle',pf.sort)}${opt('old','Purane pehle',pf.sort)}</select></label></div>
+ <div class="pqf">${bsel('sub','Subject',[{v:'',n:'Sab subjects',c:all.length,ic:'ALL'},...subs.map(([s,sn])=>({v:s,n:sn,c:all.filter(q=>q.sub===s).length,ic:s.toUpperCase()}))],pf.sub)}
+ ${bsel('topic','Topic',pf.sub?[{v:'',n:'Sab topics',c:all.filter(q=>q.sub===pf.sub).length},...tops.map(i=>({v:i,n:TOP[i].tn,c:all.filter(q=>q.topic===i).length}))]:[{v:'',n:'Pehle subject chuno'}],pf.topic,!pf.sub)}
+ ${bsel('yr','Saal',[{v:'',n:'Sab saal',c:yrs.reduce((a,y)=>a+(YC[y]||0),0)},...yrs.map(y=>({v:String(y),n:String(y),c:YC[y]}))],pf.yr)}
+ ${bsel('sort','Order',[{v:'new',n:'Naye pehle'},{v:'old',n:'Purane pehle'}],pf.sort)}</div>
  <div id="pqstat">${pqStat()}</div>
  <div id="pqlist">${show.length?show.map(pqCard).join(''):'<div class="empty">Is filter me koi sawaal nahi.</div>'}</div>
  ${L.length>show.length?`<div class="row" style="justify-content:center"><button class="btn g" data-pmore>Aur dikhao (${L.length-show.length} baaki)</button></div>`:''}
  <p class="sm mute" style="margin-top:18px">Source: official GATE CSE papers. Topic-wise list practicepaper.in se mila ke banayi gayi hai. C wale har answer ko code chala ke check kiya gaya hai.</p>`}
+/* ---------- app ka apna dropdown menu (PYQ filters) ---------- */
+const BSO={};
+function bsel(k,label,opts,cur,dis){BSO[k]={label,opts};const o=opts.find(x=>String(x.v)===String(cur??''))||opts[0];
+ return `<div class="bsw"><span>${esc(label)}</span><button type="button" class="bsel${cur&&String(cur)!==String(opts[0].v)?' set':''}" data-bs="${k}" aria-haspopup="listbox" aria-expanded="false" ${dis?'disabled':''}><span>${esc(o.n)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div>`}
+function bsClose(f){const p=$('bpop');if(!p)return;const k=p.dataset.k;p.remove();$('bscr')?.remove();const b=document.querySelector(`.bsel[data-bs="${k}"]`);if(b){b.classList.remove('on');b.setAttribute('aria-expanded','false');if(f)b.focus()}}
+function bsOpen(b){const k=b.dataset.bs,d=BSO[k];if(!d)return;bsClose();const cur=String(pf[k]??'');
+ const chk='<svg class="bk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+ const sc=document.createElement('div');sc.id='bscr';sc.className='bscr';document.body.appendChild(sc);
+ const p=document.createElement('div');p.id='bpop';p.className='bpop';p.dataset.k=k;p.setAttribute('role','listbox');p.setAttribute('aria-label',d.label);
+ p.innerHTML=`<div class="bph"><i></i>${esc(d.label)} chuno</div>`+d.opts.map(o=>{const on=String(o.v)===cur;return `<button type="button" class="bo${on?' on':''}" role="option" aria-selected="${on}" data-bv="${esc(o.v)}">${o.ic?`<span class="bic">${esc(o.ic)}</span>`:''}<span class="bt">${esc(o.n)}</span>${o.c!==undefined?`<span class="bn">${o.c}</span>`:''}${chk}</button>`}).join('');
+ document.body.appendChild(p);b.classList.add('on');b.setAttribute('aria-expanded','true');
+ if(innerWidth>600){const r=b.getBoundingClientRect(),w=Math.max(r.width,260),h=p.offsetHeight;let l=Math.min(r.left,innerWidth-w-10),t=r.bottom+6;if(t+h>innerHeight-10&&r.top-h-6>10)t=r.top-h-6;p.style.left=Math.max(10,l)+'px';p.style.top=t+'px';p.style.width=w+'px'}
+ const on=p.querySelector('.bo.on')||p.querySelector('.bo');on.scrollIntoView({block:'nearest'});on.focus({preventScroll:true});
+ sc.addEventListener('click',()=>bsClose());
+ p.addEventListener('click',e=>{const o=e.target.closest('.bo');if(!o)return;const v=o.dataset.bv;bsClose(1);if(String(pf[k]??'')===v)return;pf[k]=v;if(k==='sub'){pf.topic='';pf.yr=''}if(k==='topic')pf.yr='';plim=20;pqRefresh()});
+ p.addEventListener('keydown',e=>{const L=[...p.querySelectorAll('.bo')],i=L.indexOf(document.activeElement);if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();L[(i+(e.key==='ArrowDown'?1:-1)+L.length)%L.length].focus()}else if(e.key==='Home'){e.preventDefault();L[0].focus()}else if(e.key==='End'){e.preventDefault();L[L.length-1].focus()}else if(e.key==='Tab'){e.preventDefault()}})}
+document.addEventListener('click',e=>{const b=e.target.closest('.bsel');if(!b||b.disabled)return;e.preventDefault();if(b.classList.contains('on'))bsClose(1);else bsOpen(b)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('bpop')){e.stopPropagation();bsClose(1)}},true);
+addEventListener('resize',()=>{if($('bpop')&&innerWidth>600)bsClose()});
+addEventListener('hashchange',()=>bsClose());
 const pqShort=q=>{let t=q.q.replace(/`/g,'').replace(/\s*\n\s*/g,' · ');if(t.length>130){t=t.slice(0,130);t=t.slice(0,t.lastIndexOf(' '))+' …'}return t};
 function pqAnswer(id,val){const q=pqMap()[id];if(!q)return;pa[id]=val;const ok=qOk(q,val);(S.pyq[id]=S.pyq[id]||[]).push({a:val,ok,d:ymd(new Date())});if(S.pyq[id].length>30)S.pyq[id].splice(0,S.pyq[id].length-30);
  if(!ok&&TOP[q.topic]&&!mis(q.topic).some(m=>m.q===q.q))mis(q.topic).unshift({q:q.q,text:pqShort(q)+' → Sahi: '+qAns(q),why:'concept',src:'PYQ · '+q.paper,d:ymd(new Date())});
