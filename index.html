@@ -114,11 +114,11 @@ main{margin-left:288px;min-height:100vh}
 :root[data-theme=dark] .ct .tk,:root[data-theme=dark] #ctArc,:root[data-theme=dark] .ctn .tk,:root[data-theme=dark] #ctNa{filter:drop-shadow(0 0 2.5px #f5b700cc)}
 .ct .wm,.ctn .wm{color:var(--ctw);opacity:var(--cwo)}
 #ctHead{cursor:pointer;touch-action:manipulation}#ctFace,#ctEyes{transform-box:fill-box}#ctFace{transform-origin:50% 100%}#ctEyes{transform-origin:50% 50%;animation:ctblink 5s infinite}
-.ct.run #ctFace{animation:ctsway 2.6s ease-in-out infinite}.ct.ring #ctFace{animation:ctbeat .9s ease-in-out infinite}.ct.ring .cp{animation:ctbeat .9s ease-in-out infinite}
+.ct.run #ctFace{animation:ctsway 2.6s ease-in-out infinite}.ct.tup #ctFace{animation:ctbeat .9s ease-in-out infinite}.ct.tup .cp{animation:ctbeat .9s ease-in-out infinite}.ct.tup .tk{animation:ctglow .9s ease-in-out infinite}
 .ctn{position:fixed;left:0;top:0;z-index:45;width:80px;height:80px;padding:0;border:0;border-radius:50%;background:var(--ctg);color:var(--ctk);font:800 17px/80px "Baloo 2",Inter,sans-serif;font-variant-numeric:tabular-nums;text-align:center;box-shadow:inset 0 0 0 1px #f5b70040,0 0 22px -6px #f5b70080,0 8px 20px -8px #6b4e0099;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.ctn[hidden]{display:none}.ctn:active{cursor:grabbing}.ctn::after{content:"";position:absolute;inset:-24px -6px -6px;border-radius:40px}.ctn svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.ctn span{position:relative;display:block;padding-top:2px;text-shadow:0 0 14px var(--ctgl)}.ctn.ps span{opacity:.5}.ctn:focus-visible{outline:3px solid #f5b700;outline-offset:2px}
 :root[data-theme=dark] .ctn{box-shadow:inset 0 0 0 1px #ffffff14,0 0 26px -4px #f5b70099,0 8px 22px -6px #000d}
 .ctn .tk line{stroke:var(--ctp);stroke-linecap:round}.ctn .tk .q{stroke:var(--ctq)}
-@keyframes ctsway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}@keyframes ctblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}@keyframes ctbeat{0%,45%,100%{transform:scale(1)}15%{transform:scale(1.13)}30%{transform:scale(1.02)}}
+@keyframes ctglow{50%{opacity:.45}}@keyframes ctsway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}@keyframes ctblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}@keyframes ctbeat{0%,45%,100%{transform:scale(1)}15%{transform:scale(1.13)}30%{transform:scale(1.02)}}
 @media(prefers-reduced-motion:reduce){#ctEyes,.ct.run #ctFace{animation:none}}
 .ib{border:0;background:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center}.ib:hover{background:var(--soft)}
 </style>
@@ -1014,10 +1014,10 @@ $('scrim').addEventListener('click',()=>document.body.classList.remove('dr'));
   $('ctT').hidden=pick;if($('ctW').hidden===pick){$('ctW').hidden=!pick;if(pick)sync()}
   $('ctArc').style.strokeDashoffset=1000*(1-f);$('ctArc').style.opacity=f>.001?1:0;
   $('ctDot').style.transform=`translate(${128+121*Math.cos(a)}px,${128+121*Math.sin(a)}px)`;$('ctDot').style.opacity=f>.001?1:0;
-  const lit=Math.ceil(f*60-1e-6);if(lit!==tkL){tkL=lit;TKS.forEach((e,i)=>e.classList.toggle('off',i>=lit))}
+  const lit=t.ring?60:Math.ceil(f*60-1e-6);if(lit!==tkL){tkL=lit;TKS.forEach((e,i)=>e.classList.toggle('off',i>=lit))}
   const m=t.ring?'Time up ♡':run?'Focus time ♡':pick?'':'Pause';if($('ctS').textContent!==m)$('ctS').textContent=m;
   if($('ctP').dataset.st!==st){$('ctP').dataset.st=st;$('ctP').innerHTML=I[st];$('ctP').setAttribute('aria-label',{play:'Start',pause:'Pause',stop:'Music band karo'}[st])}
-  $('ctR').hidden=!!t.ring||L>=full();box.classList.toggle('run',run);box.classList.toggle('ring',!!t.ring);
+  $('ctR').hidden=!!t.ring||L>=full();box.classList.toggle('run',run);box.classList.toggle('tup',!!t.ring);
   if(mini){const x=$('ctT').textContent;$('ctNt').textContent=x;$('ctNa').style.strokeDashoffset=100*(1-f);mb.classList.toggle('ps',!run);mb.setAttribute('aria-label','Timer, '+x+' baaki. Tap karke bada karo')}};
  /* scroll wheel: hr + min */
  const WH=[[$('ctH'),MAXH+1],[$('ctMi'),60]];WH.forEach(([w,n])=>{w.innerHTML=Array.from({length:n},(_,k)=>`<i>${n>30?String(k).padStart(2,'0'):k}</i>`).join('');w.setAttribute('aria-valuemin',0);w.setAttribute('aria-valuemax',n-1)});
