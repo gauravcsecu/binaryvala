@@ -13,3 +13,4 @@ and sync automatically when the app opens online.
   to the end of the same `## ` section. So keep existing lines and headings as they are when extending a topic.
 - **Powers**: content me `n^(n−2)` / `2^k` hi likho; app, demos aur PDFs use khud upar chadha ke dikhate hain (`pw()` in index.html, `tools/powers.py`).
   Cheat sheet HTML me seedha `<sup>` likho.
+- **Study timer**: logo (`#ctLogo`) pe tap → circular timer (`#ct` in `index.html`). End time `bv-timer` (localStorage) me, isliye reload pe bhi chalta hai. Dhun Web Audio se banti hai, koi audio file nahi.
