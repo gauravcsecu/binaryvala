@@ -2,130 +2,146 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Binary Vala: GATE CSE 2027 revision app</title>
-<meta name="description" content="GATE CSE ke notes, previous year questions, MCQ aur visual demos ek hi app me. Phone par install karo aur offline bhi padho.">
-<meta property="og:title" content="Binary Vala: GATE CSE 2027">
-<meta property="og:description" content="Notes, PYQs, MCQs aur visual demos ek app me.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Binary Vala: Free GATE CSE 2027 app (notes, PYQ, MCQ, mock test)</title>
+<meta name="description" content="Free GATE CSE app: 1,800+ previous year questions, MCQs, mock tests, notes aur visual demos. Offline bhi chalta hai, login nahi.">
+<meta property="og:title" content="Binary Vala: Free GATE CSE 2027 app">
+<meta property="og:description" content="PYQ, MCQ, mock test, notes aur visual demos. Offline, bina login.">
 <meta property="og:image" content="https://gauravcsecu.github.io/binaryvala/og-image.png">
-<meta name="theme-color" content="#121212">
+<meta name="theme-color" content="#101010">
 <link rel="icon" href="icon-192.png">
 <style>
-:root{--bg:#121212;--card:#1c1c1c;--line:#2e2e2e;--ink:#f6f4ee;--mute:#aaa79f;--gold:#f5b700}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
+:root{--bg:#101010;--card:#1b1b1b;--line:#2d2d2d;--ink:#f6f4ee;--mute:#aaa79f;--gold:#f5b700}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
-.w{max-width:68rem;margin:0 auto;padding-left:1.2rem;padding-right:1.2rem}
-nav{display:flex;align-items:center;gap:.6rem;padding-top:1.1rem;padding-bottom:1.1rem;font-weight:800}
+.w{max-width:66rem;margin:0 auto;padding-left:1.2rem;padding-right:1.2rem}
+.bar{position:sticky;top:0;z-index:5;background:#101010ee;border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:.6rem;padding-top:.7rem;padding-bottom:.7rem;font-weight:800}
 nav img{width:34px;height:34px;border-radius:9px}
-nav a{margin-left:auto}
-h1{font-size:clamp(2.2rem,7vw,3.8rem);line-height:1.1;letter-spacing:-.02em}
+.links{margin-left:auto;display:flex;gap:1.2rem;align-items:center}
+.links a.l{color:var(--mute);text-decoration:none;font-weight:600;display:none}
+h1{font-size:clamp(2.3rem,7vw,4rem);line-height:1.08;letter-spacing:-.025em}
 h1 em{font-style:normal;color:var(--gold)}
-h2{font-size:clamp(1.6rem,4.5vw,2.2rem);line-height:1.2;text-align:center;margin-bottom:1.6rem}
+h2{font-size:clamp(1.6rem,4.5vw,2.3rem);line-height:1.18;letter-spacing:-.01em;margin-bottom:.7rem}
+h3{font-size:1.08rem;line-height:1.3}
 p{color:var(--mute)}
-.hero{display:grid;gap:2rem;border-radius:24px;align-items:center;padding-top:2rem;padding-bottom:3rem;text-align:center;background:radial-gradient(60% 50% at 70% 20%,#f5b7001f,transparent)}
-.hero p{font-size:1.1rem;max-width:32rem;margin:1rem auto 1.5rem}
-.hero img{width:min(100%,400px);height:auto;margin:0 auto}
+.btn{display:inline-block;padding:.85rem 1.4rem;border-radius:14px;border:1px solid #555;color:var(--ink);font-weight:700;text-decoration:none}
+.btn.p{background:var(--gold);border-color:var(--gold);color:#101010}
+.btn.s{padding:.4rem .9rem;font-size:.9rem}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .btns{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center}
-.btn{display:inline-block;padding:.85rem 1.4rem;border-radius:14px;border:1px solid #555;background:none;color:var(--ink);font:700 1rem system-ui,sans-serif;text-decoration:none;cursor:pointer}
-.btn.p{background:var(--gold);border-color:var(--gold);color:#121212}
-.btn.s{padding:.45rem .9rem;font-size:.9rem}
-.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
-section{padding-top:3rem;padding-bottom:3rem}
+.pills{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-bottom:1.2rem}
+.pills span{border:1px solid #f5b70066;color:var(--gold);border-radius:99px;padding:.25rem .8rem;font-size:.85rem;font-weight:700}
+.hero{display:grid;gap:2rem;align-items:center;text-align:center;padding-top:3rem;padding-bottom:2.5rem}
+.hero p{font-size:1.12rem;max-width:33rem;margin:1.1rem auto 1.6rem}
+.hero img{width:min(100%,400px);height:auto;margin:0 auto}
+.glow{background:radial-gradient(70% 70% at 75% 30%,#f5b70024,transparent)}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;text-align:center}
-.stats div,.f,.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.2rem}
+.stats div,.sub,.f,details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.1rem}
 .stats b{display:block;font-size:2rem;color:var(--gold);line-height:1.2}
-.shots{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1rem}
-figure{flex:0 0 min(72%,260px);scroll-snap-align:center;text-align:center;margin:0 auto}
-figure img{width:100%;height:auto;border-radius:26px;border:6px solid #2a2a2a;background:#fff}
-figcaption{color:var(--mute);margin-top:.5rem;font-size:.92rem}
+.row{display:grid;gap:1.8rem;align-items:center;padding-top:3.5rem;text-align:center}
+.tag{display:inline-block;color:var(--gold);font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem}
+ul{list-style:none;margin-top:1rem;display:inline-block;text-align:left}
+li{padding:.25rem 0 .25rem 1.7rem;position:relative}
+li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:800}
+.phone{width:min(76%,285px);height:auto;border-radius:30px;border:7px solid #2a2a2a;background:#fff;margin:0 auto;box-shadow:0 30px 60px -30px #f5b70040}
+section{padding-top:4.5rem}
+.head{text-align:center;margin-bottom:1.6rem}
+.subs{display:grid;gap:.8rem;grid-template-columns:repeat(2,1fr)}
+.sub b{display:block;color:var(--gold);margin-top:.35rem}
+.sub span{font-size:.82rem;color:var(--mute);display:block;line-height:1.4}
+.sub.a{border-color:#f5b70070}
+.sub.c{opacity:.75;border-style:dashed}
+.sub.c b{color:var(--ink)}
 .grid{display:grid;gap:.9rem}
-h3{font-size:1.1rem;margin-bottom:.25rem}
-.step b{color:var(--gold)}
-.cta{text-align:center}
-footer{border-top:1px solid var(--line);padding:1.5rem;text-align:center;color:var(--mute);font-size:.9rem}
-#old{background:var(--gold);color:#121212;text-align:center;padding:1rem}
-#old .btn{margin:.3rem;border-color:#121212;color:#121212}
-#old small{display:block;margin-top:.3rem}
+.f h3{margin-bottom:.35rem}
+details{margin-bottom:.7rem}
+summary{cursor:pointer;font-weight:700}
+details p{margin-top:.6rem}
+.cta{background:var(--gold);color:#101010;border-radius:26px;text-align:center;padding:2.5rem 1.2rem}
+.cta p{color:#332700;margin-bottom:1.3rem}
+.cta .btn{background:#101010;border-color:#101010;color:#fff}
+footer{margin-top:4rem;border-top:1px solid var(--line);padding:1.6rem 1.2rem;text-align:center;color:var(--mute);font-size:.88rem}
+footer button{background:none;border:0;color:var(--gold);font:inherit;text-decoration:underline;cursor:pointer;margin-top:.6rem}
 [hidden]{display:none!important}
-@media(min-width:52rem){
+@media(min-width:54rem){
+.links a.l{display:inline}
 .hero{grid-template-columns:1.1fr .9fr;text-align:left}
-.hero p{margin-left:0}.hero .btns{justify-content:flex-start}
+.hero p{margin-left:0}.hero .btns,.hero .pills{justify-content:flex-start}
 .stats{grid-template-columns:repeat(4,1fr)}
+.row{grid-template-columns:1fr 1fr;text-align:left;padding-top:5rem}
+.row:nth-of-type(even) .txt{order:2}
+.subs{grid-template-columns:repeat(4,1fr)}
 .grid{grid-template-columns:repeat(3,1fr)}
-.shots{justify-content:center;overflow:visible}
 }
 </style>
 </head>
 <body>
-<div id="old" hidden>
-<b>Is phone me aapki purani progress hai.</b> Pehle backup lo, phir naye app me Backup → Restore karo.<br>
-<button class="btn" id="dl">1. Backup download karo</button>
-<a class="btn" href="https://binaryvala.vercel.app/">2. Naya app kholo</a>
-<button class="btn" id="done">Restore ho gaya</button>
-</div>
-<nav class="w"><img src="icon-192.png" alt="">Binary Vala<a class="btn s p" href="https://binaryvala.vercel.app/">App kholo</a></nav>
+<div class="bar"><nav class="w"><img src="icon-192.png" alt="">Binary Vala<div class="links"><a class="l" href="#features">Features</a><a class="l" href="#subjects">Subjects</a><a class="l" href="#install">Install</a><a class="btn s p" href="https://binaryvala.vercel.app/">App kholo</a></div></nav></div>
 <main>
-<header class="hero w">
+<div class="glow"><header class="hero w">
 <div>
-<h1>GATE CSE ki revision, <em>ek hi <span style="white-space:nowrap">app me</span></em></h1>
-<p>Notes, previous year questions, MCQ aur chalte-phirte visual demos. Roz ka plan saamne, aur internet na ho tab bhi padhai chalu.</p>
-<div class="btns">
-<a class="btn p" href="https://binaryvala.vercel.app/">Try application</a>
-<a class="btn" href="#install">Install application</a>
+<div class="pills"><span>100% FREE</span><span>Offline bhi</span><span>Login nahi</span></div>
+<h1>GATE CSE ki taiyari, <em>ek hi app me</em></h1>
+<p>Notes, previous year questions, MCQ, mock test aur visual demos. Phone me install karo aur internet ke bina bhi padho.</p>
+<div class="btns"><a class="btn p" href="https://binaryvala.vercel.app/">Try application</a><a class="btn" href="#install">Install application</a></div>
 </div>
-</div>
-<img src="img/family-cheering.webp" width="400" height="329" alt="Binary Vala ke teen mascot: owl, alarm clock aur red panda">
-</header>
-<section class="w" aria-label="App me kya hai">
-<div class="stats">
-<div><b>1,800+</b>previous year questions</div>
-<div><b>900+</b>MCQs</div>
-<div><b>700</b>visual demos</div>
-<div><b>67</b>topics ka plan</div>
-</div>
+<img src="img/family-cheering.webp" width="400" height="329" alt="Binary Vala ke mascot: owl, alarm clock aur red panda">
+</header></div>
+<div class="w"><div class="stats">
+<div><b>1,800+</b>previous year questions</div><div><b>900+</b>MCQs with solution</div><div><b>700</b>visual demos</div><div><b>Free</b>mock tests</div>
+</div></div>
+<div id="features"><div class="row w"><div class="txt"><span class="tag">Roz ka plan</span><h2>Aaj kya padhna hai, sochna nahi padta</h2><p>App khulte hi aaj ke topics saamne.</p><ul><li>Main subject, maths aur aptitude saath-saath</li><li>Jo chhoot gaya wo Backlog me</li><li>Exam tak kitne din baaki, dikhta hai</li></ul></div>
+<img class="phone" src="img/today.webp" width="585" height="1170" alt="Aaj ka plan screen" loading="lazy"></div><div class="row w"><div class="txt"><span class="tag">Notes + diagrams</span><h2>Ratna nahi, samajhna</h2><p>Concept shuru se, Hinglish me, diagram aur table ke saath.</p><ul><li>Formula aur common galtiyan alag</li><li>PDF bhi saath me</li><li>Apne notes aur audio note jodo</li></ul></div>
+<img class="phone" src="img/notes.webp" width="585" height="1170" alt="Notes screen me diagram aur table" loading="lazy"></div><div class="row w"><div class="txt"><span class="tag">1,800+ PYQs</span><h2>Previous year questions, topic-wise</h2><p>Subject, topic aur saal se filter karo.</p><ul><li>MCQ, MSQ aur NAT teeno</li><li>Har sawaal ka timer</li><li>Galat wale alag jama</li></ul></div>
+<img class="phone" src="img/pyqs.webp" width="585" height="1170" alt="PYQ filter screen" loading="lazy"></div><div class="row w"><div class="txt"><span class="tag">900+ MCQs</span><h2>Galat hua? Wahin concept samjho</h2><p>Har MCQ ke saath solution basics se.</p><ul><li>Turant sahi / galat</li><li>Concept, phir step by step working</li><li>Kitna time laga, ye bhi</li></ul></div>
+<img class="phone" src="img/mcq.webp" width="585" height="1170" alt="MCQ solution screen" loading="lazy"></div><div class="row w"><div class="txt"><span class="tag">Free mock test</span><h2>Asli exam jaisa mahaul</h2><p>Timer, question palette, negative marking aur calculator.</p><ul><li>Full mock aur subject tests</li><li>Review ke liye mark karo</li><li>Baad me weak topics ka hisaab</li></ul></div>
+<img class="phone" src="img/mock.webp" width="585" height="1170" alt="Mock test screen" loading="lazy"></div><div class="row w"><div class="txt"><span class="tag">700 visual demos</span><h2>Jo padha, use chalte hue dekho</h2><p>Cache, sorting, graph jaise concepts step by step.</p><ul><li>Har subtopic ke demo</li><li>Phone par hi</li><li>Alag tool ki zaroorat nahi</li></ul></div>
+<img class="phone" src="img/demo.webp" width="585" height="1170" alt="Demo list screen" loading="lazy"></div></div>
+<section class="w" id="subjects">
+<div class="head"><h2>Poora GATE CSE syllabus, ek plan me</h2><p>12 subjects, 67 topics. Kahan kya live hai, saaf likha hai. Naya content judta rehta hai.</p></div>
+<div class="subs"><div class="sub a"><h3>Programming &amp; DS</h3><b>300+ PYQs</b><span>Notes · PYQ · Demo</span></div><div class="sub a"><h3>Algorithms</h3><b>250+ PYQs</b><span>Notes · PYQ · Demo</span></div><div class="sub a"><h3>Computer Organization</h3><b>220+ PYQs</b><span>Notes · PYQ · Demo</span></div><div class="sub a"><h3>Discrete Mathematics</h3><b>270+ PYQs</b><span>Notes · PYQ · Demo</span></div><div class="sub a"><h3>General Aptitude</h3><b>440+ PYQs</b><span>Notes · PYQ · Demo</span></div><div class="sub b"><h3>Digital Logic</h3><b>110 PYQs</b><span>PYQ live · notes aa rahe hain</span></div><div class="sub b"><h3>Operating Systems</h3><b>110+ PYQs</b><span>PYQ live · notes aa rahe hain</span></div><div class="sub b"><h3>Engineering Maths</h3><b>70+ PYQs</b><span>PYQ live · notes aa rahe hain</span></div><div class="sub c"><h3>Theory of Computation</h3><b>4 topics</b><span>Jald aa raha hai</span></div><div class="sub c"><h3>Compiler Design</h3><b>6 topics</b><span>Jald aa raha hai</span></div><div class="sub c"><h3>Databases</h3><b>6 topics</b><span>Jald aa raha hai</span></div><div class="sub c"><h3>Computer Networks</h3><b>6 topics</b><span>Jald aa raha hai</span></div></div>
 </section>
 <section class="w">
-<h2>App andar se aisa hai</h2>
-<div class="shots">
-<figure><img src="img/today.webp" width="585" height="1170" alt="Aaj ka plan screen" loading="lazy"><figcaption>Aaj kya padhna hai</figcaption></figure>
-<figure><img src="img/pyqs.webp" width="585" height="1170" alt="PYQ screen" loading="lazy"><figcaption>PYQ, timer ke saath</figcaption></figure>
-<figure><img src="img/demo.webp" width="585" height="1170" alt="Visual demo list" loading="lazy"><figcaption>Concept ke visual demo</figcaption></figure>
-</div>
-</section>
-<section class="w">
-<h2>Padhai jo tik jaaye</h2>
+<div class="head"><h2>Students ke kaam ki baatein</h2></div>
 <div class="grid">
-<div class="f"><h3>Din ke hisaab se plan</h3><p>Aaj ke topics upar, aur jo reh gaya wo backlog me.</p></div>
-<div class="f"><h3>Galtiyan yaad rehti hain</h3><p>Galat jawab alag jama hote hain, taaki wahi dobara karo.</p></div>
+<div class="f"><h3>Poora free</h3><p>Koi fees nahi, koi login nahi.</p></div>
+<div class="f"><h3>Offline chalta hai</h3><p>Ek baar khol lo. Train, bus ya kam network me bhi khulta hai.</p></div>
+<div class="f"><h3>Aapka data aapke paas</h3><p>Progress phone me hi rehti hai. Backup file kabhi bhi le sakte ho.</p></div>
 <div class="f"><h3>Weak topic pakdo</h3><p>Topic Analyzer batata hai kahan mehnat chahiye.</p></div>
-<div class="f"><h3>Dekh ke samjho</h3><p>Cache, graph, scheduling jaise concepts demo me chalte hue.</p></div>
-<div class="f"><h3>Apne notes</h3><p>Kisi bhi line ke neeche likho ya audio note jodo.</p></div>
-<div class="f"><h3>Offline chalta hai</h3><p>Ek baar khula page bina internet bhi khulta hai. Login nahi chahiye.</p></div>
+<div class="f"><h3>Study timer</h3><p>Padhai ke session ka time dekho, sawaal ka bhi.</p></div>
+<div class="f"><h3>Night mode aur focus mode</h3><p>Raat me aaram se, bina dhyan bhatke.</p></div>
 </div>
 </section>
 <section class="w" id="install">
-<h2>Phone par install karo</h2>
+<div class="head"><h2>Phone me install karo</h2><p>Play Store ki zaroorat nahi.</p></div>
 <div class="grid">
-<div class="step"><h3><b>Android</b> (Chrome)</h3><p>App kholo, upar ⋮ menu, phir <strong>Install app</strong> ya <strong>Add to Home screen</strong>.</p></div>
-<div class="step"><h3><b>iPhone</b> (Safari)</h3><p>App kholo, <strong>Share</strong> button, phir <strong>Add to Home Screen</strong>.</p></div>
-<div class="step"><h3><b>Laptop</b> (Chrome / Edge)</h3><p>App kholo, address bar me <strong>Install</strong> icon dabao.</p></div>
+<div class="f"><h3>Android (Chrome)</h3><p>App kholo, ⋮ menu, phir <strong>Install app</strong> ya <strong>Add to Home screen</strong>.</p></div>
+<div class="f"><h3>iPhone (Safari)</h3><p>App kholo, <strong>Share</strong>, phir <strong>Add to Home Screen</strong>.</p></div>
+<div class="f"><h3>Laptop (Chrome / Edge)</h3><p>App kholo, address bar me <strong>Install</strong> icon dabao.</p></div>
 </div>
-<p class="cta" style="margin-top:1.5rem"><a class="btn p" href="https://binaryvala.vercel.app/">App kholo aur install karo</a></p>
 </section>
+<section class="w">
+<div class="head"><h2>Sawaal jawab</h2></div>
+<details><summary>Kya sach me free hai?</summary><p>Haan. Abhi app me koi payment nahi hai.</p></details>
+<details><summary>Saare subjects ka content aa gaya?</summary><p>Abhi nahi. Upar Subjects me dekh sakte ho kahan notes hain, kahan sirf PYQ, aur kya jald aa raha hai.</p></details>
+<details><summary>Offline kaise chalega?</summary><p>Internet ke saath app ek baar kholo aur jo topic chahiye use dekh lo. Wo phone me save ho jaata hai.</p></details>
+<details><summary>Phone badla to progress?</summary><p>Backup file download karo aur naye phone me Restore karo.</p></details>
+</section>
+<section class="w"><div class="cta"><h2>Aaj se shuru karo</h2><p>Free hai. Install karo ya seedha browser me chalao.</p><a class="btn" href="https://binaryvala.vercel.app/">Try application</a></div></section>
 </main>
-<footer>© 2026 Binary Vala. Exam ke sawaal unke asli conducting institutes ke hain.</footer>
+<footer>© 2026 Binary Vala. Exam ke sawaal unke conducting institutes ke hain.<div id="old" hidden><button id="dl" type="button">Purani progress ka backup download karo</button></div></footer>
 <script>
 (function(){
-var $=function(i){return document.getElementById(i)},data=null,moved=false;
+var data=null,moved=false,b=document.getElementById('dl');
 try{data=localStorage.getItem('binaryvala.v2');moved=localStorage.getItem('bv-moved')==='1'}catch(e){}
-if(data&&!moved)$('old').hidden=false;
-$('dl').onclick=function(){
+if(data&&!moved)document.getElementById('old').hidden=false;
+b.onclick=function(){
  var d=new Date(),z=function(n){return (n<10?'0':'')+n},name='binaryvala-backup-'+d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+'.json';
  var u=URL.createObjectURL(new Blob([JSON.stringify({app:'BinaryVala',kind:'backup',v:2,at:d.toISOString(),data:JSON.parse(data)})],{type:'application/json'})),a=document.createElement('a');
- a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},8000);this.textContent='Download ho gayi';
+ a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},8000);this.textContent='Download ho gayi. Naye app me Backup, phir Restore karo.';
 };
-$('done').onclick=function(){if(!confirm('Naye app me progress dikh rahi hai?'))return;try{localStorage.setItem('bv-moved','1')}catch(e){}$('old').hidden=true};
 })();
 </script>
 </body>
