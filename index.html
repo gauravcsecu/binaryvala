@@ -65,6 +65,11 @@ details p{margin-top:.6rem}
 footer{margin-top:4rem;border-top:1px solid var(--line);padding:1.6rem 1.2rem;text-align:center;color:var(--mute);font-size:.88rem}
 footer button{background:none;border:0;color:var(--gold);font:inherit;text-decoration:underline;cursor:pointer;margin-top:.6rem}
 [hidden]{display:none!important}
+.buddy{text-align:center}
+.buddy img{width:auto;height:170px;margin:0 auto .6rem;display:block;animation:float 4s ease-in-out infinite}
+.buddy:nth-child(2) img{animation-delay:-1.3s}.buddy:nth-child(3) img{animation-delay:-2.6s}
+@keyframes float{50%{transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){.buddy img{animation:none}html{scroll-behavior:auto}}
 @media(min-width:54rem){
 .links a.l{display:inline}
 .hero{grid-template-columns:1.1fr .9fr;text-align:left}
@@ -78,7 +83,7 @@ footer button{background:none;border:0;color:var(--gold);font:inherit;text-decor
 </style>
 </head>
 <body>
-<div class="bar"><nav class="w"><img src="icon-192.png" alt="">Binary Vala<div class="links"><a class="l" href="#features">Features</a><a class="l" href="#subjects">Subjects</a><a class="l" href="#install">Install</a><a class="btn s p" href="https://binaryvala.vercel.app/">App kholo</a></div></nav></div>
+<div class="bar"><nav class="w"><img src="icon-192.png" alt="">Binary Vala<div class="links"><a class="l" href="#features">Features</a><a class="l" href="#subjects">Subjects</a><a class="l" href="#mascots">Mascots</a><a class="l" href="#install">Install</a><a class="btn s p" href="https://binaryvala.vercel.app/">App kholo</a></div></nav></div>
 <main>
 <div class="glow"><header class="hero w">
 <div>
@@ -102,6 +107,15 @@ footer button{background:none;border:0;color:var(--gold);font:inherit;text-decor
 <section class="w" id="subjects">
 <div class="head"><h2>Poora GATE CSE syllabus, ek plan me</h2><p>12 subjects, 67 topics. Kahan kya live hai, saaf likha hai. Naya content judta rehta hai.</p></div>
 <div class="subs"><div class="sub a"><h3>Programming &amp; DS</h3><b>300+ PYQs</b><span>Notes · PYQ · Demo</span></div><div class="sub a"><h3>Algorithms</h3><b>250+ PYQs</b><span>Notes · PYQ · Demo</span></div><div class="sub a"><h3>Computer Organization</h3><b>220+ PYQs</b><span>Notes · PYQ · Demo</span></div><div class="sub a"><h3>Discrete Mathematics</h3><b>270+ PYQs</b><span>Notes · PYQ · Demo</span></div><div class="sub a"><h3>General Aptitude</h3><b>440+ PYQs</b><span>Notes · PYQ · Demo</span></div><div class="sub b"><h3>Digital Logic</h3><b>110 PYQs</b><span>PYQ live · notes aa rahe hain</span></div><div class="sub b"><h3>Operating Systems</h3><b>110+ PYQs</b><span>PYQ live · notes aa rahe hain</span></div><div class="sub b"><h3>Engineering Maths</h3><b>70+ PYQs</b><span>PYQ live · notes aa rahe hain</span></div><div class="sub c"><h3>Theory of Computation</h3><b>4 topics</b><span>Jald aa raha hai</span></div><div class="sub c"><h3>Compiler Design</h3><b>6 topics</b><span>Jald aa raha hai</span></div><div class="sub c"><h3>Databases</h3><b>6 topics</b><span>Jald aa raha hai</span></div><div class="sub c"><h3>Computer Networks</h3><b>6 topics</b><span>Jald aa raha hai</span></div></div>
+</section>
+<section class="w" id="mascots">
+<div class="head"><h2>Aapke padhai wale saathi</h2><p>Teen mascot app ke andar saath dete hain. Bilkul shaanti chahiye to Focus mode chalu karo.</p></div>
+<div class="grid">
+<div class="f buddy"><img src="img/tiki.webp" width="354" height="384" alt="Tiki, alarm clock mascot" loading="lazy"><h3>Tiki</h3><p>Timer wali dost. Ek screen par der tak atke raho to jhaankti hai, aur lambi padhai ke baad break yaad dilati hai.</p></div>
+<div class="f buddy"><img src="img/guru.webp" width="316" height="384" alt="Guru Bhaiya, owl mascot" loading="lazy"><h3>Guru Bhaiya</h3><p>Samajhdaar ullu. Lagaatar teen galat ho jayein ya ek sawaal par atak jao, to hausla dene aur concept ki taraf le jaane aate hain.</p></div>
+<div class="f buddy"><img src="img/chintu.webp" width="328" height="384" alt="Chintu, red panda mascot" loading="lazy"><h3>Chintu</h3><p>Natkhat red panda. Break ke waqt yaad dilata hai ki khade ho jao, gardan aur kandhe stretch karo.</p></div>
+</div>
+<p style="text-align:center;margin-top:1.2rem">Aaj ke saare topics 100% hote hi teeno milke celebrate karte hain.</p>
 </section>
 <section class="w">
 <div class="head"><h2>Students ke kaam ki baatein</h2></div>
