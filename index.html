@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Binary Vala: free budget planner and daily planner that works offline</title>
 <meta name="description" content="Type one line to keep your budget: what you spent, who owes you, who you owe. Tasks, habits, calendar, notes and exam prep are in the same free app. No login, works offline.">
+<link rel="canonical" href="https://binaryvala.vercel.app/landing">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Binary Vala: keep your budget by typing one line">
 <meta property="og:description" content="A free budget planner and daily planner. No login, works offline.">
@@ -110,7 +111,7 @@ figcaption.cap{color:var(--mute);font-size:.98rem;margin-top:.9rem;text-align:ce
 .three{display:grid;gap:1.6rem}.three p{color:var(--mute);margin-top:.35rem}.three h3{font:400 1.8rem/1.15 "Instrument Serif",Georgia,serif}
 .box{background:var(--card);border:1px solid var(--line);border-radius:1.3rem;padding:1.2rem 1.3rem}.box p{color:var(--mute);margin-top:.3rem}
 .inst{display:grid;gap:.8rem}
-/* Android app box: used once the APK is up */
+.apkl{margin-top:1rem;color:var(--hmu);font-size:.98rem}.apkl a{color:inherit}
 .apk{display:grid;gap:1.2rem;margin-bottom:.8rem}.apk ol{margin:.7rem 0 0 1.2rem;color:var(--mute)}.apk small{display:block;color:var(--mute);margin-top:.6rem}.apk .btn{color:#1d1600}
 details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:700;padding:1.05rem 2rem 1.05rem 0;list-style:none;position:relative}summary::-webkit-details-marker{display:none}summary::after{content:"+";position:absolute;right:.2rem;top:.75rem;font-size:1.5rem;font-weight:400;color:var(--link)}details[open] summary::after{content:"−"}details p{color:var(--mute);padding-bottom:1.2rem;max-width:46rem}
 .end{position:relative;overflow:hidden;background:var(--sky);color:var(--htx);border-radius:2rem;padding:3rem 1.4rem 13.5rem;text-align:center;isolation:isolate}.end p{color:var(--hmu);margin:.8rem auto 1.4rem;max-width:30rem;font-size:1.1rem}.end .btns{justify-content:center}.end img{position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);width:max(100%,420px);max-width:none;z-index:-1}
@@ -151,7 +152,8 @@ footer{margin-top:4rem;border-top:1px solid var(--line);padding:1.6rem 0 2.4rem;
 <div class="txt">
 <h1>Keep your budget by typing one line.</h1>
 <p class="lead">Binary Vala is a free budget planner and daily planner. Type “Bought groceries 640” or “Gave Rohan 500”. It adds up your month and remembers who owes whom.</p>
-<div class="btns"><a class="btn p" href="https://binaryvala.vercel.app/">Open Binary Vala</a><!-- APK 1: Download APK button goes here --><a class="btn" href="#budget">How it works</a></div>
+<div class="btns"><a class="btn p" href="https://binaryvala.vercel.app/">Open Binary Vala</a><a class="btn" href="#budget">How it works</a></div>
+
 <ul class="ticks"><li>Free</li><li>No login</li><li>Works offline</li></ul>
 </div>
 <div class="demo" id="demo" role="img" aria-label="Example with made-up numbers: three typed lines become ₹2,780 spent this month, ₹500 to get from Rohan and ₹300 to give to Meera.">
@@ -227,9 +229,7 @@ footer{margin-top:4rem;border-top:1px solid var(--line);padding:1.6rem 0 2.4rem;
 
 <section class="w" id="install">
 <div class="hd"><h2>Put it on your home screen</h2><p>Open the app in your browser first, then follow the line for your device.</p></div>
-<!-- APK 2: Android app box goes here, before the three web app boxes:
-<div class="box apk"><div><h3>Android app</h3><ol><li>Step</li></ol></div><div><a class="btn p" href="FILE.apk" download>Download APK</a><small>Version, date, size</small></div></div>
--->
+
 <div class="inst"><div class="box"><h3>Android, in Chrome</h3><p>Tap the ⋮ menu, then <b>Install app</b> or <b>Add to Home screen</b>.</p></div><div class="box"><h3>iPhone, in Safari</h3><p>Tap <b>Share</b>, then <b>Add to Home Screen</b>.</p></div><div class="box"><h3>Computer, in Chrome or Edge</h3><p>Click the <b>Install</b> icon in the address bar.</p></div></div>
 </section>
 
@@ -238,11 +238,11 @@ footer{margin-top:4rem;border-top:1px solid var(--line);padding:1.6rem 0 2.4rem;
 <details><summary>Do I need an account for the budget?</summary><p>No. Spending, money to get and money to give work without one. Only savings, bank balances, card bills and trips need an account, and each account is approved by hand.</p></details>
 <details><summary>Does it read my bank messages?</summary><p>No. You type your entries yourself. People with an approved account can choose to connect Gmail, and then the app finds payments in bank mails.</p></details>
 <details><summary>How do I move to a new phone?</summary><p>In Profile, download a Backup file. Open Binary Vala on the new phone and restore that file. Photos and voice notes stay on the old phone.</p></details>
-<details><summary>Will reminders ring when the app is closed?</summary><p>Not always. In the web app they come while it is open or in the background. If you miss one, you see it the next time you open the app.</p></details>
+<details><summary>Will reminders ring when the app is closed?</summary><p>In the web app, not always. They come while it is open or in the background. If you miss one, you see it the next time you open the app.</p></details>
 <details><summary>Can I use only the budget?</summary><p>Yes. Pick Budget on the first screen, and the menu shows only that. You can add the other parts later from Profile.</p></details>
 </section>
 
-<section class="w"><div class="end"><h2>Start with today’s first spend</h2><p>Free, no login, and it takes one line.</p><div class="btns"><a class="btn p" href="https://binaryvala.vercel.app/">Open Binary Vala</a><!-- APK 3: Download APK button goes here --></div><picture><source media="(prefers-color-scheme:dark)" srcset="img/street-dark.webp"><img src="img/street-light.webp" width="1600" height="300" alt="" loading="lazy"></picture></div></section>
+<section class="w"><div class="end"><h2>Start with today’s first spend</h2><p>Free, no login, and it takes one line.</p><div class="btns"><a class="btn p" href="https://binaryvala.vercel.app/">Open Binary Vala</a></div><picture><source media="(prefers-color-scheme:dark)" srcset="img/street-dark.webp"><img src="img/street-light.webp" width="1600" height="300" alt="" loading="lazy"></picture></div></section>
 </main>
 <footer><div class="w"><span>© 2026 Binary Vala. Exam questions belong to the institutes that set them.</span><a href="https://binaryvala.vercel.app/privacy.html">Privacy</a><a href="https://binaryvala.vercel.app/terms.html">Terms</a><div id="old" hidden><button id="dl" type="button">Download a backup of your old progress</button></div></div></footer>
 <script>
@@ -267,6 +267,7 @@ type=async function(s){q.textContent='';for(var i=1;i<=s.length;i++){q.textConte
  await wait(k?5200:1100);rows.slice(0,3).forEach(function(r){r.remove();r.classList.remove('new')});v[0].textContent='₹2,140';v[1].textContent='₹0';v[2].textContent='₹0';q.textContent='';
  for(var i=0;i<3;i++){var s=S[i];await wait(500);await type(s[0]);await wait(420);p.classList.add('hit');await wait(150);p.classList.remove('hit');q.textContent='';
   L.insertBefore(s[3],L.firstChild);s[3].classList.add('new');v[s[1]].textContent=s[2];var t=v[s[1]].parentNode;t.classList.remove('up');void t.offsetWidth;t.classList.add('up');await wait(900)}}})()}
+
 /* people who used the old app on this address can still save their progress */
 var data=null,moved=false,b=$('dl');
 try{data=localStorage.getItem('binaryvala.v2');moved=localStorage.getItem('bv-moved')==='1'}catch(e){}
@@ -276,6 +277,7 @@ b.onclick=function(){
  var u=URL.createObjectURL(new Blob([JSON.stringify({app:'BinaryVala',kind:'backup',v:2,at:d.toISOString(),data:JSON.parse(data)})],{type:'application/json'})),a=D.createElement('a');
  a.href=u;a.download=name;D.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},8000);this.textContent='Downloaded. In the new app, open Backup, then Restore.';
 };
+
 })();
 </script>
 </body>
