@@ -114,6 +114,7 @@ figcaption.cap{color:var(--mute);font-size:.98rem;margin-top:.9rem;text-align:ce
 .apkl{margin-top:1rem;color:var(--hmu);font-size:.98rem}.apkl a{color:inherit}
 .apk{display:grid;gap:1.2rem;margin-bottom:.8rem}.apk ol{margin:.7rem 0 0 1.2rem;color:var(--mute)}.apk small{display:block;color:var(--mute);margin-top:.6rem}.apk .btn{color:#1d1600}
 details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:700;padding:1.05rem 2rem 1.05rem 0;list-style:none;position:relative}summary::-webkit-details-marker{display:none}summary::after{content:"+";position:absolute;right:.2rem;top:.75rem;font-size:1.5rem;font-weight:400;color:var(--link)}details[open] summary::after{content:"−"}details p{color:var(--mute);padding-bottom:1.2rem;max-width:46rem}
+.ct{display:grid;gap:.8rem}.ct a{display:flex;align-items:center;gap:.9rem;background:var(--card);border:1px solid var(--line);border-radius:1.3rem;padding:.95rem 1.1rem;color:var(--ink);text-decoration:none;min-width:0;transition:transform .2s,border-color .2s}.ct a:hover{transform:translateY(-2px);border-color:var(--link)}.ct svg{width:2.9rem;height:2.9rem;flex:none}.ct span{min-width:0}.ct b{display:block;line-height:1.3}.ct small{display:block;color:var(--mute);font-size:.95rem;overflow-wrap:anywhere}
 .end{position:relative;overflow:hidden;background:var(--sky);color:var(--htx);border-radius:2rem;padding:3rem 1.4rem 13.5rem;text-align:center;isolation:isolate}.end p{color:var(--hmu);margin:.8rem auto 1.4rem;max-width:30rem;font-size:1.1rem}.end .btns{justify-content:center}.end img{position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);width:max(100%,420px);max-width:none;z-index:-1}
 footer{margin-top:4rem;border-top:1px solid var(--line);padding:1.6rem 0 2.4rem;color:var(--mute);font-size:.95rem}footer .w{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center}footer a{display:inline-block;padding:.35rem 0}
 #old{flex-basis:100%}#old button{background:none;border:0;color:var(--link);font:inherit;text-decoration:underline;cursor:pointer;padding:.5rem 0}
@@ -121,7 +122,7 @@ footer{margin-top:4rem;border-top:1px solid var(--line);padding:1.6rem 0 2.4rem;
 @media(min-width:44rem){
 .cards{grid-template-columns:repeat(4,1fr);gap:1rem}.c.big{grid-column:span 2;grid-row:span 2}.c.wide{grid-column:span 2}.c.big picture{flex:1}.c.big img{height:100%;aspect-ratio:auto;object-position:70% 100%}.c.wide{flex-direction:row}.c.wide picture{flex:0 0 46%}.c.wide img{height:100%;aspect-ratio:auto;object-position:92% 50%}.c.wide div{align-self:center}
 .says li{grid-template-columns:minmax(0,15rem) 1fr;align-items:center;gap:1rem}
-.ex,.three,.inst,.pals{grid-template-columns:repeat(3,1fr)}.pal{align-items:flex-start}
+.ex,.three,.inst,.pals{grid-template-columns:repeat(3,1fr)}.ct{grid-template-columns:1fr 1fr}.pal{align-items:flex-start}
 .trio{overflow:visible;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-inline:0;padding:0}.trio .ph{margin-inline:0}.trio figure:nth-child(2){margin-top:3rem}
 .duo{gap:1.4rem}.apk{grid-template-columns:1fr auto;align-items:center}
 .end{padding:4.5rem 2rem 15rem}
@@ -241,6 +242,14 @@ footer{margin-top:4rem;border-top:1px solid var(--line);padding:1.6rem 0 2.4rem;
 <details><summary>How do I move to a new phone?</summary><p>In Profile, download a Backup file. Open Binary Vala on the new phone and restore that file. Photos and voice notes stay on the old phone.</p></details>
 <details><summary>Will reminders ring when the app is closed?</summary><p>In the Android app, yes. In the web app, not always. They come while it is open or in the background. If you miss one, you see it the next time you open the app.</p></details>
 <details><summary>Can I use only the budget?</summary><p>Yes. Pick Budget on the first screen, and the menu shows only that. You can add the other parts later from Profile.</p></details>
+</section>
+
+<section class="w" id="contact">
+<div class="hd"><h2>Contact and developer</h2><p>Ask a question, tell us what is broken, or follow what comes next.</p></div>
+<div class="ct"><a href="https://wa.me/916909444724?text=Hello%2C%20I%20have%20a%20question%20about%20Binary%20Vala." target="_blank" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#12805c"/><path d="M12 14h24a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H22l-8 6v-6h-2a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4z" fill="#fff"/><path d="M16 21h16M16 27h10" stroke="#12805c" stroke-width="3" stroke-linecap="round"/></svg><span><b>WhatsApp</b><small>+91 69094 44724</small></span></a>
+<a href="https://www.linkedin.com/in/gauravcsecu/" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#2b5fa8"/><circle cx="24" cy="17" r="6.5" fill="#fff"/><path d="M11 37c1-8 6-11 13-11s12 3 13 11z" fill="#fff"/></svg><span><b>Developer, on LinkedIn</b><small>gauravcsecu</small></span></a>
+<a href="https://www.instagram.com/binaryvala/" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#b5406e"/><path d="M18 14l2-3h8l2 3h6a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3V17a3 3 0 0 1 3-3z" fill="#fff"/><circle cx="24" cy="25" r="6" fill="none" stroke="#b5406e" stroke-width="3"/></svg><span><b>Instagram</b><small>@binaryvala</small></span></a>
+<a href="https://www.youtube.com/@binaryvala" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#b93a2e"/><circle cx="24" cy="24" r="14" fill="#fff"/><path d="M20 17.5l11 6.5-11 6.5z" fill="#b93a2e"/></svg><span><b>YouTube</b><small>@binaryvala</small></span></a></div>
 </section>
 
 <section class="w"><div class="end"><h2>Start with today’s first spend</h2><p>Free, no login, and it takes one line.</p><div class="btns"><a class="btn p" href="https://binaryvala.vercel.app/">Open Binary Vala</a><a class="btn" href="https://gauravcsecu.github.io/binaryvala/binaryvala-1.0.1.apk" download>Download APK</a></div><picture><source media="(prefers-color-scheme:dark)" srcset="img/street-dark.webp"><img src="img/street-light.webp" width="1600" height="300" alt="" loading="lazy"></picture></div></section>
